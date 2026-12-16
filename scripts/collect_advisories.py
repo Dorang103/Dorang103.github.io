@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Automated Security Advisory Collector (KISA 보호나라 + CISA KEV + NVD)
+- Collects advisories published from 2026-12-01 onward.
+- Preserves Korean advisories (KISA) verbatim in original Korean.
+- Translates foreign-language advisories (CISA KEV, NVD) into Korean.
+"""
+
+from __future__ import annotations
+
+import concurrent.futures
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from deep_translator import GoogleTranslator
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT_DIR / "data" / "advisories.json"
+
+START_DATE_STR = "2026-12-01"
+START_DATE = dt.date(2026, 12, 1)
+KST = dt.timezone(dt.timedelta(hours=9))
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
+
+KISA_RSS_URL = "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133"
+CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+
+CWE_KO_LABELS = {
+    "CWE-79": "크로스사이트 스크립팅(XSS)",
+    "CWE-89": "SQL 인젝션",
+    "CWE-78": "OS 명령어 인젝션",
+    "CWE-77": "명령어 인젝션",
+    "CWE-94": "코드 인젝션",
+    "CWE-22": "경로 탐색(Path Traversal)",
+    "CWE-287": "부적절한 인증",
+    "CWE-306": "중요 기능 인증 누락",
+    "CWE-269": "부적절한 권한 관리",
+    "CWE-732": "중요 리소스 권한 설정 오류",
+    "CWE-502": "신뢰할 수 없는 데이터 역직렬화",
+    "CWE-434": "위험한 파일 업로드",
+    "CWE-918": "서버 측 요청 위조(SSRF)",
+    "CWE-787": "메모리 경계 밖 쓰기(OOB Write)",
+    "CWE-125": "메모리 경계 밖 읽기(OOB Read)",
+    "CWE-416": "해제 후 메모리 사용(Use-After-Free)",
+    "CWE-119": "메모리 버퍼 오류",
+    "CWE-20": "부적절한 입력값 검증",
+    "CWE-200": "민감 정보 노출",
+    "CWE-352": "크로스사이트 요청 위조(CSRF)",
+    "CWE-862": "인가 검증 누락",
+    "CWE-863": "부적절한 인가 검증",
+}
+
+
+def contains_korean(text: str) -> bool:
+    return bool(re.search(r"[가-힣]", text or ""))
+
+
+def clean_spaces(text: str) -> str:
+    return re.sub(r"[ \t]+", " ", (text or "")).strip()
+
+
+def severity_from_cvss(score: float | None, fallback: str = "High") -> str:
+    if score is None:
+        return fallback
+    if score >= 9.0:
+        return "Critical"
+    if score >= 7.0:
+        return "High"
+    return "Medium"
+
+
+def load_existing() -> dict[str, dict[str, Any]]:
+    if not DATA_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        items = raw.get("advisories", [])
+        if not isinstance(items, list):
+            return {}
+        return {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}
+    except Exception as exc:
+        print(f"[WARN] Failed to parse existing advisories.json: {exc}", file=sys.stderr)
+        return {}
+
+
+# ---------------------------------------------------------------------------
+# 1. KISA 보호나라 (한글 원문 그대로 보존)
+# ---------------------------------------------------------------------------
+def parse_kisa_detail(session: requests.Session, url: str, title: str) -> dict[str, Any]:
+    summary_lines: list[str] = []
+    action_lines: list[str] = []
+    affected_parts: list[str] = []
+    cves: list[str] = []
+
+    try:
+        resp = session.get(url, timeout=20)
+        resp.raise_for_status()
+        html = resp.text
+        cves = sorted(set(re.findall(r"CVE-\d{4}-\d{4,7}", html)))
+
+        soup = BeautifulSoup(html, "html.parser")
+        prose = soup.select_one("div.s-prose") or soup.select_one(".bbs_view") or soup.body
+
+        if prose:
+            current_section = ""
+            for elem in prose.find_all(["p", "table"], recursive=True):
+                if elem.name == "p":
+                    raw_text = elem.get_text("\n", strip=True)
+                    if not raw_text:
+                        continue
+                    lines = [clean_spaces(ln) for ln in raw_text.splitlines() if clean_spaces(ln)]
+                    for ln in lines:
+                        if ln.startswith("□"):
+                            current_section = ln
+                            continue
+                        if any(k in current_section for k in ("문의사항", "작성", "참고사이트")):
+                            continue
+                        cleaned = re.sub(r"^[oOㅇ\-•]\s*", "", ln)
+                        cleaned = re.sub(r"\s*\[\d+(?:,\s*\d+)*\]\s*", " ", cleaned).strip()
+                        if not cleaned:
+                            continue
+                        if "개요" in current_section or "설명" in current_section:
+                            if cleaned not in summary_lines:
+                                summary_lines.append(cleaned)
+                        elif "해결" in current_section or "조치" in current_section or ln.startswith("※"):
+                            if cleaned not in action_lines:
+                                action_lines.append(cleaned)
+
+                elif elem.name == "table":
+                    headers = [clean_spaces(th.get_text(" ", strip=True)) for th in elem.find_all("th")]
+                    rows = elem.find_all("tr")
+                    for tr in rows:
+                        cols = [clean_spaces(td.get_text(" ", strip=True)) for td in tr.find_all("td")]
+                        if not cols:
+                            continue
+                        # Map columns dynamically when headers exist
+                        non_cve_cols = [c for c in cols if not re.fullmatch(r"CVE-\d{4}-\d+", c)]
+                        if len(non_cve_cols) >= 3:
+                            prod, vuln_ver, fix_ver = non_cve_cols[0], non_cve_cols[1], non_cve_cols[2]
+                            aff_entry = f"{prod} ({vuln_ver})"
+                            if aff_entry not in affected_parts:
+                                affected_parts.append(aff_entry)
+                            fix_entry = f"• {prod}: {fix_ver} 버전으로 업데이트"
+                            if fix_entry not in action_lines:
+                                action_lines.append(fix_entry)
+                        elif len(non_cve_cols) == 2:
+                            prod, ver_info = non_cve_cols[0], non_cve_cols[1]
+                            aff_entry = f"{prod} ({ver_info})"
+                            if aff_entry not in affected_parts:
+                                affected_parts.append(aff_entry)
+    except Exception as exc:
+        print(f"[WARN] KISA detail fetch failed ({url}): {exc}", file=sys.stderr)
+
+    summary = " ".join(summary_lines[:3]).strip()
+    if not summary:
+        summary = f"{title} 관련 KISA 보호나라 공식 보안 권고가 발표되었습니다. 본문 및 원문 링크를 통해 영향 여부를 점검하세요."
+
+    if affected_parts:
+        affected = " / ".join(affected_parts[:3])
+        if len(affected_parts) > 3:
+            affected += f" 외 {len(affected_parts) - 3}건"
+    else:
+        affected = ""
+
+    if action_lines:
+        action = "\n".join(action_lines[:5])
+    else:
+        action = "영향을 받는 버전을 사용 중인 경우 KISA 보호나라 공지 원문의 해결 방안에 따라 최신 보안 업데이트를 적용하세요."
+
+    return {
+        "summary": summary,
+        "affected": affected,
+        "action": action,
+        "cves": cves,
+    }
+
+
+def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], bool]:
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": USER_AGENT,
+        "Accept": "application/rss+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+    })
+
+    try:
+        resp = session.get(KISA_RSS_URL, timeout=25)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.text.strip())
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch KISA RSS feed: {exc}", file=sys.stderr)
+        preserved = [v for v in existing.values() if v.get("source") == "KISA 보호나라"]
+        return preserved, False
+
+    results: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for item in root.findall("./channel/item"):
+        title = clean_spaces(item.findtext("title") or "")
+        link = clean_spaces(item.findtext("link") or "")
+        pub_date = clean_spaces(item.findtext("pubDate") or "")[:10]
+        guid = clean_spaces(item.findtext("guid") or link)
+
+        if not title or not pub_date or pub_date < START_DATE_STR:
+            continue
+
+        parsed = urlparse(link or guid)
+        qs = parse_qs(parsed.query)
+        ntt_id = (qs.get("nttId") or [""])[0]
+        item_id = f"KISA-{ntt_id}" if ntt_id else f"KISA-{abs(hash(title + pub_date)) % 1000000}"
+
+        if item_id in seen_ids:
+            continue
+        seen_ids.add(item_id)
+
+        if item_id in existing:
+            results.append(existing[item_id])
+            continue
+
+        canonical_url = (
+            f"https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId={ntt_id}"
+            if ntt_id
+            else link
+        )
+        detail = parse_kisa_detail(session, canonical_url, title)
+
+        # Build concise Korean/product tags
+        tags: list[str] = []
+        first_word = re.split(r"[\s/·,]+", title)[0]
+        if first_word and first_word not in ("보안", "취약점", "제품"):
+            tags.append(first_word)
+        for cve_id in detail["cves"][:2]:
+            tags.append(cve_id)
+        if "업데이트" in title:
+            tags.append("보안업데이트")
+        elif "점검" in title:
+            tags.append("보안점검")
+
+        combined_text = f"{title} {detail['summary']}"
+        is_urgent = any(k in combined_text for k in ("긴급", "악용", "제로데이", "원격 코드", "원격코드", "RCE"))
+        severity = "Critical" if is_urgent else "High"
+
+        results.append({
+            "id": item_id,
+            "source": "KISA 보호나라",
+            "severity": severity,
+            "cvss": None,
+            "kev": False,
+            "date": pub_date,
+            "title": title,
+            "affected": detail["affected"],
+            "summary": detail["summary"],
+            "tags": tags[:4],
+            "action": detail["action"],
+            "url": canonical_url,
+            "_related_cves": detail["cves"],
+        })
+        time.sleep(0.25)
+
+    # Preserve older collected KISA items (>= START_DATE) that scrolled off RSS page 1
+    for old_id, old_item in existing.items():
+        if (
+            old_item.get("source") == "KISA 보호나라"
+            and old_id not in seen_ids
+            and str(old_item.get("date", ""))[:10] >= START_DATE_STR
+        ):
+            results.append(old_item)
+
+    print(f"[INFO] KISA 보호나라 collected: {len(results)} items")
+    return results, True
+
+
+# ---------------------------------------------------------------------------
+# 2. CISA KEV (외국어 원문 수집 -> 이후 한국어 번역 파이프라인 통과)
+# ---------------------------------------------------------------------------
+def extract_primary_url_from_notes(notes: str, cve_id: str) -> str:
+    urls = re.findall(r"https?://[^\s;]+", notes or "")
+    for u in urls:
+        u_clean = u.rstrip(".,;)")
+        if "cisa.gov/news-events/directives" not in u_clean:
+            return u_clean
+    return f"https://nvd.nist.gov/vuln/detail/{cve_id}"
+
+
+def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], set[str]]:
+    session = requests.Session()
+    session.headers.update({"User-Agent": USER_AGENT})
+
+    try:
+        resp = session.get(CISA_KEV_URL, timeout=30)
+        resp.raise_for_status()
+        payload = resp.json()
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch CISA KEV: {exc}", file=sys.stderr)
+        preserved = [v for v in existing.values() if v.get("source") == "CISA KEV"]
+        kev_ids = {str(v["id"]) for v in existing.values() if v.get("kev")}
+        return preserved, kev_ids
+
+    vulns = payload.get("vulnerabilities", [])
+    all_kev_ids = {str(v.get("cveID")) for v in vulns if v.get("cveID")}
+    results: list[dict[str, Any]] = []
+
+    for v in vulns:
+        cve_id = clean_spaces(v.get("cveID") or "")
+        date_added = clean_spaces(v.get("dateAdded") or "")[:10]
+        if not cve_id or not date_added or date_added < START_DATE_STR:
+            continue
+
+        if cve_id in existing and existing[cve_id].get("source") == "CISA KEV" and contains_korean(existing[cve_id].get("summary", "")):
+            results.append(existing[cve_id])
+            continue
+
+        vendor = clean_spaces(v.get("vendorProject") or "")
+        product = clean_spaces(v.get("product") or "")
+        vuln_name = clean_spaces(v.get("vulnerabilityName") or f"{vendor} {product} Vulnerability")
+        short_desc = clean_spaces(v.get("shortDescription") or "")
+        req_action = clean_spaces(v.get("requiredAction") or "")
+        due_date = clean_spaces(v.get("dueDate") or "")
+        ransomware = clean_spaces(v.get("knownRansomwareCampaignUse") or "")
+
+        tags = [t for t in [vendor, product] if t]
+        tags.append("악용확인")
+        if ransomware.lower() == "known":
+            tags.append("랜섬웨어악용")
+
+        action_en = req_action
+        if due_date:
+            action_en = f"{req_action} (CISA remediation due date: {due_date})"
+
+        results.append({
+            "id": cve_id,
+            "source": "CISA KEV",
+            "severity": "Critical",
+            "cvss": None,
+            "kev": True,
+            "date": date_added,
+            "title": vuln_name,
+            "affected": clean_spaces(f"{vendor} {product}"),
+            "summary": short_desc,
+            "tags": tags[:4],
+            "action": action_en,
+            "url": extract_primary_url_from_notes(v.get("notes") or "", cve_id),
+            "_needs_translation": True,
+        })
+
+    print(f"[INFO] CISA KEV collected (>= {START_DATE_STR}): {len(results)} items")
+    return results, all_kev_ids
+
+
+# ---------------------------------------------------------------------------
+# 3. NVD REST API v2.0 (Critical & High 수집 + CVSS 점수 매핑)
+# ---------------------------------------------------------------------------
+def iter_date_windows(start_d: dt.date, end_d: dt.date, max_days: int = 90):
+    cur = start_d
+    while cur <= end_d:
+        nxt = min(end_d, cur + dt.timedelta(days=max_days - 1))
+        yield cur, nxt
+        cur = nxt + dt.timedelta(days=1)
+
+
+def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[float | None, str]:
+    for key in ("cvssMetricV31", "cvssMetricV40", "cvssMetricV30", "cvssMetricV2"):
+        arr = metrics.get(key)
+        if isinstance(arr, list) and arr:
+            # Prefer Primary metric if available
+            chosen = next((m for m in arr if m.get("type") == "Primary"), arr[0])
+            cvss_data = chosen.get("cvssData") or {}
+            score = cvss_data.get("baseScore")
+            sev_raw = str(cvss_data.get("baseSeverity") or chosen.get("baseSeverity") or "").upper()
+            if score is not None:
+                score_f = float(score)
+                if sev_raw == "CRITICAL" or score_f >= 9.0:
+                    return score_f, "Critical"
+                if sev_raw == "HIGH" or score_f >= 7.0:
+                    return score_f, "High"
+                return score_f, "Medium"
+    return None, "High"
+
+
+def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
+    vendors_products: list[str] = []
+    tags: list[str] = []
+
+    # 1) NVD v2.0 structured affected array
+    for aff_block in cve_obj.get("affected") or []:
+        for ad in aff_block.get("affectedData") or []:
+            vendor = clean_spaces(ad.get("vendor") or "")
+            product = clean_spaces(ad.get("product") or "")
+            if vendor and vendor not in tags:
+                tags.append(vendor)
+            if product and product not in tags and product.lower() != vendor.lower():
+                tags.append(product)
+
+            ver_parts: list[str] = []
+            for ver in (ad.get("versions") or [])[:2]:
+                if ver.get("status") and ver.get("status") != "affected":
+                    continue
+                v_start = ver.get("version") or ""
+                v_lte = ver.get("lessThanOrEqual") or ""
+                v_lt = ver.get("lessThan") or ""
+                if v_start and v_lte:
+                    ver_parts.append(f"{v_start} ~ {v_lte}")
+                elif v_start and v_lt:
+                    ver_parts.append(f"{v_start} ~ {v_lt} 미만")
+                elif v_start and v_start != "*":
+                    ver_parts.append(str(v_start))
+
+            label = clean_spaces(f"{vendor} {product}")
+            if label:
+                if ver_parts:
+                    label = f"{label} ({', '.join(ver_parts)})"
+                if label not in vendors_products:
+                    vendors_products.append(label)
+
+    # 2) Fallback to CPE configurations
+    if not vendors_products:
+        for conf in cve_obj.get("configurations") or []:
+            for node in conf.get("nodes") or []:
+                for match in node.get("cpeMatch") or []:
+                    if not match.get("vulnerable", True):
+                        continue
+                    crit = str(match.get("criteria") or "")
+                    parts = crit.split(":")
+                    if len(parts) >= 5:
+                        vendor = parts[3].replace("_", " ").title()
+                        product = parts[4].replace("_", " ")
+                        if vendor and vendor not in tags:
+                            tags.append(vendor)
+                        if product and product not in tags and product.lower() != vendor.lower():
+                            tags.append(product)
+                        v_end_inc = match.get("versionEndIncluding")
+                        v_end_exc = match.get("versionEndExcluding")
+                        label = clean_spaces(f"{vendor} {product}")
+                        if v_end_inc:
+                            label += f" ({v_end_inc} 이하)"
+                        elif v_end_exc:
+                            label += f" ({v_end_exc} 미만)"
+                        if label and label not in vendors_products:
+                            vendors_products.append(label)
+
+    summary_affected = " / ".join(vendors_products[:2])
+    if len(vendors_products) > 2:
+        summary_affected += f" 외 {len(vendors_products) - 2}종"
+    return summary_affected, tags[:3]
+
+
+def extract_nvd_cwe_ko(cve_obj: dict[str, Any]) -> str:
+    for w in cve_obj.get("weaknesses") or []:
+        for d in w.get("description") or []:
+            val = clean_spaces(d.get("value") or "")
+            if val in CWE_KO_LABELS:
+                return CWE_KO_LABELS[val]
+    return ""
+
+
+def fetch_nvd_window(
+    session: requests.Session,
+    start_iso: str,
+    end_iso: str,
+    severity_param: str,
+    delay_sec: float,
+) -> list[dict[str, Any]]:
+    collected: list[dict[str, Any]] = []
+    start_index = 0
+    per_page = 500
+
+    while True:
+        params = {
+            "pubStartDate": start_iso,
+            "pubEndDate": end_iso,
+            "cvssV3Severity": severity_param,
+            "resultsPerPage": per_page,
+            "startIndex": start_index,
+        }
+        try:
+            resp = session.get(NVD_API_URL, params=params, timeout=40)
+            if resp.status_code == 403 or resp.status_code == 429:
+                print(f"[WARN] NVD rate limit ({resp.status_code}), sleeping 10s...", file=sys.stderr)
+                time.sleep(10)
+                resp = session.get(NVD_API_URL, params=params, timeout=40)
+            resp.raise_for_status()
+            data = resp.json()
+        except Exception as exc:
+            print(f"[WARN] NVD query failed ({severity_param}, {start_iso}): {exc}", file=sys.stderr)
+            break
+
+        batch = data.get("vulnerabilities") or []
+        collected.extend(batch)
+        total = int(data.get("totalResults") or 0)
+        start_index += len(batch)
+        time.sleep(delay_sec)
+        if not batch or start_index >= total or start_index >= 1000:
+            break
+
+    return collected
+
+
+def fetch_single_nvd_cve(session: requests.Session, cve_id: str, delay_sec: float) -> dict[str, Any] | None:
+    try:
+        resp = session.get(NVD_API_URL, params={"cveId": cve_id}, timeout=25)
+        time.sleep(delay_sec)
+        if not resp.ok:
+            return None
+        vulns = resp.json().get("vulnerabilities") or []
+        return vulns[0].get("cve") if vulns else None
+    except Exception:
+        return None
+
+
+def collect_nvd(
+    existing: dict[str, dict[str, Any]],
+    all_kev_ids: set[str],
+    kev_items: list[dict[str, Any]],
+    max_high_items: int = 90,
+) -> tuple[list[dict[str, Any]], dict[str, tuple[float, str]]]:
+    session = requests.Session()
+    headers = {"User-Agent": USER_AGENT}
+    nvd_api_key = os.environ.get("NVD_API_KEY", "").strip()
+    if nvd_api_key:
+        headers["apiKey"] = nvd_api_key
+    session.headers.update(headers)
+    delay_sec = 0.8 if nvd_api_key else 6.5
+
+    has_existing_nvd = any(v.get("source") == "NVD" for v in existing.values())
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
+
+    if has_existing_nvd:
+        query_start = max(START_DATE, today_utc - dt.timedelta(days=14))
+    else:
+        query_start = START_DATE
+
+    raw_vulns: list[dict[str, Any]] = []
+    for win_start, win_end in iter_date_windows(query_start, today_utc, max_days=90):
+        start_iso = f"{win_start.isoformat()}T00:00:00.000"
+        end_dt = dt.datetime.combine(win_end, dt.time(23, 59, 59), tzinfo=dt.timezone.utc)
+        now_utc = dt.datetime.now(dt.timezone.utc)
+        if end_dt > now_utc:
+            end_dt = now_utc
+        end_iso = end_dt.strftime("%Y-%m-%dT%H:%M:%S.000")
+
+        crit_batch = fetch_nvd_window(session, start_iso, end_iso, "CRITICAL", delay_sec)
+        high_batch = fetch_nvd_window(session, start_iso, end_iso, "HIGH", delay_sec)
+        raw_vulns.extend(crit_batch)
+        raw_vulns.extend(high_batch)
+
+    cvss_map: dict[str, tuple[float, str]] = {}
+    kev_cve_ids = {item["id"] for item in kev_items}
+
+    parsed_candidates: list[dict[str, Any]] = []
+    seen_nvd_ids: set[str] = set()
+
+    for wrapper in raw_vulns:
+        cve_obj = wrapper.get("cve") or {}
+        cve_id = clean_spaces(cve_obj.get("id") or "")
+        if not cve_id or cve_id in seen_nvd_ids:
+            continue
+        seen_nvd_ids.add(cve_id)
+
+        vuln_status = str(cve_obj.get("vulnStatus") or "")
+        if "Rejected" in vuln_status:
+            continue
+
+        score, severity = extract_nvd_cvss(cve_obj.get("metrics") or {})
+        if score is not None:
+            cvss_map[cve_id] = (score, severity)
+
+        # Avoid duplicating cards already represented in CISA KEV
+        if cve_id in kev_cve_ids:
+            continue
+
+        pub_raw = clean_spaces(cve_obj.get("published") or "")
+        pub_date = pub_raw[:10]
+        if not pub_date or pub_date < START_DATE_STR:
+            continue
+
+        if cve_id in existing and contains_korean(existing[cve_id].get("summary", "")):
+            cached = dict(existing[cve_id])
+            if score is not None:
+                cached["cvss"] = score
+                cached["severity"] = severity
+            cached["kev"] = cached.get("kev", False) or (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
+            parsed_candidates.append(cached)
+            continue
+
+        en_desc = ""
+        for d in cve_obj.get("descriptions") or []:
+            if d.get("lang") == "en":
+                en_desc = clean_spaces(d.get("value") or "")
+                break
+        if not en_desc:
+            continue
+
+        affected_str, prod_tags = extract_nvd_affected(cve_obj)
+        cwe_ko = extract_nvd_cwe_ko(cve_obj)
+        is_kev = (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
+
+        if prod_tags and cwe_ko:
+            raw_title = f"{' '.join(prod_tags[:2])} {cwe_ko} 취약점"
+            title_needs_tr = False
+        elif prod_tags:
+            first_clause = en_desc.split(".")[0][:110]
+            raw_title = first_clause
+            title_needs_tr = True
+        else:
+            raw_title = en_desc.split(".")[0][:110]
+            title_needs_tr = True
+
+        refs = cve_obj.get("references") or []
+        ref_url = f"https://nvd.nist.gov/vuln/detail/{cve_id}"
+        for r in refs:
+            r_tags = r.get("tags") or []
+            if "Vendor Advisory" in r_tags or "Patch" in r_tags:
+                ref_url = r.get("url") or ref_url
+                break
+
+        tags = list(prod_tags)
+        if cwe_ko:
+            short_cwe = cwe_ko.split("(")[0].strip()
+            if short_cwe not in tags:
+                tags.append(short_cwe)
+        if is_kev and "악용확인" not in tags:
+            tags.append("악용확인")
+
+        if affected_str:
+            action_ko = f"영향받는 대상({affected_str})을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요."
+        else:
+            action_ko = "공식 NVD 및 제조사 보안 권고 원문을 확인하여 최신 보안 패치를 적용하거나 완화 조치를 수행하세요."
+
+        parsed_candidates.append({
+            "id": cve_id,
+            "source": "NVD",
+            "severity": severity,
+            "cvss": score,
+            "kev": is_kev,
+            "date": pub_date,
+            "title": raw_title,
+            "affected": affected_str,
+            "summary": en_desc,
+            "tags": tags[:4],
+            "action": action_ko,
+            "url": ref_url,
+            "_needs_translation": True,
+            "_translate_title": title_needs_tr,
+            "_translate_action": False,
+        })
+
+    # Keep all Critical + cap High items so feed stays high-signal and fast
+    criticals = [x for x in parsed_candidates if x.get("severity") == "Critical"]
+    highs = sorted(
+        [x for x in parsed_candidates if x.get("severity") != "Critical"],
+        key=lambda x: (str(x.get("date", "")), float(x.get("cvss") or 0)),
+        reverse=True,
+    )[:max_high_items]
+
+    selected = {x["id"]: x for x in (criticals + highs)}
+
+    # Also preserve previously stored NVD items (>= START_DATE) not in the 14-day incremental window
+    for old_id, old_item in existing.items():
+        if (
+            old_item.get("source") == "NVD"
+            and old_id not in selected
+            and old_id not in kev_cve_ids
+            and str(old_item.get("date", ""))[:10] >= START_DATE_STR
+        ):
+            selected[old_id] = old_item
+
+    # Look up CVSS scores for CISA KEV items missing from the date-window query (older CVE published earlier, added to KEV in Dec 2026)
+    missing_kev_scores = [
+        item["id"] for item in kev_items
+        if item["id"] not in cvss_map and item.get("cvss") is None
+    ]
+    for cve_id in missing_kev_scores[:25]:
+        cve_obj = fetch_single_nvd_cve(session, cve_id, delay_sec)
+        if cve_obj:
+            sc, sev = extract_nvd_cvss(cve_obj.get("metrics") or {})
+            if sc is not None:
+                cvss_map[cve_id] = (sc, sev)
+
+    print(f"[INFO] NVD collected: {len(selected)} items (Critical: {len(criticals)})")
+    return list(selected.values()), cvss_map
+
+
+# ---------------------------------------------------------------------------
+# 4. 외국어 -> 한국어 번역기 (한글 원문은 건드리지 않음)
+# ---------------------------------------------------------------------------
+def translate_text_google(text: str) -> str:
+    txt = clean_spaces(text)
+    if not txt or contains_korean(txt):
+        return txt
+    # GoogleTranslator free endpoint handles up to ~4500 chars
+    clipped = txt[:2500]
+    for attempt in range(3):
+        try:
+            translated = GoogleTranslator(source="auto", target="ko").translate(clipped)
+            if translated:
+                return clean_spaces(translated)
+        except Exception as exc:
+            if attempt == 2:
+                print(f"[WARN] Translation fallback to original after retries: {exc}", file=sys.stderr)
+            time.sleep(0.8 * (attempt + 1))
+    return txt
+
+
+def translate_single_item(item: dict[str, Any]) -> dict[str, Any]:
+    if not item.get("_needs_translation"):
+        return item
+
+    # KISA 보호나라 등 이미 한국어인 항목은 절대 번역하지 않음
+    if item.get("source") == "KISA 보호나라":
+        return item
+
+    tr_title = item.get("_translate_title", True)
+    tr_action = item.get("_translate_action", True)
+
+    segments: list[str] = []
+    keys: list[str] = []
+
+    if tr_title and item.get("title") and not contains_korean(item["title"]):
+        keys.append("title")
+        segments.append(item["title"])
+
+    if item.get("summary") and not contains_korean(item["summary"]):
+        keys.append("summary")
+        segments.append(item["summary"])
+
+    if tr_action and item.get("action") and not contains_korean(item["action"]):
+        keys.append("action")
+        segments.append(item["action"])
+
+    if not segments:
+        return item
+
+    # Combine with a stable separator to minimize network requests (1 call per item)
+    joined = "\n ||| \n".join(segments)
+    translated_joined = translate_text_google(joined)
+    parts = [p.strip() for p in re.split(r"\|\|\|", translated_joined)]
+
+    if len(parts) == len(keys):
+        for k, val in zip(keys, parts):
+            if val:
+                item[k] = val
+    else:
+        # Fallback: translate field-by-field if delimiter was altered
+        for k in keys:
+            item[k] = translate_text_google(item[k])
+
+    return item
+
+
+def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    to_translate = [x for x in items if x.get("_needs_translation") and x.get("source") != "KISA 보호나라"]
+    if not to_translate:
+        print("[INFO] No new foreign advisories require translation.")
+        return items
+
+    print(f"[INFO] Translating {len(to_translate)} new foreign advisories into Korean...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(translate_single_item, to_translate))
+
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 5. 병합, 정규화 및 저장
+# ---------------------------------------------------------------------------
+def enrich_cross_references(
+    kisa_items: list[dict[str, Any]],
+    kev_items: list[dict[str, Any]],
+    all_kev_ids: set[str],
+    cvss_map: dict[str, tuple[float, str]],
+) -> None:
+    for item in kev_items:
+        cve_id = item["id"]
+        if cve_id in cvss_map:
+            score, sev = cvss_map[cve_id]
+            item["cvss"] = score
+            item["severity"] = sev
+
+    for item in kisa_items:
+        rel_cves = item.get("_related_cves") or [
+            t for t in (item.get("tags") or []) if re.fullmatch(r"CVE-\d{4}-\d+", str(t))
+        ]
+        best_score: float | None = item.get("cvss")
+        is_kev = bool(item.get("kev"))
+        for cve_id in rel_cves:
+            if cve_id in all_kev_ids:
+                is_kev = True
+            if cve_id in cvss_map:
+                sc, _ = cvss_map[cve_id]
+                if best_score is None or sc > best_score:
+                    best_score = sc
+        if is_kev:
+            item["kev"] = True
+            if "악용확인" not in (item.get("tags") or []):
+                item.setdefault("tags", []).append("악용확인")
+        if best_score is not None:
+            item["cvss"] = best_score
+            item["severity"] = severity_from_cvss(best_score, item.get("severity", "High"))
+        elif item.get("kev"):
+            item["severity"] = "Critical"
+
+
+def strip_internal_fields(item: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in item.items() if not k.startswith("_")}
+
+
+def sort_key(item: dict[str, Any]) -> tuple[str, int, int, float, str]:
+    date_part = str(item.get("date") or "")[:10]
+    kev_rank = 1 if item.get("kev") else 0
+    sev_rank = {"Critical": 3, "High": 2, "Medium": 1}.get(str(item.get("severity")), 0)
+    cvss_val = float(item["cvss"]) if item.get("cvss") is not None else 0.0
+    return (date_part, kev_rank, sev_rank, cvss_val, str(item.get("id") or ""))
+
+
+def main() -> int:
+    existing = load_existing()
+    print(f"[INFO] Loaded {len(existing)} existing advisories.")
+
+    kisa_items, _ = collect_kisa(existing)
+    kev_items, all_kev_ids = collect_cisa_kev(existing)
+    nvd_items, cvss_map = collect_nvd(existing, all_kev_ids, kev_items)
+
+    enrich_cross_references(kisa_items, kev_items, all_kev_ids, cvss_map)
+
+    combined = kisa_items + kev_items + nvd_items
+    translate_foreign_items(combined)
+
+    cleaned = [
+        strip_internal_fields(item)
+        for item in combined
+        if str(item.get("date") or "")[:10] >= START_DATE_STR
+    ]
+    cleaned.sort(key=sort_key, reverse=True)
+
+    now_kst = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    output = {
+        "updated_at": now_kst,
+        "advisories": cleaned,
+    }
+
+    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    DATA_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[INFO] Wrote {len(cleaned)} advisories to {DATA_PATH} (updated_at={now_kst})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

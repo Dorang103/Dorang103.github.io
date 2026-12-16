@@ -250,6 +250,7 @@
       kevOnly: false,
       sortBy: 'DATE_DESC',
       query: '',
+      visibleLimit: 30,
       activeId: null
     };
 
@@ -370,6 +371,7 @@
       container.querySelectorAll('.sev-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.severity = btn.dataset.sev;
+          state.visibleLimit = 30;
           renderFilterButtons();
           renderList();
         });
@@ -401,18 +403,26 @@
         return matchSev && matchSrc && matchKev && matchQ;
       });
 
+      const sevRank = { Critical: 3, High: 2, Medium: 1, Low: 0 };
       return filtered.sort((a, b) => {
         if (state.sortBy === 'CVSS_DESC') {
-          return (Number(b.cvss) || 0) - (Number(a.cvss) || 0);
+          const diff = (Number(b.cvss) || 0) - (Number(a.cvss) || 0);
+          if (diff !== 0) return diff;
         }
-        return String(b.date).localeCompare(String(a.date));
+        const dateDiff = String(b.date || '').slice(0, 10).localeCompare(String(a.date || '').slice(0, 10));
+        if (dateDiff !== 0) return dateDiff;
+        const kevDiff = (b.kev ? 1 : 0) - (a.kev ? 1 : 0);
+        if (kevDiff !== 0) return kevDiff;
+        const sDiff = (sevRank[b.severity] || 0) - (sevRank[a.severity] || 0);
+        if (sDiff !== 0) return sDiff;
+        return (Number(b.cvss) || 0) - (Number(a.cvss) || 0);
       });
     }
 
     function renderList() {
       const listEl = document.getElementById('advisory-list');
       const items = getFilteredAndSorted();
-      document.getElementById('result-count').textContent = `${items.length}개 표시 중`;
+      document.getElementById('result-count').textContent = `총 ${items.length}건`;
 
       if (items.length === 0) {
         listEl.innerHTML = `
@@ -431,6 +441,7 @@
             state.source = 'ALL';
             state.kevOnly = false;
             state.query = '';
+            state.visibleLimit = 30;
             document.getElementById('search-input').value = '';
             document.getElementById('source-select').value = 'ALL';
             renderFilterButtons();
@@ -440,11 +451,15 @@
         return;
       }
 
-      listEl.innerHTML = items.map(item => {
+      const visibleItems = items.slice(0, state.visibleLimit);
+      const remaining = items.length - visibleItems.length;
+
+      const cardsHtml = visibleItems.map(item => {
         const theme = getSeverityTheme(item.severity);
-        const score = Number(item.cvss) || 0;
+        const hasCvss = item.cvss != null && !Number.isNaN(Number(item.cvss));
+        const score = hasCvss ? Number(item.cvss) : 0;
         const scoreWidth = Math.min(100, Math.max(8, score * 10));
-        const scoreLabel = item.cvss != null ? Number(item.cvss).toFixed(1) : '-';
+        const scoreLabel = hasCvss ? score.toFixed(1) : '';
 
         const tagsHtml = (item.tags || [])
           .map(t => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`)
@@ -456,6 +471,16 @@
 
         const affectedLine = item.affected
           ? `<div class="font-mono-code text-[11px] text-slate-500 bg-slate-50 border border-slate-200/90 rounded-lg px-2.5 py-1.5 mb-2.5 truncate">대상: <span class="text-slate-800 font-medium">${escapeHtml(item.affected)}</span></div>`
+          : '';
+
+        const cvssGaugeHtml = hasCvss
+          ? `<div class="hidden sm:flex items-center gap-2" title="CVSS ${escapeHtml(scoreLabel)} / 10.0">
+               <span class="text-[11px] text-slate-500 font-mono-code">CVSS</span>
+               <div class="w-16 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                 <div style="width:${scoreWidth}%" class="h-full ${theme.bar}"></div>
+               </div>
+               <span class="font-mono-code text-xs font-bold text-slate-800">${escapeHtml(scoreLabel)}</span>
+             </div>`
           : '';
 
         return `
@@ -470,13 +495,7 @@
 
               <!-- 우측 CVSS 미니 게이지 + 날짜 -->
               <div class="flex items-center gap-3 ml-auto">
-                <div class="hidden sm:flex items-center gap-2" title="CVSS ${escapeHtml(scoreLabel)} / 10.0">
-                  <span class="text-[11px] text-slate-500 font-mono-code">CVSS</span>
-                  <div class="w-16 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                    <div style="width:${scoreWidth}%" class="h-full ${theme.bar}"></div>
-                  </div>
-                  <span class="font-mono-code text-xs font-bold text-slate-800">${escapeHtml(scoreLabel)}</span>
-                </div>
+                ${cvssGaugeHtml}
                 <span class="font-mono-code text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
               </div>
             </div>
@@ -499,6 +518,24 @@
         `;
       }).join('');
 
+      const loadMoreHtml = remaining > 0
+        ? `<div class="pt-2 text-center">
+             <button id="load-more-btn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300 cursor-pointer transition">
+               더 보기 (남은 ${remaining}건)
+             </button>
+           </div>`
+        : '';
+
+      listEl.innerHTML = cardsHtml + loadMoreHtml;
+
+      const moreBtn = document.getElementById('load-more-btn');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          state.visibleLimit += 30;
+          renderList();
+        });
+      }
+
       listEl.querySelectorAll('.adv-card').forEach(card => {
         card.addEventListener('click', (e) => {
           const tagChip = e.target.closest('.tag-chip');
@@ -506,6 +543,7 @@
             e.stopPropagation();
             const tag = tagChip.dataset.tag || '';
             state.query = tag;
+            state.visibleLimit = 30;
             document.getElementById('search-input').value = tag;
             renderList();
             return;
@@ -539,11 +577,12 @@
       document.getElementById('modal-id').textContent = item.id;
       document.getElementById('modal-date').textContent = item.date;
 
-      const score = Number(item.cvss) || 0;
-      const scoreWidth = Math.min(100, Math.max(8, score * 10));
+      const hasCvss = item.cvss != null && !Number.isNaN(Number(item.cvss));
+      const score = hasCvss ? Number(item.cvss) : 0;
+      const scoreWidth = hasCvss ? Math.min(100, Math.max(8, score * 10)) : 0;
       document.getElementById('modal-cvss-bar').className = `h-full rounded-full ${theme.bar}`;
       document.getElementById('modal-cvss-bar').style.width = `${scoreWidth}%`;
-      document.getElementById('modal-cvss-num').textContent = item.cvss != null ? `${Number(item.cvss).toFixed(1)}/10` : '-';
+      document.getElementById('modal-cvss-num').textContent = hasCvss ? `${score.toFixed(1)}/10` : '미산정';
 
       const affWrap = document.getElementById('modal-affected-wrap');
       if (item.affected) {
@@ -611,11 +650,13 @@
 
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.query = e.target.value;
+      state.visibleLimit = 30;
       renderList();
     });
 
     document.getElementById('source-select').addEventListener('change', (e) => {
       state.source = e.target.value;
+      state.visibleLimit = 30;
       renderList();
     });
 
