@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 Enterprise-Focused Security Advisory Collector (KISA 보호나라 + CISA KEV + Filtered NVD + FIRST EPSS)
-- Collects advisories published from 2026-12-01 onward.
-- Filters out obscure NVD noise (random WordPress plugins, unknown consumer IoT) unless actively exploited.
-- Prioritizes enterprise tech stacks (Java/Spring/Tomcat, .NET/IIS/Windows, Linux/Containers, DB, Network/VPN/VMware, Major Web/Apps) and high EPSS exploit probability.
-- Preserves Korean advisories (KISA) verbatim and translates foreign advisories into Korean.
+- Collects advisories published from 2026-12-01 onward at the top of every hour.
+- Preserves Korean advisories (KISA) verbatim in original Korean.
+- Translates all foreign advisories exclusively via Gemini API; if rate-limited or temporarily unavailable,
+  keeps pending items in a queue and automatically retries every 10 minutes until complete.
 """
 
 from __future__ import annotations
@@ -42,8 +42,6 @@ KISA_RSS_URL = "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133"
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 EPSS_API_URL = "https://api.first.org/data/v1/epss"
-GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
-CLIENTS5_TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
 CWE_KO_LABELS = {
@@ -134,8 +132,22 @@ def contains_korean(text: str) -> bool:
     return bool(re.search(r"[가-힣]", text or ""))
 
 
-def is_force_retranslate() -> bool:
-    return os.environ.get("FORCE_RETRANSLATE", "").strip().lower() in ("1", "true", "yes")
+def is_gemini_translated(item: dict[str, Any]) -> bool:
+    return (
+        str(item.get("translator") or "").startswith("gemini")
+        and not item.get("translation_pending")
+        and contains_korean(item.get("summary", ""))
+        and contains_korean(item.get("title", ""))
+    )
+
+
+def should_run_full_collect() -> bool:
+    """Run full feed collection at the top of every hour (00-09 min KST) or on manual dispatch."""
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip().lower()
+    if event_name != "schedule":
+        return True
+    now_kst = dt.datetime.now(KST)
+    return now_kst.minute < 10
 
 
 def clean_spaces(text: str) -> str:
@@ -560,11 +572,9 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         action_ko = "\n".join(action_lines)
 
         if (
-            not is_force_retranslate()
-            and cve_id in existing
+            cve_id in existing
             and existing[cve_id].get("source") == "CISA KEV"
-            and contains_korean(existing[cve_id].get("summary", ""))
-            and contains_korean(existing[cve_id].get("title", ""))
+            and is_gemini_translated(existing[cve_id])
         ):
             cached = dict(existing[cve_id])
             cached["action"] = action_ko
@@ -581,22 +591,27 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         if ransomware.lower() == "known":
             tags.append("랜섬웨어악용")
 
+        prev = existing.get(cve_id, {})
+        prev_title = prev.get("title") if contains_korean(prev.get("title", "")) else vuln_name
+        prev_summary = prev.get("summary") if contains_korean(prev.get("summary", "")) else short_desc
+
         results.append({
             "id": cve_id,
             "source": "CISA KEV",
             "severity": "Critical",
-            "cvss": existing.get(cve_id, {}).get("cvss"),
+            "cvss": prev.get("cvss"),
             "kev": True,
             "date": date_added,
-            "title": vuln_name,
+            "title": prev_title,
             "affected": target_label,
-            "summary": short_desc,
+            "summary": prev_summary,
             "tags": tags[:4],
             "action": action_ko,
             "url": extract_primary_url_from_notes(v.get("notes") or "", cve_id),
+            "en_title": vuln_name,
+            "en_summary": short_desc,
+            "translation_pending": True,
             "_raw_en": f"{vuln_name} {short_desc}",
-            "_needs_translation": True,
-            "_translate_action": False,
         })
 
     print(f"[INFO] CISA KEV collected (>= {START_DATE_STR}): {len(results)} items")
@@ -867,11 +882,10 @@ def collect_nvd(
     delay_sec = 0.8 if nvd_api_key else 6.5
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
-    if (
-        not is_force_retranslate()
-        and existing_schema_version >= SCHEMA_VERSION
-        and any(v.get("source") == "NVD" for v in existing.values())
-    ):
+    all_nvd_gemini = any(v.get("source") == "NVD" for v in existing.values()) and all(
+        is_gemini_translated(v) for v in existing.values() if v.get("source") == "NVD"
+    )
+    if existing_schema_version >= SCHEMA_VERSION and all_nvd_gemini:
         query_start = max(START_DATE, today_utc - dt.timedelta(days=14))
     else:
         query_start = START_DATE
@@ -950,12 +964,10 @@ def collect_nvd(
 
         pre_auth = detect_pre_auth_remote(vector_str, en_desc_full)
 
-        # Reuse cached Korean translation if already translated & title is healthy
+        # Reuse cached Gemini translation if already translated by Gemini & title is healthy
         if (
-            not is_force_retranslate()
-            and cve_id in existing
-            and contains_korean(existing[cve_id].get("summary", ""))
-            and contains_korean(existing[cve_id].get("title", ""))
+            cve_id in existing
+            and is_gemini_translated(existing[cve_id])
             and not is_broken_title(existing[cve_id].get("title", ""))
         ):
             cached = dict(existing[cve_id])
@@ -989,10 +1001,13 @@ def collect_nvd(
             raw_title = first_sentence_safe(en_desc, max_chars=110)
             title_needs_tr = True
 
-        # Reuse cached Korean summary if only the title was broken (skip when force_retranslate)
-        cached_summary = ""
-        if not is_force_retranslate() and cve_id in existing and contains_korean(existing[cve_id].get("summary", "")):
-            cached_summary = polish_korean_text(existing[cve_id]["summary"])
+        prev = existing.get(cve_id, {})
+        display_summary = prev.get("summary") if contains_korean(prev.get("summary", "")) else en_desc
+        display_title = (
+            prev.get("title")
+            if (title_needs_tr and contains_korean(prev.get("title", "")) and not is_broken_title(prev.get("title", "")))
+            else raw_title
+        )
 
         refs = cve_obj.get("references") or []
         ref_url = f"https://nvd.nist.gov/vuln/detail/{cve_id}"
@@ -1015,28 +1030,30 @@ def collect_nvd(
         else:
             action_ko = "공식 NVD 및 제조사 보안 권고 원문을 확인하여 최신 보안 패치를 적용하거나 완화 조치를 수행하세요."
 
-        selected[cve_id] = {
+        nvd_entry: dict[str, Any] = {
             "id": cve_id,
             "source": "NVD",
             "severity": severity,
             "cvss": score,
             "kev": is_kev,
             "date": pub_date,
-            "title": raw_title,
+            "title": display_title,
             "affected": affected_str,
-            "summary": cached_summary or en_desc,
+            "summary": display_summary,
             "tags": tags[:4],
             "action": action_ko,
             "url": ref_url,
             "stacks": stacks,
             "versions": ver_rows,
             "pre_auth_remote": pre_auth,
+            "en_summary": en_desc,
+            "translation_pending": True,
             "_vector": vector_str,
             "_raw_en": en_blob,
-            "_needs_translation": title_needs_tr or (not bool(cached_summary)),
-            "_translate_title": title_needs_tr,
-            "_translate_action": False,
         }
+        if title_needs_tr:
+            nvd_entry["en_title"] = raw_title
+        selected[cve_id] = nvd_entry
 
     # Preserve older schema-v2+ NVD items outside the 14-day incremental window
     if existing_schema_version >= SCHEMA_VERSION:
@@ -1069,51 +1086,8 @@ def collect_nvd(
 
 
 # ---------------------------------------------------------------------------
-# 5. 외국어 -> 한국어 배치 번역기
+# 5. Gemini 전용 한국어 번역기 (한도 초과/일시 혼잡 시 대기열 보존 후 10분마다 자동 재시도)
 # ---------------------------------------------------------------------------
-def gtx_translate_chunk(session: requests.Session, text: str) -> str:
-    txt = text.strip()
-    if not txt:
-        return txt
-
-    for attempt in range(3):
-        try:
-            resp = session.post(
-                GTX_TRANSLATE_URL,
-                params={"client": "gtx", "sl": "en", "tl": "ko", "dt": "t"},
-                data={"q": txt},
-                timeout=20,
-            )
-            if resp.ok:
-                payload = resp.json()
-                if isinstance(payload, list) and payload and isinstance(payload[0], list):
-                    translated = "".join(seg[0] for seg in payload[0] if isinstance(seg, list) and seg and seg[0])
-                    if translated.strip():
-                        return translated.strip()
-        except Exception as exc:
-            if attempt == 2:
-                print(f"[WARN] GTX endpoint failed, trying clients5 fallback: {exc}", file=sys.stderr)
-        time.sleep(0.5 * (attempt + 1))
-
-    try:
-        resp2 = session.post(
-            CLIENTS5_TRANSLATE_URL,
-            params={"client": "dict-chrome-ex", "sl": "en", "tl": "ko"},
-            data={"q": txt},
-            timeout=20,
-        )
-        if resp2.ok:
-            data2 = resp2.json()
-            if isinstance(data2, list) and data2:
-                return str(data2[0]).strip()
-            if isinstance(data2, dict) and data2.get("sentences"):
-                return "".join(s.get("trans", "") for s in data2["sentences"]).strip()
-    except Exception as exc:
-        print(f"[WARN] Secondary translation fallback failed: {exc}", file=sys.stderr)
-
-    return txt
-
-
 def resolve_gemini_models(session: requests.Session, api_key: str) -> list[str]:
     """Return prioritized list of live free-tier Gemini Flash models."""
     try:
@@ -1201,7 +1175,7 @@ def gemini_translate_batch(
                     print("[WARN] Gemini API 429 (RPM/quota), waiting 15s and retrying once...", file=sys.stderr)
                     time.sleep(15)
                     continue
-                print("[WARN] Gemini API quota/rate limit (429), falling back to Google Translate.", file=sys.stderr)
+                print(f"[WARN] Gemini API ({model_name}) quota/rate limit (429).", file=sys.stderr)
                 return None
             if resp.ok:
                 data = resp.json()
@@ -1212,124 +1186,107 @@ def gemini_translate_batch(
                     if isinstance(parsed, list) and len(parsed) == len(texts) and all(isinstance(x, str) for x in parsed):
                         return [polish_korean_text(x) for x in parsed]
             else:
-                print(f"[WARN] Gemini API ({model_name}) returned HTTP {resp.status_code}, falling back.", file=sys.stderr)
+                print(f"[WARN] Gemini API ({model_name}) returned HTTP {resp.status_code}.", file=sys.stderr)
         except Exception as exc:
             if attempt == 1:
-                print(f"[WARN] Gemini API call failed ({type(exc).__name__}), falling back to Google Translate.", file=sys.stderr)
+                print(f"[WARN] Gemini API ({model_name}) call failed ({type(exc).__name__}).", file=sys.stderr)
         time.sleep(1.5)
 
     return None
 
 
-def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    tasks: list[tuple[dict[str, Any], str, str]] = []
+def translate_foreign_items(items: list[dict[str, Any]]) -> tuple[int, int]:
+    """Translate pending foreign items exclusively via Gemini. Returns (translated_items, remaining_pending_items)."""
+    pending_items: list[dict[str, Any]] = []
     for item in items:
         if item.get("source") == "KISA 보호나라":
             item["translator"] = "kisa_original"
-            continue
-        if not item.get("_needs_translation") and contains_korean(item.get("summary", "")) and contains_korean(item.get("title", "")):
-            item.setdefault("translator", "google")
+            item.pop("translation_pending", None)
+            item.pop("en_title", None)
+            item.pop("en_summary", None)
             continue
 
-        if item.get("title") and not contains_korean(item["title"]):
-            tasks.append((item, "title", clean_spaces(item["title"])))
-        if item.get("summary") and not contains_korean(item["summary"]):
-            tasks.append((item, "summary", clean_spaces(item["summary"])))
-        if item.get("_translate_action", True) and item.get("action") and not contains_korean(item["action"]):
-            tasks.append((item, "action", clean_spaces(item["action"])))
+        if is_gemini_translated(item):
+            item.pop("translation_pending", None)
+            item.pop("en_title", None)
+            item.pop("en_summary", None)
+            continue
 
-    if not tasks:
-        print("[INFO] No new foreign text fields require translation.")
-        return items
+        if item.get("translation_pending") or item.get("en_summary") or item.get("en_title"):
+            item["translation_pending"] = True
+            pending_items.append(item)
+
+    if not pending_items:
+        print("[INFO] No pending foreign advisories require Gemini translation.")
+        return 0, 0
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not gemini_key:
+        print(f"[WARN] GEMINI_API_KEY is not set. {len(pending_items)} items remain pending.", file=sys.stderr)
+        return 0, len(pending_items)
+
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
+    gemini_models = resolve_gemini_models(session, gemini_key)
+    if not gemini_models:
+        print(f"[WARN] No available Gemini Flash models right now. {len(pending_items)} items remain pending for next 10-min retry.")
+        return 0, len(pending_items)
 
-    remaining_tasks: list[tuple[dict[str, Any], str, str]] = []
-    gemini_ok = 0
+    # Process up to 6 items per Gemini batch (each item has 1~2 fields: optional en_title + en_summary)
+    model_idx = 0
+    batch_item_size = 6
+    translated_items = 0
 
-    gemini_models = resolve_gemini_models(session, gemini_key) if gemini_key else []
-    if gemini_key and gemini_models:
-        model_idx = 0
-        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API...")
-        batch_size = 10
-        for i in range(0, len(tasks), batch_size):
-            chunk = tasks[i : i + batch_size]
-            ko_list = None
-            used_model = ""
-            while model_idx < len(gemini_models):
-                used_model = gemini_models[model_idx]
-                ko_list = gemini_translate_batch(session, gemini_key, used_model, [entry[2] for entry in chunk])
-                if ko_list is not None:
-                    break
-                model_idx += 1
-                if model_idx < len(gemini_models):
-                    print(f"[INFO] Switching Gemini model to next candidate: {gemini_models[model_idx]}")
+    print(f"[INFO] Translating {len(pending_items)} pending foreign advisories via Gemini API...")
+    for i in range(0, len(pending_items), batch_item_size):
+        chunk_items = pending_items[i : i + batch_item_size]
+        field_refs: list[tuple[dict[str, Any], str]] = []
+        texts: list[str] = []
 
+        for it in chunk_items:
+            if it.get("en_title"):
+                field_refs.append((it, "title"))
+                texts.append(clean_spaces(it["en_title"]))
+            if it.get("en_summary"):
+                field_refs.append((it, "summary"))
+                texts.append(clean_spaces(it["en_summary"]))
+
+        if not texts:
+            for it in chunk_items:
+                it.pop("translation_pending", None)
+            continue
+
+        ko_list = None
+        used_model = ""
+        while model_idx < len(gemini_models):
+            used_model = gemini_models[model_idx]
+            ko_list = gemini_translate_batch(session, gemini_key, used_model, texts)
             if ko_list is not None:
-                for (target_item, field_name, _), ko_val in zip(chunk, ko_list):
-                    if ko_val:
-                        target_item[field_name] = ko_val
-                        target_item["translator"] = f"gemini ({used_model})"
-                        gemini_ok += 1
-                if i + batch_size < len(tasks):
-                    time.sleep(4.5)
-            else:
-                first_fallback_id = chunk[0][0].get("id")
-                print(f"[WARN] Switching to Google Translate fallback starting at: {first_fallback_id}")
-                remaining_tasks.extend(tasks[i:])
                 break
-        print(f"[INFO] Gemini API translated {gemini_ok}/{len(tasks)} fields.")
-    else:
-        remaining_tasks = tasks
+            model_idx += 1
+            if model_idx < len(gemini_models):
+                print(f"[INFO] Switching Gemini model to next candidate: {gemini_models[model_idx]}")
 
-    if not remaining_tasks:
-        return items
-
-    print(f"[INFO] Translating {len(remaining_tasks)} remaining foreign text fields via Google Translate fallback...")
-
-    SEPARATOR = "\n[[[===]]]\n"
-    batch: list[tuple[dict[str, Any], str, str]] = []
-    batch_len = 0
-    batches: list[list[tuple[dict[str, Any], str, str]]] = []
-
-    for entry in remaining_tasks:
-        t_len = len(entry[2]) + len(SEPARATOR)
-        if batch and (batch_len + t_len > 3200 or len(batch) >= 10):
-            batches.append(batch)
-            batch = []
-            batch_len = 0
-        batch.append(entry)
-        batch_len += t_len
-    if batch:
-        batches.append(batch)
-
-    translated_ok = 0
-    for b in batches:
-        combined_text = SEPARATOR.join(entry[2] for entry in b)
-        result_text = gtx_translate_chunk(session, combined_text)
-        parts = [clean_spaces(p) for p in re.split(r"\[\[\[\s*===\s*\]\]\]", result_text)]
-
-        if len(parts) == len(b):
-            for (target_item, field_name, _), ko_val in zip(b, parts):
+        if ko_list is not None:
+            for (target_item, field_name), ko_val in zip(field_refs, ko_list):
                 if ko_val:
-                    target_item[field_name] = polish_korean_text(ko_val)
-                    target_item["translator"] = "google"
-                    translated_ok += 1
+                    target_item[field_name] = ko_val
+            for it in chunk_items:
+                it["translator"] = f"gemini ({used_model})"
+                it.pop("translation_pending", None)
+                it.pop("en_title", None)
+                it.pop("en_summary", None)
+                translated_items += 1
+            if i + batch_item_size < len(pending_items):
+                time.sleep(4.5)
         else:
-            for target_item, field_name, orig_val in b:
-                ko_val = clean_spaces(gtx_translate_chunk(session, orig_val))
-                if ko_val:
-                    target_item[field_name] = polish_korean_text(ko_val)
-                    target_item["translator"] = "google"
-                    translated_ok += 1
-                time.sleep(0.2)
+            rem = len(pending_items) - i
+            print(f"[WARN] Gemini temporarily unavailable/rate-limited at {chunk_items[0].get('id')}. {rem} items queued for next 10-min retry.")
+            break
 
-        time.sleep(0.3)
-
-    print(f"[INFO] Fallback translated {translated_ok}/{len(remaining_tasks)} fields across {len(batches)} requests.")
-    return items
+    remaining_pending = sum(1 for it in pending_items if it.get("translation_pending"))
+    print(f"[INFO] Gemini translated {translated_items} items; {remaining_pending} items still pending.")
+    return translated_items, remaining_pending
 
 
 # ---------------------------------------------------------------------------
@@ -1470,6 +1427,31 @@ def main() -> int:
     existing, schema_ver = load_existing()
     print(f"[INFO] Loaded {len(existing)} existing advisories (schema_version={schema_ver}).")
 
+    full_collect = should_run_full_collect()
+    pending_existing = [v for v in existing.values() if v.get("translation_pending")]
+
+    if not full_collect:
+        if not pending_existing:
+            print("[INFO] 10-min retry tick: no pending Gemini translations. Skipping until top of the hour.")
+            return 0
+        print(f"[INFO] 10-min retry tick: resuming Gemini translation for {len(pending_existing)} pending items...")
+        items_list = [dict(v) for v in existing.values()]
+        translated_cnt, remaining_cnt = translate_foreign_items(items_list)
+        if translated_cnt == 0:
+            print(f"[INFO] No progress on pending items ({remaining_cnt} still pending). Will retry in 10 minutes.")
+            return 0
+        cleaned = [strip_internal_fields(item) for item in items_list if str(item.get("date") or "")[:10] >= START_DATE_STR]
+        cleaned.sort(key=sort_key, reverse=True)
+        now_kst = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+        output = {
+            "schema_version": SCHEMA_VERSION,
+            "updated_at": now_kst,
+            "advisories": cleaned,
+        }
+        DATA_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[INFO] Saved {translated_cnt} newly Gemini-translated items ({remaining_cnt} remaining).")
+        return 0
+
     kisa_items, _ = collect_kisa(existing)
     kev_items, all_kev_ids = collect_cisa_kev(existing)
     nvd_items, cvss_map, epss_map = collect_nvd(existing, schema_ver, all_kev_ids, kev_items)
@@ -1477,7 +1459,7 @@ def main() -> int:
     combined = finalize_intelligence_metadata(
         kisa_items, kev_items, nvd_items, all_kev_ids, cvss_map, epss_map
     )
-    translate_foreign_items(combined)
+    _, remaining_cnt = translate_foreign_items(combined)
 
     cleaned = [
         strip_internal_fields(item)
@@ -1497,7 +1479,7 @@ def main() -> int:
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
-        f"[INFO] Wrote {len(cleaned)} high-signal advisories (P1: {p1_count}) "
+        f"[INFO] Wrote {len(cleaned)} high-signal advisories (P1: {p1_count}, pending_gemini: {remaining_cnt}) "
         f"to {DATA_PATH} (updated_at={now_kst})"
     )
     return 0

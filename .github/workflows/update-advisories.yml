@@ -2,14 +2,9 @@ name: Update Security Advisories
 
 on:
   schedule:
-    # 매 시 정각(00분)마다 자동 수집 (하루 24회 · GitHub Public 저장소 무료)
-    - cron: '0 * * * *'
+    # 매 시 정각(00분) 전체 수집 + Gemini 미완료 번역이 남았을 때만 10분 주기로 이어서 재시도
+    - cron: '*/10 * * * *'
   workflow_dispatch:
-    inputs:
-      force_retranslate:
-        description: '해외 취약점 전체를 Gemini로 다시 번역 (true/false)'
-        required: false
-        default: 'false'
 
 permissions:
   contents: write
@@ -40,7 +35,6 @@ jobs:
       - name: Collect and translate security advisories
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE_RETRANSLATE: ${{ inputs.force_retranslate || 'false' }}
         run: /tmp/collector-venv/bin/python scripts/collect_advisories.py
 
       - name: Commit and push updated advisories
