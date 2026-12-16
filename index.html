@@ -113,7 +113,9 @@
       </div>
 
       <!-- 전체 보안 권고 -->
-      <div class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
+      <div id="kpi-card-all"
+        class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-slate-400 transition"
+        title="클릭하여 전체 목록 보기">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">전체 보안 권고</span>
           <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">주요 취약점</span>
@@ -1166,7 +1168,14 @@
     }
 
     document.getElementById('kpi-card-p1').addEventListener('click', () => {
-      state.stackTab = state.stackTab === 'P1' ? 'ALL' : 'P1';
+      state.stackTab = 'P1';
+      state.visibleLimit = 30;
+      renderStackTabs();
+      renderList();
+    });
+
+    document.getElementById('kpi-card-all').addEventListener('click', () => {
+      state.stackTab = 'ALL';
       state.visibleLimit = 30;
       renderStackTabs();
       renderList();
