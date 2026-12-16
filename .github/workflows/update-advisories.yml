@@ -2,8 +2,8 @@ name: Update Security Advisories
 
 on:
   schedule:
-    # 매 3시간마다 자동 수집 (한국시간 기준 00:17, 03:17, 06:17, 09:17, 12:17, 15:17, 18:17, 21:17)
-    - cron: '17 */3 * * *'
+    # 매 1시간마다 자동 수집 (매시 17분 실행, 하루 24회 · GitHub Public 저장소 무료)
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,59 +1,85 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>보안 취약점 실무 브리핑</title>
-  <meta name="description" content="KISA 보호나라, CISA KEV, 기업 핵심 기술스택(Java, .NET, Windows, Linux, DB, 네트워크) 보안 취약점 자동 선별 브리핑" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';" />
+  <title>취약점 포탈</title>
+  <meta name="description"
+    content="KISA 보호나라, CISA KEV, 기업 핵심 기술스택(Java, .NET, Windows, Linux, DB, 네트워크) 보안 취약점 자동 선별 브리핑" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       color-scheme: light;
     }
+
     body {
       background-color: #ffffff;
       color: #0f172a;
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     }
+
     .font-mono-code {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
     .adv-card {
       background-color: #ffffff;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
+
     .adv-card:hover {
       transform: translateY(-1px);
       box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
     }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
+
 <body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
 
     <!-- 1. 상단 실시간 위협 신호등 & 최우선 브리핑 바 -->
-    <section id="top-briefing-bar" class="rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <section id="top-briefing-bar"
+      class="rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-        <span id="signal-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 shrink-0">
+        <span id="signal-pill"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 shrink-0">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
           위협 분석 중
         </span>
-        <button id="top-spotlight-btn" type="button" class="text-left text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 truncate cursor-pointer transition">
+        <button id="top-spotlight-btn" type="button"
+          class="text-left text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 truncate cursor-pointer transition">
           최신 기업 핵심 보안 취약점 데이터를 불러오고 있습니다...
         </button>
       </div>
 
-      <div class="flex items-center justify-between md:justify-end gap-2.5 shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200/80">
-        <span class="text-[11px] text-slate-500">최근 동기화: <strong id="kpi-updated" class="font-mono-code text-slate-700">-</strong></span>
-        <button id="refresh-btn" type="button" title="데이터 새로고침" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-semibold text-slate-700 cursor-pointer transition">
-          <svg id="refresh-icon" class="w-3.5 h-3.5 text-blue-600 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
+      <div
+        class="flex items-center justify-between md:justify-end gap-2.5 shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200/80">
+        <span class="text-[11px] text-slate-500">최근 동기화: <strong id="kpi-updated"
+            class="font-mono-code text-slate-700">-</strong></span>
+        <button id="refresh-btn" type="button" title="데이터 새로고침"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-semibold text-slate-700 cursor-pointer transition">
+          <svg id="refresh-icon" class="w-3.5 h-3.5 text-blue-600 transition-transform duration-300" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
           </svg>
           <span>동기화</span>
         </button>
@@ -63,7 +89,9 @@
     <!-- 2. KPI 요약 카드 -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
       <!-- 최우선 필독 (P1) -->
-      <div id="kpi-card-p1" class="bg-rose-50/45 border border-rose-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-rose-400 transition" title="클릭하여 최우선 필독 취약점만 보기">
+      <div id="kpi-card-p1"
+        class="bg-rose-50/45 border border-rose-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-rose-400 transition"
+        title="클릭하여 최우선 필독 취약점만 보기">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-rose-700">⭐ 최우선 대응 (P1)</span>
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">필독</span>
@@ -73,7 +101,9 @@
       </div>
 
       <!-- 실제 해킹 악용 (KEV) -->
-      <div id="kpi-card-kev" class="bg-amber-50/45 border border-amber-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-amber-400 transition" title="클릭하여 실제 해킹 악용(KEV)만 보기">
+      <div id="kpi-card-kev"
+        class="bg-amber-50/45 border border-amber-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-amber-400 transition"
+        title="클릭하여 실제 해킹 악용(KEV)만 보기">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-amber-800">⚡ 실제 해킹 악용 (KEV)</span>
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">CISA</span>
@@ -96,23 +126,45 @@
       <div class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">선별된 전체 권고</span>
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">잡음 제거됨</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">실무 선별</span>
         </div>
         <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">-</div>
         <div class="mt-2.5 space-y-1">
           <div id="severity-ratio-bar" class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex"></div>
-          <div id="severity-ratio-text" class="text-[11px] text-slate-500">소형 플러그인 등 비주류 자동 제외</div>
+          <div id="severity-ratio-text" class="text-[11px] text-slate-500">기업 실무 주요 대상 선별</div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 관심 기술 스택 원클릭 탭 바 -->
+    <!-- 3. 관심 기술 스택 원클릭 탭 바 (슬림 페이드 & 화살표 스크롤) -->
     <section class="space-y-2">
       <div class="flex items-center justify-between px-0.5">
         <span class="text-xs font-bold text-slate-700">관심 기술 스택 · 중요도 빠른 선택</span>
-        <span class="text-[11px] text-slate-400 hidden sm:inline">비주류 소형 플러그인·가정용 공유기 잡음은 자동 제외됩니다</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">매 1시간 자동 동기화 · 기업 실무와 무관한 일반 취약점은 자동 제외됩니다</span>
       </div>
-      <div id="stack-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      <div class="relative group">
+        <div id="stack-fade-left"
+          class="hidden pointer-events-none absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-white via-white/90 to-transparent z-10">
+        </div>
+        <button id="stack-scroll-left" type="button" aria-label="이전 탭"
+          class="hidden absolute left-1 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 hover:bg-slate-50 border border-slate-300 shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div id="stack-tabs" class="no-scrollbar flex items-center gap-2 overflow-x-auto scroll-smooth py-0.5"></div>
+
+        <div id="stack-fade-right"
+          class="hidden pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white via-white/90 to-transparent z-10">
+        </div>
+        <button id="stack-scroll-right" type="button" aria-label="다음 탭"
+          class="hidden absolute right-1 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 hover:bg-slate-50 border border-slate-300 shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 cursor-pointer transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
     </section>
 
     <!-- 4. 검색 & 세부 필터 컨트롤 패널 -->
@@ -120,29 +172,30 @@
       <div class="flex flex-col md:flex-row gap-3">
         <!-- 검색창 -->
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5" />
           </svg>
-          <input
-            id="search-input"
-            type="text"
+          <input id="search-input" type="text"
             placeholder="CVE 번호, 제품명(Spring, Tomcat, .NET, IIS, Oracle, VMware), 키워드 검색..."
-            class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition"
-          />
-          <kbd class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 bg-slate-100 border border-slate-300 rounded">/</kbd>
+            class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition" />
+          <kbd
+            class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 bg-slate-100 border border-slate-300 rounded">/</kbd>
         </div>
 
         <!-- 출처 & 정렬 -->
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <select id="source-select" aria-label="출처 필터" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
+          <select id="source-select" aria-label="출처 필터"
+            class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
             <option value="ALL">모든 출처</option>
             <option value="KISA 보호나라">KISA 보호나라</option>
             <option value="CISA KEV">CISA KEV</option>
             <option value="NVD">NVD (기업 선별)</option>
           </select>
 
-          <select id="sort-select" aria-label="정렬 기준" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
+          <select id="sort-select" aria-label="정렬 기준"
+            class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
             <option value="PRIORITY_DATE">실무 중요도 · 최신순</option>
             <option value="EPSS_DESC">해킹 악용 확률(EPSS)순</option>
             <option value="CVSS_DESC">위험도 점수(CVSS)순</option>
@@ -155,7 +208,8 @@
         <div class="flex flex-wrap items-center gap-1.5" id="severity-filters"></div>
 
         <div class="flex items-center gap-3 ml-auto">
-          <button id="kev-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400">
+          <button id="kev-toggle" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400">
             <span id="kev-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             악용 확인(KEV)만
           </button>
@@ -173,20 +227,27 @@
   </div>
 
   <!-- 상세 분석 & 조치 가이드 모달 -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="modal-panel" class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-200 bg-white text-slate-900 space-y-5">
+  <div id="detail-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-panel"
+      class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-200 bg-white text-slate-900 space-y-5">
       <!-- 모달 상단 -->
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-2 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="modal-priority-badge" class="hidden items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">⭐ 최우선 대응(P1)</span>
+            <span id="modal-priority-badge"
+              class="hidden items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">⭐ 최우선
+              대응(P1)</span>
             <span id="modal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
-            <span id="modal-source" class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium"></span>
+            <span id="modal-source"
+              class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium"></span>
           </div>
           <h2 id="modal-title" class="text-base sm:text-xl font-bold text-slate-900 leading-snug"></h2>
           <div id="modal-reasons" class="flex flex-wrap gap-1.5 pt-0.5"></div>
         </div>
-        <button id="modal-close-x" type="button" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer shrink-0 transition" aria-label="닫기">
+        <button id="modal-close-x" type="button"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer shrink-0 transition"
+          aria-label="닫기">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -199,7 +260,8 @@
           <div class="text-[11px] text-slate-500">식별 번호 (ID) · 발표일</div>
           <div class="flex items-center gap-2 mt-1">
             <span id="modal-id" class="font-mono-code text-sm font-bold text-blue-600"></span>
-            <button id="copy-id-btn" type="button" class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">복사</button>
+            <button id="copy-id-btn" type="button"
+              class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">복사</button>
           </div>
           <div id="modal-date" class="font-mono-code text-[11px] text-slate-400 mt-1"></div>
         </div>
@@ -225,17 +287,59 @@
       <div class="space-y-4 text-sm leading-relaxed">
         <div id="modal-affected-wrap" class="hidden">
           <p class="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-1.5">영향받는 제품 및 버전</p>
-          <div id="modal-affected" class="font-mono-code text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5"></div>
+          <div id="modal-affected"
+            class="font-mono-code text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+          </div>
         </div>
 
         <div>
           <p class="font-semibold text-xs uppercase tracking-wider text-blue-600 mb-1.5">위협 핵심 요약</p>
-          <p id="modal-summary" class="text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5"></p>
+          <p id="modal-summary"
+            class="text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          </p>
+        </div>
+
+        <!-- 내 버전 확인법 + 영향/해결 버전 표 -->
+        <div id="modal-version-check" class="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 space-y-4">
+          <div>
+            <p class="text-sm font-bold text-blue-800">🔍 내가 이 취약점 대상인지 확인하기</p>
+            <p class="text-xs text-slate-600 mt-0.5">① 사용 중인 버전을 확인하고 → ② 아래 영향 버전과 비교하세요.</p>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-1.5">① 내 버전 확인 방법</p>
+            <div id="vc-tabs" class="flex flex-wrap gap-1.5 mb-2"></div>
+            <div class="relative">
+              <pre id="vc-cmd"
+                class="font-mono-code text-xs bg-slate-900 text-emerald-300 rounded-xl p-3.5 pr-16 overflow-x-auto whitespace-pre-wrap"></pre>
+              <button id="vc-copy-btn" type="button"
+                class="absolute top-2 right-2 text-[11px] px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 cursor-pointer transition">복사</button>
+            </div>
+            <p id="vc-hint" class="text-[11px] text-slate-500 mt-1.5"></p>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-1.5">② 영향받는 버전 vs 해결 버전</p>
+            <div id="vc-table-wrap"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+              <b class="text-rose-700">🚨 내 버전이 "영향받는 버전" 범위 안이면</b><br />
+              <span class="text-slate-700">→ 해결 버전 이상으로 업데이트가 필요합니다.</span>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+              <b class="text-emerald-700">✅ "해결 버전" 이상이거나 목록에 없으면</b><br />
+              <span class="text-slate-700">→ 이 취약점 대상이 아닙니다.</span>
+            </div>
+          </div>
         </div>
 
         <div>
           <p class="font-semibold text-xs uppercase tracking-wider text-emerald-700 mb-1.5">권장 보안 조치 (대응 가이드)</p>
-          <div id="modal-action" class="text-slate-800 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5"></div>
+          <div id="modal-action"
+            class="text-slate-800 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
+          </div>
         </div>
 
         <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
@@ -244,14 +348,17 @@
       <!-- 모달 하단 액션 -->
       <div class="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200">
         <div class="flex items-center gap-2">
-          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition hidden">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition hidden">
             공식 권고 원문 보기 ↗
           </a>
-          <button id="share-link-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">
+          <button id="share-link-btn" type="button"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">
             링크 복사
           </button>
         </div>
-        <button id="modal-close-btn" type="button" class="ml-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer transition">
+        <button id="modal-close-btn" type="button"
+          class="ml-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer transition">
           확인
         </button>
       </div>
@@ -259,7 +366,9 @@
   </div>
 
   <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-xs font-medium text-white shadow-xl"></div>
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-xs font-medium text-white shadow-xl">
+  </div>
 
   <script>
     const STACK_META = {
@@ -448,6 +557,25 @@
           renderList();
         });
       });
+
+      requestAnimationFrame(updateStackScrollArrows);
+    }
+
+    function updateStackScrollArrows() {
+      const scroller = document.getElementById('stack-tabs');
+      const leftBtn = document.getElementById('stack-scroll-left');
+      const rightBtn = document.getElementById('stack-scroll-right');
+      const leftFade = document.getElementById('stack-fade-left');
+      const rightFade = document.getElementById('stack-fade-right');
+      if (!scroller) return;
+
+      const canLeft = scroller.scrollLeft > 6;
+      const canRight = scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 6;
+
+      leftBtn.classList.toggle('hidden', !canLeft);
+      leftFade.classList.toggle('hidden', !canLeft);
+      rightBtn.classList.toggle('hidden', !canRight);
+      rightFade.classList.toggle('hidden', !canRight);
     }
 
     function renderFilterButtons() {
@@ -707,6 +835,231 @@
       });
     }
 
+    function getVersionCheckCommands(item) {
+      const blob = [item.title, item.affected, item.summary, ...(item.tags || [])].join(' ').toLowerCase();
+      const stacks = item.stacks || [];
+
+      if (/oracle|database server/.test(blob)) {
+        return {
+          'SQL (SQL*Plus)': {
+            cmd: "-- SQL*Plus 또는 SQL Developer에서 실행\nSELECT banner_full FROM v$version;\n\n-- 패치 이력 확인\nSELECT patch_id, description FROM dba_registry_sqlpatch ORDER BY action_time DESC;",
+            hint: "DBA 권한이 필요합니다. 출력된 Version 번호(예: 19.xx)를 아래 표와 비교하세요."
+          },
+          'Linux 서버': {
+            cmd: "su - oracle\nsqlplus -V\n$ORACLE_HOME/OPatch/opatch lspatches",
+            hint: "OPatch 목록에서 최신 RU(Release Update) 적용 여부를 확인할 수 있습니다."
+          },
+          'Windows 서버': {
+            cmd: "sqlplus -V\n%ORACLE_HOME%\\OPatch\\opatch.bat lspatches",
+            hint: "명령 프롬프트(CMD)에서 ORACLE_HOME 환경변수가 설정된 상태로 실행하세요."
+          }
+        };
+      }
+
+      if (/mysql|mariadb/.test(blob)) {
+        return {
+          'SQL 쿼리': {
+            cmd: "SELECT VERSION();",
+            hint: "DB 클라이언트에서 실행해 메이저·마이너 버전 번호를 확인하세요."
+          },
+          'Linux 서버': {
+            cmd: "mysql --version\n# MariaDB인 경우\nmariadb --version",
+            hint: "패키지 관리자(rpm -qa | grep -iE 'mysql|mariadb')로도 확인할 수 있습니다."
+          }
+        };
+      }
+
+      if (/postgres/.test(blob)) {
+        return {
+          'SQL 쿼리': {
+            cmd: "SELECT version();",
+            hint: "PostgreSQL 버전 번호(예: 16.x)를 확인해 아래 표와 비교하세요."
+          },
+          'Linux 서버': {
+            cmd: "psql --version",
+            hint: "서버에 설치된 psql 클라이언트/서버 버전을 확인합니다."
+          }
+        };
+      }
+
+      if (/mssql|sql server/.test(blob)) {
+        return {
+          'SQL (SSMS)': {
+            cmd: "SELECT @@VERSION;\nSELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductLevel') AS Level;",
+            hint: "SSMS에서 실행해 ProductVersion과 누적 업데이트(CU) 수준을 확인하세요."
+          }
+        };
+      }
+
+      if (/\.net|dotnet|asp\.net|iis/.test(blob)) {
+        return {
+          'PowerShell (.NET / IIS)': {
+            cmd: "# 설치된 .NET SDK / 런타임 목록\ndotnet --info\n\n# .NET Framework 4.x 릴리스 번호 확인\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full' | Select Release, Version\n\n# IIS 버전 확인\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\InetStp' | Select VersionString",
+            hint: "관리자 권한 PowerShell에서 실행하세요. 최신 보안 패치는 Get-HotFix로 확인할 수 있습니다."
+          },
+          'Windows 패치(KB) 확인': {
+            cmd: "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 15 HotFixID, Description, InstalledOn",
+            hint: "최근 적용된 Windows·.NET 보안 업데이트(KB 번호)를 확인하세요."
+          }
+        };
+      }
+
+      if (/tomcat|spring|log4j|weblogic|jboss|wildfly|java|jdk|openjdk/.test(blob) || stacks.includes('java')) {
+        return {
+          'Linux / WAS 서버': {
+            cmd: "# Java 버전 확인\njava -version\n\n# Tomcat 버전 확인\n$CATALINA_HOME/bin/version.sh\n\n# 배포된 Spring / Log4j 라이브러리 버전 검색\nfind / -name '*spring-core*.jar' -o -name '*log4j-core*.jar' 2>/dev/null",
+            hint: "실제 서비스가 참조하는 JAVA_HOME 및 배포된 WAR/JAR 내부 라이브러리 버전을 확인하세요."
+          },
+          'Windows 서버': {
+            cmd: "java -version\n%CATALINA_HOME%\\bin\\version.bat",
+            hint: "Tomcat 서비스가 여러 개라면 실제 기동 중인 경로의 version.bat를 실행하세요."
+          }
+        };
+      }
+
+      if (/windows|microsoft|exchange|sharepoint|office|powershell/.test(blob) || stacks.includes('dotnet_win')) {
+        return {
+          'PowerShell (Windows)': {
+            cmd: "# OS 버전 및 빌드 번호 확인\nGet-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber\n\n# 최근 설치된 보안 업데이트(KB) 확인\nGet-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 15",
+            hint: "실행 창(Win+R)에 winver를 입력해도 OS 빌드 번호를 바로 확인할 수 있습니다."
+          },
+          'CMD': {
+            cmd: "systeminfo | findstr /B /C:\"OS\" /C:\"KB\"",
+            hint: "OS 버전과 적용된 핫픽스 목록을 한 번에 출력합니다."
+          }
+        };
+      }
+
+      if (/vmware|vcenter|esxi|forti|palo alto|pan-os|cisco|ivanti|citrix|f5|big-ip|vpn/.test(blob) || stacks.includes('network_sec')) {
+        return {
+          '관리 콘솔 / CLI': {
+            cmd: "# VMware vCenter / ESXi\nvmware -v\n\n# FortiGate / Cisco / 네트워크 장비 CLI\nget system status     # FortiOS\nshow version          # Cisco / Juniper / PAN-OS",
+            hint: "대부분의 보안·네트워크 장비는 웹 관리 콘솔의 [대시보드 → 시스템 정보]에서도 펌웨어 버전을 확인할 수 있습니다."
+          }
+        };
+      }
+
+      if (/docker|kubernetes|k8s|openshift|containerd/.test(blob)) {
+        return {
+          'Linux / 클러스터': {
+            cmd: "docker --version\nkubectl version\noc version   # OpenShift인 경우",
+            hint: "클라이언트와 서버(클러스터) 버전을 모두 확인하세요."
+          }
+        };
+      }
+
+      if (/linux|red hat|rhel|ubuntu|debian|openssh|openssl|kernel/.test(blob) || stacks.includes('linux_infra')) {
+        return {
+          'RHEL / Rocky / CentOS': {
+            cmd: "cat /etc/os-release\nuname -r\nrpm -q openssh-server openssl",
+            hint: "패키지명(openssh-server 등)을 취약점 대상 패키지 이름으로 바꿔 조회하세요."
+          },
+          'Ubuntu / Debian': {
+            cmd: "cat /etc/os-release\nuname -r\ndpkg -l | grep -iE 'openssh|openssl'",
+            hint: "apt list --installed 명령으로도 설치된 정확한 패키지 버전을 확인할 수 있습니다."
+          }
+        };
+      }
+
+      if (/chrome|edge|firefox|safari/.test(blob)) {
+        return {
+          '브라우저 주소창': {
+            cmd: "Chrome: chrome://settings/help\nEdge:   edge://settings/help\nFirefox: 메뉴 → 도움말 → Firefox 정보",
+            hint: "위 주소를 브라우저 주소창에 입력하면 현재 버전 확인과 최신 업데이트가 바로 진행됩니다."
+          }
+        };
+      }
+
+      return {
+        'Linux / 서버': {
+          cmd: "# 설치된 패키지·버전 확인 (제품명으로 검색)\nrpm -qa | grep -i <제품명>      # RHEL/Rocky/CentOS\ndpkg -l | grep -i <제품명>      # Ubuntu/Debian\nnpm list --depth=0             # Node.js 프로젝트\npip list | grep -i <제품명>     # Python 프로젝트",
+          hint: "사용 중인 환경에 맞는 패키지 목록 또는 관리 콘솔의 '정보(About)' 메뉴에서 버전을 확인하세요."
+        },
+        'Windows (PowerShell)': {
+          cmd: "Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Where-Object DisplayName -match '<제품명>' | Select-Object DisplayName, DisplayVersion",
+          hint: "<제품명> 자리에 확인하려는 소프트웨어 이름을 넣어 실행하세요."
+        }
+      };
+    }
+
+    function renderVersionCheckSection(item) {
+      const cmdMap = getVersionCheckCommands(item);
+      const tabKeys = Object.keys(cmdMap);
+      let currentKey = tabKeys[0];
+
+      const tabsEl = document.getElementById('vc-tabs');
+      const cmdEl = document.getElementById('vc-cmd');
+      const hintEl = document.getElementById('vc-hint');
+      const copyBtn = document.getElementById('vc-copy-btn');
+
+      function drawCmdTabs() {
+        tabsEl.innerHTML = tabKeys.map(k => {
+          const active = k === currentKey;
+          const cls = active
+            ? 'bg-blue-600 text-white border-blue-600 font-bold'
+            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 font-medium';
+          return `<button type="button" data-k="${escapeHtml(k)}" class="vc-tab-btn px-3 py-1 rounded-lg text-xs border cursor-pointer transition ${cls}">${escapeHtml(k)}</button>`;
+        }).join('');
+
+        cmdEl.textContent = cmdMap[currentKey].cmd;
+        hintEl.textContent = '💡 ' + cmdMap[currentKey].hint;
+
+        tabsEl.querySelectorAll('.vc-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentKey = btn.dataset.k;
+            drawCmdTabs();
+          });
+        });
+      }
+
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(cmdMap[currentKey].cmd);
+          copyBtn.textContent = '복사됨 ✓';
+          setTimeout(() => { copyBtn.textContent = '복사'; }, 1500);
+        } catch {
+          showToast('클립보드 복사를 지원하지 않는 환경입니다');
+        }
+      };
+
+      drawCmdTabs();
+
+      const tableWrap = document.getElementById('vc-table-wrap');
+      const rows = Array.isArray(item.versions) ? item.versions : [];
+      if (rows.length > 0) {
+        const tbodyHtml = rows.map(r => `
+          <tr>
+            <td class="px-3 py-2 font-medium text-slate-800">${escapeHtml(r.product || '-')}</td>
+            <td class="px-3 py-2 font-mono-code text-rose-600">${escapeHtml(r.affected || '-')}</td>
+            <td class="px-3 py-2 font-mono-code text-emerald-700">${escapeHtml(r.fixed || '원문 확인')}</td>
+          </tr>
+        `).join('');
+
+        tableWrap.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-100 text-slate-600">
+                <tr>
+                  <th class="text-left px-3 py-2 font-semibold">제품</th>
+                  <th class="text-left px-3 py-2 font-semibold">영향받는 버전</th>
+                  <th class="text-left px-3 py-2 font-semibold">해결 버전</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">${tbodyHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        tableWrap.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-600 leading-relaxed">
+            이 권고에는 구조화된 버전 범위 표가 제공되지 않았습니다.
+            ${item.affected ? `<div class="mt-1 font-mono-code text-[11px] text-slate-800">확인 대상: ${escapeHtml(item.affected)}</div>` : ''}
+            하단의 <b>공식 권고 원문 보기</b> 링크에서 정확한 영향 버전과 패치 버전을 확인하세요.
+          </div>
+        `;
+      }
+    }
+
     function openModal(id) {
       const item = state.advisories.find(x => x.id === id);
       if (!item) return;
@@ -766,6 +1119,7 @@
       }
 
       document.getElementById('modal-summary').textContent = item.summary;
+      renderVersionCheckSection(item);
       document.getElementById('modal-action').textContent = item.action || '공식 보안 권고 원문을 확인하여 최신 패치를 적용하세요.';
 
       const stackBadges = (item.stacks || [])
@@ -815,6 +1169,22 @@
     document.getElementById('detail-modal').addEventListener('click', (e) => {
       if (e.target.id === 'detail-modal') hideModal();
     });
+
+    const stackScroller = document.getElementById('stack-tabs');
+    stackScroller.addEventListener('scroll', updateStackScrollArrows, { passive: true });
+    stackScroller.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && stackScroller.scrollWidth > stackScroller.clientWidth) {
+        e.preventDefault();
+        stackScroller.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+    document.getElementById('stack-scroll-left').addEventListener('click', () => {
+      stackScroller.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    document.getElementById('stack-scroll-right').addEventListener('click', () => {
+      stackScroller.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+    window.addEventListener('resize', updateStackScrollArrows);
 
     document.getElementById('copy-id-btn').addEventListener('click', async () => {
       if (!state.activeId) return;
@@ -911,4 +1281,5 @@
     loadFeed();
   </script>
 </body>
+
 </html>

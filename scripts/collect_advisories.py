@@ -30,7 +30,7 @@ DATA_PATH = ROOT_DIR / "data" / "advisories.json"
 START_DATE_STR = "2026-12-01"
 START_DATE = dt.date(2026, 12, 1)
 KST = dt.timezone(dt.timedelta(hours=9))
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -160,6 +160,70 @@ def clip_english_sentences(text: str, max_chars: int = 680) -> str:
     return cut.rstrip() + "..."
 
 
+def first_sentence_safe(text: str, max_chars: int = 110) -> str:
+    """Split on real sentence boundaries without breaking version numbers like 0.22.0."""
+    txt = clean_spaces(text)
+    if not txt:
+        return ""
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z가-힣])", txt, maxsplit=1)
+    first = parts[0].strip()
+    if len(first) <= max_chars:
+        return first
+    return first[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:")
+
+
+def infer_vuln_type_ko(en_text: str) -> str:
+    low = (en_text or "").lower()
+    patterns = [
+        (r"remote code execution|\brce\b|arbitrary code execution|execute arbitrary code", "원격 코드 실행(RCE)"),
+        (r"authentication bypass|bypass authentication|missing authentication", "인증 우회"),
+        (r"authorization bypass|bypass authorization|missing authorization", "인가 검증 우회"),
+        (r"privilege escalation|escalate privileges|elevation of privilege", "권한 상승"),
+        (r"command injection|execute arbitrary commands|os command", "명령어 인젝션"),
+        (r"sql injection", "SQL 인젝션"),
+        (r"server-side request forgery|\bssrf\b", "서버 측 요청 위조(SSRF)"),
+        (r"path traversal|path injection|directory traversal", "경로 탐색"),
+        (r"arbitrary file upload|unrestricted upload", "임의 파일 업로드"),
+        (r"arbitrary file read|arbitrary file write|arbitrary file", "임의 파일 접근"),
+        (r"cross-site scripting|\bxss\b", "크로스사이트 스크립팅(XSS)"),
+        (r"deserialization", "역직렬화"),
+        (r"buffer overflow|stack-based|heap-based|out-of-bounds", "메모리 버퍼 오류"),
+        (r"use-after-free|memory corruption|type confusion", "메모리 손상"),
+        (r"denial of service|\bdos\b", "서비스 거부(DoS)"),
+        (r"information disclosure|sensitive information|leak", "민감 정보 노출"),
+    ]
+    for pat, label in patterns:
+        if re.search(pat, low):
+            return label
+    return ""
+
+
+def is_broken_title(title: str) -> bool:
+    t = clean_spaces(title)
+    if not t:
+        return True
+    if re.match(r"^\d+\s*(?:에서|이전|부터|의\b)", t):
+        return True
+    if len(t) < 12 and not any(k in t for k in ("취약점", "권고", "업데이트", "점검")):
+        return True
+    return False
+
+
+def polish_korean_text(text: str) -> str:
+    t = clean_spaces(text)
+    if not t:
+        return t
+    # Fix reversed machine-translated version ranges like "0.22.0 이전 0.23.1의"
+    t = re.sub(r"(\d+(?:\.\d+)+)\s*이전\s*(\d+(?:\.\d+)+)의", r"\1 이상 \2 미만 버전의", t)
+    t = re.sub(r"(\d+(?:\.\d+)+)\s*이전의\s*", r"\1 미만 버전의 ", t)
+    t = t.replace("공개적으로 공개되었으며", "공개적으로 유출되었으며")
+    t = t.replace("공개적으로 공개되어", "공개적으로 유출되어")
+    t = re.sub(r"os 명령이 (?:삽입|주입)됩니다", "OS 명령어 인젝션이 발생할 수 있습니다", t, flags=re.IGNORECASE)
+    t = t.replace("취약성이", "취약점이").replace("취약성은", "취약점은").replace("취약성을", "취약점을")
+    t = t.replace("영향을 받은 ", "영향받는 ")
+    return clean_spaces(t)
+
+
 def severity_from_cvss(score: float | None, fallback: str = "High") -> str:
     if score is None:
         return fallback
@@ -219,6 +283,7 @@ def parse_kisa_detail(session: requests.Session, url: str, title: str) -> dict[s
     summary_lines: list[str] = []
     action_lines: list[str] = []
     affected_parts: list[str] = []
+    versions: list[dict[str, str]] = []
     cves: list[str] = []
 
     try:
@@ -270,11 +335,17 @@ def parse_kisa_detail(session: requests.Session, url: str, title: str) -> dict[s
                             fix_entry = f"• {prod}: {fix_ver} 버전으로 업데이트"
                             if fix_entry not in action_lines:
                                 action_lines.append(fix_entry)
+                            row = {"product": prod, "affected": vuln_ver, "fixed": fix_ver}
+                            if row not in versions:
+                                versions.append(row)
                         elif len(non_cve_cols) == 2:
                             prod, ver_info = non_cve_cols[0], non_cve_cols[1]
                             aff_entry = f"{prod} ({ver_info})"
                             if aff_entry not in affected_parts:
                                 affected_parts.append(aff_entry)
+                            row = {"product": prod, "affected": ver_info, "fixed": ""}
+                            if row not in versions:
+                                versions.append(row)
     except Exception as exc:
         print(f"[WARN] KISA detail fetch failed ({url}): {exc}", file=sys.stderr)
 
@@ -298,6 +369,7 @@ def parse_kisa_detail(session: requests.Session, url: str, title: str) -> dict[s
         "summary": summary,
         "affected": affected,
         "action": action,
+        "versions": versions[:8],
         "cves": cves,
     }
 
@@ -340,7 +412,7 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
             continue
         seen_ids.add(item_id)
 
-        if item_id in existing:
+        if item_id in existing and "versions" in existing[item_id]:
             results.append(dict(existing[item_id]))
             continue
 
@@ -379,6 +451,7 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
             "tags": tags[:4],
             "action": detail["action"],
             "url": canonical_url,
+            "versions": detail["versions"],
             "_related_cves": detail["cves"],
         })
         time.sleep(0.25)
@@ -549,9 +622,29 @@ def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[float | None, str, str]:
     return None, "High", ""
 
 
-def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
+def build_version_row(product: str, v_start: str, v_lte: str, v_lt: str) -> dict[str, str] | None:
+    v_start = clean_spaces(str(v_start or ""))
+    v_lte = clean_spaces(str(v_lte or ""))
+    v_lt = clean_spaces(str(v_lt or ""))
+    open_start = v_start in ("", "0", "*", "-")
+    if v_lt:
+        aff = f"{v_lt} 미만" if open_start else f"{v_start} ~ {v_lt} 미만"
+        fix = f"{v_lt} 이상"
+    elif v_lte:
+        aff = f"{v_lte} 이하" if open_start else f"{v_start} ~ {v_lte}"
+        fix = f"{v_lte} 이후 패치 버전"
+    elif not open_start:
+        aff = v_start
+        fix = "제조사 패치 버전"
+    else:
+        return None
+    return {"product": product, "affected": aff, "fixed": fix}
+
+
+def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str], list[dict[str, str]]]:
     vendors_products: list[str] = []
     tags: list[str] = []
+    versions: list[dict[str, str]] = []
 
     for aff_block in cve_obj.get("affected") or []:
         for ad in aff_block.get("affectedData") or []:
@@ -565,6 +658,13 @@ def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
                     tags.append(short_p)
 
             ver_parts: list[str] = []
+            base_label = combine_vendor_product(vendor, product)
+            for ver in (ad.get("versions") or [])[:6]:
+                if ver.get("status") and ver.get("status") != "affected":
+                    continue
+                row = build_version_row(base_label, ver.get("version"), ver.get("lessThanOrEqual"), ver.get("lessThan"))
+                if row and row not in versions:
+                    versions.append(row)
             for ver in (ad.get("versions") or [])[:2]:
                 if ver.get("status") and ver.get("status") != "affected":
                     continue
@@ -603,6 +703,15 @@ def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
                         v_end_inc = match.get("versionEndIncluding")
                         v_end_exc = match.get("versionEndExcluding")
                         label = combine_vendor_product(vendor, product)
+                        cpe_ver = parts[5] if len(parts) > 5 and parts[5] not in ("*", "-") else ""
+                        row = build_version_row(
+                            label,
+                            match.get("versionStartIncluding") or cpe_ver,
+                            v_end_inc or "",
+                            v_end_exc or "",
+                        )
+                        if row and row not in versions:
+                            versions.append(row)
                         if v_end_inc:
                             label += f" ({v_end_inc} 이하)"
                         elif v_end_exc:
@@ -613,7 +722,7 @@ def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
     summary_affected = " / ".join(vendors_products[:2])
     if len(vendors_products) > 2:
         summary_affected += f" 외 {len(vendors_products) - 2}종"
-    return summary_affected, tags[:2]
+    return summary_affected, tags[:2], versions[:8]
 
 
 def extract_nvd_cwe_ko(cve_obj: dict[str, Any]) -> str:
@@ -779,7 +888,7 @@ def collect_nvd(
         if not en_desc_full:
             continue
 
-        affected_str, prod_tags = extract_nvd_affected(cve_obj)
+        affected_str, prod_tags, ver_rows = extract_nvd_affected(cve_obj)
         is_kev = (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
         epss_val, epss_pct = epss_map.get(cve_id, (0.0, 0.0))
 
@@ -794,11 +903,12 @@ def collect_nvd(
 
         pre_auth = detect_pre_auth_remote(vector_str, en_desc_full)
 
-        # Reuse cached Korean translation if already translated
+        # Reuse cached Korean translation if already translated & title is healthy
         if (
             cve_id in existing
             and contains_korean(existing[cve_id].get("summary", ""))
             and contains_korean(existing[cve_id].get("title", ""))
+            and not is_broken_title(existing[cve_id].get("title", ""))
         ):
             cached = dict(existing[cve_id])
             if score is not None:
@@ -806,14 +916,16 @@ def collect_nvd(
                 cached["severity"] = severity
             cached["kev"] = cached.get("kev", False) or is_kev
             cached["stacks"] = stacks
+            cached["versions"] = ver_rows
             cached["pre_auth_remote"] = pre_auth
+            cached["summary"] = polish_korean_text(cached.get("summary", ""))
             cached["_vector"] = vector_str
             cached["_raw_en"] = en_blob
             selected[cve_id] = cached
             continue
 
         en_desc = clip_english_sentences(en_desc_full)
-        cwe_ko = extract_nvd_cwe_ko(cve_obj)
+        cwe_ko = extract_nvd_cwe_ko(cve_obj) or infer_vuln_type_ko(en_desc_full)
 
         base_target = combine_vendor_product(
             prod_tags[0] if len(prod_tags) >= 1 else "",
@@ -822,9 +934,17 @@ def collect_nvd(
         if base_target and cwe_ko:
             raw_title = f"{base_target} {cwe_ko} 취약점"
             title_needs_tr = False
+        elif base_target:
+            raw_title = f"{base_target} 보안 취약점"
+            title_needs_tr = False
         else:
-            raw_title = en_desc.split(".")[0][:110]
+            raw_title = first_sentence_safe(en_desc, max_chars=110)
             title_needs_tr = True
+
+        # Reuse cached Korean summary if only the title was broken
+        cached_summary = ""
+        if cve_id in existing and contains_korean(existing[cve_id].get("summary", "")):
+            cached_summary = polish_korean_text(existing[cve_id]["summary"])
 
         refs = cve_obj.get("references") or []
         ref_url = f"https://nvd.nist.gov/vuln/detail/{cve_id}"
@@ -856,15 +976,16 @@ def collect_nvd(
             "date": pub_date,
             "title": raw_title,
             "affected": affected_str,
-            "summary": en_desc,
+            "summary": cached_summary or en_desc,
             "tags": tags[:4],
             "action": action_ko,
             "url": ref_url,
             "stacks": stacks,
+            "versions": ver_rows,
             "pre_auth_remote": pre_auth,
             "_vector": vector_str,
             "_raw_en": en_blob,
-            "_needs_translation": True,
+            "_needs_translation": title_needs_tr or (not bool(cached_summary)),
             "_translate_title": title_needs_tr,
             "_translate_action": False,
         }
@@ -993,13 +1114,13 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
         if len(parts) == len(b):
             for (target_item, field_name, _), ko_val in zip(b, parts):
                 if ko_val:
-                    target_item[field_name] = ko_val
+                    target_item[field_name] = polish_korean_text(ko_val)
                     translated_ok += 1
         else:
             for target_item, field_name, orig_val in b:
                 ko_val = clean_spaces(gtx_translate_chunk(session, orig_val))
                 if ko_val:
-                    target_item[field_name] = ko_val
+                    target_item[field_name] = polish_korean_text(ko_val)
                     translated_ok += 1
                 time.sleep(0.2)
 
@@ -1074,6 +1195,10 @@ def finalize_intelligence_metadata(
                 item["severity"] = severity_from_cvss(best_score, item.get("severity", "High"))
             elif item.get("kev"):
                 item["severity"] = "Critical"
+
+        if src != "KISA 보호나라" and contains_korean(item.get("summary", "")):
+            item["summary"] = polish_korean_text(item["summary"])
+        item["versions"] = item.get("versions") or []
 
         # Tech stack classification
         blob = " ".join([
