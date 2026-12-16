@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dorang Security Radar — 실시간 보안 취약점 인텔리전스</title>
-  <meta name="description" content="KISA 보호나라, CISA KEV, NVD 주요 보안 취약점을 자동으로 수집·요약하는 위협 인텔리전스 대시보드" />
+  <title>보안 취약점 실시간 브리핑</title>
+  <meta name="description" content="KISA 보호나라, CISA KEV, NVD 주요 보안 취약점 자동 브리핑 대시보드" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,160 +13,99 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
     }
     body {
-      background-color: #060b16;
-      color: #e2e8f0;
+      background-color: #ffffff;
+      color: #0f172a;
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.14), transparent 70%),
-        radial-gradient(ellipse 50% 40% at 85% 10%, rgba(244, 63, 94, 0.07), transparent 60%),
-        linear-gradient(rgba(30, 41, 59, 0.24) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 41, 59, 0.24) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      background-position: center top;
     }
     .font-mono-code {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
     .adv-card {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 17, 32, 0.92) 100%);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      background-color: #ffffff;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .adv-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -10px rgba(6, 182, 212, 0.18);
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #060b16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
 
-  <!-- 상단 고정 내비게이션 바 -->
-  <nav class="sticky top-0 z-30 border-b border-slate-800/80 glass-panel">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-3 group min-w-0">
-        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/35 flex items-center justify-center shadow-inner shrink-0 group-hover:border-cyan-400/70 transition">
-          <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V6l7-3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Dorang Security Radar</span>
-            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              LIVE FEED
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-400 truncate">Automated CVE &amp; KISA Threat Intelligence</p>
-        </div>
-      </a>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
 
-      <div class="flex items-center gap-2.5">
-        <button id="refresh-btn" type="button" title="데이터 새로고침" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 hover:text-white cursor-pointer transition">
-          <svg id="refresh-icon" class="w-3.5 h-3.5 text-cyan-400 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
-          </svg>
-          <span class="hidden sm:inline">동기화</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-    <!-- KPI 인텔리전스 요약 패널 -->
+    <!-- KPI 요약 패널 -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
       <!-- 전체 수집 -->
-      <div class="glass-panel border border-slate-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">수집된 보안 권고</span>
-          <span class="p-1.5 rounded-lg bg-slate-800/90 text-cyan-400">
+          <span class="text-xs font-semibold text-slate-500">수집된 보안 권고</span>
+          <span class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M4 21h16" />
             </svg>
           </span>
         </div>
-        <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-white mt-2 tracking-tight">-</div>
-        <!-- 위험도 비율 미니 바 -->
+        <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">-</div>
         <div class="mt-3 space-y-1">
-          <div id="severity-ratio-bar" class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex"></div>
+          <div id="severity-ratio-bar" class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex"></div>
           <div id="severity-ratio-text" class="text-[11px] text-slate-500">위험도 분포 분석 중</div>
         </div>
       </div>
 
       <!-- Critical -->
-      <div class="glass-panel border border-rose-500/25 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="bg-rose-50/40 border border-rose-200/80 shadow-sm rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-rose-300/90">긴급 (Critical · 9.0+)</span>
-          <span class="p-1.5 rounded-lg bg-rose-500/15 text-rose-400">
+          <span class="text-xs font-semibold text-rose-700">긴급 (Critical · 9.0+)</span>
+          <span class="p-1.5 rounded-lg bg-rose-100 text-rose-600">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
             </svg>
           </span>
         </div>
-        <div id="kpi-critical" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-2 tracking-tight">-</div>
-        <p class="text-[11px] text-rose-300/60 mt-3">즉각 패치 또는 접근 차단이 필요한 최고 위험군</p>
+        <div id="kpi-critical" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-2 tracking-tight">-</div>
+        <p class="text-[11px] text-rose-700/75 mt-3">즉각 패치 또는 접근 차단이 필요한 최고 위험군</p>
       </div>
 
       <!-- CISA KEV -->
-      <div class="glass-panel border border-amber-500/25 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="bg-amber-50/40 border border-amber-200/80 shadow-sm rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-amber-300/90">실제 해킹 악용 (KEV)</span>
-          <span class="p-1.5 rounded-lg bg-amber-500/15 text-amber-400">
+          <span class="text-xs font-semibold text-amber-800">실제 해킹 악용 (KEV)</span>
+          <span class="p-1.5 rounded-lg bg-amber-100 text-amber-600">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </span>
         </div>
-        <div id="kpi-kev" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-2 tracking-tight">-</div>
-        <p class="text-[11px] text-amber-300/60 mt-3">실제 공격 코드(Exploit) 유포·악용이 확인된 취약점</p>
+        <div id="kpi-kev" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2 tracking-tight">-</div>
+        <p class="text-[11px] text-amber-800/75 mt-3">실제 공격 코드(Exploit) 유포·악용이 확인된 취약점</p>
       </div>
 
       <!-- 최근 동기화 -->
-      <div class="glass-panel border border-slate-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">최근 피드 동기화</span>
-          <span class="p-1.5 rounded-lg bg-cyan-500/15 text-cyan-400">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+          <span class="text-xs font-semibold text-slate-500">최근 피드 동기화</span>
+          <button id="refresh-btn" type="button" title="데이터 새로고침" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer transition">
+            <svg id="refresh-icon" class="w-3.5 h-3.5 text-blue-600 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
             </svg>
-          </span>
+            <span>동기화</span>
+          </button>
         </div>
-        <div id="kpi-updated" class="font-mono-code text-sm sm:text-base font-bold text-cyan-300 mt-3 tracking-tight">-</div>
+        <div id="kpi-updated" class="font-mono-code text-sm sm:text-base font-bold text-blue-600 mt-3 tracking-tight">-</div>
         <p class="text-[11px] text-slate-500 mt-3">KISA · CISA KEV · NVD 통합 파이프라인</p>
       </div>
     </section>
 
     <!-- 검색 & 다중 필터 컨트롤 패널 -->
-    <section class="glass-panel border border-slate-800/90 rounded-2xl p-4 space-y-3.5">
+    <section class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-3.5">
       <div class="flex flex-col md:flex-row gap-3">
         <!-- 검색창 -->
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5" />
           </svg>
@@ -174,21 +113,21 @@
             id="search-input"
             type="text"
             placeholder="CVE 번호, 제품명(OpenSSH, Chrome, Windows), 태그 검색..."
-            class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition"
+            class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition"
           />
-          <kbd class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-400 bg-slate-800/90 border border-slate-700 rounded">/</kbd>
+          <kbd class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-500 bg-slate-100 border border-slate-300 rounded">/</kbd>
         </div>
 
         <!-- 출처 & 정렬 -->
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <select id="source-select" aria-label="출처 필터" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer">
+          <select id="source-select" aria-label="출처 필터" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
             <option value="ALL">모든 출처</option>
             <option value="KISA 보호나라">KISA 보호나라</option>
             <option value="CISA KEV">CISA KEV</option>
             <option value="NVD">NVD (글로벌 CVE)</option>
           </select>
 
-          <select id="sort-select" aria-label="정렬 기준" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer">
+          <select id="sort-select" aria-label="정렬 기준" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
             <option value="DATE_DESC">최신 발표순</option>
             <option value="CVSS_DESC">위험도(CVSS) 높은순</option>
           </select>
@@ -196,47 +135,47 @@
       </div>
 
       <!-- 위험도 탭 + KEV 토글 + 결과 카운트 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
         <div class="flex flex-wrap items-center gap-1.5" id="severity-filters"></div>
 
         <div class="flex items-center gap-3 ml-auto">
-          <button id="kev-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-amber-500/50">
-            <span id="kev-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <button id="kev-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400">
+            <span id="kev-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             악용 확인(KEV)만 보기
           </button>
-          <span id="result-count" class="text-xs text-slate-400 font-medium hidden sm:inline"></span>
+          <span id="result-count" class="text-xs text-slate-500 font-medium hidden sm:inline"></span>
         </div>
       </div>
     </section>
 
     <!-- 취약점 카드 피드 -->
     <main id="advisory-list" class="space-y-3.5">
-      <div class="glass-panel border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">
+      <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
         보안 취약점 피드를 불러오는 중입니다...
       </div>
     </main>
 
     <!-- 푸터 -->
-    <footer class="pt-6 pb-8 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>Dorang Security Radar · Automated Vulnerability Intelligence Portal</div>
-      <div class="font-mono-code text-[11px] text-slate-500">dorang103.github.io</div>
+    <footer class="pt-6 pb-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div>Automated Vulnerability Intelligence Portal</div>
+      <div class="font-mono-code text-[11px] text-slate-400">dorang103.github.io</div>
     </footer>
   </div>
 
   <!-- 상세 분석 & 조치 가이드 모달 -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="modal-panel" class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-700/90 bg-[#0b1222] text-slate-100 space-y-5">
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-panel" class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-200 bg-white text-slate-900 space-y-5">
       <!-- 모달 상단 -->
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-2 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="modal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
-            <span id="modal-kev-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">⚡ 실제 해킹 악용 확인(KEV)</span>
-            <span id="modal-source" class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 font-medium"></span>
+            <span id="modal-kev-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">⚡ 실제 해킹 악용 확인(KEV)</span>
+            <span id="modal-source" class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium"></span>
           </div>
-          <h2 id="modal-title" class="text-base sm:text-xl font-bold text-white leading-snug"></h2>
+          <h2 id="modal-title" class="text-base sm:text-xl font-bold text-slate-900 leading-snug"></h2>
         </div>
-        <button id="modal-close-x" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer shrink-0 transition" aria-label="닫기">
+        <button id="modal-close-x" type="button" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer shrink-0 transition" aria-label="닫기">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -244,26 +183,26 @@
       </div>
 
       <!-- 식별자 & CVSS 게이지 박스 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
         <div class="flex items-center justify-between sm:justify-start gap-2.5">
           <div>
-            <div class="text-[11px] text-slate-400">식별 번호 (ID)</div>
+            <div class="text-[11px] text-slate-500">식별 번호 (ID)</div>
             <div class="flex items-center gap-2 mt-0.5">
-              <span id="modal-id" class="font-mono-code text-sm font-bold text-cyan-400"></span>
-              <button id="copy-id-btn" type="button" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition">복사</button>
+              <span id="modal-id" class="font-mono-code text-sm font-bold text-blue-600"></span>
+              <button id="copy-id-btn" type="button" class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">복사</button>
             </div>
           </div>
         </div>
         <div>
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
             <span>CVSS 위험도 스코어</span>
-            <span id="modal-date" class="text-slate-400"></span>
+            <span id="modal-date" class="text-slate-500"></span>
           </div>
           <div class="flex items-center gap-2.5 mt-1.5">
-            <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div class="flex-1 h-2 rounded-full bg-slate-200 overflow-hidden">
               <div id="modal-cvss-bar" class="h-full rounded-full transition-all duration-300"></div>
             </div>
-            <span id="modal-cvss-num" class="font-mono-code text-xs font-bold text-white w-12 text-right"></span>
+            <span id="modal-cvss-num" class="font-mono-code text-xs font-bold text-slate-900 w-12 text-right"></span>
           </div>
         </div>
       </div>
@@ -271,34 +210,34 @@
       <!-- 본문 섹션 -->
       <div class="space-y-4 text-sm leading-relaxed">
         <div id="modal-affected-wrap" class="hidden">
-          <p class="font-semibold text-xs uppercase tracking-wider text-slate-400 mb-1.5">영향받는 제품 및 버전</p>
-          <div id="modal-affected" class="font-mono-code text-xs text-amber-200/95 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3.5 py-2.5"></div>
+          <p class="font-semibold text-xs uppercase tracking-wider text-slate-500 mb-1.5">영향받는 제품 및 버전</p>
+          <div id="modal-affected" class="font-mono-code text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5"></div>
         </div>
 
         <div>
-          <p class="font-semibold text-xs uppercase tracking-wider text-cyan-400 mb-1.5">위협 핵심 요약</p>
-          <p id="modal-summary" class="text-slate-200 text-xs sm:text-sm leading-relaxed bg-slate-900/50 border border-slate-800/80 rounded-xl p-3.5"></p>
+          <p class="font-semibold text-xs uppercase tracking-wider text-blue-600 mb-1.5">위협 핵심 요약</p>
+          <p id="modal-summary" class="text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5"></p>
         </div>
 
         <div>
-          <p class="font-semibold text-xs uppercase tracking-wider text-emerald-400 mb-1.5">권장 보안 조치 (대응 가이드)</p>
-          <div id="modal-action" class="text-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-emerald-950/20 border border-emerald-500/25 rounded-xl p-3.5"></div>
+          <p class="font-semibold text-xs uppercase tracking-wider text-emerald-700 mb-1.5">권장 보안 조치 (대응 가이드)</p>
+          <div id="modal-action" class="text-slate-800 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5"></div>
         </div>
 
         <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
       </div>
 
       <!-- 모달 하단 액션 -->
-      <div class="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800">
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200">
         <div class="flex items-center gap-2">
-          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition hidden">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition hidden">
             공식 권고 원문 보기 ↗
           </a>
-          <button id="share-link-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer transition">
+          <button id="share-link-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition">
             링크 복사
           </button>
         </div>
-        <button id="modal-close-btn" type="button" class="ml-auto px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer transition">
+        <button id="modal-close-btn" type="button" class="ml-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer transition">
           확인
         </button>
       </div>
@@ -306,7 +245,7 @@
   </div>
 
   <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-medium text-cyan-200 shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-xs font-medium text-white shadow-xl"></div>
 
   <script>
     const state = {
@@ -349,24 +288,24 @@
     function getSeverityTheme(sev) {
       if (sev === 'Critical') {
         return {
-          badge: 'bg-rose-500/15 text-rose-400 border border-rose-500/35',
+          badge: 'bg-rose-50 text-rose-700 border border-rose-200',
           bar: 'bg-gradient-to-r from-rose-500 to-orange-500',
-          borderHover: 'hover:border-rose-500/50',
+          borderHover: 'hover:border-rose-300',
           accentLeft: 'border-l-rose-500'
         };
       }
       if (sev === 'High') {
         return {
-          badge: 'bg-amber-500/15 text-amber-400 border border-amber-500/35',
-          bar: 'bg-gradient-to-r from-amber-500 to-yellow-400',
-          borderHover: 'hover:border-amber-500/50',
+          badge: 'bg-amber-50 text-amber-700 border border-amber-200',
+          bar: 'bg-gradient-to-r from-amber-500 to-yellow-500',
+          borderHover: 'hover:border-amber-300',
           accentLeft: 'border-l-amber-500'
         };
       }
       return {
-        badge: 'bg-sky-500/15 text-sky-400 border border-sky-500/35',
-        bar: 'bg-gradient-to-r from-sky-500 to-cyan-400',
-        borderHover: 'hover:border-cyan-500/50',
+        badge: 'bg-sky-50 text-sky-700 border border-sky-200',
+        bar: 'bg-gradient-to-r from-sky-500 to-blue-500',
+        borderHover: 'hover:border-blue-300',
         accentLeft: 'border-l-sky-500'
       };
     }
@@ -421,11 +360,11 @@
       container.innerHTML = levels.map(lv => {
         const active = state.severity === lv.key;
         const cls = active
-          ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-400 shadow-sm shadow-cyan-500/20'
-          : 'bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-slate-500';
+          ? 'bg-slate-900 text-white font-bold border-slate-900 shadow-sm'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
         const badgeCls = active
-          ? 'bg-slate-950/20 text-slate-950'
-          : 'bg-slate-800 text-slate-400';
+          ? 'bg-white/20 text-white'
+          : 'bg-slate-100 text-slate-500';
         return `
           <button type="button" data-sev="${lv.key}" class="sev-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs border cursor-pointer transition ${cls}">
             <span>${lv.label}</span>
@@ -445,11 +384,11 @@
       const kevBtn = document.getElementById('kev-toggle');
       const kevDot = document.getElementById('kev-dot');
       if (state.kevOnly) {
-        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-500/15 text-amber-300 border-amber-500/40';
-        kevDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-50 text-amber-800 border-amber-400';
+        kevDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
       } else {
-        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-amber-500/50';
-        kevDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400';
+        kevDot.className = 'w-2 h-2 rounded-full bg-slate-400';
       }
     }
 
@@ -483,10 +422,10 @@
 
       if (items.length === 0) {
         listEl.innerHTML = `
-          <div class="glass-panel border border-slate-800 rounded-2xl p-12 text-center space-y-3">
-            <div class="text-sm font-semibold text-slate-300">일치하는 보안 취약점이 없습니다</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+            <div class="text-sm font-semibold text-slate-700">일치하는 보안 취약점이 없습니다</div>
             <p class="text-xs text-slate-500">검색어나 위험도/출처 필터 조건을 초기화해 보세요.</p>
-            <button id="reset-filters-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 border border-slate-700 cursor-pointer transition">
+            <button id="reset-filters-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-semibold text-blue-600 border border-slate-300 cursor-pointer transition">
               필터 초기화
             </button>
           </div>
@@ -514,48 +453,48 @@
         const scoreLabel = item.cvss != null ? Number(item.cvss).toFixed(1) : '-';
 
         const tagsHtml = (item.tags || [])
-          .map(t => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`)
+          .map(t => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`)
           .join('');
 
         const kevPill = item.kev
-          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">⚡ 악용 확인(KEV)</span>`
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300">⚡ 악용 확인(KEV)</span>`
           : '';
 
         const affectedLine = item.affected
-          ? `<div class="font-mono-code text-[11px] text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-1.5 mb-2.5 truncate">대상: <span class="text-slate-300">${escapeHtml(item.affected)}</span></div>`
+          ? `<div class="font-mono-code text-[11px] text-slate-500 bg-slate-50 border border-slate-200/90 rounded-lg px-2.5 py-1.5 mb-2.5 truncate">대상: <span class="text-slate-800 font-medium">${escapeHtml(item.affected)}</span></div>`
           : '';
 
         return `
-          <article data-id="${escapeHtml(item.id)}" class="adv-card border border-slate-800/90 border-l-4 ${theme.accentLeft} ${theme.borderHover} rounded-2xl p-4 sm:p-5 cursor-pointer">
+          <article data-id="${escapeHtml(item.id)}" class="adv-card border border-slate-200 border-l-4 ${theme.accentLeft} ${theme.borderHover} shadow-sm rounded-2xl p-4 sm:p-5 cursor-pointer">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${theme.badge}">${escapeHtml(item.severity)}</span>
-                <span class="font-mono-code text-xs sm:text-sm text-cyan-400 font-bold">${escapeHtml(item.id)}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium">${escapeHtml(item.source)}</span>
+                <span class="font-mono-code text-xs sm:text-sm text-blue-600 font-bold">${escapeHtml(item.id)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">${escapeHtml(item.source)}</span>
                 ${kevPill}
               </div>
 
               <!-- 우측 CVSS 미니 게이지 + 날짜 -->
               <div class="flex items-center gap-3 ml-auto">
                 <div class="hidden sm:flex items-center gap-2" title="CVSS ${escapeHtml(scoreLabel)} / 10.0">
-                  <span class="text-[11px] text-slate-400 font-mono-code">CVSS</span>
-                  <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                  <span class="text-[11px] text-slate-500 font-mono-code">CVSS</span>
+                  <div class="w-16 h-1.5 rounded-full bg-slate-200 overflow-hidden">
                     <div style="width:${scoreWidth}%" class="h-full ${theme.bar}"></div>
                   </div>
-                  <span class="font-mono-code text-xs font-bold text-slate-200">${escapeHtml(scoreLabel)}</span>
+                  <span class="font-mono-code text-xs font-bold text-slate-800">${escapeHtml(scoreLabel)}</span>
                 </div>
-                <span class="font-mono-code text-[11px] text-slate-500">${escapeHtml(item.date)}</span>
+                <span class="font-mono-code text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
               </div>
             </div>
 
-            <h2 class="text-sm sm:text-base font-bold text-white mb-1.5 leading-snug">${escapeHtml(item.title)}</h2>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-3 line-clamp-2">${escapeHtml(item.summary)}</p>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1.5 leading-snug">${escapeHtml(item.title)}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3 line-clamp-2">${escapeHtml(item.summary)}</p>
 
             ${affectedLine}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
-              <span class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 ml-auto">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 ml-auto">
                 상세 분석 · 조치 가이드
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -625,7 +564,7 @@
 
       const tagsEl = document.getElementById('modal-tags');
       tagsEl.innerHTML = (item.tags || [])
-        .map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">#${escapeHtml(t)}</span>`)
+        .map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">#${escapeHtml(t)}</span>`)
         .join('');
 
       const linkEl = document.getElementById('modal-link');
@@ -728,7 +667,6 @@
           showToast('최신 보안 피드로 동기화되었습니다');
         }
 
-        // URL 해시(#CVE-...)로 직접 접속한 경우 해당 상세 모달 자동 오픈
         if (!isManual && window.location.hash) {
           const targetId = decodeURIComponent(window.location.hash.slice(1));
           if (state.advisories.some(x => x.id === targetId)) {
@@ -737,7 +675,7 @@
         }
       } catch (err) {
         document.getElementById('advisory-list').innerHTML = `
-          <div class="glass-panel border border-rose-500/30 rounded-2xl p-8 text-center text-xs text-rose-400">
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-8 text-center text-xs text-rose-600">
             보안 피드 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
           </div>
         `;
