@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 21:20 KST",
+  "updated_at": "2026-12-16 21:25 KST",
   "advisories": [
     {
       "id": "CVE-2026-153349",
@@ -731,7 +731,7 @@
         "Workspace",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-18)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-18)",
       "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
     },
     {
@@ -749,7 +749,7 @@
         "VMware vCenter Server",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-18)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-18)",
       "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
     },
     {
@@ -2572,7 +2572,7 @@
         "Vite",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-14)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-14)",
       "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
     },
     {
@@ -2668,7 +2668,7 @@
         "FortiAnalyzer and FortiManager",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-13)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-13)",
       "url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     },
     {
@@ -2686,7 +2686,7 @@
         "TeamCity",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-13)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-13)",
       "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"
     },
     {
@@ -2704,7 +2704,7 @@
         "Windows",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-13)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-13)",
       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
     },
     {
@@ -2722,7 +2722,7 @@
         "PAN-OS",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-24)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일 : 2026-12-24)",
       "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
     },
     {
@@ -2769,13 +2769,13 @@
       "date": "2026-12-09",
       "title": "F5 BIG-IP APM 동적으로 평가된 코드에서 지시문의 부적절한 무효화('평가 주입') 취약성",
       "affected": "F5 BIG-IP APM",
-      "summary": "F5 BIG-IP APM(액세스 정책 관리자)에는 APM이 프로비저닝되고 VDI(가상 데스크탑 인프라) 프로필이 구성될 때 동적으로 평가된 코드 취약점의 지시어에 대한 부적절한 중립화가 포함되어 있습니다. 인증되지 않은 원격 공격자는 트래픽 관리 마이크로커널(TMM)이 공격자가 제공한 코드를 실행하도록 조작된 요청을 보낼 수 있습니다.",
+      "summary": "F5 BIG-IP APM(액세스 정책 관리자)에는 APM이 프로비저닝되고 VDI(가상 데스크톱 인프라) 프로필이 구성될 때 동적으로 평가된 코드 취약점에 대한 지시어의 부적절한 무력화가 포함되어 있습니다. 인증되지 않은 원격 공격자는 트래픽 관리 마이크로커널(TMM)이 공격자가 제공한 코드를 실행하도록 조작된 요청을 보낼 수 있습니다.",
       "tags": [
         "F5",
         "BIG-IP APM",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-12)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-12)",
       "url": "https://my.f5.com/manage/s/article/K000163963"
     },
     {
@@ -2794,7 +2794,7 @@
         "악용확인",
         "랜섬웨어악용"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-12)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-12)",
       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
     },
     {
@@ -2812,7 +2812,7 @@
         "Kernel",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-12)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-12)",
       "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
     },
     {
@@ -2830,7 +2830,7 @@
         "AI Guardrails and Red Team",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-23)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일 : 2026-12-23)",
       "url": "https://my.f5.com/manage/s/article/K000163962"
     },
     {
@@ -2848,7 +2848,7 @@
         "Secure Email Gateway",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-12)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-12)",
       "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
     },
     {
@@ -2866,7 +2866,7 @@
         "WhatsApp",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-23)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일 : 2026-12-23)",
       "url": "https://www.whatsapp.com/security/advisories/2026"
     },
     {
@@ -2937,7 +2937,7 @@
         "Exchange Server",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-10)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-10)",
       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
     },
     {
@@ -2991,7 +2991,7 @@
         "PingIDM",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-07)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-07)",
       "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
     },
     {
@@ -3009,7 +3009,7 @@
         "Azure API Management (APIM)",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-07)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-07)",
       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
     },
     {
@@ -3027,7 +3027,7 @@
         "PingIDM",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-07)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-07)",
       "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
     },
     {
@@ -3063,7 +3063,7 @@
         "Acronis Backup",
         "악용확인"
       ],
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (CISA 권고 패치 기한: 2026-12-17)",
+      "action": "공급업체 지침에 따라 완화 조치를 적용하여 CISA의 BOD 26-04 위험에 따른 보안 업데이트 우선 순위 지정(참고 URL 참조) 지침과 CISA의 \"포렌식 분류 요구 사항\"(참고 URL 참조)을 준수하는지 확인하세요. 클라우드 서비스에 대한 해당 BOD 26-04 지침을 따르거나 완화 조치를 사용할 수 없는 경우 제품 사용을 중단하십시오. 이해관계자는 각 자산의 인터넷 노출을 평가하고 BOD 26-04 패치 지침을 준수할 책임이 있습니다. (CISA 교정 마감일: 2026-12-17)",
       "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
     },
     {
