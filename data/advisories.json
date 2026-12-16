@@ -1,36 +1,7 @@
 {
-  "schema_version": 3,
-  "updated_at": "2026-12-16 22:14 KST",
+  "schema_version": 4,
+  "updated_at": "2026-12-17 00:20 KST",
   "advisories": [
-    {
-      "id": "CVE-2026-137554",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Enterprise Linux 10 인가 검증 누락 취약점",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 10.2 Extended Update Support 외 7종",
-      "summary": "동적 인증서 백엔드는 서버의 NSS 인증서 신뢰 저장소를 수정하는 LDAP 작업에 대해 권한 부여 확인을 수행하지 않으므로 인증되지 않은 네트워크 클라이언트가 신뢰할 수 없는 인증 기관을 삽입하고 기존 인증서 신뢰 항목을 변경 또는 제거하고 암호화 구성 컨테이너의 자체 액세스 제어 지침을 수정할 수 있습니다. 인증서-ID 매핑이 구성된 경우 자격 증명 없이 기존 ID로 인증을 추가로 허용할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10",
-        "인가 검증 누락"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 10.2 Extended Update Support 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137554",
-      "stacks": [
-        "linux_infra"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
-    },
     {
       "id": "KISA-73329",
       "source": "KISA 보호나라",
@@ -40,7 +11,7 @@
       "date": "2026-12-16",
       "title": "Oracle 제품 보안 업데이트 권고",
       "affected": "Database Server (19.3 이상 19.32 이하) / Database Server (21.3 이상 21.24 이하) / Database Server (23.4.0 이상 23.26.3 이하)",
-      "summary": "Oracle社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 Oracle Database Server에서 발생하는 Improper Access Control 취약점(CVE-2026-127507)",
+      "summary": "Oracle社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Oracle Database Server에서 발생하는 Improper Access Control 취약점(CVE-2026-127507)",
       "tags": [
         "Oracle",
         "CVE-2026-127507",
@@ -48,12 +19,29 @@
       ],
       "action": "• Database Server: Oracle 보안 패치 적용 버전으로 업데이트\n※ 영향받는 버전의 이전 버전 또한 취약점 영향이 있을 수 있어, 해결된 버전으로 업데이트 권고\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73329",
+      "versions": [
+        {
+          "product": "Database Server",
+          "affected": "19.3 이상 19.32 이하",
+          "fixed": "Oracle 보안 패치 적용"
+        },
+        {
+          "product": "Database Server",
+          "affected": "21.3 이상 21.24 이하",
+          "fixed": "Oracle 보안 패치 적용"
+        },
+        {
+          "product": "Database Server",
+          "affected": "23.4.0 이상 23.26.3 이하",
+          "fixed": "Oracle 보안 패치 적용"
+        }
+      ],
       "stacks": [
         "db"
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.9,
+      "epss_percentile": 62.0,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -76,6 +64,7 @@
       ],
       "action": "영향을 받는 버전을 사용 중인 경우 KISA 보호나라 공지 원문의 해결 방안에 따라 최신 보안 업데이트를 적용하세요.",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73328",
+      "versions": [],
       "stacks": [
         "dotnet_win"
       ],
@@ -109,6 +98,106 @@
         "linux_infra"
       ],
       "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 42.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": []
+    },
+    {
+      "id": "CVE-2026-149590",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Enterprise Linux 10 코드 인젝션 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "emacs에서 결함이 발견되었습니다. VHDL 모드는 사용자 확인을 요청하지 않고 작업 디렉터리의 프로젝트 설정 파일에서 스크립트 코드를 자동으로 로드하고 실행합니다. 공격자는 사용자를 속여 특별히 제작된 프로젝트 파일이 포함된 디렉터리에서 VHDL 파일을 열도록 할 수 있으며, 이로 인해 피해자 사용자의 권한으로 임의 코드가 실행될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149590",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-73690",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "ICT Innovations ICTBroadcast 코드 인젝션 취약점",
+      "affected": "ICT Innovations ICTBroadcast (0 ~ 7.3.01 미만)",
+      "summary": "7.3.01 미만 버전의 ICTBroadcast에는 인증된 관리자가 임의의 PHP 코드를 실행할 수 있도록 허용하는 node.php 및 trunk.php에 PHP 코드 주입 취약점이 포함되어 있습니다. node.php의 다중 선택 플래그 필드 Gateway_flag 및 server_flag와 트렁크.php의 service_flag는 숫자 비트마스크 값을 보유할 것으로 예상되지만 제출된 값은 검증 없이 결합되어 eval()에 전달됩니다. 공격자는 별표 서비스 사용자로 코드를 실행할 수 있으며 제품은 해당 사용자에게 systemctl, 별표 및 init 스크립트에 대한 비밀번호 없는 sudo를 부여하는 sudoers 항목을 제공하므로 루트로 에스컬레이션할 수 있습니다.",
+      "tags": [
+        "ICT Innovations",
+        "ICTBroadcast",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(ICT Innovations ICTBroadcast (0 ~ 7.3.01 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73690",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "ICT Innovations ICTBroadcast",
+          "affected": "7.3.01 미만",
+          "fixed": "7.3.01 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-73691",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "ICT Innovations ICTBroadcast OS 명령어 인젝션 취약점",
+      "affected": "ICT Innovations ICTBroadcast (0 ~ 7.3.01 미만)",
+      "summary": "7.3.01 미만 버전의 ICTBroadcast에는 인증된 관리자가 임의의 운영 체제 명령을 실행할 수 있도록 허용하는 OS 명령 주입 취약점이 포함되어 있습니다. log.php에 있는 캠페인 로그 뷰어의 캠페인_id 매개변수(액션 캠페인_view)는 삭제 없이 shell_exec() 명령에 배치되고 명령 출력은 응답에 반영됩니다. target_group 및 contact_group_id를 포함한 유사한 삭제되지 않은 요청 값은 contact.php, contact_group.php 및 document.php의 셸 명령에 도달합니다. 공격자는 별표 서비스 사용자로 명령을 실행하고 제품에서 제공하는 비밀번호 없는 sudo 항목을 통해 루트로 에스컬레이션할 수 있습니다.",
+      "tags": [
+        "ICT Innovations",
+        "ICTBroadcast",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(ICT Innovations ICTBroadcast (0 ~ 7.3.01 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73691",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "ICT Innovations ICTBroadcast",
+          "affected": "7.3.01 미만",
+          "fixed": "7.3.01 이상"
+        }
+      ],
+      "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
@@ -137,14 +226,15 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 20.7,
-      "epss_percentile": 97.6,
+      "epss": 85.2,
+      "epss_percentile": 99.7,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 2%",
+        "🔥 악용위험 상위 1%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-142119",
@@ -155,7 +245,7 @@
       "date": "2026-12-15",
       "title": "ONLYOFFICE Workspace 데이터 진위 여부 확인이 충분하지 않음 취약점",
       "affected": "ONLYOFFICE Workspace",
-      "summary": "ONLYOFFICE Workspace에는 Mono에서 실행되는 Linux 배포의 데이터 신뢰성 취약성에 대한 검증이 충분하지 않습니다. 영향을 받은 인증 페이지는 ViewState 데이터의 무결성을 검증하지 않으므로 인증되지 않은 원격 공격자가 ONLYOFFICE 서비스 계정의 권한으로 임의 명령을 실행할 수 있습니다.",
+      "summary": "ONLYOFFICE Workspace에는 Mono에서 실행되는 Linux 배포의 데이터 신뢰성 취약성에 대한 검증이 충분하지 않습니다. 영향받는 인증 페이지는 ViewState 데이터의 무결성을 검증하지 않으므로 인증되지 않은 원격 공격자가 ONLYOFFICE 서비스 계정의 권한으로 임의 명령을 실행할 수 있습니다.",
       "tags": [
         "ONLYOFFICE",
         "Workspace",
@@ -168,129 +258,15 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 5.9,
-      "epss_percentile": 93.5,
+      "epss": 26.5,
+      "epss_percentile": 98.1,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 6%",
+        "🔥 악용위험 상위 2%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
-    },
-    {
-      "id": "CVE-2026-151622",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Linksys WRT54GL 부적절한 인증 취약점",
-      "affected": "Linksys WRT54GL (4.30.18)",
-      "summary": "Linksys WRT54GL 4.30.18에서 보안 취약점이 발견되었습니다. 영향을 받은 것은 httpd 구성 요소의 알 수 없는 기능입니다. 이러한 조작으로 인해 인증이 누락됩니다. 공격은 원격으로 시작될 수 있습니다. 해당 익스플로잇은 공개적으로 공개되었으며 사용될 수 있습니다.",
-      "tags": [
-        "Linksys",
-        "WRT54GL",
-        "부적절한 인증"
-      ],
-      "action": "영향받는 대상(Linksys WRT54GL (4.30.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151622",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "CVE-2026-151623",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Linksys E2500 부적절한 인증 취약점",
-      "affected": "Linksys E2500 (2.0.00.001)",
-      "summary": "Linksys E2500 2.0.00.001에서 취약점이 발견되었습니다. 영향을 받은 요소는 httpd 구성 요소의 알 수 없는 기능입니다. http_passwd 인수를 조작하면 인증이 누락됩니다. 공격의 원격 이용이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
-      "tags": [
-        "Linksys",
-        "E2500",
-        "부적절한 인증"
-      ],
-      "action": "영향받는 대상(Linksys E2500 (2.0.00.001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151623",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "CVE-2026-152164",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "D-Link AQUILA PRO AI M60 명령어 인젝션 취약점",
-      "affected": "D-Link AQUILA PRO AI M60 (1.20.B02, 1.87.01)",
-      "summary": "D-Link AQUILA PRO AI M60 1.20.B02/1.87.01에서 보안 결함이 발견되었습니다. 영향을 받는 것은 flupl 모듈 업로드 처리기 구성 요소의 /usr/bin/httpd 파일에 대한 알 수 없는 기능입니다. 인수 파일 이름을 조작하면 os 명령이 삽입됩니다. 공격은 원격으로 실행될 수 있습니다. 이 익스플로잇은 대중에게 공개되었으며 공격에 사용될 수 있습니다.",
-      "tags": [
-        "D-Link",
-        "AQUILA PRO AI M60",
-        "명령어 인젝션"
-      ],
-      "action": "영향받는 대상(D-Link AQUILA PRO AI M60 (1.20.B02, 1.87.01))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152164",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "CVE-2026-152979",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "0에서 mcp-atlassian",
-      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.23.1 미만)",
-      "summary": "0.22.0 이전 0.23.1의 mcp-atlassian에는 UserTokenMiddleware가 SSE 전송에서 /sse 및 /messages 경로와 일치하지 않기 때문에 인증되지 않은 공격자가 도구를 실행할 수 있도록 허용하는 인증 우회 취약점이 포함되어 있습니다. ALLOW_GLOBAL_CRED_FALLBACK을 활성화하면 공격자는 SSE 세션을 통해 jira_search와 같은 도구를 호출하여 운영자의 자격 증명을 사용하여 Jira 및 Confluence 콘텐츠를 읽고 생성하고 삭제할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.23.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-151994",
@@ -301,7 +277,7 @@
       "date": "2026-12-15",
       "title": "D-Link AQUILA PRO AI M32 명령어 인젝션 취약점",
       "affected": "D-Link AQUILA PRO AI M32 (1.03.01, 1.10B02)",
-      "summary": "D-Link AQUILA PRO AI M32 1.03.01/1.10B02에서 취약점이 발견되었습니다. 이 문제는 flupl 업로드 핸들러 구성요소의 /usr/bin/httpd 파일에 대한 일부 알려지지 않은 처리에 영향을 미칩니다. 조작을 수행하면 os 명령이 삽입됩니다. 원격으로 공격을 시작하는 것이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
+      "summary": "D-Link AQUILA PRO AI M32 1.03.01/1.10B02에서 취약점이 발견되었습니다. 이 문제는 flupl 업로드 핸들러 구성요소의 /usr/bin/httpd 파일에 대한 일부 알려지지 않은 처리에 영향을 미칩니다. 조작을 수행하면 OS 명령어 인젝션이 발생할 수 있습니다. 원격으로 공격을 시작하는 것이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
       "tags": [
         "D-Link",
         "AQUILA PRO AI M32",
@@ -313,96 +289,138 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 2.6,
+      "epss_percentile": 85.9,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "D-Link AQUILA PRO AI M32",
+          "affected": "1.03.01",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "D-Link AQUILA PRO AI M32",
+          "affected": "1.10B02",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
-      "id": "CVE-2026-152697",
+      "id": "CVE-2026-152164",
       "source": "NVD",
       "severity": "Critical",
-      "cvss": 9.9,
+      "cvss": 10.0,
       "kev": false,
       "date": "2026-12-15",
-      "title": "Red Hat Compliance Operator 부적절한 권한 관리 취약점",
-      "affected": "Red Hat Compliance Operator",
-      "summary": "규정 준수 운영자에서 권한 상승 결함이 발견되었습니다. 운영자가 감시하는 네임스페이스에서 특정 규정 준수 운영자 사용자 지정 리소스를 생성하거나 수정할 수 있는 권한이 있는 사용자는 권한 있는 서비스 계정을 사용하여 클러스터 수준 작업을 수행하도록 할 수 있습니다. 예를 들어, 조작된 규정 준수 해결로 인해 운영자는 사용자가 직접 수정할 수 없는 클러스터 범위 리소스를 적용하게 될 수 있습니다. 운영자의 권한 및 구성에 따라 이로 인해 노드 또는 클러스터가 손상되거나 클러스터 전체가 중단될 수 있습니다. 필요한 리소스 권한은 OLMv0 역할 집계 또는 명시적 역할 바인딩을 통해 얻을 수 있습니다.",
+      "title": "D-Link AQUILA PRO AI M60 명령어 인젝션 취약점",
+      "affected": "D-Link AQUILA PRO AI M60 (1.20.B02, 1.87.01)",
+      "summary": "D-Link AQUILA PRO AI M60 1.20.B02/1.87.01에서 보안 결함이 발견되었습니다. 영향을 받는 것은 flupl 모듈 업로드 처리기 구성 요소의 /usr/bin/httpd 파일에 대한 알 수 없는 기능입니다. 인수 파일 이름을 조작하면 OS 명령어 인젝션이 발생할 수 있습니다. 공격은 원격으로 실행될 수 있습니다. 이 익스플로잇은 대중에게 공개되었으며 공격에 사용될 수 있습니다.",
       "tags": [
-        "Red Hat",
-        "Compliance Operator",
-        "부적절한 권한 관리"
+        "D-Link",
+        "AQUILA PRO AI M60",
+        "명령어 인젝션"
       ],
-      "action": "영향받는 대상(Red Hat Compliance Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152697",
-      "stacks": [
-        "linux_infra"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-127506",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.9,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Corporation Oracle Text 중요 기능 인증 누락 취약점",
-      "affected": "Oracle Corporation Oracle Text (19.3 ~ 19.33, 21.3 ~ 21.24)",
-      "summary": "Oracle Database Server의 Oracle Text 구성 요소에 있는 취약점. 영향을 받는 지원되는 버전은 19.3-19.33, 21.3-21.24 및 23.4.0-23.26.4입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통한 네트워크 액세스로 세션 생성 권한을 가진 낮은 권한의 공격자가 Oracle Text를 손상시킬 수 있습니다. 취약점이 Oracle Text에 있는 동안 공격은 추가 제품(범위 변경)에 심각한 영향을 미칠 수 있습니다. 이 취약점에 대한 공격이 성공하면 Oracle Text가 탈취될 수 있습니다. CVSS 3.1 기본 점수 9.9(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Oracle Text",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Oracle Text (19.3 ~ 19.33, 21.3 ~ 21.24))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127506",
-      "stacks": [
-        "db"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152952",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.6,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "0 이전의 mcp-atlassian",
-      "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
-      "summary": "0.24.1 이전의 mcp-atlassian에는 도구 호출자가 confluence_download_attachment에 검증되지 않은 attachment_id를 제공하여 인증된 요청을 할 수 있도록 하는 경로 주입 및 SSRF 취약점이 포함되어 있습니다. 공격자는 ../ 시퀀스를 사용하여 READ_ONLY_MODE를 우회하는 임의의 Confluence REST 경로를 읽을 수 있으며 절대 _links.download URL은 Bearer 토큰을 외부 호스트로 전달할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152952",
+      "action": "영향받는 대상(D-Link AQUILA PRO AI M60 (1.20.B02, 1.87.01))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152164",
       "stacks": [
         "web_app"
       ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "pre_auth_remote": true,
+      "epss": 2.5,
+      "epss_percentile": 85.6,
       "reasons": [
+        "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "D-Link AQUILA PRO AI M60",
+          "affected": "1.20.B02",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "D-Link AQUILA PRO AI M60",
+          "affected": "1.87.01",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-151622",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Linksys WRT54GL 부적절한 인증 취약점",
+      "affected": "Linksys WRT54GL (4.30.18)",
+      "summary": "Linksys WRT54GL 4.30.18에서 보안 취약점이 발견되었습니다. 영향받는 것은 httpd 구성 요소의 알 수 없는 기능입니다. 이러한 조작으로 인해 인증이 누락됩니다. 공격은 원격으로 시작될 수 있습니다. 해당 익스플로잇은 공개적으로 유출되었으며 사용될 수 있습니다.",
+      "tags": [
+        "Linksys",
+        "WRT54GL",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(Linksys WRT54GL (4.30.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151622",
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 65.9,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "Linksys WRT54GL",
+          "affected": "4.30.18",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-151623",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Linksys E2500 부적절한 인증 취약점",
+      "affected": "Linksys E2500 (2.0.00.001)",
+      "summary": "Linksys E2500 2.0.00.001에서 취약점이 발견되었습니다. 영향받는 요소는 httpd 구성 요소의 알 수 없는 기능입니다. http_passwd 인수를 조작하면 인증이 누락됩니다. 공격의 원격 이용이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
+      "tags": [
+        "Linksys",
+        "E2500",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(Linksys E2500 (2.0.00.001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151623",
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 65.9,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "Linksys E2500",
+          "affected": "2.0.00.001",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-127505",
@@ -426,12 +444,133 @@
         "db"
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.9,
+      "epss_percentile": 60.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Oracle Autonomous Database Serverless",
+          "affected": "26.9.4.1 ~ 26ai",
+          "fixed": "26ai 이후 패치 버전"
+        },
+        {
+          "product": "Oracle Corporation Oracle Autonomous Database Serverless",
+          "affected": "26.9.4.2",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-127506",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Oracle Corporation Oracle Text 중요 기능 인증 누락 취약점",
+      "affected": "Oracle Corporation Oracle Text (19.3 ~ 19.33, 21.3 ~ 21.24)",
+      "summary": "Oracle Database Server의 Oracle Text 구성 요소에 있는 취약점. 영향을 받는 지원되는 버전은 19.3-19.33, 21.3-21.24 및 23.4.0-23.26.4입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통한 네트워크 액세스로 세션 생성 권한을 가진 낮은 권한의 공격자가 Oracle Text를 손상시킬 수 있습니다. 취약점이 Oracle Text에 있는 동안 공격은 추가 제품(범위 변경)에 심각한 영향을 미칠 수 있습니다. 이 취약점에 대한 공격이 성공하면 Oracle Text가 탈취될 수 있습니다. CVSS 3.1 기본 점수 9.9(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Oracle Text",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Oracle Text (19.3 ~ 19.33, 21.3 ~ 21.24))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127506",
+      "stacks": [
+        "db"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 58.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Oracle Text",
+          "affected": "19.3 ~ 19.33",
+          "fixed": "19.33 이후 패치 버전"
+        },
+        {
+          "product": "Oracle Corporation Oracle Text",
+          "affected": "21.3 ~ 21.24",
+          "fixed": "21.24 이후 패치 버전"
+        },
+        {
+          "product": "Oracle Corporation Oracle Text",
+          "affected": "23.4.0 ~ 23.26.4",
+          "fixed": "23.26.4 이후 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152952",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.6,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
+      "summary": "0.24.1 미만 버전의 mcp-atlassian에는 도구 호출자가 confluence_download_attachment에 검증되지 않은 attachment_id를 제공하여 인증된 요청을 할 수 있도록 하는 경로 주입 및 SSRF 취약점이 포함되어 있습니다. 공격자는 ../ 시퀀스를 사용하여 READ_ONLY_MODE를 우회하는 임의의 Confluence REST 경로를 읽을 수 있으며 절대 _links.download URL은 Bearer 토큰을 외부 호스트로 전달할 수 있습니다.",
+      "tags": [
+        "sooperset",
+        "mcp-atlassian",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152952",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 47.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-152697",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Red Hat Compliance Operator 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Compliance Operator",
+      "summary": "규정 준수 운영자에서 권한 상승 결함이 발견되었습니다. 운영자가 감시하는 네임스페이스에서 특정 규정 준수 운영자 사용자 지정 리소스를 생성하거나 수정할 수 있는 권한이 있는 사용자는 권한 있는 서비스 계정을 사용하여 클러스터 수준 작업을 수행하도록 할 수 있습니다. 예를 들어, 조작된 규정 준수 해결로 인해 운영자는 사용자가 직접 수정할 수 없는 클러스터 범위 리소스를 적용하게 될 수 있습니다. 운영자의 권한 및 구성에 따라 이로 인해 노드 또는 클러스터가 손상되거나 클러스터 전체가 중단될 수 있습니다. 필요한 리소스 권한은 OLMv0 역할 집계 또는 명시적 역할 바인딩을 통해 얻을 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Compliance Operator",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Compliance Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152697",
+      "stacks": [
+        "linux_infra"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-151570",
@@ -454,208 +593,20 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 1.2,
-      "epss_percentile": 69.5,
+      "epss": 1.0,
+      "epss_percentile": 64.7,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-114922",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
-      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
-      "summary": "Oracle Enterprise Manager의 기타 플러그인용 Enterprise Manager 제품(구성요소: WebSphere AS 플러그인)의 취약점. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Enterprise Manager for Miscellaneous",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114922",
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-114936",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
-      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
-      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: JBoss EAP 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Enterprise Manager for Miscellaneous",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114936",
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-127471",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
-      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
-      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: Apache Tomcat 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Enterprise Manager for Miscellaneous",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127471",
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-127484",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Corporation Enterprise Manager for Fusion Middle 중요 기능 인증 누락 취약점",
-      "affected": "Oracle Corporation Enterprise Manager for Fusion Middleware (13.5, 24.1)",
-      "summary": "Oracle Enterprise Manager의 Fusion Middleware 제품용 Enterprise Manager(구성 요소: Weblogic Discovery)의 취약점. 영향을 받는 지원되는 버전은 13.5 및 24.1입니다. 쉽게 악용될 수 있는 취약점으로 인해 HTTPS를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 Fusion Middleware용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점을 성공적으로 공격하면 Enterprise Manager for Fusion Middleware가 탈취될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Enterprise Manager for Fusion Middle",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Fusion Middleware (13.5, 24.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127484",
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152975",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "0 이전의 mcp-atlassian",
-      "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
-      "summary": "0.24.1 이전의 mcp-atlassian에는 검색 및 Jira get_issue만 시행하기 때문에 제한된 사용자가 JIRA_PROJECTS_FILTER 및 CONFLUENCE_SPACES_FILTER를 이스케이프하도록 허용하는 인증 우회 취약점이 포함되어 있습니다. 공격자는 임의의 키를 사용하여 download_attachments, get_page_content, delete_issue 또는 move_issue와 같은 도구를 호출하여 제한이 없는 프로젝트 및 공간에서 데이터를 읽고, 수정하고, 삭제하거나 추출할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152975",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-3127",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.0,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "realmd에서 결함이 발견되었습니다",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종",
-      "summary": "realmd에서 결함이 발견되었습니다. 네트워크 공격자는 영역 검색 및 Linux 시스템의 AD에 대한 도메인 가입 프로세스 중에 AD(Active Directory) 도메인 컨트롤러를 가장하여 이 취약점을 악용할 수 있습니다. 이는 realmd가 TLS(전송 계층 보안) 인증서 검증을 비활성화하여 네트워크 위치에 있는 공격자가 유효하지 않은 인증서가 있는 악성 LDAPS(Lightweight Directory Access Protocol Secure) 서버를 사용할 수 있도록 하드코드하기 때문에 가능합니다. 이러한 가장으로 인해 Linux 시스템의 도메인 가입 프로세스가 무단으로 제어될 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3127",
-      "stacks": [
-        "dotnet_win",
-        "linux_infra"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-151718",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Red Hat Enterprise Linux 6 메모리 버퍼 오류 취약점",
-      "affected": "Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7 외 2종",
-      "summary": "Evince에서 결함이 발견되었습니다. DVI 백엔드의 TFM/OFM, GF, VF 및 PK 글꼴 파서는 글꼴 파일에서 공격자가 제어하는 ​​길이를 잘못 처리하여 범위를 벗어난 쓰기를 유발합니다. 이러한 글꼴을 확인하는 제작된 DVI 문서를 열면 응용 프로그램이 중단되고 메모리가 손상될 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 6",
-        "메모리 버퍼 오류"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151718",
-      "stacks": [
-        "linux_infra"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Linksys WRT320N",
+          "affected": "1.0.05.002",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-152869",
@@ -677,67 +628,19 @@
         "dotnet_win"
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.7,
+      "epss_percentile": 55.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-115045",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle Enterprise Manager의 기타 플러그인 제품에 대한 Enterprise Manager의 취약점(compo",
-      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
-      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: Apache Tomcat 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager가 실행되는 인프라에 로그온하여 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 7.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Enterprise Manager for Miscellaneous"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115045",
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152213",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.7,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Red Hat OpenShift Serverless 부적절한 권한 관리 취약점",
-      "affected": "Red Hat OpenShift Serverless",
-      "summary": "소스 검토를 통해 Kogito Serverless Operator에서 잠재적인 이벤트 차단이 확인되었습니다. 테넌트 제공 Knative 브로커 네임스페이스 참조로 인해 컨트롤러는 다른 네임스페이스에 트리거를 생성하고 브로커 이벤트를 테넌트 제어 구독자에게 라우팅할 수 있습니다. 따라서 해당 워크플로 또는 플랫폼 리소스를 생성할 수 있는 사용자는 승인된 범위 밖의 이벤트를 수신할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "OpenShift Serverless",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift Serverless)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152213",
-      "stacks": [
-        "linux_infra"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Logseq",
+          "affected": "2.0.4 이하",
+          "fixed": "2.0.4 이후 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-147410",
@@ -760,13 +663,191 @@
         "linux_infra"
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.7,
+      "epss_percentile": 55.8,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
+    },
+    {
+      "id": "CVE-2026-152968",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 경로 탐색(Path Traversal) 취약점",
+      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만)",
+      "summary": "0.22.0 이상 0.24.1 미만 버전의 mcp-atlassian에는 ConfluenceFetcher download_attachment() 및 download_content_attachments() 메서드에 누락된 경로 제한이 포함되어 있습니다. 이 메서드는 verify_safe_path()에만 의존하므로 동등한 Jira 가드와 달리 현재 작업 디렉터리 루트에 파일 쓰기를 허용합니다. Fetcher API에 전달된 다운로드 경로에 영향을 줄 수 있는 공격자는 작업 디렉터리에서 가져오기 가능한 Python 모듈을 덮어쓰고 해당 모듈을 가져올 때 코드를 실행할 수 있습니다.",
+      "tags": [
+        "sooperset",
+        "mcp-atlassian",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152968",
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 56.6,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.22.0 ~ 0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152966",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만)",
+      "summary": "0.22.0 이상 0.24.1 미만 버전의 mcp-atlassian은 streamable-http 또는 sse 전송으로 실행될 때 서버 측 요청 위조 및 인증 우회를 포함합니다. 왜냐하면 UserTokenMiddleware는 비어 있지 않은 X-Atlassian-Jira-Url/X-Atlassian-Confluence-Url 및 개인 토큰 헤더를 인증으로 처리하고 _get_fetcher는 검증되지 않은 URL 헤더를 사용하기 때문입니다. 기본 URL. 인증되지 않은 원격 공격자는 서버가 공격자가 선택한 호스트에 자격 증명 보유 요청을 보내도록 하고, 세션 쿠키와 같이 구성된 패스스루 헤더를 유출하거나 내부 허용 목록에 있는 호스트에 도달할 수 있습니다.",
+      "tags": [
+        "sooperset",
+        "mcp-atlassian",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152966",
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 55.5,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.22.0 ~ 0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-127484",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Oracle Corporation Enterprise Manager for Fusion Middle 중요 기능 인증 누락 취약점",
+      "affected": "Oracle Corporation Enterprise Manager for Fusion Middleware (13.5, 24.1)",
+      "summary": "Oracle Enterprise Manager의 Fusion Middleware 제품용 Enterprise Manager(구성 요소: Weblogic Discovery)의 취약점. 영향을 받는 지원되는 버전은 13.5 및 24.1입니다. 쉽게 악용될 수 있는 취약점으로 인해 HTTPS를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 Fusion Middleware용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점을 성공적으로 공격하면 Enterprise Manager for Fusion Middleware가 탈취될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Enterprise Manager for Fusion Middle",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Fusion Middleware (13.5, 24.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127484",
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 52.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Enterprise Manager for Fusion Middleware",
+          "affected": "13.5",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Oracle Corporation Enterprise Manager for Fusion Middleware",
+          "affected": "24.1",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152967",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 민감 정보 노출 취약점",
+      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.0 미만)",
+      "summary": "0.22.0 이상 0.24.0 미만 버전의 mcp-atlassian에는 Jira Service Management 내부 메모를 고객이 볼 수 있는 댓글로 자동 게시하는 jira_add_comment의 정보 공개 취약점이 포함되어 있습니다. public=false로 요청된 댓글은 다시 작성되어 일반 Jira 댓글 API를 통해 전송되며, 포털 및 이메일 알림을 통해 고객에게 상담원 전용 콘텐츠를 공개합니다.",
+      "tags": [
+        "sooperset",
+        "mcp-atlassian",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152967",
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 49.7,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.22.0 ~ 0.24.0 미만",
+          "fixed": "0.24.0 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152213",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Red Hat OpenShift Serverless 부적절한 권한 관리 취약점",
+      "affected": "Red Hat OpenShift Serverless",
+      "summary": "소스 검토를 통해 Kogito Serverless Operator에서 잠재적인 이벤트 차단이 확인되었습니다. 테넌트 제공 Knative 브로커 네임스페이스 참조로 인해 컨트롤러는 다른 네임스페이스에 트리거를 생성하고 브로커 이벤트를 테넌트 제어 구독자에게 라우팅할 수 있습니다. 따라서 해당 워크플로 또는 플랫폼 리소스를 생성할 수 있는 사용자는 승인된 범위 밖의 이벤트를 수신할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "OpenShift Serverless",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Serverless)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152213",
+      "stacks": [
+        "linux_infra"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-152945",
@@ -775,78 +856,29 @@
       "cvss": 7.5,
       "kev": false,
       "date": "2026-12-15",
-      "title": "0 이전의 mcp-atlassian",
+      "title": "sooperset mcp-atlassian 서비스 거부(DoS) 취약점",
       "affected": "sooperset mcp-atlassian (0 ~ 0.24.5 미만)",
-      "summary": "0.24.5 이전의 mcp-atlassian에는 이벤트 루프에서 Jira 및 Confluence 호출 차단을 트리거하여 원격 호출자가 HTTP 전송 서버를 정지시킬 수 있는 서비스 거부 취약점이 포함되어 있습니다. 공격자는 느린 업스트림 URL을 선택하거나 사용자 언급이나 댓글이 많은 콘텐츠를 요청할 수 있으며, 공유 회로 차단기 상태를 통해 한 사이트에서 다른 사이트를 차단할 수 있습니다.",
+      "summary": "0.24.5 미만 버전의 mcp-atlassian에는 이벤트 루프에서 Jira 및 Confluence 호출 차단을 트리거하여 원격 호출자가 HTTP 전송 서버를 정지시킬 수 있는 서비스 거부 취약점이 포함되어 있습니다. 공격자는 느린 업스트림 URL을 선택하거나 사용자 언급이나 댓글이 많은 콘텐츠를 요청할 수 있으며, 공유 회로 차단기 상태를 통해 한 사이트에서 다른 사이트를 차단할 수 있습니다.",
       "tags": [
         "sooperset",
-        "mcp-atlassian"
+        "mcp-atlassian",
+        "서비스 거부"
       ],
       "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152945",
       "stacks": [
         "web_app"
       ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152946",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "0 이전의 mcp-atlassian",
-      "affected": "sooperset mcp-atlassian (0 ~ 0.24.5 미만)",
-      "summary": "0.24.5 이전의 mcp-atlassian에는 HTTP 전송이 Host 및 Origin 헤더 확인을 건너뛰기 때문에 악의적인 웹 페이지가 운영자의 Atlassian 자격 증명을 사용할 수 있도록 허용하는 DNS 리바인딩 취약점이 포함되어 있습니다. ALLOW_GLOBAL_CRED_FALLBACK 또는 IGNORE_HEADER_AUTH가 활성화되면 공격자는 브라우저를 통해 자격 증명 없는 요청을 보내 운영자 데이터를 읽고 쓰기 도구를 호출할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152946",
-      "stacks": [
-        "web_app"
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.24.5 미만",
+          "fixed": "0.24.5 이상"
+        }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152949",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "sooperset mcp-atlassian 경로 탐색(Path Traversal) 취약점",
-      "affected": "sooperset mcp-atlassian (0 ~ 0.24.5 미만)",
-      "summary": "0.24.5 이전의 mcp-atlassian에는 여러 도구가 호출자 제공 ID를 하나의 경로 세그먼트로 제한하지 않고 Atlassian API 요청 경로에 삽입하여 JIRA_PROJECTS_FILTER 및 CONFLUENCE_SPACES_FILTER 허용 목록을 우회하기 때문에 경로 탐색 취약점이 포함되어 있습니다. 호출자 또는 프롬프트 주입 모델은 작성된 댓글, 대기열, 요청 유형, 문제 유형, 버전, 필드 또는 필드 컨텍스트 ID 또는 confluence_move_page 위치 인수를 제공하여 허용되지 않는 프로젝트 또는 공간의 개체를 읽고 쓰기 도구가 활성화된 경우 이를 수정할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152949",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.5,
+      "epss_percentile": 43.7,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
@@ -862,7 +894,7 @@
       "date": "2026-12-15",
       "title": "sooperset mcp-atlassian 민감 정보 노출 취약점",
       "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
-      "summary": "0.24.1 이전의 mcp-atlassian에는 Jira 및 Confluence 첨부 파일 다운로드 기능에 자격 증명 공개 취약점이 포함되어 있습니다. 이는 원본이 아닌 절대 첨부 URL에 대해 인증된 Atlassian 세션을 재사용하고 원본 간 리디렉션에서 사용자 지정 비밀 헤더를 유지합니다. 첨부 파일 메타데이터 또는 리디렉션에 영향을 미칠 수 있는 공격자는 다운로드 도구가 호출될 때 인증 또는 사용자 지정 비밀 헤더를 캡처할 수 있습니다.",
+      "summary": "0.24.1 미만 버전의 mcp-atlassian에는 Jira 및 Confluence 첨부 파일 다운로드 기능에 자격 증명 공개 취약점이 포함되어 있습니다. 이는 원본이 아닌 절대 첨부 URL에 대해 인증된 Atlassian 세션을 재사용하고 원본 간 리디렉션에서 사용자 지정 비밀 헤더를 유지합니다. 첨부 파일 메타데이터 또는 리디렉션에 영향을 미칠 수 있는 공격자는 다운로드 도구가 호출될 때 인증 또는 사용자 지정 비밀 헤더를 캡처할 수 있습니다.",
       "tags": [
         "sooperset",
         "mcp-atlassian",
@@ -874,68 +906,121 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.5,
+      "epss_percentile": 41.2,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ]
     },
     {
-      "id": "CVE-2026-152967",
+      "id": "CVE-2026-127508",
       "source": "NVD",
       "severity": "High",
-      "cvss": 7.5,
+      "cvss": 7.1,
       "kev": false,
       "date": "2026-12-15",
-      "title": "sooperset mcp-atlassian 민감 정보 노출 취약점",
-      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.0 미만)",
-      "summary": "0.22.0 이전 0.24.0의 mcp-atlassian에는 Jira Service Management 내부 메모를 고객이 볼 수 있는 댓글로 자동 게시하는 jira_add_comment의 정보 공개 취약성이 포함되어 있습니다. public=false로 요청된 댓글은 다시 작성되어 일반 Jira 댓글 API를 통해 전송되며, 포털 및 이메일 알림을 통해 고객에게 상담원 전용 콘텐츠를 공개합니다.",
+      "title": "Oracle 데이터베이스 서버의 XML 데이터베이스 구성 요소 취약점",
+      "affected": "Oracle Corporation Oracle Database Server (23.4.0 ~ 23.26.4)",
+      "summary": "Oracle 데이터베이스 서버의 XML 데이터베이스 구성요소에 취약점이 있습니다. 영향을 받는 지원 버전은 23.4.0-23.26.4입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통한 네트워크 액세스로 세션 생성 권한을 가진 낮은 권한의 공격자가 XML 데이터베이스를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 XML 데이터베이스의 정지 또는 자주 반복되는 충돌(전체 DOS)을 유발하는 무단 기능과 XML 데이터베이스 액세스 가능 데이터의 하위 집합에 대한 무단 읽기 액세스가 발생할 수 있습니다. CVSS 3.1 기본 점수 7.1(기밀성 및 가용성에 미치는 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H).",
       "tags": [
-        "sooperset",
-        "mcp-atlassian",
-        "민감 정보 노출"
+        "Oracle Corporation",
+        "Oracle Database Server"
       ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152967",
+      "action": "영향받는 대상(Oracle Corporation Oracle Database Server (23.4.0 ~ 23.26.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127508",
       "stacks": [
-        "web_app"
+        "db"
       ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 44.7,
       "reasons": [
-        "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Oracle Database Server",
+          "affected": "23.4.0 ~ 23.26.4",
+          "fixed": "23.26.4 이후 패치 버전"
+        }
+      ]
     },
     {
-      "id": "CVE-2026-152968",
+      "id": "CVE-2026-127471",
       "source": "NVD",
       "severity": "High",
-      "cvss": 7.5,
+      "cvss": 8.8,
       "kev": false,
       "date": "2026-12-15",
-      "title": "sooperset mcp-atlassian 경로 탐색(Path Traversal) 취약점",
-      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만)",
-      "summary": "0.22.0 이전 0.24.1의 mcp-atlassian에는 ConfluenceFetcher download_attachment() 및 download_content_attachments() 메서드에 누락된 경로 제한이 포함되어 있습니다. 이 메서드는 verify_safe_path()에만 의존하므로 동등한 Jira 가드와 달리 현재 작업 디렉터리 루트에 파일 쓰기를 허용합니다. Fetcher API에 전달된 다운로드 경로에 영향을 줄 수 있는 공격자는 작업 디렉터리에서 가져오기 가능한 Python 모듈을 덮어쓰고 해당 모듈을 가져올 때 코드를 실행할 수 있습니다.",
+      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
+      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
+      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: Apache Tomcat 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Enterprise Manager for Miscellaneous",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127471",
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 31.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins",
+          "affected": "24.1.1.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152975",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 인가 검증 우회 취약점",
+      "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
+      "summary": "0.24.1 미만 버전의 mcp-atlassian에는 검색 및 Jira get_issue만 시행하기 때문에 제한된 사용자가 JIRA_PROJECTS_FILTER 및 CONFLUENCE_SPACES_FILTER를 이스케이프하도록 허용하는 인증 우회 취약점이 포함되어 있습니다. 공격자는 임의의 키를 사용하여 download_attachments, get_page_content, delete_issue 또는 move_issue와 같은 도구를 호출하여 제한이 없는 프로젝트 및 공간에서 데이터를 읽고, 수정하고, 삭제하거나 추출할 수 있습니다.",
       "tags": [
         "sooperset",
         "mcp-atlassian",
-        "경로 탐색"
+        "인가 검증 우회"
       ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152968",
+      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152975",
       "stacks": [
         "web_app"
       ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 35.9,
       "reasons": [
-        "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2"
@@ -961,69 +1046,14 @@
         "linux_infra"
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.4,
+      "epss_percentile": 36.2,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-152966",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.2,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "sooperset mcp-atlassian 서버 측 요청 위조(SSRF) 취약점",
-      "affected": "sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만)",
-      "summary": "0.22.0 이전 0.24.1의 mcp-atlassian은 streamable-http 또는 sse 전송으로 실행될 때 서버 측 요청 위조 및 인증 우회를 포함합니다. 왜냐하면 UserTokenMiddleware는 비어 있지 않은 X-Atlassian-Jira-Url/X-Atlassian-Confluence-Url 및 개인 토큰 헤더를 인증으로 처리하고 _get_fetcher는 검증되지 않은 URL 헤더를 사용하기 때문입니다. 기본 URL. 인증되지 않은 원격 공격자는 서버가 공격자가 선택한 호스트에 자격 증명 보유 요청을 보내도록 하고, 세션 쿠키와 같이 구성된 패스스루 헤더를 유출하거나 내부 허용 목록에 있는 호스트에 도달할 수 있습니다.",
-      "tags": [
-        "sooperset",
-        "mcp-atlassian",
-        "서버 측 요청 위조"
-      ],
-      "action": "영향받는 대상(sooperset mcp-atlassian (0.22.0 ~ 0.24.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152966",
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-127508",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.1,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Oracle 데이터베이스 서버의 XML 데이터베이스 구성 요소 취약점",
-      "affected": "Oracle Corporation Oracle Database Server (23.4.0 ~ 23.26.4)",
-      "summary": "Oracle 데이터베이스 서버의 XML 데이터베이스 구성요소에 취약점이 있습니다. 영향을 받는 지원 버전은 23.4.0-23.26.4입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통한 네트워크 액세스로 세션 생성 권한을 가진 낮은 권한의 공격자가 XML 데이터베이스를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 XML 데이터베이스의 정지 또는 자주 반복되는 충돌(전체 DOS)을 유발하는 무단 기능과 XML 데이터베이스 액세스 가능 데이터의 하위 집합에 대한 무단 읽기 액세스가 발생할 수 있습니다. CVSS 3.1 기본 점수 7.1(기밀성 및 가용성에 미치는 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H).",
-      "tags": [
-        "Oracle Corporation",
-        "Oracle Database Server"
-      ],
-      "action": "영향받는 대상(Oracle Corporation Oracle Database Server (23.4.0 ~ 23.26.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127508",
-      "stacks": [
-        "db"
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-152963",
@@ -1034,7 +1064,7 @@
       "date": "2026-12-15",
       "title": "sooperset mcp-atlassian 서버 측 요청 위조(SSRF) 취약점",
       "affected": "sooperset mcp-atlassian (0.22.1 ~ 0.24.1 미만)",
-      "summary": "0.22.1 이전 0.24.1의 mcp-atlassian에는 프록시 보존을 위해 X-Atlassian-Jira-Url 또는 X-Atlassian-Confluence-Url 헤더에서 호출자가 제공한 호스트 이름을 신뢰하는 SsrfPinningAdapter의 서버 측 요청 위조 취약점이 포함되어 있습니다. 헤더 기반 PAT 액세스 권한이 있는 공격자는 검증 후 DNS 이름을 다시 바인딩하여 운영자의 프록시가 내부 호스트에 연결되도록 하여 내부 서비스 검색 및 요청 위조를 가능하게 할 수 있습니다.",
+      "summary": "0.22.1 이상 0.24.1 미만 버전의 mcp-atlassian에는 프록시 보존을 위해 X-Atlassian-Jira-Url 또는 X-Atlassian-Confluence-Url 헤더에서 호출자가 제공한 호스트 이름을 신뢰하는 SsrfPinningAdapter의 서버 측 요청 위조 취약점이 포함되어 있습니다. 헤더 기반 PAT 액세스 권한이 있는 공격자는 검증 후 DNS 이름을 다시 바인딩하여 운영자의 프록시가 내부 호스트에 연결되도록 하여 내부 서비스 검색 및 요청 위조를 가능하게 할 수 있습니다.",
       "tags": [
         "sooperset",
         "mcp-atlassian",
@@ -1046,12 +1076,216 @@
         "web_app"
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.4,
+      "epss_percentile": 38.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.22.1 ~ 0.24.1 미만",
+          "fixed": "0.24.1 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-114922",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
+      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
+      "summary": "Oracle Enterprise Manager의 기타 플러그인용 Enterprise Manager 제품(구성요소: WebSphere AS 플러그인)의 취약점. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Enterprise Manager for Miscellaneous",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114922",
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 22.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins",
+          "affected": "24.1.1.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-114936",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Oracle Corporation Enterprise Manager for Miscellaneous 중요 기능 인증 누락 취약점",
+      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
+      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: JBoss EAP 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 HTTP를 통해 네트워크에 액세스할 수 있는 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 8.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Enterprise Manager for Miscellaneous",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114936",
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 22.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins",
+          "affected": "24.1.1.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-151718",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Red Hat Enterprise Linux 6 메모리 버퍼 오류 취약점",
+      "affected": "Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7 외 2종",
+      "summary": "Evince에서 결함이 발견되었습니다. DVI 백엔드의 TFM/OFM, GF, VF 및 PK 글꼴 파서는 글꼴 파일에서 공격자가 제어하는 ​​길이를 잘못 처리하여 범위를 벗어난 쓰기를 유발합니다. 이러한 글꼴을 확인하는 제작된 DVI 문서를 열면 응용 프로그램이 중단되고 메모리가 손상될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 6",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151718",
+      "stacks": [
+        "linux_infra"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 18.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": []
+    },
+    {
+      "id": "CVE-2026-152946",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "sooperset mcp-atlassian 보안 취약점",
+      "affected": "sooperset mcp-atlassian (0 ~ 0.24.5 미만)",
+      "summary": "0.24.5 미만 버전의 mcp-atlassian에는 HTTP 전송이 Host 및 Origin 헤더 확인을 건너뛰기 때문에 악의적인 웹 페이지가 운영자의 Atlassian 자격 증명을 사용할 수 있도록 허용하는 DNS 리바인딩 취약점이 포함되어 있습니다. ALLOW_GLOBAL_CRED_FALLBACK 또는 IGNORE_HEADER_AUTH가 활성화되면 공격자는 브라우저를 통해 자격 증명 없는 요청을 보내 운영자 데이터를 읽고 쓰기 도구를 호출할 수 있습니다.",
+      "tags": [
+        "sooperset",
+        "mcp-atlassian"
+      ],
+      "action": "영향받는 대상(sooperset mcp-atlassian (0 ~ 0.24.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152946",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "sooperset mcp-atlassian",
+          "affected": "0.24.5 미만",
+          "fixed": "0.24.5 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.3,
+      "epss_percentile": 19.1,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
       "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-3127",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.0,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "realmd에서 결함이 발견되었습니다",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종",
+      "summary": "realmd에서 결함이 발견되었습니다. 네트워크 공격자는 영역 검색 및 Linux 시스템의 AD에 대한 도메인 가입 프로세스 중에 AD(Active Directory) 도메인 컨트롤러를 가장하여 이 취약점을 악용할 수 있습니다. 이는 realmd가 TLS(전송 계층 보안) 인증서 검증을 비활성화하여 네트워크 위치에 있는 공격자가 유효하지 않은 인증서가 있는 악성 LDAPS(Lightweight Directory Access Protocol Secure) 서버를 사용할 수 있도록 하드코드하기 때문에 가능합니다. 이러한 가장으로 인해 Linux 시스템의 도메인 가입 프로세스가 무단으로 제어될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3127",
+      "stacks": [
+        "dotnet_win",
+        "linux_infra"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 7.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": []
+    },
+    {
+      "id": "CVE-2026-115045",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Oracle Enterprise Manager의 기타 플러그인 제품에 대한 Enterprise Manager의 취약점(compo",
+      "affected": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0)",
+      "summary": "Oracle Enterprise Manager의 기타 플러그인 제품(구성 요소: Apache Tomcat 플러그인)에 대한 Enterprise Manager의 취약점입니다. 영향을 받는 지원 버전은 24.1.1.0.0입니다. 쉽게 악용될 수 있는 취약점을 통해 권한이 낮은 공격자가 기타 플러그인용 Enterprise Manager가 실행되는 인프라에 로그온하여 기타 플러그인용 Enterprise Manager를 손상시킬 수 있습니다. 이 취약점에 대한 공격이 성공하면 기타 플러그인용 Enterprise Manager가 장악될 수 있습니다. CVSS 3.1 기본 점수 7.8(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "tags": [
+        "Oracle Corporation",
+        "Enterprise Manager for Miscellaneous"
+      ],
+      "action": "영향받는 대상(Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins (24.1.1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115045",
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.1,
+      "epss_percentile": 3.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Oracle Corporation Enterprise Manager for Miscellaneous Plug-ins",
+          "affected": "24.1.1.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-151973",
@@ -1073,13 +1307,20 @@
         "linux_infra"
       ],
       "pre_auth_remote": true,
-      "epss": 1.2,
-      "epss_percentile": 69.3,
+      "epss": 1.4,
+      "epss_percentile": 73.0,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "net-snmp",
+          "affected": "5.10.pre2 ~ 5.10.rc2 미만",
+          "fixed": "5.10.rc2 이상"
+        }
+      ]
     },
     {
       "id": "KISA-73326",
@@ -1090,7 +1331,7 @@
       "date": "2026-12-14",
       "title": "Apache 제품 보안 업데이트 권고",
       "affected": "Apache HTTP Server (2.4.17 이상 2.4.72 미만) / Apache HTTP Server (2.4.47 이상 2.4.72 미만) / Apache HTTP Server (2.4.55 이상 2.4.72 미만)",
-      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 Apache HTTP Server에서 발생하는 Use After Free 취약점(CVE-2026-130807)",
+      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Apache HTTP Server에서 발생하는 Use After Free 취약점(CVE-2026-130807)",
       "tags": [
         "Apache",
         "CVE-2026-130807",
@@ -1099,6 +1340,23 @@
       ],
       "action": "• Apache HTTP Server: 2.4.72 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73326",
+      "versions": [
+        {
+          "product": "Apache HTTP Server",
+          "affected": "2.4.17 이상 2.4.72 미만",
+          "fixed": "2.4.72 이상"
+        },
+        {
+          "product": "Apache HTTP Server",
+          "affected": "2.4.47 이상 2.4.72 미만",
+          "fixed": "2.4.72 이상"
+        },
+        {
+          "product": "Apache HTTP Server",
+          "affected": "2.4.55 이상 2.4.72 미만",
+          "fixed": "2.4.72 이상"
+        }
+      ],
       "stacks": [
         "web_app"
       ],
@@ -1120,7 +1378,7 @@
       "date": "2026-12-14",
       "title": "SolarWinds 제품 보안 업데이트 권고",
       "affected": "Web Help Desk (2026.2.1 이하)",
-      "summary": "SolarWinds社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 SolarWinds Web Help Desk에서 발생하는 Exposed Dangerous Method or Function 취약점(CVE-2026-28333)",
+      "summary": "SolarWinds社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SolarWinds Web Help Desk에서 발생하는 Exposed Dangerous Method or Function 취약점(CVE-2026-28333)",
       "tags": [
         "SolarWinds",
         "CVE-2026-127238",
@@ -1129,10 +1387,17 @@
       ],
       "action": "• Web Help Desk: 2026.4 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73327",
+      "versions": [
+        {
+          "product": "Web Help Desk",
+          "affected": "2026.2.1 이하",
+          "fixed": "2026.4 이상"
+        }
+      ],
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.3,
-      "epss_percentile": 84.1,
+      "epss_percentile": 84.2,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
@@ -1154,6 +1419,7 @@
       ],
       "action": "영향을 받는 버전을 사용 중인 경우 KISA 보호나라 공지 원문의 해결 방안에 따라 최신 보안 업데이트를 적용하세요.",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73325",
+      "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
       "epss": null,
@@ -1170,20 +1436,28 @@
       "cvss": 7.5,
       "kev": false,
       "date": "2026-12-14",
-      "title": "2 이전의 이미지 크기",
+      "title": "image-size 서비스 거부(DoS) 취약점",
       "affected": "image-size (0 ~ 2.1.0 미만)",
-      "summary": "2.1.0 이전의 image-size에는 PNM 구문 분석기의 서비스 거부 취약점이 포함되어 있습니다. 여기서 헤더 핸들러는 전체 입력을 문자열로 디코딩하고 이를 줄로 분할한 후 반복적인 Array.prototype.shift() 호출로 사용합니다. 각 Shift()는 남은 줄 수에 대해 선형이기 때문에 짧은 주석 줄이 많이 포함된 제작된 PNM 파일은 2차 시간으로 처리됩니다. 이미지 데이터를 imageSize()에 전달하는 애플리케이션에 제공할 수 있는 공격자는 Node.js 이벤트 루프를 차단하고 작은 제작 파일로 CPU를 소모할 수 있습니다.",
+      "summary": "2.1.0 미만 버전의 image-size에는 PNM 구문 분석기의 서비스 거부 취약점이 포함되어 있습니다. 여기서 헤더 핸들러는 전체 입력을 문자열로 디코딩하고 이를 줄로 분할한 후 반복적인 Array.prototype.shift() 호출로 사용합니다. 각 Shift()는 남은 줄 수에 대해 선형이기 때문에 짧은 주석 줄이 많이 포함된 제작된 PNM 파일은 2차 시간으로 처리됩니다. 이미지 데이터를 imageSize()에 전달하는 애플리케이션에 제공할 수 있는 공격자는 Node.js 이벤트 루프를 차단하고 작은 제작 파일로 CPU를 소모할 수 있습니다.",
       "tags": [
-        "image-size"
+        "image-size",
+        "서비스 거부"
       ],
       "action": "영향받는 대상(image-size (0 ~ 2.1.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150226",
       "stacks": [
         "web_app"
       ],
+      "versions": [
+        {
+          "product": "image-size",
+          "affected": "2.1.0 미만",
+          "fixed": "2.1.0 이상"
+        }
+      ],
       "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 51.8,
+      "epss": 0.8,
+      "epss_percentile": 59.2,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
@@ -1199,7 +1473,7 @@
       "date": "2026-12-14",
       "title": "BaaRai ARTEX 0 이전",
       "affected": "BaaRai ARTEX (0 ~ 0.7.1 미만)",
-      "summary": "0.7.1 이전의 BaaRai ARTEX에는 컨테이너 제거를 확인하지 않고 Kill 및 삭제가 성공을 보고하는 Docker 샌드박스 실행기의 확인되지 않은 오류 처리 취약점이 포함되어 있습니다. Docker 전송 또는 상태 오류가 발생하면 작업자 및 송신 프록시 컨테이너는 운영자가 작업을 일시 중지하거나 삭제한 후에도 계속 실행되어 킬 스위치를 약화시키고 재시도에 필요한 상태를 잃을 수 있습니다.",
+      "summary": "0.7.1 미만 버전의 BaaRai ARTEX에는 컨테이너 제거를 확인하지 않고 Kill 및 삭제가 성공을 보고하는 Docker 샌드박스 실행기의 확인되지 않은 오류 처리 취약점이 포함되어 있습니다. Docker 전송 또는 상태 오류가 발생하면 작업자 및 송신 프록시 컨테이너는 운영자가 작업을 일시 중지하거나 삭제한 후에도 계속 실행되어 킬 스위치를 약화시키고 재시도에 필요한 상태를 잃을 수 있습니다.",
       "tags": [
         "BaaRai",
         "ARTEX"
@@ -1211,11 +1485,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.7,
+      "epss_percentile": 26.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "BaaRai ARTEX",
+          "affected": "0.7.1 미만",
+          "fixed": "0.7.1 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-150724",
@@ -1226,7 +1507,7 @@
       "date": "2026-12-13",
       "title": "D-Link E15 명령어 인젝션 취약점",
       "affected": "D-Link E15 (1.20)",
-      "summary": "D-Link E15 1.20에서 취약점이 확인되었습니다. 이 취약점은 DHMAPI 구성 요소의 /bin/httpd 파일에 있는 nf_handle_time 함수에 영향을 미칩니다. NTPServer 인수를 조작하면 os 명령이 주입됩니다. 공격의 원격 이용이 가능합니다. 해당 익스플로잇은 공개적으로 공개되었으며 활용될 수 있습니다.",
+      "summary": "D-Link E15 1.20에서 취약점이 확인되었습니다. 이 취약점은 DHMAPI 구성 요소의 /bin/httpd 파일에 있는 nf_handle_time 함수에 영향을 미칩니다. NTPServer 인수를 조작하면 OS 명령어 인젝션이 발생할 수 있습니다. 공격의 원격 이용이 가능합니다. 해당 익스플로잇은 공개적으로 유출되었으며 활용될 수 있습니다.",
       "tags": [
         "D-Link",
         "E15",
@@ -1243,7 +1524,14 @@
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "D-Link E15",
+          "affected": "1.20",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-150649",
@@ -1252,21 +1540,29 @@
       "cvss": 9.8,
       "kev": false,
       "date": "2026-12-12",
-      "title": "0을 통한 레타",
+      "title": "letta-ai letta 명령어 인젝션 취약점",
       "affected": "letta-ai letta (0 ~ 0.16.8)",
       "summary": "Letta 0.16.8에는 기본 letta/letta 자격 증명을 사용하여 포트 5432의 letta_db PostgreSQL 수퍼유저를 노출하는 compose.yaml의 안전하지 않은 기본 구성이 포함되어 있습니다. 인증되지 않은 원격 공격자는 로그인하여 모든 테넌트의 에이전트, 메시지 및 비밀을 읽고 수정할 수 있으며 COPY FROM PROGRAM을 통해 OS 명령을 실행할 수 있습니다.",
       "tags": [
         "letta-ai",
-        "letta"
+        "letta",
+        "명령어 인젝션"
       ],
       "action": "영향받는 대상(letta-ai letta (0 ~ 0.16.8))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
       "stacks": [
         "db"
       ],
+      "versions": [
+        {
+          "product": "letta-ai letta",
+          "affected": "0.16.8 이하",
+          "fixed": "0.16.8 이후 패치 버전"
+        }
+      ],
       "pre_auth_remote": true,
       "epss": 0.7,
-      "epss_percentile": 56.4,
+      "epss_percentile": 56.5,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
@@ -1288,6 +1584,43 @@
       ],
       "action": "• ①: 클릭 금지 버전으로 업데이트\n• ②: 5자리 코드(인증번호) 입력 등 추가 진행 금지 버전으로 업데이트\n• ③: 비밀번호 변경 및 인증 강화 설정 버전으로 업데이트\n• ④: 비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료 버전으로 업데이트\n※ 중요한 자료·메시지는 백업 후 해당 텔레그램방 탈퇴 또는 폭파 권고",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73324",
+      "versions": [
+        {
+          "product": "①",
+          "affected": "채팅방 이전 메시지를 받고 클릭하지 않은 경우",
+          "fixed": "클릭 금지"
+        },
+        {
+          "product": "②",
+          "affected": "채팅방 이전 메시지를 받고 클릭만 한 경우",
+          "fixed": "5자리 코드(인증번호) 입력 등 추가 진행 금지"
+        },
+        {
+          "product": "③",
+          "affected": "채팅방 이전 메시지를 클릭하고 5자리 코드를 입력한 경우",
+          "fixed": "비밀번호 변경 및 인증 강화 설정"
+        },
+        {
+          "product": "④",
+          "affected": "내 계정으로 채팅방 이전 메시지가 발송된 경우",
+          "fixed": "비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료"
+        },
+        {
+          "product": "2단계 인증",
+          "affected": "설정 → 개인정보 및 보안 → 2단계 인증",
+          "fixed": ""
+        },
+        {
+          "product": "패스키",
+          "affected": "설정 → 개인정보 및 보안 → 패스키 → 패스키 추가 → Face ID·지문·PIN 인증",
+          "fixed": ""
+        },
+        {
+          "product": "접속 기기 점검",
+          "affected": "설정 → 개인정보 및 보안 → 기기 → 모르는 기기·해외 접속 터치 → 세션 종료",
+          "fixed": ""
+        }
+      ],
       "stacks": [],
       "pre_auth_remote": false,
       "epss": null,
@@ -1323,7 +1656,8 @@
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-150494",
@@ -1347,11 +1681,84 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.3,
+      "epss_percentile": 62.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
+    },
+    {
+      "id": "KISA-73321",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-11",
+      "title": "Microsoft 제품 보안 업데이트 권고 (Microsoft IIS, CVE-2026-105519)",
+      "affected": "Microsoft IIS (Windows 10 1607, Windows Server 2016) (14393.9784 미만) / Microsoft IIS (Windows 10 1809, Windows Server 2019) (17763.9625 미만) / Microsoft IIS (Windows 10 21H2) (19044.7943 미만) 외 11건",
+      "summary": "Microsoft社는 자사 Internet Information Services(IIS)에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Microsoft IIS에서 발생하는 Improper Resolution of Path Equivalence 취약점(CVE-2026-105519)",
+      "tags": [
+        "Microsoft",
+        "CVE-2026-105519",
+        "보안업데이트"
+      ],
+      "action": "• Microsoft IIS (Windows 10 1607, Windows Server 2016): 14393.9784 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 1809, Windows Server 2019): 17763.9625 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 21H2): 19044.7943 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 22H2): 19045.7943 이상 버전으로 업데이트\n• Microsoft IIS (Windows 11 24H2): 26100.10251 이상 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73321",
+      "versions": [
+        {
+          "product": "Microsoft IIS (Windows 10 1607, Windows Server 2016)",
+          "affected": "14393.9784 미만",
+          "fixed": "14393.9784 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 10 1809, Windows Server 2019)",
+          "affected": "17763.9625 미만",
+          "fixed": "17763.9625 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 10 21H2)",
+          "affected": "19044.7943 미만",
+          "fixed": "19044.7943 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 10 22H2)",
+          "affected": "19045.7943 미만",
+          "fixed": "19045.7943 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 11 24H2)",
+          "affected": "26100.10251 미만",
+          "fixed": "26100.10251 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 11 24H2 Hotpatch)",
+          "affected": "26100.10187 미만",
+          "fixed": "26100.10187 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 11 25H2)",
+          "affected": "26200.10251 미만",
+          "fixed": "26200.10251 이상"
+        },
+        {
+          "product": "Microsoft IIS (Windows 11 25H2 Hotpatch)",
+          "affected": "26200.10187 미만",
+          "fixed": "26200.10187 이상"
+        }
+      ],
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 95.8,
+      "epss_percentile": 99.9,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 1%"
+      ],
+      "priority": "P1"
     },
     {
       "id": "KISA-73320",
@@ -1362,20 +1769,36 @@
       "date": "2026-12-11",
       "title": "GeoServer 제품 보안 업데이트 권고",
       "affected": "GeoServer (2.27.7 미만) / GeoServer (2.28.0 이상 2.28.6 미만) / GeoServer (3.0.0 이상 3.0.2 미만)",
-      "summary": "GeoServer 개발팀은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 GeoServer에서 발생하는 Code Injection 취약점(CVE-2026-120704)",
+      "summary": "GeoServer 개발팀은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. GeoServer에서 발생하는 Code Injection 취약점(CVE-2026-120704)",
       "tags": [
         "GeoServer",
+        "CVE-2026-105519",
         "CVE-2026-120704",
-        "CVE-2026-120705",
-        "보안업데이트",
-        "악용확인"
+        "보안업데이트"
       ],
       "action": "• GeoServer: 2.27.7 이상 버전으로 업데이트\n• GeoServer: 2.28.6 이상 버전으로 업데이트\n• GeoServer: 3.0.2 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73320",
+      "versions": [
+        {
+          "product": "GeoServer",
+          "affected": "2.27.7 미만",
+          "fixed": "2.27.7 이상"
+        },
+        {
+          "product": "GeoServer",
+          "affected": "2.28.0 이상 2.28.6 미만",
+          "fixed": "2.28.6 이상"
+        },
+        {
+          "product": "GeoServer",
+          "affected": "3.0.0 이상 3.0.2 미만",
+          "fixed": "3.0.2 이상"
+        }
+      ],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 40.2,
-      "epss_percentile": 98.7,
+      "epss": 95.8,
+      "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
@@ -1401,75 +1824,85 @@
       "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 4.8,
-      "epss_percentile": 92.3,
+      "epss": 56.4,
+      "epss_percentile": 99.1,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 8%",
+        "🔥 악용위험 상위 1%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
-    },
-    {
-      "id": "KISA-73321",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": true,
-      "date": "2026-12-11",
-      "title": "Microsoft 제품 보안 업데이트 권고 (Microsoft IIS, CVE-2026-105519)",
-      "affected": "Microsoft IIS (Windows 10 1607, Windows Server 2016) (14393.9784 미만) / Microsoft IIS (Windows 10 1809, Windows Server 2019) (17763.9625 미만) / Microsoft IIS (Windows 10 21H2) (19044.7943 미만) 외 11건",
-      "summary": "Microsoft社는 자사 Internet Information Services(IIS)에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 Microsoft IIS에서 발생하는 Improper Resolution of Path Equivalence 취약점(CVE-2026-105519)",
-      "tags": [
-        "Microsoft",
-        "CVE-2026-105519",
-        "보안업데이트",
-        "악용확인"
-      ],
-      "action": "• Microsoft IIS (Windows 10 1607, Windows Server 2016): 14393.9784 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 1809, Windows Server 2019): 17763.9625 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 21H2): 19044.7943 이상 버전으로 업데이트\n• Microsoft IIS (Windows 10 22H2): 19045.7943 이상 버전으로 업데이트\n• Microsoft IIS (Windows 11 24H2): 26100.10251 이상 버전으로 업데이트",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73321",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 87.9,
-      "epss_percentile": 99.8,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🇰🇷 KISA 보안권고",
-        "🔥 악용위험 상위 1%"
-      ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "KISA-73319",
       "source": "KISA 보호나라",
       "severity": "High",
-      "cvss": 8.1,
+      "cvss": 7.5,
       "kev": true,
       "date": "2026-12-11",
       "title": "Palo Alto Networks 제품 보안 업데이트 권고",
       "affected": "PAN-OS 10.2 (10.2.0 이상 10.2.7-h42 미만) / PAN-OS 10.2 (10.2.8 이상 10.2.10-h46 미만) / PAN-OS 10.2 (10.2.11 이상 10.2.13-h30 미만) 외 21건",
-      "summary": "Palo Alto Networks社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 Palo Alto Networks PAN-OS, Prisma Access에서 발생하는 Improper Verification of Cryptographic Signature 취약점(CVE-2026-0342)",
+      "summary": "Palo Alto Networks社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Palo Alto Networks PAN-OS, Prisma Access에서 발생하는 Improper Verification of Cryptographic Signature 취약점(CVE-2026-0342)",
       "tags": [
         "Palo",
         "CVE-2026-0342",
-        "CVE-2026-105519",
-        "보안업데이트",
-        "악용확인"
+        "보안업데이트"
       ],
       "action": "• PAN-OS 10.2: 10.2.7-h42 이상 버전으로 업데이트\n• PAN-OS 10.2: 10.2.10-h46 이상 버전으로 업데이트\n• PAN-OS 10.2: 10.2.13-h30 이상 버전으로 업데이트\n• PAN-OS 10.2: 10.2.16-h15 이상 버전으로 업데이트\n• PAN-OS 10.2: 10.2.18-h16 이상 버전으로 업데이트",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73319",
+      "versions": [
+        {
+          "product": "PAN-OS 10.2",
+          "affected": "10.2.0 이상 10.2.7-h42 미만",
+          "fixed": "10.2.7-h42 이상"
+        },
+        {
+          "product": "PAN-OS 10.2",
+          "affected": "10.2.8 이상 10.2.10-h46 미만",
+          "fixed": "10.2.10-h46 이상"
+        },
+        {
+          "product": "PAN-OS 10.2",
+          "affected": "10.2.11 이상 10.2.13-h30 미만",
+          "fixed": "10.2.13-h30 이상"
+        },
+        {
+          "product": "PAN-OS 10.2",
+          "affected": "10.2.14 이상 10.2.16-h15 미만",
+          "fixed": "10.2.16-h15 이상"
+        },
+        {
+          "product": "PAN-OS 10.2",
+          "affected": "10.2.17 이상 10.2.18-h16 미만",
+          "fixed": "10.2.18-h16 이상"
+        },
+        {
+          "product": "PAN-OS 11.1",
+          "affected": "11.1.0 이상 11.1.4-h41 미만",
+          "fixed": "11.1.4-h41 이상"
+        },
+        {
+          "product": "PAN-OS 11.1",
+          "affected": "11.1.5 이상 11.1.6-h43 미만",
+          "fixed": "11.1.6-h43 이상"
+        },
+        {
+          "product": "PAN-OS 11.1",
+          "affected": "11.1.7 이상 11.1.7-h15 미만",
+          "fixed": "11.1.7-h15 이상"
+        }
+      ],
       "stacks": [
         "network_sec"
       ],
-      "pre_auth_remote": false,
-      "epss": 87.9,
-      "epss_percentile": 99.8,
+      "pre_auth_remote": true,
+      "epss": 4.3,
+      "epss_percentile": 91.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
-        "🔥 악용위험 상위 1%"
+        "🔥 악용위험 상위 8%"
       ],
       "priority": "P1"
     },
@@ -1482,7 +1915,7 @@
       "date": "2026-12-11",
       "title": "Citrix 제품 보안 업데이트 권고",
       "affected": "NetScaler SVM (13.1-64.43 미만) / NetScaler SVM (14.1-73.64 미만) / NetScaler ADC (13.1-64.43 미만) 외 6건",
-      "summary": "Citrix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고 NetScaler SVM에서 발생하는 Improper Authentication 취약점(CVE-2026-141110)",
+      "summary": "Citrix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. NetScaler SVM에서 발생하는 Improper Authentication 취약점(CVE-2026-141110)",
       "tags": [
         "Citrix",
         "CVE-2026-141110",
@@ -1491,12 +1924,54 @@
       ],
       "action": "• NetScaler SVM: 13.1-64.43 이상 버전으로 업데이트\n• NetScaler SVM: 14.1-73.64 이상 버전으로 업데이트\n• NetScaler ADC: 13.1-64.43 이상 버전으로 업데이트\n• NetScaler ADC: 14.1-73.64 이상 버전으로 업데이트\n• NetScaler Gateway: 13.1-64.43 이상 버전으로 업데이트",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73323",
+      "versions": [
+        {
+          "product": "NetScaler SVM",
+          "affected": "13.1-64.43 미만",
+          "fixed": "13.1-64.43 이상"
+        },
+        {
+          "product": "NetScaler SVM",
+          "affected": "14.1-73.64 미만",
+          "fixed": "14.1-73.64 이상"
+        },
+        {
+          "product": "NetScaler ADC",
+          "affected": "13.1-64.43 미만",
+          "fixed": "13.1-64.43 이상"
+        },
+        {
+          "product": "NetScaler ADC",
+          "affected": "14.1-73.64 미만",
+          "fixed": "14.1-73.64 이상"
+        },
+        {
+          "product": "NetScaler Gateway",
+          "affected": "13.1-64.43 미만",
+          "fixed": "13.1-64.43 이상"
+        },
+        {
+          "product": "NetScaler Gateway",
+          "affected": "14.1-73.64 미만",
+          "fixed": "14.1-73.64 이상"
+        },
+        {
+          "product": "NetScaler ADC FIPS/NDcPP",
+          "affected": "13.1-37.296 미만",
+          "fixed": "13.1-37.296 이상"
+        },
+        {
+          "product": "NetScaler ADC FIPS",
+          "affected": "14.1-73.64 FIPS 미만",
+          "fixed": "14.1-73.64 FIPS 이상"
+        }
+      ],
       "stacks": [
         "network_sec"
       ],
       "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 58.7,
+      "epss": 1.7,
+      "epss_percentile": 77.9,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -1510,7 +1985,7 @@
       "cvss": 7.5,
       "kev": false,
       "date": "2026-12-11",
-      "title": "수도 1",
+      "title": "Sudo project Sudo 보안 취약점",
       "affected": "Sudo project Sudo (1.9.8 ~ 1.9.17p2)",
       "summary": "Sudo 1.9.8~1.9.17p2에는 인증되지 않은 원격 공격자가 로그 서버를 중단시킬 수 있는 sudo_logsrvd의 NULL 포인터 역참조 취약점이 포함되어 있습니다. 공격자는 하나의 연결에서 두 개의 AcceptMessage 또는 AcceptMessage와 RejectMessage가 뒤따르는 AlertMessage를 보내 NULL iolog_path에서 strdup을 트리거하여 중앙 sudo 로그 수집을 중지할 수 있습니다.",
       "tags": [
@@ -1522,9 +1997,16 @@
       "stacks": [
         "linux_infra"
       ],
+      "versions": [
+        {
+          "product": "Sudo project Sudo",
+          "affected": "1.9.8 ~ 1.9.17p2",
+          "fixed": "1.9.17p2 이후 패치 버전"
+        }
+      ],
       "pre_auth_remote": true,
       "epss": 1.3,
-      "epss_percentile": 71.4,
+      "epss_percentile": 71.8,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
@@ -1552,14 +2034,15 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 87.9,
-      "epss_percentile": 99.8,
+      "epss": 95.8,
+      "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-136858",
@@ -1587,7 +2070,8 @@
         "🔥 악용위험 상위 1%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-147577",
@@ -1617,7 +2101,8 @@
         "🔥 악용위험 상위 9%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-0342",
@@ -1640,14 +2125,15 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 1.6,
-      "epss_percentile": 77.1,
+      "epss": 4.3,
+      "epss_percentile": 91.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
+        "🔥 악용위험 상위 8%",
+        "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-139933",
@@ -1670,12 +2156,19 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 64.2,
+      "epss_percentile": 64.3,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "Microsoft Teams SDK",
+          "affected": "1.0.0 ~ 2.2.2 미만",
+          "fixed": "2.2.2 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-149763",
@@ -1684,7 +2177,7 @@
       "cvss": 7.5,
       "kev": false,
       "date": "2026-12-10",
-      "title": "수도 1",
+      "title": "Sudo project Sudo 보안 취약점",
       "affected": "Sudo project Sudo (1.9.8 ~ 1.9.17p2)",
       "summary": "Sudo 1.9.8~1.9.17p2에는 인증되지 않은 원격 공격자가 RestartMessage를 통해 로그 서버를 중단시킬 수 있는 sudo_logsrvd의 NULL 포인터 역참조 취약점이 포함되어 있습니다. 공격자는 log_id를 획득하고 RestartMessage 및 ExitMessage로 다시 연결하여 do_syslog_sudo() NULL 역참조를 트리거하고 세션을 삭제하고 sudo 클라이언트를 차단할 수 있습니다.",
       "tags": [
@@ -1696,9 +2189,16 @@
       "stacks": [
         "linux_infra"
       ],
+      "versions": [
+        {
+          "product": "Sudo project Sudo",
+          "affected": "1.9.8 ~ 1.9.17p2",
+          "fixed": "1.9.17p2 이후 패치 버전"
+        }
+      ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.2,
+      "epss_percentile": 66.3,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
@@ -1734,7 +2234,8 @@
         "🔥 악용위험 상위 1%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-145717",
@@ -1764,7 +2265,8 @@
         "🔥 악용위험 상위 4%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-131530",
@@ -1794,7 +2296,8 @@
         "🔥 악용위험 상위 4%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-144435",
@@ -1824,7 +2327,8 @@
         "🔥 악용위험 상위 7%",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-23871",
@@ -1850,7 +2354,8 @@
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-52910",
@@ -1874,12 +2379,13 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 53.4,
+      "epss_percentile": 53.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-147792",
@@ -1890,7 +2396,7 @@
       "date": "2026-12-09",
       "title": "OpenL Tablets OpenL Studio 코드 인젝션 취약점",
       "affected": "OpenL Tablets OpenL Studio (5.26.0 ~ 7.0.0 미만)",
-      "summary": "5.26.0 이전 7.0.0의 OpenL Studio에는 인증되지 않은 원격 공격자가 제작된 통합 문서를 POST /web/public/compare/xls에 업로드하여 임의 코드를 실행할 수 있도록 허용하는 익명 Excel 비교 엔드포인트에 코드 주입 취약점이 포함되어 있습니다. 비교를 구축하기 위해 XlsDiff2는 업로드된 각 통합 문서에 대해 OpenL XlsBinder를 실행합니다. 이 통합 문서는 상수 테이블 셀 값을 Java 식으로 평가하고 /web/public/**는 인증이 비활성화된 상태로 제공되므로 공격자는 OpenL 서비스 계정으로 운영 체제 명령을 실행할 수 있습니다.",
+      "summary": "5.26.0 이상 7.0.0 미만 버전의 OpenL Studio에는 인증되지 않은 원격 공격자가 제작된 통합 문서를 POST /web/public/compare/xls에 업로드하여 임의 코드를 실행할 수 있도록 허용하는 익명 Excel 비교 엔드포인트에 코드 주입 취약점이 포함되어 있습니다. 비교를 구축하기 위해 XlsDiff2는 업로드된 각 통합 문서에 대해 OpenL XlsBinder를 실행합니다. 이 통합 문서는 상수 테이블 셀 값을 Java 식으로 평가하고 /web/public/**는 인증이 비활성화된 상태로 제공되므로 공격자는 OpenL 서비스 계정으로 운영 체제 명령을 실행할 수 있습니다.",
       "tags": [
         "OpenL Tablets",
         "OpenL Studio",
@@ -1908,7 +2414,14 @@
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": [
+        {
+          "product": "OpenL Tablets OpenL Studio",
+          "affected": "5.26.0 ~ 7.0.0 미만",
+          "fixed": "7.0.0 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-148718",
@@ -1936,7 +2449,14 @@
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "TooTallNate plist.js",
+          "affected": "5.0.1 ~ 5.1.2 미만",
+          "fixed": "5.1.2 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-147994",
@@ -1947,7 +2467,7 @@
       "date": "2026-12-09",
       "title": "Google Chrome 부적절한 인가 검증 취약점",
       "affected": "Google Chrome (159.0.8154.58 ~ 159.0.8154.58 미만)",
-      "summary": "159.0.8154.58 이전의 Google Chrome 모듈화에서 잘못된 인증으로 인해 원격 공격자가 조작된 HTML 페이지를 통해 시스템 액세스 제한을 우회할 수 있었습니다. (Chromium 보안 심각도: 높음)",
+      "summary": "159.0.8154.58 미만 버전의 Google Chrome 모듈화에서 잘못된 인증으로 인해 원격 공격자가 조작된 HTML 페이지를 통해 시스템 액세스 제한을 우회할 수 있었습니다. (Chromium 보안 심각도: 높음)",
       "tags": [
         "Google",
         "Chrome",
@@ -1960,11 +2480,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 23.0,
+      "epss_percentile": 25.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Google Chrome",
+          "affected": "159.0.8154.58 ~ 159.0.8154.58 미만",
+          "fixed": "159.0.8154.58 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-136678",
@@ -1988,11 +2515,12 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 23.9,
+      "epss_percentile": 23.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-130134",
@@ -2014,40 +2542,29 @@
         "dotnet_win"
       ],
       "pre_auth_remote": false,
-      "epss": 1.1,
-      "epss_percentile": 66.4,
+      "epss": 1.0,
+      "epss_percentile": 65.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-88108",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 메시지 큐의 스택 기반 버퍼 오버플로를 통해 무단 공격자가 서비스를 거부할 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 메시지 큐의 스택 기반 버퍼 오버플로를 통해 무단 공격자가 네트워크를 통한 서비스를 거부할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88108",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 60.6,
-      "reasons": [
-        "🌐 무인증 원격 공격",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-124243",
@@ -2072,11 +2589,53 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 57.7,
+      "epss_percentile": 59.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-130191",
@@ -2100,11 +2659,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 55.1,
+      "epss_percentile": 56.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-130201",
@@ -2128,66 +2694,61 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 55.2,
+      "epss_percentile": 56.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ]
     },
     {
-      "id": "CVE-2026-124241",
+      "id": "CVE-2026-141655",
       "source": "NVD",
       "severity": "High",
-      "cvss": 7.5,
+      "cvss": 8.1,
       "kev": false,
       "date": "2026-12-08",
-      "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
-      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로를 통해 승인되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
-        "Microsoft SQL Server 2017 (GDR)",
-        "SQL 인젝션"
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
       ],
-      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124241",
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141655",
       "stacks": [
-        "dotnet_win",
-        "db"
+        "dotnet_win"
       ],
-      "pre_auth_remote": false,
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        }
+      ],
+      "pre_auth_remote": true,
       "epss": 0.7,
-      "epss_percentile": 53.7,
+      "epss_percentile": 55.0,
       "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-124246",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
-      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft SQL Server 2017 (GDR)",
-        "SQL 인젝션"
-      ],
-      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124246",
-      "stacks": [
-        "dotnet_win",
-        "db"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.7,
-      "epss_percentile": 53.7,
-      "reasons": [
+        "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2"
@@ -2213,11 +2774,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 50.4,
+      "epss_percentile": 49.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-129202",
@@ -2241,11 +2809,230 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 47.8,
+      "epss_percentile": 48.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-124241",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
+      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
+      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2017 (GDR)",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124241",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 51.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-124246",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
+      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
+      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2017 (GDR)",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124246",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 51.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-88108",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 메시지 큐의 스택 기반 버퍼 오버플로를 통해 무단 공격자가 서비스를 거부할 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows 메시지 큐의 스택 기반 버퍼 오버플로를 통해 무단 공격자가 네트워크를 통한 서비스를 거부할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88108",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 47.7,
+      "reasons": [
+        "🌐 무인증 원격 공격",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-122617",
@@ -2269,11 +3056,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.5,
-      "epss_percentile": 45.5,
+      "epss_percentile": 43.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-145709",
@@ -2296,38 +3090,53 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 37.0,
+      "epss_percentile": 39.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-122787",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 생체 인식 서비스의 정수 오버플로 또는 랩어라운드를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 정수 오버플로 또는 랩어라운드를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122787",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 20.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-122874",
@@ -2350,38 +3159,53 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 20.2,
+      "epss_percentile": 22.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-122910",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122910",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 20.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-122947",
@@ -2405,65 +3229,53 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 20.2,
+      "epss_percentile": 21.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-122949",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122949",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 20.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-122970",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122970",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 20.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-122972",
@@ -2486,11 +3298,261 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 20.2,
+      "epss_percentile": 22.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145281",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows 인쇄 스풀러 구성 요소에서 무료로 사용하면 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145281",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 17.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145328",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) / Microsoft Windows 10 Version 22H2 (10.0.19045.0 ~ 10.0.19045.7940 미만) 외 7종",
+      "summary": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 21H2"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) / Microsoft Windows 10 Version 22H2 (10.0.19045.0 ~ 10.0.19045.7940 미만) 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145328",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 18.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2022",
+          "affected": "10.0.20348.0 ~ 10.0.20348.6016 미만",
+          "fixed": "10.0.20348.6016 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-122787",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 생체 인식 서비스의 정수 오버플로 또는 랩어라운드를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
+      "summary": "Windows 생체 인식 서비스의 정수 오버플로 또는 랩어라운드를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122787",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 16.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-122878",
@@ -2513,11 +3575,260 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.9,
+      "epss_percentile": 16.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-122910",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
+      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122910",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 16.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-122949",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
+      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122949",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 16.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-122970",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
+      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122970",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 16.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9512 미만",
+          "fixed": "10.0.14393.9512 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9245 미만",
+          "fixed": "10.0.17763.9245 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7725 미만",
+          "fixed": "10.0.19044.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7725 미만",
+          "fixed": "10.0.19045.7725 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 23H2",
+          "affected": "10.0.22631.0 ~ 10.0.22631.7582 미만",
+          "fixed": "10.0.22631.7582 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.9445 미만",
+          "fixed": "10.0.26100.9445 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.9445 미만",
+          "fixed": "10.0.26200.9445 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-140210",
@@ -2541,66 +3852,28 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.9,
+      "epss_percentile": 16.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-145281",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.0,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 인쇄 스풀러 구성 요소에서 무료로 사용하면 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607",
-        "해제 후 메모리 사용"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145281",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.2,
-      "epss_percentile": 10.5,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
-    },
-    {
-      "id": "CVE-2026-145328",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.0,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 권한을 상승시킬 수 있습니다.",
-      "affected": "Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) / Microsoft Windows 10 Version 22H2 (10.0.19045.0 ~ 10.0.19045.7940 미만) 외 7종",
-      "summary": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 21H2"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) / Microsoft Windows 10 Version 22H2 (10.0.19045.0 ~ 10.0.19045.7940 미만) 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145328",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.2,
-      "epss_percentile": 12.8,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Adobe Acrobat",
+          "affected": "26.003.22182 이하",
+          "fixed": "26.003.22182 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Acrobat Reader",
+          "affected": "26.003.22182 이하",
+          "fixed": "26.003.22182 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Acrobat 2024",
+          "affected": "24.001.30429 이하",
+          "fixed": "24.001.30429 이후 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-145693",
@@ -2611,7 +3884,7 @@
       "date": "2026-12-07",
       "title": "Microsoft Exchange Server 웹 페이지 생성 중 입력의 부적절한 중립화(교차 사이트 스크립팅) 취약점",
       "affected": "Microsoft Exchange Server",
-      "summary": "Microsoft Exchange Server에는 웹용 Outlook의 웹 페이지 생성 중 입력에 대한 부적절한 무력화 취약성이 포함되어 있습니다. 인증되지 않은 공격자는 OWA에서 사용자가 볼 때 사용자 세션에서 공격자가 제어하는 ​​스크립트를 실행할 수 있는 특수 제작된 전자 메일을 보낼 수 있으며, 이를 통해 공격자는 해당 사용자로서 메일을 읽거나 보낼 수 있습니다.",
+      "summary": "Microsoft Exchange Server에는 웹용 Outlook의 웹 페이지 생성 중 입력에 대한 부적절한 무력화 취약점이 포함되어 있습니다. 인증되지 않은 공격자는 OWA에서 사용자가 볼 때 사용자 세션에서 공격자가 제어하는 ​​스크립트를 실행할 수 있는 특수 제작된 전자 메일을 보낼 수 있으며, 이를 통해 공격자는 해당 사용자로서 메일을 읽거나 보낼 수 있습니다.",
       "tags": [
         "Microsoft",
         "Exchange Server",
@@ -2623,14 +3896,15 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 23.8,
-      "epss_percentile": 97.9,
+      "epss": 30.3,
+      "epss_percentile": 98.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 2%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-80325",
@@ -2653,14 +3927,15 @@
         "web_app"
       ],
       "pre_auth_remote": false,
-      "epss": 32.4,
-      "epss_percentile": 98.4,
+      "epss": 37.1,
+      "epss_percentile": 98.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 2%",
+        "🔥 악용위험 상위 1%",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-139934",
@@ -2671,7 +3946,7 @@
       "date": "2026-12-04",
       "title": "Microsoft Azure API 관리 잘못된 인증 취약점",
       "affected": "Microsoft Azure API Management (APIM)",
-      "summary": "Microsoft Azure API Management에는 인증되지 않은 원격 공격자가 영향을 받는 APIM Classic 인스턴스에 특별히 제작된 요청을 보내고 비밀 관리 작업을 포함한 무단 관리 작업을 수행할 수 있는 잘못된 권한 부여 취약성이 포함되어 있습니다.",
+      "summary": "Microsoft Azure API Management에는 인증되지 않은 원격 공격자가 영향을 받는 APIM Classic 인스턴스에 특별히 제작된 요청을 보내고 비밀 관리 작업을 포함한 무단 관리 작업을 수행할 수 있는 잘못된 권한 부여 취약점이 포함되어 있습니다.",
       "tags": [
         "Microsoft",
         "Azure API Management (APIM)",
@@ -2690,7 +3965,8 @@
         "🔥 악용위험 상위 4%",
         "🌐 무인증 원격 공격"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-80326",
@@ -2714,12 +3990,13 @@
       ],
       "pre_auth_remote": false,
       "epss": 2.5,
-      "epss_percentile": 85.6,
+      "epss_percentile": 85.7,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-133300",
@@ -2750,7 +4027,8 @@
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-69515",
@@ -2778,7 +4056,8 @@
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
     },
     {
       "id": "CVE-2026-118743",
@@ -2806,7 +4085,14 @@
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Microsoft Copilot",
+          "affected": "1.0.0 ~ 1.0.03567.57216 미만",
+          "fixed": "1.0.03567.57216 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-87887",
@@ -2833,7 +4119,8 @@
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 8%"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "versions": []
     },
     {
       "id": "CVE-2026-18160",
@@ -2861,7 +4148,39 @@
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.6.0 ~ 4.0.6.0 iFix6",
+          "fixed": "4.0.6.0 iFix6 이후 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.7.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.8.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.9.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.11.0 ~ 4.0.11.1",
+          "fixed": "4.0.11.1 이후 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager (FTM)",
+          "affected": "4.0.10.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ]
     },
     {
       "id": "CVE-2026-133741",
@@ -2884,11 +4203,18 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.0,
-      "epss_percentile": 64.8,
+      "epss_percentile": 64.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": [
+        {
+          "product": "Apache Software Foundation Apache OFBiz",
+          "affected": "24.09 ~ 24.09.09 미만",
+          "fixed": "24.09.09 이상"
+        }
+      ]
     },
     {
       "id": "CVE-2026-102498",
@@ -2911,12 +4237,13 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 59.6,
+      "epss_percentile": 59.7,
       "reasons": [
         "🌐 무인증 원격 공격",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "versions": []
     }
   ]
 }
