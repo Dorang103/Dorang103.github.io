@@ -1147,7 +1147,7 @@
         const modelLabel = modelMatch ? `Gemini (${modelMatch[1]})` : 'Gemini';
         trBadge.textContent = `✨ ${modelLabel} 번역`;
         trBadge.className = 'inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200';
-      } else if (tr === 'google') {
+      } else if (tr === 'google' || item.translation_pending) {
         trBadge.textContent = item.translation_pending ? 'Google 번역 · Gemini 대기 중' : 'Google 번역';
         trBadge.className = 'inline-flex items-center text-[11px] font-medium px-2.5 py-0.5 rounded-full border bg-slate-100 text-slate-600 border-slate-200';
       } else {
