@@ -384,7 +384,7 @@
     const state = {
       advisories: [],
       updatedAt: '-',
-      stackTab: 'P1',
+      stackTab: 'ALL',
       severity: 'ALL',
       source: 'ALL',
       cveOnly: false,
@@ -518,7 +518,7 @@
       const container = document.getElementById('stack-tabs');
       const items = state.advisories;
 
-      const tabOrder = ['P1', 'ALL', 'java', 'dotnet_win', 'linux_infra', 'db', 'network_sec', 'web_app'];
+      const tabOrder = ['ALL', 'P1', 'java', 'dotnet_win', 'linux_infra', 'db', 'network_sec', 'web_app'];
       container.innerHTML = tabOrder.map(key => {
         let count = 0;
         if (key === 'ALL') count = items.length;
