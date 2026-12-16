@@ -19,22 +19,21 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find . -mindepth 1 -delete
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Set up Python environment
+        run: |
+          python3 -m venv /tmp/collector-venv
+          /tmp/collector-venv/bin/pip install --quiet --upgrade pip
+          /tmp/collector-venv/bin/pip install --quiet -r requirements.txt
 
       - name: Collect and translate security advisories
-        run: python scripts/collect_advisories.py
+        run: /tmp/collector-venv/bin/python scripts/collect_advisories.py
 
       - name: Commit and push updated advisories
         run: |
