@@ -1,131 +1,312 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dorang Security Radar — 실시간 보안 취약점 브리핑</title>
-  <meta name="description" content="KISA, CISA KEV, NVD 주요 보안 취약점을 자동으로 수집·요약하는 보안 관제 대시보드" />
+  <title>Dorang Security Radar — 실시간 보안 취약점 인텔리전스</title>
+  <meta name="description" content="KISA 보호나라, CISA KEV, NVD 주요 보안 취약점을 자동으로 수집·요약하는 위협 인텔리전스 대시보드" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      background-color: #0b1120;
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    :root {
+      color-scheme: dark;
     }
-    .card-surface {
-      background-color: #111827;
+    body {
+      background-color: #060b16;
+      color: #e2e8f0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 10%, rgba(244, 63, 94, 0.07), transparent 60%),
+        linear-gradient(rgba(30, 41, 59, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-position: center top;
+    }
+    .font-mono-code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .adv-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 17, 32, 0.92) 100%);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .adv-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px rgba(6, 182, 212, 0.18);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060b16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- 상단 헤더 -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-800">
-      <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl shrink-0">
-          🛡️
+  <!-- 상단 고정 내비게이션 바 -->
+  <nav class="sticky top-0 z-30 border-b border-slate-800/80 glass-panel">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="./" class="flex items-center gap-3 group min-w-0">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/35 flex items-center justify-center shadow-inner shrink-0 group-hover:border-cyan-400/70 transition">
+          <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V6l7-3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5" />
+          </svg>
         </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Dorang Security Radar</h1>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Dorang Security Radar</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              모니터링 가동 중
+              LIVE FEED
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">KISA 보호나라 · CISA KEV · NVD 보안 취약점 자동 브리핑</p>
+          <p class="text-[11px] text-slate-400 truncate">Automated CVE &amp; KISA Threat Intelligence</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button id="refresh-btn" type="button" title="데이터 새로고침" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 hover:text-white cursor-pointer transition">
+          <svg id="refresh-icon" class="w-3.5 h-3.5 text-cyan-400 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
+          </svg>
+          <span class="hidden sm:inline">동기화</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- KPI 인텔리전스 요약 패널 -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <!-- 전체 수집 -->
+      <div class="glass-panel border border-slate-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">수집된 보안 권고</span>
+          <span class="p-1.5 rounded-lg bg-slate-800/90 text-cyan-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M4 21h16" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-white mt-2 tracking-tight">-</div>
+        <!-- 위험도 비율 미니 바 -->
+        <div class="mt-3 space-y-1">
+          <div id="severity-ratio-bar" class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex"></div>
+          <div id="severity-ratio-text" class="text-[11px] text-slate-500">위험도 분포 분석 중</div>
         </div>
       </div>
 
-      <div class="relative w-full sm:w-72">
-        <input
-          id="search-input"
-          type="text"
-          placeholder="CVE 번호, 제품명, 키워드 검색..."
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
-        />
+      <!-- Critical -->
+      <div class="glass-panel border border-rose-500/25 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-rose-300/90">긴급 (Critical · 9.0+)</span>
+          <span class="p-1.5 rounded-lg bg-rose-500/15 text-rose-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-critical" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-2 tracking-tight">-</div>
+        <p class="text-[11px] text-rose-300/60 mt-3">즉각 패치 또는 접근 차단이 필요한 최고 위험군</p>
       </div>
-    </header>
 
-    <!-- KPI 요약 카드 -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="card-surface border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">전체 수집 공지</div>
-        <div id="kpi-total" class="text-2xl font-bold text-white mt-1">-</div>
+      <!-- CISA KEV -->
+      <div class="glass-panel border border-amber-500/25 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-amber-300/90">실제 해킹 악용 (KEV)</span>
+          <span class="p-1.5 rounded-lg bg-amber-500/15 text-amber-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-kev" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-2 tracking-tight">-</div>
+        <p class="text-[11px] text-amber-300/60 mt-3">실제 공격 코드(Exploit) 유포·악용이 확인된 취약점</p>
       </div>
-      <div class="card-surface border border-rose-500/30 rounded-xl p-4">
-        <div class="text-xs text-rose-400">긴급 (Critical)</div>
-        <div id="kpi-critical" class="text-2xl font-bold text-rose-400 mt-1">-</div>
-      </div>
-      <div class="card-surface border border-amber-500/30 rounded-xl p-4">
-        <div class="text-xs text-amber-400">실제 악용 확인(KEV)</div>
-        <div id="kpi-kev" class="text-2xl font-bold text-amber-400 mt-1">-</div>
-      </div>
-      <div class="card-surface border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">최근 업데이트</div>
-        <div id="kpi-updated" class="text-sm font-semibold text-cyan-400 mt-2.5">-</div>
+
+      <!-- 최근 동기화 -->
+      <div class="glass-panel border border-slate-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">최근 피드 동기화</span>
+          <span class="p-1.5 rounded-lg bg-cyan-500/15 text-cyan-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-updated" class="font-mono-code text-sm sm:text-base font-bold text-cyan-300 mt-3 tracking-tight">-</div>
+        <p class="text-[11px] text-slate-500 mt-3">KISA · CISA KEV · NVD 통합 파이프라인</p>
       </div>
     </section>
 
-    <!-- 필터 바 -->
-    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div id="severity-filters" class="flex flex-wrap items-center gap-2"></div>
-      <div class="flex items-center gap-2">
-        <label for="source-select" class="text-xs text-slate-400">출처:</label>
-        <select id="source-select" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
-          <option value="ALL">전체 출처</option>
-          <option value="KISA 보호나라">KISA 보호나라</option>
-          <option value="CISA KEV">CISA KEV</option>
-          <option value="NVD">NVD</option>
-        </select>
+    <!-- 검색 & 다중 필터 컨트롤 패널 -->
+    <section class="glass-panel border border-slate-800/90 rounded-2xl p-4 space-y-3.5">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- 검색창 -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="CVE 번호, 제품명(OpenSSH, Chrome, Windows), 태그 검색..."
+            class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition"
+          />
+          <kbd class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-code text-slate-400 bg-slate-800/90 border border-slate-700 rounded">/</kbd>
+        </div>
+
+        <!-- 출처 & 정렬 -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <select id="source-select" aria-label="출처 필터" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer">
+            <option value="ALL">모든 출처</option>
+            <option value="KISA 보호나라">KISA 보호나라</option>
+            <option value="CISA KEV">CISA KEV</option>
+            <option value="NVD">NVD (글로벌 CVE)</option>
+          </select>
+
+          <select id="sort-select" aria-label="정렬 기준" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-400 cursor-pointer">
+            <option value="DATE_DESC">최신 발표순</option>
+            <option value="CVSS_DESC">위험도(CVSS) 높은순</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 위험도 탭 + KEV 토글 + 결과 카운트 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+        <div class="flex flex-wrap items-center gap-1.5" id="severity-filters"></div>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <button id="kev-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-amber-500/50">
+            <span id="kev-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            악용 확인(KEV)만 보기
+          </button>
+          <span id="result-count" class="text-xs text-slate-400 font-medium hidden sm:inline"></span>
+        </div>
       </div>
     </section>
 
-    <!-- 취약점 카드 목록 -->
-    <main id="advisory-list" class="space-y-3">
-      <div class="card-surface border border-slate-800 rounded-xl p-8 text-center text-sm text-slate-400">
-        보안 취약점 데이터를 불러오는 중입니다...
+    <!-- 취약점 카드 피드 -->
+    <main id="advisory-list" class="space-y-3.5">
+      <div class="glass-panel border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">
+        보안 취약점 피드를 불러오는 중입니다...
       </div>
     </main>
 
     <!-- 푸터 -->
-    <footer class="pt-6 pb-4 border-t border-slate-800/80 text-center text-xs text-slate-500">
-      Dorang Security Radar · Hosted on GitHub Pages (dorang103.github.io)
+    <footer class="pt-6 pb-8 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Dorang Security Radar · Automated Vulnerability Intelligence Portal</div>
+      <div class="font-mono-code text-[11px] text-slate-500">dorang103.github.io</div>
     </footer>
   </div>
 
-  <!-- 상세 보기 모달 -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="modal-panel" class="max-w-lg w-full rounded-2xl p-6 shadow-2xl border border-slate-700 bg-[#0f172a] text-slate-100 space-y-4">
+  <!-- 상세 분석 & 조치 가이드 모달 -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-panel" class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-700/90 bg-[#0b1222] text-slate-100 space-y-5">
+      <!-- 모달 상단 -->
       <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2"></span>
-          <h2 id="modal-title" class="text-base font-bold text-white leading-snug"></h2>
+        <div class="space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <span id="modal-kev-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">⚡ 실제 해킹 악용 확인(KEV)</span>
+            <span id="modal-source" class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 font-medium"></span>
+          </div>
+          <h2 id="modal-title" class="text-base sm:text-xl font-bold text-white leading-snug"></h2>
         </div>
-        <button id="modal-close-x" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded cursor-pointer" aria-label="닫기">✕</button>
+        <button id="modal-close-x" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer shrink-0 transition" aria-label="닫기">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <div id="modal-meta" class="text-xs text-slate-400 flex flex-wrap gap-3"></div>
-      <div class="space-y-2.5 text-sm leading-relaxed border-t border-slate-800 pt-3">
-        <div>
-          <p class="font-semibold text-xs uppercase tracking-wider text-cyan-400 mb-1">취약점 요약</p>
-          <p id="modal-summary" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+
+      <!-- 식별자 & CVSS 게이지 박스 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+        <div class="flex items-center justify-between sm:justify-start gap-2.5">
+          <div>
+            <div class="text-[11px] text-slate-400">식별 번호 (ID)</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="modal-id" class="font-mono-code text-sm font-bold text-cyan-400"></span>
+              <button id="copy-id-btn" type="button" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition">복사</button>
+            </div>
+          </div>
         </div>
         <div>
-          <p class="font-semibold text-xs uppercase tracking-wider text-emerald-400 mb-1">권장 조치 방법</p>
-          <p id="modal-action" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>CVSS 위험도 스코어</span>
+            <span id="modal-date" class="text-slate-400"></span>
+          </div>
+          <div class="flex items-center gap-2.5 mt-1.5">
+            <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="modal-cvss-bar" class="h-full rounded-full transition-all duration-300"></div>
+            </div>
+            <span id="modal-cvss-num" class="font-mono-code text-xs font-bold text-white w-12 text-right"></span>
+          </div>
         </div>
       </div>
-      <div class="pt-3 flex items-center justify-between border-t border-slate-800">
-        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 hidden">
-          공식 원문 공지 보기 ↗
-        </a>
-        <button id="modal-close-btn" class="ml-auto px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer transition">
-          닫기
+
+      <!-- 본문 섹션 -->
+      <div class="space-y-4 text-sm leading-relaxed">
+        <div id="modal-affected-wrap" class="hidden">
+          <p class="font-semibold text-xs uppercase tracking-wider text-slate-400 mb-1.5">영향받는 제품 및 버전</p>
+          <div id="modal-affected" class="font-mono-code text-xs text-amber-200/95 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3.5 py-2.5"></div>
+        </div>
+
+        <div>
+          <p class="font-semibold text-xs uppercase tracking-wider text-cyan-400 mb-1.5">위협 핵심 요약</p>
+          <p id="modal-summary" class="text-slate-200 text-xs sm:text-sm leading-relaxed bg-slate-900/50 border border-slate-800/80 rounded-xl p-3.5"></p>
+        </div>
+
+        <div>
+          <p class="font-semibold text-xs uppercase tracking-wider text-emerald-400 mb-1.5">권장 보안 조치 (대응 가이드)</p>
+          <div id="modal-action" class="text-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line bg-emerald-950/20 border border-emerald-500/25 rounded-xl p-3.5"></div>
+        </div>
+
+        <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- 모달 하단 액션 -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800">
+        <div class="flex items-center gap-2">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition hidden">
+            공식 권고 원문 보기 ↗
+          </a>
+          <button id="share-link-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer transition">
+            링크 복사
+          </button>
+        </div>
+        <button id="modal-close-btn" type="button" class="ml-auto px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer transition">
+          확인
         </button>
       </div>
     </div>
   </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-medium text-cyan-200 shadow-xl"></div>
 
   <script>
     const state = {
@@ -133,7 +314,10 @@
       updatedAt: '-',
       severity: 'ALL',
       source: 'ALL',
-      query: ''
+      kevOnly: false,
+      sortBy: 'DATE_DESC',
+      query: '',
+      activeId: null
     };
 
     function escapeHtml(str) {
@@ -154,34 +338,100 @@
       }
     }
 
-    function getBadgeClass(sev) {
-      if (sev === 'Critical') return 'bg-rose-500/15 text-rose-400 border border-rose-500/30';
-      if (sev === 'High') return 'bg-amber-500/15 text-amber-400 border border-amber-500/30';
-      return 'bg-sky-500/15 text-sky-400 border border-sky-500/30';
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function getSeverityTheme(sev) {
+      if (sev === 'Critical') {
+        return {
+          badge: 'bg-rose-500/15 text-rose-400 border border-rose-500/35',
+          bar: 'bg-gradient-to-r from-rose-500 to-orange-500',
+          borderHover: 'hover:border-rose-500/50',
+          accentLeft: 'border-l-rose-500'
+        };
+      }
+      if (sev === 'High') {
+        return {
+          badge: 'bg-amber-500/15 text-amber-400 border border-amber-500/35',
+          bar: 'bg-gradient-to-r from-amber-500 to-yellow-400',
+          borderHover: 'hover:border-amber-500/50',
+          accentLeft: 'border-l-amber-500'
+        };
+      }
+      return {
+        badge: 'bg-sky-500/15 text-sky-400 border border-sky-500/35',
+        bar: 'bg-gradient-to-r from-sky-500 to-cyan-400',
+        borderHover: 'hover:border-cyan-500/50',
+        accentLeft: 'border-l-sky-500'
+      };
     }
 
     function renderKpis() {
       const items = state.advisories;
-      document.getElementById('kpi-total').textContent = `${items.length}건`;
-      document.getElementById('kpi-critical').textContent = `${items.filter(x => x.severity === 'Critical').length}건`;
-      document.getElementById('kpi-kev').textContent = `${items.filter(x => x.kev).length}건`;
+      const total = items.length;
+      const crit = items.filter(x => x.severity === 'Critical').length;
+      const high = items.filter(x => x.severity === 'High').length;
+      const med = items.filter(x => x.severity === 'Medium' || x.severity === 'Low').length;
+      const kevCount = items.filter(x => x.kev).length;
+
+      document.getElementById('kpi-total').textContent = `${total}건`;
+      document.getElementById('kpi-critical').textContent = `${crit}건`;
+      document.getElementById('kpi-kev').textContent = `${kevCount}건`;
       document.getElementById('kpi-updated').textContent = state.updatedAt;
+
+      const barEl = document.getElementById('severity-ratio-bar');
+      const txtEl = document.getElementById('severity-ratio-text');
+      if (total > 0) {
+        const pCrit = (crit / total) * 100;
+        const pHigh = (high / total) * 100;
+        const pMed = (med / total) * 100;
+        barEl.innerHTML = `
+          <div style="width:${pCrit}%" class="bg-rose-500 h-full" title="Critical ${crit}건"></div>
+          <div style="width:${pHigh}%" class="bg-amber-400 h-full" title="High ${high}건"></div>
+          <div style="width:${pMed}%" class="bg-sky-400 h-full" title="Medium/Low ${med}건"></div>
+        `;
+        txtEl.textContent = `Critical ${crit} · High ${high} · Medium ${med}`;
+      } else {
+        barEl.innerHTML = '';
+        txtEl.textContent = '수집된 항목 없음';
+      }
     }
 
     function renderFilterButtons() {
       const container = document.getElementById('severity-filters');
+      const counts = {
+        ALL: state.advisories.length,
+        Critical: state.advisories.filter(x => x.severity === 'Critical').length,
+        High: state.advisories.filter(x => x.severity === 'High').length,
+        Medium: state.advisories.filter(x => x.severity === 'Medium').length
+      };
+
       const levels = [
-        { key: 'ALL', label: '전체 보기' },
+        { key: 'ALL', label: '전체' },
         { key: 'Critical', label: 'Critical' },
         { key: 'High', label: 'High' },
         { key: 'Medium', label: 'Medium' }
       ];
+
       container.innerHTML = levels.map(lv => {
         const active = state.severity === lv.key;
         const cls = active
-          ? 'bg-cyan-500 text-slate-950 font-bold'
-          : 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500';
-        return `<button data-sev="${lv.key}" class="sev-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition ${cls}">${lv.label}</button>`;
+          ? 'bg-cyan-500 text-slate-950 font-bold border-cyan-400 shadow-sm shadow-cyan-500/20'
+          : 'bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-slate-500';
+        const badgeCls = active
+          ? 'bg-slate-950/20 text-slate-950'
+          : 'bg-slate-800 text-slate-400';
+        return `
+          <button type="button" data-sev="${lv.key}" class="sev-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs border cursor-pointer transition ${cls}">
+            <span>${lv.label}</span>
+            <span class="px-1.5 py-0.2 rounded text-[11px] font-mono-code ${badgeCls}">${counts[lv.key]}</span>
+          </button>
+        `;
       }).join('');
 
       container.querySelectorAll('.sev-btn').forEach(btn => {
@@ -191,81 +441,192 @@
           renderList();
         });
       });
+
+      const kevBtn = document.getElementById('kev-toggle');
+      const kevDot = document.getElementById('kev-dot');
+      if (state.kevOnly) {
+        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-500/15 text-amber-300 border-amber-500/40';
+        kevDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      } else {
+        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-900/90 text-slate-300 border-slate-700/80 hover:border-amber-500/50';
+        kevDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      }
     }
 
-    function renderList() {
-      const listEl = document.getElementById('advisory-list');
+    function getFilteredAndSorted() {
       const q = state.query.trim().toLowerCase();
-
       const filtered = state.advisories.filter(item => {
         const matchSev = state.severity === 'ALL' || item.severity === state.severity;
         const matchSrc = state.source === 'ALL' || item.source === state.source;
+        const matchKev = !state.kevOnly || Boolean(item.kev);
         const matchQ = !q ||
           String(item.id).toLowerCase().includes(q) ||
           String(item.title).toLowerCase().includes(q) ||
           String(item.summary).toLowerCase().includes(q) ||
+          String(item.affected || '').toLowerCase().includes(q) ||
           (item.tags || []).some(t => String(t).toLowerCase().includes(q));
-        return matchSev && matchSrc && matchQ;
+        return matchSev && matchSrc && matchKev && matchQ;
       });
 
-      if (filtered.length === 0) {
+      return filtered.sort((a, b) => {
+        if (state.sortBy === 'CVSS_DESC') {
+          return (Number(b.cvss) || 0) - (Number(a.cvss) || 0);
+        }
+        return String(b.date).localeCompare(String(a.date));
+      });
+    }
+
+    function renderList() {
+      const listEl = document.getElementById('advisory-list');
+      const items = getFilteredAndSorted();
+      document.getElementById('result-count').textContent = `${items.length}개 표시 중`;
+
+      if (items.length === 0) {
         listEl.innerHTML = `
-          <div class="card-surface border border-slate-800 rounded-xl p-10 text-center text-sm text-slate-400">
-            조건에 맞는 보안 취약점이 없습니다.
+          <div class="glass-panel border border-slate-800 rounded-2xl p-12 text-center space-y-3">
+            <div class="text-sm font-semibold text-slate-300">일치하는 보안 취약점이 없습니다</div>
+            <p class="text-xs text-slate-500">검색어나 위험도/출처 필터 조건을 초기화해 보세요.</p>
+            <button id="reset-filters-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 border border-slate-700 cursor-pointer transition">
+              필터 초기화
+            </button>
           </div>
         `;
+        const resetBtn = document.getElementById('reset-filters-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.severity = 'ALL';
+            state.source = 'ALL';
+            state.kevOnly = false;
+            state.query = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('source-select').value = 'ALL';
+            renderFilterButtons();
+            renderList();
+          });
+        }
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
-        const badgeCls = getBadgeClass(item.severity);
-        const cvssText = item.cvss != null ? ` · CVSS ${escapeHtml(item.cvss)}` : '';
+      listEl.innerHTML = items.map(item => {
+        const theme = getSeverityTheme(item.severity);
+        const score = Number(item.cvss) || 0;
+        const scoreWidth = Math.min(100, Math.max(8, score * 10));
+        const scoreLabel = item.cvss != null ? Number(item.cvss).toFixed(1) : '-';
+
         const tagsHtml = (item.tags || [])
-          .map(t => `<span class="text-xs px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">#${escapeHtml(t)}</span>`)
+          .map(t => `<span class="tag-chip text-[11px] px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`)
           .join('');
+
         const kevPill = item.kev
-          ? `<span class="text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/25">악용 확인</span>`
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">⚡ 악용 확인(KEV)</span>`
+          : '';
+
+        const affectedLine = item.affected
+          ? `<div class="font-mono-code text-[11px] text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-1.5 mb-2.5 truncate">대상: <span class="text-slate-300">${escapeHtml(item.affected)}</span></div>`
           : '';
 
         return `
-          <article data-id="${escapeHtml(item.id)}" class="adv-card card-surface hover:bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-4 sm:p-5 transition cursor-pointer">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <article data-id="${escapeHtml(item.id)}" class="adv-card border border-slate-800/90 border-l-4 ${theme.accentLeft} ${theme.borderHover} rounded-2xl p-4 sm:p-5 cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeCls}">${escapeHtml(item.severity)}${cvssText}</span>
-                <span class="font-mono text-xs text-cyan-400 font-semibold">${escapeHtml(item.id)}</span>
-                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${escapeHtml(item.source)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${theme.badge}">${escapeHtml(item.severity)}</span>
+                <span class="font-mono-code text-xs sm:text-sm text-cyan-400 font-bold">${escapeHtml(item.id)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium">${escapeHtml(item.source)}</span>
                 ${kevPill}
               </div>
-              <span class="text-xs text-slate-500">${escapeHtml(item.date)}</span>
+
+              <!-- 우측 CVSS 미니 게이지 + 날짜 -->
+              <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden sm:flex items-center gap-2" title="CVSS ${escapeHtml(scoreLabel)} / 10.0">
+                  <span class="text-[11px] text-slate-400 font-mono-code">CVSS</span>
+                  <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div style="width:${scoreWidth}%" class="h-full ${theme.bar}"></div>
+                  </div>
+                  <span class="font-mono-code text-xs font-bold text-slate-200">${escapeHtml(scoreLabel)}</span>
+                </div>
+                <span class="font-mono-code text-[11px] text-slate-500">${escapeHtml(item.date)}</span>
+              </div>
             </div>
-            <h2 class="text-sm sm:text-base font-bold text-white mb-1.5">${escapeHtml(item.title)}</h2>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-3">${escapeHtml(item.summary)}</p>
-            <div class="flex flex-wrap items-center justify-between gap-2">
+
+            <h2 class="text-sm sm:text-base font-bold text-white mb-1.5 leading-snug">${escapeHtml(item.title)}</h2>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-3 line-clamp-2">${escapeHtml(item.summary)}</p>
+
+            ${affectedLine}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
-              <span class="text-xs font-semibold text-cyan-400 ml-auto">대응 방법 보기 →</span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 ml-auto">
+                상세 분석 · 조치 가이드
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
             </div>
           </article>
         `;
       }).join('');
 
       listEl.querySelectorAll('.adv-card').forEach(card => {
-        card.addEventListener('click', () => openModal(card.dataset.id));
+        card.addEventListener('click', (e) => {
+          const tagChip = e.target.closest('.tag-chip');
+          if (tagChip) {
+            e.stopPropagation();
+            const tag = tagChip.dataset.tag || '';
+            state.query = tag;
+            document.getElementById('search-input').value = tag;
+            renderList();
+            return;
+          }
+          openModal(card.dataset.id);
+        });
       });
     }
 
     function openModal(id) {
       const item = state.advisories.find(x => x.id === id);
       if (!item) return;
+      state.activeId = item.id;
 
+      const theme = getSeverityTheme(item.severity);
       const badge = document.getElementById('modal-badge');
-      const cvssText = item.cvss != null ? ` · CVSS ${item.cvss}` : '';
-      badge.textContent = `${item.severity}${cvssText}`;
-      badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2 ' + getBadgeClass(item.severity);
+      badge.textContent = item.severity;
+      badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ' + theme.badge;
 
-      document.getElementById('modal-title').textContent = `[${item.id}] ${item.title}`;
-      document.getElementById('modal-meta').textContent = `출처: ${item.source}  |  게시: ${item.date}`;
+      const kevBadge = document.getElementById('modal-kev-badge');
+      if (item.kev) {
+        kevBadge.classList.remove('hidden');
+        kevBadge.classList.add('inline-flex');
+      } else {
+        kevBadge.classList.add('hidden');
+        kevBadge.classList.remove('inline-flex');
+      }
+
+      document.getElementById('modal-source').textContent = item.source;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-id').textContent = item.id;
+      document.getElementById('modal-date').textContent = item.date;
+
+      const score = Number(item.cvss) || 0;
+      const scoreWidth = Math.min(100, Math.max(8, score * 10));
+      document.getElementById('modal-cvss-bar').className = `h-full rounded-full ${theme.bar}`;
+      document.getElementById('modal-cvss-bar').style.width = `${scoreWidth}%`;
+      document.getElementById('modal-cvss-num').textContent = item.cvss != null ? `${Number(item.cvss).toFixed(1)}/10` : '-';
+
+      const affWrap = document.getElementById('modal-affected-wrap');
+      if (item.affected) {
+        document.getElementById('modal-affected').textContent = item.affected;
+        affWrap.classList.remove('hidden');
+      } else {
+        affWrap.classList.add('hidden');
+      }
+
       document.getElementById('modal-summary').textContent = item.summary;
-      document.getElementById('modal-action').textContent = item.action || '공식 보안 권고 링크를 참고하여 최신 패치를 적용하세요.';
+      document.getElementById('modal-action').textContent = item.action || '공식 보안 권고 원문을 확인하여 최신 패치를 적용하세요.';
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = (item.tags || [])
+        .map(t => `<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">#${escapeHtml(t)}</span>`)
+        .join('');
 
       const linkEl = document.getElementById('modal-link');
       const validHref = safeUrl(item.url);
@@ -276,11 +637,16 @@
         linkEl.classList.add('hidden');
       }
 
+      history.replaceState(null, '', '#' + encodeURIComponent(item.id));
       document.getElementById('detail-modal').classList.remove('hidden');
     }
 
     function hideModal() {
+      state.activeId = null;
       document.getElementById('detail-modal').classList.add('hidden');
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
 
     document.getElementById('modal-close-x').addEventListener('click', hideModal);
@@ -288,17 +654,66 @@
     document.getElementById('detail-modal').addEventListener('click', (e) => {
       if (e.target.id === 'detail-modal') hideModal();
     });
+
+    document.getElementById('copy-id-btn').addEventListener('click', async () => {
+      if (!state.activeId) return;
+      try {
+        await navigator.clipboard.writeText(state.activeId);
+        showToast(`${state.activeId} 복사 완료`);
+      } catch {
+        showToast('클립보드 복사를 지원하지 않는 환경입니다');
+      }
+    });
+
+    document.getElementById('share-link-btn').addEventListener('click', async () => {
+      if (!state.activeId) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#${encodeURIComponent(state.activeId)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('상세 페이지 공유 링크가 복사되었습니다');
+      } catch {
+        showToast('링크 복사에 실패했습니다');
+      }
+    });
+
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.query = e.target.value;
       renderList();
     });
+
     document.getElementById('source-select').addEventListener('change', (e) => {
       state.source = e.target.value;
       renderList();
     });
 
-    async function init() {
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderList();
+    });
+
+    document.getElementById('kev-toggle').addEventListener('click', () => {
+      state.kevOnly = !state.kevOnly;
       renderFilterButtons();
+      renderList();
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', () => {
+      const icon = document.getElementById('refresh-icon');
+      icon.classList.add('rotate-180');
+      setTimeout(() => icon.classList.remove('rotate-180'), 400);
+      loadFeed(true);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.activeId) {
+        hideModal();
+      } else if (e.key === '/' && document.activeElement !== document.getElementById('search-input')) {
+        e.preventDefault();
+        document.getElementById('search-input').focus();
+      }
+    });
+
+    async function loadFeed(isManual = false) {
       try {
         const res = await fetch('./data/advisories.json?t=' + Date.now());
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -306,17 +721,30 @@
         state.advisories = Array.isArray(data.advisories) ? data.advisories : [];
         state.updatedAt = data.updated_at || '-';
         renderKpis();
+        renderFilterButtons();
         renderList();
+
+        if (isManual) {
+          showToast('최신 보안 피드로 동기화되었습니다');
+        }
+
+        // URL 해시(#CVE-...)로 직접 접속한 경우 해당 상세 모달 자동 오픈
+        if (!isManual && window.location.hash) {
+          const targetId = decodeURIComponent(window.location.hash.slice(1));
+          if (state.advisories.some(x => x.id === targetId)) {
+            openModal(targetId);
+          }
+        }
       } catch (err) {
         document.getElementById('advisory-list').innerHTML = `
-          <div class="card-surface border border-rose-500/30 rounded-xl p-6 text-center text-xs text-rose-400">
-            데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
+          <div class="glass-panel border border-rose-500/30 rounded-2xl p-8 text-center text-xs text-rose-400">
+            보안 피드 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
           </div>
         `;
       }
     }
 
-    init();
+    loadFeed();
   </script>
 </body>
 </html>

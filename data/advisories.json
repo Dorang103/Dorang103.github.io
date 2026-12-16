@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 20:30 KST",
+  "updated_at": "2026-12-16 20:35 KST",
   "advisories": [
     {
       "id": "CVE-2026-21408",
@@ -9,22 +9,24 @@
       "kev": true,
       "date": "2026-12-16 18:30",
       "title": "OpenSSH 원격 코드 실행(RCE) 긴급 취약점",
-      "summary": "인증되지 않은 원격 공격자가 특수 조작된 패킷을 전송하여 시스템 권한을 탈취할 수 있는 취약점입니다. 현재 실제 공격 악용 사례가 확인되어 긴급 패치가 권고됩니다.",
-      "tags": ["Linux", "OpenSSH", "원격코드실행"],
-      "action": "OpenSSH 최신 보안 패치 버전으로 즉시 업데이트하고, 방화벽에서 불필요한 외부 SSH(22번 포트) 접근을 제한하세요.",
+      "affected": "OpenSSH 8.5p1 ~ 9.9p1 (Linux / BSD 기본 설치 환경)",
+      "summary": "인증되지 않은 원격 공격자가 특수 조작된 핸드셰이크 패킷을 전송하여 루트(root) 권한으로 임의 코드를 실행할 수 있는 취약점입니다. 현재 실제 공격 악용(In-the-Wild) 사례가 확인되어 즉각적인 조치가 필요합니다.",
+      "tags": ["Linux", "OpenSSH", "원격코드실행", "무인증"],
+      "action": "1) OpenSSH 9.9p2 이상 최신 보안 패치 버전으로 즉시 업데이트하세요.\n2) 패치 전까지 방화벽(Security Group/UFW)에서 외부 공인 IP의 SSH(22/TCP) 직접 접근을 차단하고 VPN 또는 신뢰 IP만 허용하세요.",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
       "id": "KISA-2026-142",
       "source": "KISA 보호나라",
       "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
+      "cvss": 8.8,
+      "kev": true,
       "date": "2026-12-16 14:10",
-      "title": "Chrome / Edge 브라우저 V8 엔진 보안 업데이트 권고",
-      "summary": "웹페이지 방문 시 악성 JavaScript를 통해 브라우저 샌드박스를 우회하고 임의 코드를 실행할 수 있는 취약점이 발견되어 보안 업데이트가 배포되었습니다.",
-      "tags": ["Chrome", "Edge", "브라우저"],
-      "action": "브라우저 설정 → 정보 메뉴에서 최신 버전으로 즉시 업데이트한 뒤 브라우저를 재시작하세요.",
+      "title": "Chrome · Edge 브라우저 V8 엔진 메모리 손상 보안 업데이트 권고",
+      "affected": "Google Chrome 131.x 미만 / Microsoft Edge 131.x 미만",
+      "summary": "특수 제작된 웹페이지에 접속하는 것만으로 브라우저 V8 JavaScript 엔진의 타입 혼동(Type Confusion)을 유발해 샌드박스를 우회하고 악성코드를 실행할 수 있는 취약점입니다.",
+      "tags": ["Chrome", "Edge", "브라우저", "제로데이"],
+      "action": "1) 브라우저 우측 상단 메뉴 → [설정] → [Chrome 정보]에서 최신 버전 업데이트 여부를 확인하세요.\n2) 다운로드 완료 후 반드시 브라우저를 완전히 종료했다가 다시 실행해야 패치가 적용됩니다.",
       "url": "https://knvd.krcert.or.kr"
     },
     {
@@ -34,11 +36,26 @@
       "cvss": 9.3,
       "kev": true,
       "date": "2026-12-16 09:45",
-      "title": "네트워크 VPN 장비 인증 우회 취약점",
-      "summary": "기업용 VPN 관리 인터페이스에서 정상 로그인 절차를 우회하여 관리자 설정에 접근할 수 있는 고위험 취약점입니다.",
+      "title": "엔터프라이즈 SSL-VPN 장비 관리자 인증 우회 취약점",
+      "affected": "엔터프라이즈 SSL-VPN 게이트웨이 7.2.x / 7.4.x 브랜치",
+      "summary": "외부에 노출된 VPN 웹 관리 콘솔에서 경로 탐색 및 헤더 변조를 통해 정상 로그인 절차를 우회하고 최고 관리자 세션을 탈취할 수 있는 고위험 취약점입니다.",
       "tags": ["VPN", "네트워크장비", "인증우회"],
-      "action": "제조사에서 배포한 긴급 펌웨어를 적용하고, 관리자 포트는 사내 IP에서만 접근 가능하도록 ACL을 설정하세요.",
+      "action": "1) 제조사에서 배포한 긴급 핫픽스 펌웨어를 즉시 적용하세요.\n2) WAN(외부 인터넷) 인터페이스에서 HTTPS 관리자 콘솔 접속 기능을 비활성화하고 사내 관리망 ACL만 허용하세요.",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "KISA-2026-139",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-15 19:20",
+      "title": "Windows 커널 권한 상승(EoP) 정기 보안 업데이트",
+      "affected": "Windows 10 / Windows 11 / Windows Server 2019·2022·2025",
+      "summary": "로컬 일반 사용자 권한을 가진 공격자나 악성 프로그램이 Windows 커널 드라이버 취약점을 악용해 SYSTEM 최고 권한을 획득할 수 있는 취약점입니다.",
+      "tags": ["Windows", "권한상승", "커널"],
+      "action": "Windows 설정 → [Windows 업데이트]에서 이번 달 누적 보안 업데이트(KB 패키지)를 설치하고 시스템을 재부팅하세요.",
+      "url": "https://knvd.krcert.or.kr"
     },
     {
       "id": "CVE-2026-19831",
@@ -46,11 +63,26 @@
       "severity": "Medium",
       "cvss": 6.5,
       "kev": false,
-      "date": "2026-12-15 22:00",
-      "title": "WordPress 주요 폼 플러그인 저장형 XSS 취약점",
-      "summary": "관리자 권한이 없는 사용자가 폼 입력란을 통해 악성 스크립트를 저장하고, 관리자가 열람할 때 실행될 수 있는 취약점입니다.",
+      "date": "2026-12-15 11:00",
+      "title": "WordPress 주요 문의 폼 플러그인 저장형 XSS 취약점",
+      "affected": "Custom Form Builder 플러그인 4.8.2 이하 버전",
+      "summary": "인증되지 않은 외부 방문자가 문의 폼 입력값에 악성 스크립트를 삽입하여 저장시킬 수 있으며, 사이트 관리자가 관리자 페이지에서 내역을 열람할 때 스크립트가 실행될 수 있습니다.",
       "tags": ["WordPress", "XSS", "웹보안"],
-      "action": "해당 플러그인을 최신 보안 패치 버전으로 업데이트하세요.",
+      "action": "WordPress 관리자 대시보드 → [플러그인] 메뉴에서 해당 플러그인을 4.8.3 이상 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov"
+    },
+    {
+      "id": "CVE-2026-19402",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-14 16:40",
+      "title": "Apache Tomcat 조건부 경쟁을 통한 원격 코드 실행 및 정보 노출",
+      "affected": "Apache Tomcat 10.1.x / 11.0.x 특정 설정 환경",
+      "summary": "기본 서블릿에서 쓰기 권한(readonly=false)이 활성화된 경우 대소문자 구분 파일 시스템의 조건부 경쟁(Race Condition)을 이용해 JSP 웹셸 업로드가 가능한 취약점입니다.",
+      "tags": ["Apache", "Tomcat", "Java", "웹서버"],
+      "action": "1) Tomcat 최신 마이너 패치 버전으로 업그레이드하세요.\n2) web.xml 설정에서 DefaultServlet의 readonly 파라미터가 기본값(true)으로 유지되어 있는지 점검하세요.",
       "url": "https://nvd.nist.gov"
     }
   ]
