@@ -71,18 +71,9 @@
       </div>
 
       <div
-        class="flex items-center justify-between md:justify-end gap-2.5 shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200/80">
-        <span class="text-[11px] text-slate-500">최근 동기화: <strong id="kpi-updated"
+        class="flex items-center justify-end gap-2 shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200/80">
+        <span class="text-[11px] text-slate-500">마지막 동기화: <strong id="kpi-updated"
             class="font-mono-code text-slate-700">-</strong></span>
-        <button id="refresh-btn" type="button" title="데이터 새로고침"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-semibold text-slate-700 cursor-pointer transition">
-          <svg id="refresh-icon" class="w-3.5 h-3.5 text-blue-600 transition-transform duration-300" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M4 4v5h5M20 20v-5h-5M5.5 14.5A7 7 0 0018.3 15M18.5 9.5A7 7 0 005.7 9" />
-          </svg>
-          <span>동기화</span>
-        </button>
       </div>
     </section>
 
@@ -140,7 +131,7 @@
     <section class="space-y-2">
       <div class="flex items-center justify-between px-0.5">
         <span class="text-xs font-bold text-slate-700">관심 기술 스택 · 중요도 빠른 선택</span>
-        <span class="text-[11px] text-slate-400 hidden sm:inline">매 1시간 자동 동기화 · 기업 실무와 무관한 일반 취약점은 자동 제외됩니다</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">주요 서버·DB·네트워크·개발 환경 취약점만 선별 표시</span>
       </div>
       <div class="relative group">
         <div id="stack-fade-left"
@@ -450,7 +441,7 @@
       if (reason.includes('KEV')) return 'bg-amber-50 text-amber-800 border-amber-300';
       if (reason.includes('KISA')) return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       if (reason.includes('악용위험')) return 'bg-rose-50 text-rose-700 border-rose-200';
-      if (reason.includes('무인증')) return 'bg-purple-50 text-purple-700 border-purple-200';
+      if (reason.includes('무인증') || reason.includes('로그인 없이')) return 'bg-purple-50 text-purple-700 border-purple-200';
       return 'bg-blue-50 text-blue-700 border-blue-200';
     }
 
@@ -1229,13 +1220,6 @@
       state.visibleLimit = 30;
       renderFilterButtons();
       renderList();
-    });
-
-    document.getElementById('refresh-btn').addEventListener('click', () => {
-      const icon = document.getElementById('refresh-icon');
-      icon.classList.add('rotate-180');
-      setTimeout(() => icon.classList.remove('rotate-180'), 400);
-      loadFeed(true);
     });
 
     document.addEventListener('keydown', (e) => {

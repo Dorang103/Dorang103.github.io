@@ -30,7 +30,7 @@ DATA_PATH = ROOT_DIR / "data" / "advisories.json"
 START_DATE_STR = "2026-12-01"
 START_DATE = dt.date(2026, 12, 1)
 KST = dt.timezone(dt.timedelta(hours=9))
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -513,15 +513,24 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         due_date = clean_spaces(v.get("dueDate") or "")
         ransomware = clean_spaces(v.get("knownRansomwareCampaignUse") or "")
 
+        action_lines = [
+            f"1) 제조사({target_label}) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.",
+            "2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.",
+        ]
+        if due_date:
+            action_lines.append(f"• CISA 권장 패치 기한: {due_date}")
+        if ransomware.lower() == "known":
+            action_lines.append("※ 랜섬웨어 공격 악용 이력이 확인되어 침해 여부 점검도 함께 권장합니다.")
+        action_ko = "\n".join(action_lines)
+
         if (
             cve_id in existing
             and existing[cve_id].get("source") == "CISA KEV"
             and contains_korean(existing[cve_id].get("summary", ""))
             and contains_korean(existing[cve_id].get("title", ""))
-            and contains_korean(existing[cve_id].get("action", ""))
-            and "Apply mitigations" not in existing[cve_id].get("action", "")
         ):
             cached = dict(existing[cve_id])
+            cached["action"] = action_ko
             cached["_raw_en"] = f"{vuln_name} {short_desc}"
             results.append(cached)
             continue
@@ -535,10 +544,6 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         if ransomware.lower() == "known":
             tags.append("랜섬웨어악용")
 
-        action_en = req_action
-        if due_date:
-            action_en = f"{req_action} (CISA remediation due date: {due_date})"
-
         results.append({
             "id": cve_id,
             "source": "CISA KEV",
@@ -550,10 +555,11 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
             "affected": target_label,
             "summary": short_desc,
             "tags": tags[:4],
-            "action": action_en,
+            "action": action_ko,
             "url": extract_primary_url_from_notes(v.get("notes") or "", cve_id),
             "_raw_en": f"{vuln_name} {short_desc}",
             "_needs_translation": True,
+            "_translate_action": False,
         })
 
     print(f"[INFO] CISA KEV collected (>= {START_DATE_STR}): {len(results)} items")
@@ -1232,7 +1238,7 @@ def finalize_intelligence_metadata(
             top_pct = max(1, round((1.0 - epss_pct) * 100))
             reasons.append(f"🔥 악용위험 상위 {top_pct}%")
         if pre_auth:
-            reasons.append("🌐 무인증 원격 공격")
+            reasons.append("🌐 로그인 없이 원격 공격 가능")
         if stacks and len(reasons) < 3:
             reasons.append("🏢 기업 핵심 스택")
         item["reasons"] = reasons[:3]
