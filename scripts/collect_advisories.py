@@ -1114,8 +1114,8 @@ def gtx_translate_chunk(session: requests.Session, text: str) -> str:
     return txt
 
 
-def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
-    """Discover the best available live Gemini Flash model for this API key (never hardcodes retired model IDs)."""
+def resolve_gemini_models(session: requests.Session, api_key: str) -> list[str]:
+    """Return prioritized list of live free-tier Gemini Flash models."""
     try:
         resp = session.get(
             GEMINI_MODELS_URL,
@@ -1124,7 +1124,7 @@ def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
         )
         if not resp.ok:
             print(f"[WARN] Gemini model list returned HTTP {resp.status_code}", file=sys.stderr)
-            return None
+            return []
         models = resp.json().get("models") or []
         valid: list[str] = []
         for m in models:
@@ -1141,9 +1141,8 @@ def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
             valid.append(short)
 
         if not valid:
-            return None
+            return []
 
-        # Prefer Google's official free-tier Flash aliases first, then newest standard Flash
         def rank(m_name: str) -> tuple[int, int, int, str]:
             low = m_name.lower()
             is_alias = 2 if low == "gemini-flash-latest" else (1 if low == "gemini-flash-lite-latest" else 0)
@@ -1152,12 +1151,12 @@ def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
             return (is_alias, is_non_preview, is_non_lite, m_name)
 
         valid.sort(key=rank, reverse=True)
-        chosen = valid[0]
-        print(f"[INFO] Resolved live Gemini model: {chosen} (candidates: {', '.join(valid[:6])})")
-        return chosen
+        top_candidates = valid[:4]
+        print(f"[INFO] Resolved live Gemini Flash candidates: {', '.join(top_candidates)}")
+        return top_candidates
     except Exception as exc:
-        print(f"[WARN] Failed to resolve Gemini model ({type(exc).__name__})", file=sys.stderr)
-        return None
+        print(f"[WARN] Failed to resolve Gemini models ({type(exc).__name__})", file=sys.stderr)
+        return []
 
 
 def gemini_translate_batch(
@@ -1250,18 +1249,29 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     remaining_tasks: list[tuple[dict[str, Any], str, str]] = []
     gemini_ok = 0
 
-    gemini_model = resolve_gemini_model(session, gemini_key) if gemini_key else None
-    if gemini_key and gemini_model:
-        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API ({gemini_model})...")
+    gemini_models = resolve_gemini_models(session, gemini_key) if gemini_key else []
+    if gemini_key and gemini_models:
+        model_idx = 0
+        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API...")
         batch_size = 10
         for i in range(0, len(tasks), batch_size):
             chunk = tasks[i : i + batch_size]
-            ko_list = gemini_translate_batch(session, gemini_key, gemini_model, [entry[2] for entry in chunk])
+            ko_list = None
+            used_model = ""
+            while model_idx < len(gemini_models):
+                used_model = gemini_models[model_idx]
+                ko_list = gemini_translate_batch(session, gemini_key, used_model, [entry[2] for entry in chunk])
+                if ko_list is not None:
+                    break
+                model_idx += 1
+                if model_idx < len(gemini_models):
+                    print(f"[INFO] Switching Gemini model to next candidate: {gemini_models[model_idx]}")
+
             if ko_list is not None:
                 for (target_item, field_name, _), ko_val in zip(chunk, ko_list):
                     if ko_val:
                         target_item[field_name] = ko_val
-                        target_item["translator"] = f"gemini ({gemini_model})"
+                        target_item["translator"] = f"gemini ({used_model})"
                         gemini_ok += 1
                 if i + batch_size < len(tasks):
                     time.sleep(4.5)
@@ -1270,7 +1280,7 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
                 print(f"[WARN] Switching to Google Translate fallback starting at: {first_fallback_id}")
                 remaining_tasks.extend(tasks[i:])
                 break
-        print(f"[INFO] Gemini API ({gemini_model}) translated {gemini_ok}/{len(tasks)} fields.")
+        print(f"[INFO] Gemini API translated {gemini_ok}/{len(tasks)} fields.")
     else:
         remaining_tasks = tasks
 
