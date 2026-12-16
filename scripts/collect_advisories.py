@@ -374,6 +374,22 @@ def parse_kisa_detail(session: requests.Session, url: str, title: str) -> dict[s
     }
 
 
+KISA_NON_VULN_RE = re.compile(
+    r"(?:피싱|스미싱|사칭|침해사고\s*급증|주의\s*권고|연휴|명절|예방\s*수칙|보안\s*수칙|캠페인)",
+    re.IGNORECASE,
+)
+KISA_VULN_TITLE_RE = re.compile(r"(?:보안\s*업데이트|취약점|패치|제로데이|CVE-\d{4}-\d+)", re.IGNORECASE)
+
+
+def is_kisa_vulnerability_notice(title: str, cves: list[str]) -> bool:
+    """Option A hybrid filter: keep KISA notices with CVE IDs or explicit vulnerability/patch titles, excluding general advisory/phishing campaigns."""
+    if cves:
+        return True
+    if KISA_NON_VULN_RE.search(title or ""):
+        return False
+    return bool(KISA_VULN_TITLE_RE.search(title or ""))
+
+
 def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], bool]:
     session = requests.Session()
     session.headers.update({
@@ -413,7 +429,14 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
         seen_ids.add(item_id)
 
         if item_id in existing and "versions" in existing[item_id]:
-            results.append(dict(existing[item_id]))
+            old_item = dict(existing[item_id])
+            old_cves = [
+                t for t in (old_item.get("tags") or []) if re.fullmatch(r"CVE-\d{4}-\d+", str(t))
+            ] + re.findall(r"CVE-\d{4}-\d+", f"{old_item.get('title', '')} {old_item.get('summary', '')}")
+            if is_kisa_vulnerability_notice(str(old_item.get("title") or ""), old_cves):
+                results.append(old_item)
+            else:
+                print(f"[INFO] Filtered non-vulnerability KISA notice (cached): {item_id} - {old_item.get('title')}")
             continue
 
         canonical_url = (
@@ -422,6 +445,10 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
             else link
         )
         detail = parse_kisa_detail(session, canonical_url, title)
+
+        if not is_kisa_vulnerability_notice(title, detail["cves"]):
+            print(f"[INFO] Filtered non-vulnerability KISA notice: {item_id} - {title}")
+            continue
 
         tags: list[str] = []
         first_word = re.split(r"[\s/·,]+", title)[0]
@@ -462,7 +489,11 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
             and old_id not in seen_ids
             and str(old_item.get("date", ""))[:10] >= START_DATE_STR
         ):
-            results.append(dict(old_item))
+            old_cves = [
+                t for t in (old_item.get("tags") or []) if re.fullmatch(r"CVE-\d{4}-\d+", str(t))
+            ] + re.findall(r"CVE-\d{4}-\d+", f"{old_item.get('title', '')} {old_item.get('summary', '')}")
+            if is_kisa_vulnerability_notice(str(old_item.get("title") or ""), old_cves):
+                results.append(dict(old_item))
 
     print(f"[INFO] KISA 보호나라 collected: {len(results)} items")
     return results, True
