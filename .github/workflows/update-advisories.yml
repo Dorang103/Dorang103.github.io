@@ -33,6 +33,8 @@ jobs:
           /tmp/collector-venv/bin/pip install --quiet -r requirements.txt
 
       - name: Collect and translate security advisories
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: /tmp/collector-venv/bin/python scripts/collect_advisories.py
 
       - name: Commit and push updated advisories

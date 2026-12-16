@@ -44,6 +44,7 @@ NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 EPSS_API_URL = "https://api.first.org/data/v1/epss"
 GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 CLIENTS5_TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 
 CWE_KO_LABELS = {
     "CWE-79": "크로스사이트 스크립팅(XSS)",
@@ -1103,6 +1104,61 @@ def gtx_translate_chunk(session: requests.Session, text: str) -> str:
     return txt
 
 
+def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[str]) -> list[str] | None:
+    """Translate a batch of English vulnerability texts into natural Korean via Gemini API (header auth, never logs key)."""
+    if not api_key or not texts:
+        return None
+
+    prompt = (
+        "당신은 한국 기업 보안 담당자를 위한 보안 취약점 브리핑 번역가입니다.\n"
+        "아래 JSON 배열의 각 영문 보안 취약점 설명/제목을 자연스럽고 정확한 한국어로 번역하세요.\n"
+        "규칙:\n"
+        "1. 제품명, 버전 번호, CVE ID, 핵심 영문 보안 약어(RCE, SSRF, XSS, SQLi 등)는 원문을 유지하세요.\n"
+        "2. 어색한 직역을 피하고 실무자가 바로 이해할 수 있는 간결한 한국어 문장으로 작성하세요.\n"
+        "3. 입력 배열과 정확히 같은 개수·순서의 JSON 문자열 배열로만 응답하세요.\n\n"
+        f"입력 JSON:\n{json.dumps(texts, ensure_ascii=False)}"
+    )
+
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.1,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    for attempt in range(2):
+        try:
+            resp = session.post(
+                GEMINI_API_URL,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
+                json=payload,
+                timeout=35,
+            )
+            if resp.status_code == 429:
+                print("[WARN] Gemini API rate limit (429), falling back to Google Translate.", file=sys.stderr)
+                return None
+            if resp.ok:
+                data = resp.json()
+                candidates = data.get("candidates") or []
+                if candidates:
+                    raw_text = ((candidates[0].get("content") or {}).get("parts") or [{}])[0].get("text") or ""
+                    parsed = json.loads(raw_text)
+                    if isinstance(parsed, list) and len(parsed) == len(texts) and all(isinstance(x, str) for x in parsed):
+                        return [polish_korean_text(x) for x in parsed]
+            else:
+                print(f"[WARN] Gemini API returned HTTP {resp.status_code}, falling back.", file=sys.stderr)
+        except Exception as exc:
+            if attempt == 1:
+                print(f"[WARN] Gemini API call failed ({type(exc).__name__}), falling back to Google Translate.", file=sys.stderr)
+        time.sleep(0.8)
+
+    return None
+
+
 def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     tasks: list[tuple[dict[str, Any], str, str]] = []
     for item in items:
@@ -1122,16 +1178,43 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
         print("[INFO] No new foreign text fields require translation.")
         return items
 
-    print(f"[INFO] Translating {len(tasks)} foreign text fields into Korean in batched requests...")
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
+
+    remaining_tasks: list[tuple[dict[str, Any], str, str]] = []
+    gemini_ok = 0
+
+    if gemini_key:
+        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API (gemini-2.5-flash)...")
+        batch_size = 8
+        for i in range(0, len(tasks), batch_size):
+            chunk = tasks[i : i + batch_size]
+            ko_list = gemini_translate_batch(session, gemini_key, [entry[2] for entry in chunk])
+            if ko_list is not None:
+                for (target_item, field_name, _), ko_val in zip(chunk, ko_list):
+                    if ko_val:
+                        target_item[field_name] = ko_val
+                        gemini_ok += 1
+                time.sleep(0.4)
+            else:
+                remaining_tasks.extend(tasks[i:])
+                break
+        print(f"[INFO] Gemini API translated {gemini_ok}/{len(tasks)} fields.")
+    else:
+        remaining_tasks = tasks
+
+    if not remaining_tasks:
+        return items
+
+    print(f"[INFO] Translating {len(remaining_tasks)} remaining foreign text fields via Google Translate fallback...")
 
     SEPARATOR = "\n[[[===]]]\n"
     batch: list[tuple[dict[str, Any], str, str]] = []
     batch_len = 0
     batches: list[list[tuple[dict[str, Any], str, str]]] = []
 
-    for entry in tasks:
+    for entry in remaining_tasks:
         t_len = len(entry[2]) + len(SEPARATOR)
         if batch and (batch_len + t_len > 3200 or len(batch) >= 10):
             batches.append(batch)
@@ -1163,7 +1246,7 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
 
         time.sleep(0.3)
 
-    print(f"[INFO] Successfully translated {translated_ok}/{len(tasks)} fields across {len(batches)} requests.")
+    print(f"[INFO] Fallback translated {translated_ok}/{len(remaining_tasks)} fields across {len(batches)} requests.")
     return items
 
 
