@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-17 00:30 KST",
+  "updated_at": "2026-12-17 00:45 KST",
   "advisories": [
     {
       "id": "KISA-73329",
@@ -1404,32 +1404,6 @@
       "priority": "P1"
     },
     {
-      "id": "KISA-73325",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-14",
-      "title": "최근 침해사고 급증에 따른 기업 보안점검 권고",
-      "affected": "",
-      "summary": "최근 침해사고 급증에 따른 기업 보안점검 권고 관련 KISA 보호나라 공식 보안 권고가 발표되었습니다. 본문 및 원문 링크를 통해 영향 여부를 점검하세요.",
-      "tags": [
-        "최근",
-        "보안점검"
-      ],
-      "action": "영향을 받는 버전을 사용 중인 경우 KISA 보호나라 공지 원문의 해결 방안에 따라 최신 보안 업데이트를 적용하세요.",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73325",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🇰🇷 KISA 보안권고"
-      ],
-      "priority": "P1"
-    },
-    {
       "id": "CVE-2026-150226",
       "source": "NVD",
       "severity": "High",
@@ -1566,67 +1540,6 @@
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1"
-    },
-    {
-      "id": "KISA-73324",
-      "source": "KISA 보호나라",
-      "severity": "Critical",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-12",
-      "title": "텔레그램 Mini App 악용 계정탈취 피싱 주의 권고",
-      "affected": "① (채팅방 이전 메시지를 받고 클릭하지 않은 경우) / ② (채팅방 이전 메시지를 받고 클릭만 한 경우) / ③ (채팅방 이전 메시지를 클릭하고 5자리 코드를 입력한 경우) 외 4건",
-      "summary": "○ 최근 업무용 텔레그램 단체방에 \"채팅방이 이전됩니다\" 메시지와 함께 가짜 Mini App을 악용한 계정탈취 피싱 링크가 유포되고 있어 이용자 주의 필요",
-      "tags": [
-        "텔레그램"
-      ],
-      "action": "• ①: 클릭 금지 버전으로 업데이트\n• ②: 5자리 코드(인증번호) 입력 등 추가 진행 금지 버전으로 업데이트\n• ③: 비밀번호 변경 및 인증 강화 설정 버전으로 업데이트\n• ④: 비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료 버전으로 업데이트\n※ 중요한 자료·메시지는 백업 후 해당 텔레그램방 탈퇴 또는 폭파 권고",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73324",
-      "versions": [
-        {
-          "product": "①",
-          "affected": "채팅방 이전 메시지를 받고 클릭하지 않은 경우",
-          "fixed": "클릭 금지"
-        },
-        {
-          "product": "②",
-          "affected": "채팅방 이전 메시지를 받고 클릭만 한 경우",
-          "fixed": "5자리 코드(인증번호) 입력 등 추가 진행 금지"
-        },
-        {
-          "product": "③",
-          "affected": "채팅방 이전 메시지를 클릭하고 5자리 코드를 입력한 경우",
-          "fixed": "비밀번호 변경 및 인증 강화 설정"
-        },
-        {
-          "product": "④",
-          "affected": "내 계정으로 채팅방 이전 메시지가 발송된 경우",
-          "fixed": "비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료"
-        },
-        {
-          "product": "2단계 인증",
-          "affected": "설정 → 개인정보 및 보안 → 2단계 인증",
-          "fixed": ""
-        },
-        {
-          "product": "패스키",
-          "affected": "설정 → 개인정보 및 보안 → 패스키 → 패스키 추가 → Face ID·지문·PIN 인증",
-          "fixed": ""
-        },
-        {
-          "product": "접속 기기 점검",
-          "affected": "설정 → 개인정보 및 보안 → 기기 → 모르는 기기·해외 접속 터치 → 세션 종료",
-          "fixed": ""
-        }
-      ],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🇰🇷 KISA 보안권고"
       ],
       "priority": "P1"
     },
