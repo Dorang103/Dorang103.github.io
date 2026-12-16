@@ -288,7 +288,11 @@
         </div>
 
         <div>
-          <p class="font-semibold text-xs uppercase tracking-wider text-blue-600 mb-1.5">위협 핵심 요약</p>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <p class="font-semibold text-xs uppercase tracking-wider text-blue-600">위협 핵심 요약</p>
+            <span id="modal-translator-badge"
+              class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full border"></span>
+          </div>
           <p id="modal-summary"
             class="text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
           </p>
@@ -1136,6 +1140,19 @@
       }
 
       document.getElementById('modal-summary').textContent = item.summary;
+      const trBadge = document.getElementById('modal-translator-badge');
+      const tr = String(item.translator || '');
+      if (tr.startsWith('gemini')) {
+        const modelMatch = tr.match(/\(([^)]+)\)/);
+        const modelLabel = modelMatch ? `Gemini (${modelMatch[1]})` : 'Gemini';
+        trBadge.textContent = `✨ ${modelLabel} 번역`;
+        trBadge.className = 'inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200';
+      } else if (tr === 'google') {
+        trBadge.textContent = item.translation_pending ? 'Google 번역 · Gemini 대기 중' : 'Google 번역';
+        trBadge.className = 'inline-flex items-center text-[11px] font-medium px-2.5 py-0.5 rounded-full border bg-slate-100 text-slate-600 border-slate-200';
+      } else {
+        trBadge.className = 'hidden';
+      }
       renderVersionCheckSection(item);
       document.getElementById('modal-action').textContent = item.action || '공식 보안 권고 원문을 확인하여 최신 패치를 적용하세요.';
 
