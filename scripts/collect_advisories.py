@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Automated Security Advisory Collector (KISA 보호나라 + CISA KEV + NVD)
+Enterprise-Focused Security Advisory Collector (KISA 보호나라 + CISA KEV + Filtered NVD + FIRST EPSS)
 - Collects advisories published from 2026-12-01 onward.
-- Preserves Korean advisories (KISA) verbatim in original Korean.
-- Translates foreign-language advisories (CISA KEV, NVD) into Korean via GTX JSON API.
+- Filters out obscure NVD noise (random WordPress plugins, unknown consumer IoT) unless actively exploited.
+- Prioritizes enterprise tech stacks (Java/Spring/Tomcat, .NET/IIS/Windows, Linux/Containers, DB, Network/VPN/VMware, Major Web/Apps) and high EPSS exploit probability.
+- Preserves Korean advisories (KISA) verbatim and translates foreign advisories into Korean.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ DATA_PATH = ROOT_DIR / "data" / "advisories.json"
 START_DATE_STR = "2026-12-01"
 START_DATE = dt.date(2026, 12, 1)
 KST = dt.timezone(dt.timedelta(hours=9))
+SCHEMA_VERSION = 2
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -39,6 +41,7 @@ USER_AGENT = (
 KISA_RSS_URL = "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133"
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+EPSS_API_URL = "https://api.first.org/data/v1/epss"
 GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 CLIENTS5_TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
 
@@ -66,6 +69,63 @@ CWE_KO_LABELS = {
     "CWE-862": "인가 검증 누락",
     "CWE-863": "부적절한 인가 검증",
 }
+
+# Enterprise Stack Watchlist Rules
+STACK_PATTERNS: dict[str, re.Pattern[str]] = {
+    "java": re.compile(
+        r"(?:\bjava\b|\bjdk\b|\bopenjdk\b|\bjre\b|\bspring\b|spring4shell|log4j|log4shell|"
+        r"\btomcat\b|\bjetty\b|\bweblogic\b|\bwebsphere\b|\bjboss\b|\bwildfly\b|\bstruts\b|"
+        r"\bjenkins\b|\bmaven\b|\bgradle\b|\bkafka\b|\belasticsearch\b|\bopensearch\b|"
+        r"\bnetty\b|\bjackson\b|\bactivemq\b|\bhibernate\b)",
+        re.IGNORECASE,
+    ),
+    "dotnet_win": re.compile(
+        r"(?:\.net\b|\bdotnet\b|asp\.net|\biis\b|\bwindows\b|\bmicrosoft\b|exchange\s+server|"
+        r"\bsharepoint\b|active\s+directory|\bpowershell\b|\bhyper-v\b|\bazure\b|"
+        r"\boffice\b|visual\s+studio|윈도우)",
+        re.IGNORECASE,
+    ),
+    "linux_infra": re.compile(
+        r"(?:\blinux\b|red\s*hat|\brhel\b|\bubuntu\b|\bdebian\b|\bsuse\b|\bcentos\b|"
+        r"rocky\s+linux|almalinux|linux\s+kernel|\bopenssh\b|\bopenssl\b|\bglibc\b|"
+        r"\bsudo\b|\bsystemd\b|\bdocker\b|\bkubernetes\b|\bk8s\b|\bcontainerd\b|"
+        r"\bpodman\b|\bharbor\b|\bansible\b|\bterraform\b|리눅스)",
+        re.IGNORECASE,
+    ),
+    "db": re.compile(
+        r"(?:\boracle\b|\bmysql\b|\bmariadb\b|\bpostgresql\b|\bpostgres\b|\bmssql\b|"
+        r"sql\s+server|\bredis\b|\bmongodb\b|\btibero\b|\bcubrid\b|\bdb2\b|\bcassandra\b|"
+        r"\bclickhouse\b|database\s+server)",
+        re.IGNORECASE,
+    ),
+    "network_sec": re.compile(
+        r"(?:\bfortinet\b|\bfortios\b|\bfortigate\b|\bfortimanager\b|palo\s+alto|\bpan-os\b|"
+        r"\bivanti\b|pulse\s+secure|\bcisco\b|\bjuniper\b|\bjunos\b|\bsonicwall\b|"
+        r"\bcitrix\b|\bnetscaler\b|\bf5\b|\bbig-ip\b|\bvmware\b|\bvcenter\b|\besxi\b|"
+        r"\bzyxel\b|check\s+point|\bsophos\b|\bmikrotik\b|\baruba\b|ssl-vpn|\bvpn\b|"
+        r"\bfirewall\b|\bsynology\b|\bqnap\b)",
+        re.IGNORECASE,
+    ),
+    "web_app": re.compile(
+        r"(?:apache\s+http|\bhttpd\b|\bnginx\b|node\.js|\bnodejs\b|next\.js|\bnextjs\b|"
+        r"\bchrome\b|\bchromium\b|\bfirefox\b|\bsafari\b|\bwebkit\b|\bv8\b|\bgitlab\b|"
+        r"github\s+enterprise|\batlassian\b|\bconfluence\b|\bjira\b|\bbitbucket\b|"
+        r"\bonlyoffice\b|\bzimbra\b|\bkeycloak\b|\bpingidm\b|ping\s+identity|\bibm\b|"
+        r"\bsap\b|\bsalesforce\b|\badobe\b)",
+        re.IGNORECASE,
+    ),
+}
+
+WP_PLUGIN_NOISE_RE = re.compile(
+    r"(?:plugin\s+for\s+wordpress|theme\s+for\s+wordpress|wordpress\s+plugin|wordpress\s+theme|"
+    r"워드프레스용.*플러그인|워드프레스\s+플러그인)",
+    re.IGNORECASE,
+)
+
+CONSUMER_IOT_NOISE_RE = re.compile(
+    r"\b(?:tenda|totolink|d-link\s+dir-|tp-link\s+tl-wr|netis|mercury\s+router|phicomm)\b",
+    re.IGNORECASE,
+)
 
 
 def contains_korean(text: str) -> bool:
@@ -109,18 +169,46 @@ def severity_from_cvss(score: float | None, fallback: str = "High") -> str:
     return "Medium"
 
 
-def load_existing() -> dict[str, dict[str, Any]]:
+def classify_stacks(text_blob: str, is_wp_plugin: bool = False) -> list[str]:
+    if is_wp_plugin:
+        return []
+    matched: list[str] = []
+    for stack_key, pattern in STACK_PATTERNS.items():
+        if pattern.search(text_blob):
+            matched.append(stack_key)
+    # Special case: KISA notice "IIS NET" -> dotnet_win
+    if re.search(r"\bIIS\s+NET\b", text_blob, re.IGNORECASE) and "dotnet_win" not in matched:
+        matched.append("dotnet_win")
+    return matched
+
+
+def detect_pre_auth_remote(vector_str: str, text_blob: str) -> bool:
+    vec = (vector_str or "").upper()
+    if "AV:N" in vec and "PR:N" in vec and "UI:N" in vec:
+        return True
+    if re.search(
+        r"(?:unauthenticated\s+(?:remote\s+)?attacker|without\s+authentication.*remote|"
+        r"인증되지\s+않은\s+원격|무인증\s+원격)",
+        text_blob,
+        re.IGNORECASE,
+    ):
+        return True
+    return False
+
+
+def load_existing() -> tuple[dict[str, dict[str, Any]], int]:
     if not DATA_PATH.exists():
-        return {}
+        return {}, 0
     try:
         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        version = int(raw.get("schema_version") or 1)
         items = raw.get("advisories", [])
         if not isinstance(items, list):
-            return {}
-        return {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}
+            return {}, version
+        return {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}, version
     except Exception as exc:
         print(f"[WARN] Failed to parse existing advisories.json: {exc}", file=sys.stderr)
-        return {}
+        return {}, 0
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +315,7 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
         root = ET.fromstring(resp.text.strip())
     except Exception as exc:
         print(f"[WARN] Failed to fetch KISA RSS feed: {exc}", file=sys.stderr)
-        preserved = [v for v in existing.values() if v.get("source") == "KISA 보호나라"]
+        preserved = [dict(v) for v in existing.values() if v.get("source") == "KISA 보호나라"]
         return preserved, False
 
     results: list[dict[str, Any]] = []
@@ -252,7 +340,7 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
         seen_ids.add(item_id)
 
         if item_id in existing:
-            results.append(existing[item_id])
+            results.append(dict(existing[item_id]))
             continue
 
         canonical_url = (
@@ -300,14 +388,14 @@ def collect_kisa(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str, An
             and old_id not in seen_ids
             and str(old_item.get("date", ""))[:10] >= START_DATE_STR
         ):
-            results.append(old_item)
+            results.append(dict(old_item))
 
     print(f"[INFO] KISA 보호나라 collected: {len(results)} items")
     return results, True
 
 
 # ---------------------------------------------------------------------------
-# 2. CISA KEV (외국어 수집 -> 한국어 번역)
+# 2. CISA KEV (실제 해킹 악용 확인 취약점 전량 수집)
 # ---------------------------------------------------------------------------
 def extract_primary_url_from_notes(notes: str, cve_id: str) -> str:
     urls = re.findall(r"https?://[^\s;]+", notes or "")
@@ -328,7 +416,7 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         payload = resp.json()
     except Exception as exc:
         print(f"[WARN] Failed to fetch CISA KEV: {exc}", file=sys.stderr)
-        preserved = [v for v in existing.values() if v.get("source") == "CISA KEV"]
+        preserved = [dict(v) for v in existing.values() if v.get("source") == "CISA KEV"]
         kev_ids = {str(v["id"]) for v in existing.values() if v.get("kev")}
         return preserved, kev_ids
 
@@ -342,17 +430,6 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         if not cve_id or not date_added or date_added < START_DATE_STR:
             continue
 
-        if (
-            cve_id in existing
-            and existing[cve_id].get("source") == "CISA KEV"
-            and contains_korean(existing[cve_id].get("summary", ""))
-            and contains_korean(existing[cve_id].get("title", ""))
-            and contains_korean(existing[cve_id].get("action", ""))
-            and "Apply mitigations" not in existing[cve_id].get("action", "")
-        ):
-            results.append(existing[cve_id])
-            continue
-
         vendor = clean_spaces(v.get("vendorProject") or "")
         product = clean_spaces(v.get("product") or "")
         target_label = combine_vendor_product(vendor, product)
@@ -361,6 +438,19 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         req_action = clip_english_sentences(v.get("requiredAction") or "", max_chars=500)
         due_date = clean_spaces(v.get("dueDate") or "")
         ransomware = clean_spaces(v.get("knownRansomwareCampaignUse") or "")
+
+        if (
+            cve_id in existing
+            and existing[cve_id].get("source") == "CISA KEV"
+            and contains_korean(existing[cve_id].get("summary", ""))
+            and contains_korean(existing[cve_id].get("title", ""))
+            and contains_korean(existing[cve_id].get("action", ""))
+            and "Apply mitigations" not in existing[cve_id].get("action", "")
+        ):
+            cached = dict(existing[cve_id])
+            cached["_raw_en"] = f"{vuln_name} {short_desc}"
+            results.append(cached)
+            continue
 
         tags: list[str] = []
         if vendor:
@@ -388,6 +478,7 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
             "tags": tags[:4],
             "action": action_en,
             "url": extract_primary_url_from_notes(v.get("notes") or "", cve_id),
+            "_raw_en": f"{vuln_name} {short_desc}",
             "_needs_translation": True,
         })
 
@@ -396,7 +487,39 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
 
 
 # ---------------------------------------------------------------------------
-# 3. NVD REST API v2.0 (Critical & High 수집 + CVSS 매핑)
+# 3. FIRST.org EPSS (30일 내 해킹 악용 예측 확률 조회)
+# ---------------------------------------------------------------------------
+def fetch_epss_scores(cve_ids: list[str]) -> dict[str, tuple[float, float]]:
+    unique_cves = sorted({c for c in cve_ids if re.fullmatch(r"CVE-\d{4}-\d+", c)})
+    if not unique_cves:
+        return {}
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": USER_AGENT})
+    epss_map: dict[str, tuple[float, float]] = {}
+
+    chunk_size = 80
+    for i in range(0, len(unique_cves), chunk_size):
+        chunk = unique_cves[i : i + chunk_size]
+        try:
+            resp = session.get(EPSS_API_URL, params={"cve": ",".join(chunk)}, timeout=20)
+            if resp.ok:
+                for row in resp.json().get("data") or []:
+                    cid = row.get("cve")
+                    if cid:
+                        epss_val = float(row.get("epss") or 0.0)
+                        pct_val = float(row.get("percentile") or 0.0)
+                        epss_map[cid] = (epss_val, pct_val)
+        except Exception as exc:
+            print(f"[WARN] EPSS lookup failed for batch {i}: {exc}", file=sys.stderr)
+        time.sleep(0.2)
+
+    print(f"[INFO] Fetched EPSS scores for {len(epss_map)}/{len(unique_cves)} CVEs")
+    return epss_map
+
+
+# ---------------------------------------------------------------------------
+# 4. NVD REST API v2.0 (엔터프라이즈 스택 & 고위험 악용 가능 취약점 선별)
 # ---------------------------------------------------------------------------
 def iter_date_windows(start_d: dt.date, end_d: dt.date, max_days: int = 90):
     cur = start_d
@@ -406,22 +529,23 @@ def iter_date_windows(start_d: dt.date, end_d: dt.date, max_days: int = 90):
         cur = nxt + dt.timedelta(days=1)
 
 
-def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[float | None, str]:
+def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[float | None, str, str]:
     for key in ("cvssMetricV31", "cvssMetricV40", "cvssMetricV30", "cvssMetricV2"):
         arr = metrics.get(key)
         if isinstance(arr, list) and arr:
             chosen = next((m for m in arr if m.get("type") == "Primary"), arr[0])
             cvss_data = chosen.get("cvssData") or {}
             score = cvss_data.get("baseScore")
+            vector = str(cvss_data.get("vectorString") or "")
             sev_raw = str(cvss_data.get("baseSeverity") or chosen.get("baseSeverity") or "").upper()
             if score is not None:
                 score_f = float(score)
                 if sev_raw == "CRITICAL" or score_f >= 9.0:
-                    return score_f, "Critical"
+                    return score_f, "Critical", vector
                 if sev_raw == "HIGH" or score_f >= 7.0:
-                    return score_f, "High"
-                return score_f, "Medium"
-    return None, "High"
+                    return score_f, "High", vector
+                return score_f, "Medium", vector
+    return None, "High", ""
 
 
 def extract_nvd_affected(cve_obj: dict[str, Any]) -> tuple[str, list[str]]:
@@ -554,12 +678,33 @@ def fetch_single_nvd_cve(session: requests.Session, cve_id: str, delay_sec: floa
         return None
 
 
+def should_keep_nvd_item(
+    is_kev: bool,
+    is_wp_plugin: bool,
+    is_consumer_iot: bool,
+    stacks: list[str],
+    epss: float,
+    epss_pct: float,
+) -> bool:
+    if is_kev:
+        return True
+    if is_wp_plugin:
+        return epss >= 0.25
+    if is_consumer_iot:
+        return epss >= 0.30
+    if stacks:
+        return True
+    if epss >= 0.08 or epss_pct >= 0.92:
+        return True
+    return False
+
+
 def collect_nvd(
     existing: dict[str, dict[str, Any]],
+    existing_schema_version: int,
     all_kev_ids: set[str],
     kev_items: list[dict[str, Any]],
-    max_high_items: int = 90,
-) -> tuple[list[dict[str, Any]], dict[str, tuple[float, str]]]:
+) -> tuple[list[dict[str, Any]], dict[str, tuple[float, str, str]], dict[str, tuple[float, float]]]:
     session = requests.Session()
     headers = {"User-Agent": USER_AGENT}
     nvd_api_key = os.environ.get("NVD_API_KEY", "").strip()
@@ -568,13 +713,8 @@ def collect_nvd(
     session.headers.update(headers)
     delay_sec = 0.8 if nvd_api_key else 6.5
 
-    existing_nvd = [v for v in existing.values() if v.get("source") == "NVD"]
-    all_existing_nvd_translated = bool(existing_nvd) and all(
-        contains_korean(v.get("summary", "")) for v in existing_nvd
-    )
     today_utc = dt.datetime.now(dt.timezone.utc).date()
-
-    if all_existing_nvd_translated:
+    if existing_schema_version >= SCHEMA_VERSION and any(v.get("source") == "NVD" for v in existing.values()):
         query_start = max(START_DATE, today_utc - dt.timedelta(days=14))
     else:
         query_start = START_DATE
@@ -593,11 +733,19 @@ def collect_nvd(
         raw_vulns.extend(crit_batch)
         raw_vulns.extend(high_batch)
 
-    cvss_map: dict[str, tuple[float, str]] = {}
+    # Batch-query EPSS scores for all candidate CVEs + CISA KEV CVEs
+    candidate_cve_ids = [
+        clean_spaces((w.get("cve") or {}).get("id") or "")
+        for w in raw_vulns
+    ] + [item["id"] for item in kev_items]
+    epss_map = fetch_epss_scores([c for c in candidate_cve_ids if c])
+
+    cvss_map: dict[str, tuple[float, str, str]] = {}
     kev_cve_ids = {item["id"] for item in kev_items}
 
-    parsed_candidates: list[dict[str, Any]] = []
+    selected: dict[str, dict[str, Any]] = {}
     seen_nvd_ids: set[str] = set()
+    dropped_noise = 0
 
     for wrapper in raw_vulns:
         cve_obj = wrapper.get("cve") or {}
@@ -610,9 +758,9 @@ def collect_nvd(
         if "Rejected" in vuln_status:
             continue
 
-        score, severity = extract_nvd_cvss(cve_obj.get("metrics") or {})
+        score, severity, vector_str = extract_nvd_cvss(cve_obj.get("metrics") or {})
         if score is not None:
-            cvss_map[cve_id] = (score, severity)
+            cvss_map[cve_id] = (score, severity, vector_str)
 
         if cve_id in kev_cve_ids:
             continue
@@ -622,6 +770,30 @@ def collect_nvd(
         if not pub_date or pub_date < START_DATE_STR:
             continue
 
+        en_desc_full = ""
+        for d in cve_obj.get("descriptions") or []:
+            if d.get("lang") == "en":
+                en_desc_full = clean_spaces(d.get("value") or "")
+                break
+        if not en_desc_full:
+            continue
+
+        affected_str, prod_tags = extract_nvd_affected(cve_obj)
+        is_kev = (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
+        epss_val, epss_pct = epss_map.get(cve_id, (0.0, 0.0))
+
+        en_blob = f"{affected_str} {' '.join(prod_tags)} {en_desc_full}"
+        is_wp_plugin = bool(WP_PLUGIN_NOISE_RE.search(en_blob))
+        is_consumer_iot = bool(CONSUMER_IOT_NOISE_RE.search(en_blob))
+        stacks = classify_stacks(en_blob, is_wp_plugin=is_wp_plugin)
+
+        if not should_keep_nvd_item(is_kev, is_wp_plugin, is_consumer_iot, stacks, epss_val, epss_pct):
+            dropped_noise += 1
+            continue
+
+        pre_auth = detect_pre_auth_remote(vector_str, en_desc_full)
+
+        # Reuse cached Korean translation if already translated
         if (
             cve_id in existing
             and contains_korean(existing[cve_id].get("summary", ""))
@@ -631,21 +803,16 @@ def collect_nvd(
             if score is not None:
                 cached["cvss"] = score
                 cached["severity"] = severity
-            cached["kev"] = cached.get("kev", False) or (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
-            parsed_candidates.append(cached)
+            cached["kev"] = cached.get("kev", False) or is_kev
+            cached["stacks"] = stacks
+            cached["pre_auth_remote"] = pre_auth
+            cached["_vector"] = vector_str
+            cached["_raw_en"] = en_blob
+            selected[cve_id] = cached
             continue
 
-        en_desc = ""
-        for d in cve_obj.get("descriptions") or []:
-            if d.get("lang") == "en":
-                en_desc = clip_english_sentences(d.get("value") or "")
-                break
-        if not en_desc:
-            continue
-
-        affected_str, prod_tags = extract_nvd_affected(cve_obj)
+        en_desc = clip_english_sentences(en_desc_full)
         cwe_ko = extract_nvd_cwe_ko(cve_obj)
-        is_kev = (cve_id in all_kev_ids) or bool(cve_obj.get("cisaExploitAdd"))
 
         base_target = combine_vendor_product(
             prod_tags[0] if len(prod_tags) >= 1 else "",
@@ -679,7 +846,7 @@ def collect_nvd(
         else:
             action_ko = "공식 NVD 및 제조사 보안 권고 원문을 확인하여 최신 보안 패치를 적용하거나 완화 조치를 수행하세요."
 
-        parsed_candidates.append({
+        selected[cve_id] = {
             "id": cve_id,
             "source": "NVD",
             "severity": severity,
@@ -692,31 +859,26 @@ def collect_nvd(
             "tags": tags[:4],
             "action": action_ko,
             "url": ref_url,
+            "stacks": stacks,
+            "pre_auth_remote": pre_auth,
+            "_vector": vector_str,
+            "_raw_en": en_blob,
             "_needs_translation": True,
             "_translate_title": title_needs_tr,
             "_translate_action": False,
-        })
+        }
 
-    criticals = [x for x in parsed_candidates if x.get("severity") == "Critical"]
-    highs = sorted(
-        [x for x in parsed_candidates if x.get("severity") != "Critical"],
-        key=lambda x: (str(x.get("date", "")), float(x.get("cvss") or 0)),
-        reverse=True,
-    )[:max_high_items]
-
-    selected = {x["id"]: x for x in (criticals + highs)}
-
-    for old_id, old_item in existing.items():
-        if (
-            old_item.get("source") == "NVD"
-            and old_id not in selected
-            and old_id not in kev_cve_ids
-            and str(old_item.get("date", ""))[:10] >= START_DATE_STR
-        ):
-            copy_old = dict(old_item)
-            if not contains_korean(copy_old.get("summary", "")) or not contains_korean(copy_old.get("title", "")):
-                copy_old["_needs_translation"] = True
-            selected[old_id] = copy_old
+    # Preserve older schema-v2+ NVD items outside the 14-day incremental window
+    if existing_schema_version >= SCHEMA_VERSION:
+        for old_id, old_item in existing.items():
+            if (
+                old_item.get("source") == "NVD"
+                and old_id not in selected
+                and old_id not in seen_nvd_ids
+                and old_id not in kev_cve_ids
+                and str(old_item.get("date", ""))[:10] >= START_DATE_STR
+            ):
+                selected[old_id] = dict(old_item)
 
     missing_kev_scores = [
         item["id"] for item in kev_items
@@ -725,16 +887,19 @@ def collect_nvd(
     for cve_id in missing_kev_scores[:25]:
         cve_obj = fetch_single_nvd_cve(session, cve_id, delay_sec)
         if cve_obj:
-            sc, sev = extract_nvd_cvss(cve_obj.get("metrics") or {})
+            sc, sev, vec = extract_nvd_cvss(cve_obj.get("metrics") or {})
             if sc is not None:
-                cvss_map[cve_id] = (sc, sev)
+                cvss_map[cve_id] = (sc, sev, vec)
 
-    print(f"[INFO] NVD collected: {len(selected)} items (Critical: {len(criticals)})")
-    return list(selected.values()), cvss_map
+    print(
+        f"[INFO] NVD enterprise-filtered: kept {len(selected)} high-value items, "
+        f"filtered out {dropped_noise} low-relevance/plugin noise items."
+    )
+    return list(selected.values()), cvss_map, epss_map
 
 
 # ---------------------------------------------------------------------------
-# 4. 외국어 -> 한국어 배치 번역기 (GTX JSON 엔드포인트, 한글 원문 보존)
+# 5. 외국어 -> 한국어 배치 번역기
 # ---------------------------------------------------------------------------
 def gtx_translate_chunk(session: requests.Session, text: str) -> str:
     txt = text.strip()
@@ -760,7 +925,6 @@ def gtx_translate_chunk(session: requests.Session, text: str) -> str:
                 print(f"[WARN] GTX endpoint failed, trying clients5 fallback: {exc}", file=sys.stderr)
         time.sleep(0.5 * (attempt + 1))
 
-    # Secondary fallback endpoint
     try:
         resp2 = session.post(
             CLIENTS5_TRANSLATE_URL,
@@ -781,7 +945,6 @@ def gtx_translate_chunk(session: requests.Session, text: str) -> str:
 
 
 def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    # Collect every individual text field needing Korean translation across foreign items
     tasks: list[tuple[dict[str, Any], str, str]] = []
     for item in items:
         if item.get("source") == "KISA 보호나라":
@@ -804,8 +967,6 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
 
-    # Group multiple fields into ~3200-char batches separated by newline markers [@@N@@]
-    # Using purely numeric/symbol markers on separate lines prevents altered delimiters.
     SEPARATOR = "\n[[[===]]]\n"
     batch: list[tuple[dict[str, Any], str, str]] = []
     batch_len = 0
@@ -823,7 +984,7 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
         batches.append(batch)
 
     translated_ok = 0
-    for idx, b in enumerate(batches, start=1):
+    for b in batches:
         combined_text = SEPARATOR.join(entry[2] for entry in b)
         result_text = gtx_translate_chunk(session, combined_text)
         parts = [clean_spaces(p) for p in re.split(r"\[\[\[\s*===\s*\]\]\]", result_text)]
@@ -834,7 +995,6 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
                     target_item[field_name] = ko_val
                     translated_ok += 1
         else:
-            # Fallback to 1-by-1 for this small batch if marker count mismatched
             for target_item, field_name, orig_val in b:
                 ko_val = clean_spaces(gtx_translate_chunk(session, orig_val))
                 if ko_val:
@@ -849,68 +1009,145 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------
-# 5. 병합, 정규화 및 저장
+# 6. 중요도(P1/P2), 기술 스택, 주목 근거 배지 산출
 # ---------------------------------------------------------------------------
-def enrich_cross_references(
+def finalize_intelligence_metadata(
     kisa_items: list[dict[str, Any]],
     kev_items: list[dict[str, Any]],
+    nvd_items: list[dict[str, Any]],
     all_kev_ids: set[str],
-    cvss_map: dict[str, tuple[float, str]],
-) -> None:
-    for item in kev_items:
-        cve_id = item["id"]
-        if cve_id in cvss_map:
-            score, sev = cvss_map[cve_id]
-            item["cvss"] = score
-            item["severity"] = sev
-
+    cvss_map: dict[str, tuple[float, str, str]],
+    epss_map: dict[str, tuple[float, float]],
+) -> list[dict[str, Any]]:
+    # Also fetch EPSS for any KISA related CVEs not yet in epss_map
+    extra_cves: list[str] = []
     for item in kisa_items:
-        rel_cves = item.get("_related_cves") or [
+        rel = item.get("_related_cves") or [
             t for t in (item.get("tags") or []) if re.fullmatch(r"CVE-\d{4}-\d+", str(t))
         ]
-        best_score: float | None = item.get("cvss")
-        is_kev = bool(item.get("kev"))
-        for cve_id in rel_cves:
-            if cve_id in all_kev_ids:
-                is_kev = True
-            if cve_id in cvss_map:
-                sc, _ = cvss_map[cve_id]
-                if best_score is None or sc > best_score:
-                    best_score = sc
-        if is_kev:
-            item["kev"] = True
-            if "악용확인" not in (item.get("tags") or []):
-                item.setdefault("tags", []).append("악용확인")
-        if best_score is not None:
-            item["cvss"] = best_score
-            item["severity"] = severity_from_cvss(best_score, item.get("severity", "High"))
-        elif item.get("kev"):
-            item["severity"] = "Critical"
+        for cid in rel:
+            if cid not in epss_map:
+                extra_cves.append(cid)
+    if extra_cves:
+        epss_map.update(fetch_epss_scores(extra_cves))
+
+    all_items = kisa_items + kev_items + nvd_items
+
+    for item in all_items:
+        item_id = str(item.get("id") or "")
+        src = str(item.get("source") or "")
+        vec = str(item.get("_vector") or "")
+
+        # Cross-reference CVSS & EPSS
+        epss_val = float(item.get("epss") or 0.0) / 100.0 if item.get("epss") else 0.0
+        epss_pct = float(item.get("epss_percentile") or 0.0) / 100.0 if item.get("epss_percentile") else 0.0
+
+        if item_id in cvss_map:
+            sc, sev, v_str = cvss_map[item_id]
+            item["cvss"] = sc
+            item["severity"] = sev
+            vec = v_str or vec
+
+        if item_id in epss_map:
+            epss_val, epss_pct = epss_map[item_id]
+
+        if src == "KISA 보호나라":
+            rel_cves = item.get("_related_cves") or [
+                t for t in (item.get("tags") or []) if re.fullmatch(r"CVE-\d{4}-\d+", str(t))
+            ]
+            best_score: float | None = item.get("cvss")
+            for cid in rel_cves:
+                if cid in all_kev_ids:
+                    item["kev"] = True
+                if cid in cvss_map:
+                    sc, _, v_str = cvss_map[cid]
+                    if best_score is None or sc > best_score:
+                        best_score = sc
+                        vec = v_str or vec
+                if cid in epss_map:
+                    ev, ep = epss_map[cid]
+                    if ev > epss_val:
+                        epss_val, epss_pct = ev, ep
+            if best_score is not None:
+                item["cvss"] = best_score
+                item["severity"] = severity_from_cvss(best_score, item.get("severity", "High"))
+            elif item.get("kev"):
+                item["severity"] = "Critical"
+
+        # Tech stack classification
+        blob = " ".join([
+            str(item.get("title") or ""),
+            str(item.get("affected") or ""),
+            str(item.get("summary") or ""),
+            " ".join(str(t) for t in (item.get("tags") or [])),
+            str(item.get("_raw_en") or ""),
+        ])
+        stacks = item.get("stacks") or classify_stacks(blob, is_wp_plugin=bool(WP_PLUGIN_NOISE_RE.search(blob)))
+        item["stacks"] = stacks
+
+        pre_auth = bool(item.get("pre_auth_remote")) or detect_pre_auth_remote(vec, blob)
+        item["pre_auth_remote"] = pre_auth
+
+        if epss_val > 0:
+            item["epss"] = round(epss_val * 100, 1)
+            item["epss_percentile"] = round(epss_pct * 100, 1)
+        else:
+            item["epss"] = None
+            item["epss_percentile"] = None
+
+        # Build concise Korean "Why you should care" reasons
+        reasons: list[str] = []
+        if item.get("kev"):
+            reasons.append("⚡ 실제 해킹 악용(KEV)")
+        if src == "KISA 보호나라":
+            reasons.append("🇰🇷 KISA 보안권고")
+        if epss_pct >= 0.90:
+            top_pct = max(1, round((1.0 - epss_pct) * 100))
+            reasons.append(f"🔥 악용위험 상위 {top_pct}%")
+        if pre_auth:
+            reasons.append("🌐 무인증 원격 공격")
+        if stacks and len(reasons) < 3:
+            reasons.append("🏢 기업 핵심 스택")
+        item["reasons"] = reasons[:3]
+
+        # Priority tier: P1 (최우선 필독/대응) vs P2 (주요 기술스택 점검)
+        is_p1 = (
+            bool(item.get("kev"))
+            or src == "KISA 보호나라"
+            or epss_val >= 0.10
+            or epss_pct >= 0.95
+            or (bool(stacks) and item.get("severity") == "Critical" and pre_auth)
+        )
+        item["priority"] = "P1" if is_p1 else "P2"
+
+    return all_items
 
 
 def strip_internal_fields(item: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in item.items() if not k.startswith("_")}
 
 
-def sort_key(item: dict[str, Any]) -> tuple[str, int, int, float, str]:
+def sort_key(item: dict[str, Any]) -> tuple[str, int, int, int, float, float]:
     date_part = str(item.get("date") or "")[:10]
+    p1_rank = 1 if item.get("priority") == "P1" else 0
     kev_rank = 1 if item.get("kev") else 0
     sev_rank = {"Critical": 3, "High": 2, "Medium": 1}.get(str(item.get("severity")), 0)
+    epss_val = float(item["epss"]) if item.get("epss") is not None else 0.0
     cvss_val = float(item["cvss"]) if item.get("cvss") is not None else 0.0
-    return (date_part, kev_rank, sev_rank, cvss_val, str(item.get("id") or ""))
+    return (date_part, p1_rank, kev_rank, sev_rank, epss_val, cvss_val)
 
 
 def main() -> int:
-    existing = load_existing()
-    print(f"[INFO] Loaded {len(existing)} existing advisories.")
+    existing, schema_ver = load_existing()
+    print(f"[INFO] Loaded {len(existing)} existing advisories (schema_version={schema_ver}).")
 
     kisa_items, _ = collect_kisa(existing)
     kev_items, all_kev_ids = collect_cisa_kev(existing)
-    nvd_items, cvss_map = collect_nvd(existing, all_kev_ids, kev_items)
+    nvd_items, cvss_map, epss_map = collect_nvd(existing, schema_ver, all_kev_ids, kev_items)
 
-    enrich_cross_references(kisa_items, kev_items, all_kev_ids, cvss_map)
-
-    combined = kisa_items + kev_items + nvd_items
+    combined = finalize_intelligence_metadata(
+        kisa_items, kev_items, nvd_items, all_kev_ids, cvss_map, epss_map
+    )
     translate_foreign_items(combined)
 
     cleaned = [
@@ -921,14 +1158,19 @@ def main() -> int:
     cleaned.sort(key=sort_key, reverse=True)
 
     now_kst = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    p1_count = sum(1 for x in cleaned if x.get("priority") == "P1")
     output = {
+        "schema_version": SCHEMA_VERSION,
         "updated_at": now_kst,
         "advisories": cleaned,
     }
 
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[INFO] Wrote {len(cleaned)} advisories to {DATA_PATH} (updated_at={now_kst})")
+    print(
+        f"[INFO] Wrote {len(cleaned)} high-signal advisories (P1: {p1_count}) "
+        f"to {DATA_PATH} (updated_at={now_kst})"
+    )
     return 0
 
 
