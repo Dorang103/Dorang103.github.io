@@ -30,7 +30,7 @@ DATA_PATH = ROOT_DIR / "data" / "advisories.json"
 START_DATE_STR = "2026-12-01"
 START_DATE = dt.date(2026, 12, 1)
 KST = dt.timezone(dt.timedelta(hours=9))
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -93,7 +93,8 @@ STACK_PATTERNS: dict[str, re.Pattern[str]] = {
         re.IGNORECASE,
     ),
     "db": re.compile(
-        r"(?:\boracle\b|\bmysql\b|\bmariadb\b|\bpostgresql\b|\bpostgres\b|\bmssql\b|"
+        r"(?:oracle\s+(?:database|db|autonomous|rdbms|timesten|net\s+services)|oracle\s*제품|"
+        r"\bmysql\b|\bmariadb\b|\bpostgresql\b|\bpostgres\b|\bmssql\b|"
         r"sql\s+server|\bredis\b|\bmongodb\b|\btibero\b|\bcubrid\b|\bdb2\b|\bcassandra\b|"
         r"\bclickhouse\b|database\s+server)",
         re.IGNORECASE,
@@ -1082,7 +1083,8 @@ def finalize_intelligence_metadata(
             " ".join(str(t) for t in (item.get("tags") or [])),
             str(item.get("_raw_en") or ""),
         ])
-        stacks = item.get("stacks") or classify_stacks(blob, is_wp_plugin=bool(WP_PLUGIN_NOISE_RE.search(blob)))
+        # Note: always recompute stacks using latest rules (do not trust stale cached stacks)
+        stacks = classify_stacks(blob, is_wp_plugin=bool(WP_PLUGIN_NOISE_RE.search(blob)))
         item["stacks"] = stacks
 
         pre_auth = bool(item.get("pre_auth_remote")) or detect_pre_auth_remote(vec, blob)
