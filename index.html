@@ -230,8 +230,12 @@
               class="hidden items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">⭐ 최우선
               대응(P1)</span>
             <span id="modal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
-            <span id="modal-source"
-              class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium"></span>
+            <span class="relative inline-flex group/src">
+              <span id="modal-source"
+                class="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium cursor-help inline-flex items-center gap-1"></span>
+              <span id="modal-source-tip"
+                class="pointer-events-none opacity-0 group-hover/src:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-1.5 z-40 w-64 rounded-xl bg-slate-900 text-white text-[11px] leading-relaxed p-2.5 shadow-xl"></span>
+            </span>
           </div>
           <h2 id="modal-title" class="text-base sm:text-xl font-bold text-slate-900 leading-snug"></h2>
           <div id="modal-reasons" class="flex flex-wrap gap-1.5 pt-0.5"></div>
@@ -362,6 +366,12 @@
   </div>
 
   <script>
+    const SOURCE_INFO = {
+      'KISA 보호나라': '한국인터넷진흥원(KISA)이 국내 기업·기관을 대상으로 발표하는 공식 보안 업데이트 및 취약점 권고입니다.',
+      'CISA KEV': '미국 사이버보안국(CISA)이 실제 해킹 공격에 악용되고 있음을 공식 확인한 최우선 대응 취약점 목록입니다.',
+      'NVD': '미국 국립표준기술연구소(NIST)가 운영하는 글로벌 공식 취약점(CVE) DB 중 기업 주요 스택을 선별한 항목입니다.'
+    };
+
     const STACK_META = {
       ALL: { label: '전체 선별 목록', short: '전체' },
       P1: { label: '⭐ 최우선 필독', short: '최우선' },
@@ -742,6 +752,20 @@
              </div>`
           : '';
 
+        const srcDesc = SOURCE_INFO[item.source] || '공식 보안 취약점 출처입니다.';
+        const sourceBadgeHtml = `
+          <span class="relative inline-flex group/src" onclick="event.stopPropagation()">
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-help inline-flex items-center gap-1 transition">
+              <span>${escapeHtml(item.source)}</span>
+              <span class="text-[10px] text-slate-400">ⓘ</span>
+            </span>
+            <span class="pointer-events-none opacity-0 group-hover/src:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-1.5 z-30 w-64 rounded-xl bg-slate-900 text-white text-[11px] leading-relaxed p-2.5 shadow-xl font-normal whitespace-normal">
+              <strong class="block text-cyan-300 mb-0.5">${escapeHtml(item.source)}</strong>
+              ${escapeHtml(srcDesc)}
+            </span>
+          </span>
+        `;
+
         return `
           <article data-id="${escapeHtml(item.id)}" class="adv-card border border-slate-200 border-l-4 ${theme.accentLeft} ${theme.borderHover} shadow-sm rounded-2xl p-4 sm:p-5 cursor-pointer">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -749,7 +773,7 @@
                 ${p1Badge}
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${theme.badge}">${escapeHtml(item.severity)}</span>
                 <span class="font-mono-code text-xs sm:text-sm text-blue-600 font-bold">${escapeHtml(item.id)}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">${escapeHtml(item.source)}</span>
+                ${sourceBadgeHtml}
               </div>
 
               <div class="flex items-center gap-2.5 ml-auto">
@@ -1070,7 +1094,9 @@
       badge.textContent = item.severity;
       badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ' + theme.badge;
 
-      document.getElementById('modal-source').textContent = item.source;
+      document.getElementById('modal-source').innerHTML = `${escapeHtml(item.source)} <span class="text-[10px] text-slate-400">ⓘ</span>`;
+      const modalSrcDesc = SOURCE_INFO[item.source] || '공식 보안 취약점 출처입니다.';
+      document.getElementById('modal-source-tip').innerHTML = `<strong class="block text-cyan-300 mb-0.5">${escapeHtml(item.source)}</strong>${escapeHtml(modalSrcDesc)}`;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-id').textContent = item.id;
       document.getElementById('modal-date').textContent = `발표일: ${item.date}`;
