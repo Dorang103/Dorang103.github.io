@@ -1136,23 +1136,24 @@ def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
             low = short.lower()
             if "flash" not in low:
                 continue
-            if any(bad in low for bad in ("tts", "image", "audio", "live", "thinking", "exp", "robotics", "computer-use")):
+            if any(bad in low for bad in ("omni", "tts", "image", "audio", "live", "thinking", "exp", "robotics", "computer-use")):
                 continue
             valid.append(short)
 
         if not valid:
             return None
 
-        # Prefer newest non-lite stable flash (e.g., gemini-3-flash, gemini-2.5-flash, gemini-flash-latest)
-        def rank(m_name: str) -> tuple[int, int, str]:
+        # Prefer Google's official free-tier Flash aliases first, then newest standard Flash
+        def rank(m_name: str) -> tuple[int, int, int, str]:
             low = m_name.lower()
-            is_lite = 0 if "lite" in low else 1
-            is_preview = 0 if "preview" in low else 1
-            return (is_lite, is_preview, m_name)
+            is_alias = 2 if low == "gemini-flash-latest" else (1 if low == "gemini-flash-lite-latest" else 0)
+            is_non_preview = 0 if "preview" in low else 1
+            is_non_lite = 0 if "lite" in low else 1
+            return (is_alias, is_non_preview, is_non_lite, m_name)
 
         valid.sort(key=rank, reverse=True)
         chosen = valid[0]
-        print(f"[INFO] Resolved live Gemini model: {chosen} (candidates: {', '.join(valid[:5])})")
+        print(f"[INFO] Resolved live Gemini model: {chosen} (candidates: {', '.join(valid[:6])})")
         return chosen
     except Exception as exc:
         print(f"[WARN] Failed to resolve Gemini model ({type(exc).__name__})", file=sys.stderr)
