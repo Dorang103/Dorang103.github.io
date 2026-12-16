@@ -93,8 +93,7 @@
 
       <!-- 실제 해킹 악용 (KEV) -->
       <div id="kpi-card-kev"
-        class="bg-amber-50/45 border border-amber-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-amber-400 transition"
-        title="클릭하여 실제 해킹 악용(KEV)만 보기">
+        class="bg-amber-50/45 border border-amber-200/90 shadow-sm rounded-2xl p-4">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-amber-800">⚡ 실제 해킹 악용 (KEV)</span>
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">CISA</span>
@@ -113,16 +112,16 @@
         <p id="kpi-core-detail" class="text-[11px] text-blue-800/75 mt-2">Java/Spring · .NET/IIS/Windows</p>
       </div>
 
-      <!-- 선별된 전체 보안 권고 -->
+      <!-- 전체 보안 권고 -->
       <div class="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">선별된 전체 권고</span>
-          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">실무 선별</span>
+          <span class="text-xs font-semibold text-slate-500">전체 보안 권고</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">주요 취약점</span>
         </div>
         <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">-</div>
         <div class="mt-2.5 space-y-1">
           <div id="severity-ratio-bar" class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex"></div>
-          <div id="severity-ratio-text" class="text-[11px] text-slate-500">기업 실무 주요 대상 선별</div>
+          <div id="severity-ratio-text" class="text-[11px] text-slate-500">위험도 분포 분석 중</div>
         </div>
       </div>
     </section>
@@ -182,27 +181,27 @@
             <option value="ALL">모든 출처</option>
             <option value="KISA 보호나라">KISA 보호나라</option>
             <option value="CISA KEV">CISA KEV</option>
-            <option value="NVD">NVD (기업 선별)</option>
+            <option value="NVD">NVD (글로벌 CVE)</option>
           </select>
 
           <select id="sort-select" aria-label="정렬 기준"
             class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
-            <option value="PRIORITY_DATE">실무 중요도 · 최신순</option>
+            <option value="PRIORITY_DATE">중요도 · 최신순</option>
             <option value="EPSS_DESC">해킹 악용 확률(EPSS)순</option>
             <option value="CVSS_DESC">위험도 점수(CVSS)순</option>
           </select>
         </div>
       </div>
 
-      <!-- 위험도 탭 + KEV 토글 + 결과 카운트 -->
+      <!-- 위험도 탭 + CVE 토글 + 결과 카운트 -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
         <div class="flex flex-wrap items-center gap-1.5" id="severity-filters"></div>
 
         <div class="flex items-center gap-3 ml-auto">
-          <button id="kev-toggle" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400">
-            <span id="kev-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            악용 확인(KEV)만
+          <button id="cve-toggle" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-blue-400">
+            <span id="cve-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            CVE만 보기
           </button>
           <span id="result-count" class="text-xs text-slate-500 font-semibold"></span>
         </div>
@@ -373,7 +372,7 @@
     };
 
     const STACK_META = {
-      ALL: { label: '전체 선별 목록', short: '전체' },
+      ALL: { label: '전체 목록', short: '전체' },
       P1: { label: '⭐ 최우선 필독', short: '최우선' },
       java: { label: '☕ Java · Spring · Tomcat', short: 'Java/Spring' },
       dotnet_win: { label: '🪟 .NET · IIS · Windows', short: '.NET/Windows' },
@@ -389,7 +388,7 @@
       stackTab: 'P1',
       severity: 'ALL',
       source: 'ALL',
-      kevOnly: false,
+      cveOnly: false,
       sortBy: 'PRIORITY_DATE',
       query: '',
       visibleLimit: 30,
@@ -620,14 +619,14 @@
         });
       });
 
-      const kevBtn = document.getElementById('kev-toggle');
-      const kevDot = document.getElementById('kev-dot');
-      if (state.kevOnly) {
-        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-50 text-amber-800 border-amber-400';
-        kevDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+      const cveBtn = document.getElementById('cve-toggle');
+      const cveDot = document.getElementById('cve-dot');
+      if (state.cveOnly) {
+        cveBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-blue-50 text-blue-700 border-blue-400';
+        cveDot.className = 'w-2 h-2 rounded-full bg-blue-600';
       } else {
-        kevBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-amber-400';
-        kevDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        cveBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-blue-400';
+        cveDot.className = 'w-2 h-2 rounded-full bg-slate-400';
       }
     }
 
@@ -639,14 +638,14 @@
           (state.stackTab === 'P1' ? item.priority === 'P1' : (item.stacks || []).includes(state.stackTab));
         const matchSev = state.severity === 'ALL' || item.severity === state.severity;
         const matchSrc = state.source === 'ALL' || item.source === state.source;
-        const matchKev = !state.kevOnly || Boolean(item.kev);
+        const matchCve = !state.cveOnly || String(item.id || '').toUpperCase().startsWith('CVE-');
         const matchQ = !q ||
           String(item.id).toLowerCase().includes(q) ||
           String(item.title).toLowerCase().includes(q) ||
           String(item.summary).toLowerCase().includes(q) ||
           String(item.affected || '').toLowerCase().includes(q) ||
           (item.tags || []).some(t => String(t).toLowerCase().includes(q));
-        return matchStack && matchSev && matchSrc && matchKev && matchQ;
+        return matchStack && matchSev && matchSrc && matchCve && matchQ;
       });
 
       const sevRank = { Critical: 3, High: 2, Medium: 1, Low: 0 };
@@ -693,7 +692,7 @@
             state.stackTab = 'ALL';
             state.severity = 'ALL';
             state.source = 'ALL';
-            state.kevOnly = false;
+            state.cveOnly = false;
             state.query = '';
             state.visibleLimit = 30;
             document.getElementById('search-input').value = '';
@@ -1174,13 +1173,6 @@
       renderList();
     });
 
-    document.getElementById('kpi-card-kev').addEventListener('click', () => {
-      state.kevOnly = !state.kevOnly;
-      state.visibleLimit = 30;
-      renderFilterButtons();
-      renderList();
-    });
-
     document.getElementById('modal-close-x').addEventListener('click', hideModal);
     document.getElementById('modal-close-btn').addEventListener('click', hideModal);
     document.getElementById('detail-modal').addEventListener('click', (e) => {
@@ -1241,8 +1233,8 @@
       renderList();
     });
 
-    document.getElementById('kev-toggle').addEventListener('click', () => {
-      state.kevOnly = !state.kevOnly;
+    document.getElementById('cve-toggle').addEventListener('click', () => {
+      state.cveOnly = !state.cveOnly;
       state.visibleLimit = 30;
       renderFilterButtons();
       renderList();
