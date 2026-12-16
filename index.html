@@ -79,16 +79,16 @@
 
     <!-- 2. KPI 요약 카드 -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-      <!-- 최우선 필독 (P1) -->
+      <!-- 긴급 대응 필요 -->
       <div id="kpi-card-p1"
         class="bg-rose-50/45 border border-rose-200/90 shadow-sm rounded-2xl p-4 cursor-pointer hover:border-rose-400 transition"
-        title="클릭하여 최우선 필독 취약점만 보기">
+        title="클릭하여 긴급 대응 취약점만 보기">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-rose-700">⭐ 최우선 대응 (P1)</span>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">필독</span>
+          <span class="text-xs font-bold text-rose-700">🚨 긴급 대응 필요</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">긴급</span>
         </div>
         <div id="kpi-p1" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1.5 tracking-tight">-</div>
-        <p class="text-[11px] text-rose-800/75 mt-2">실제 악용(KEV) · KISA 권고 · 고위험 무인증</p>
+        <p class="text-[11px] text-rose-800/75 mt-2">실제 악용(KEV) · KISA 권고 · 로그인 없이 원격 공격</p>
       </div>
 
       <!-- 실제 해킹 악용 (KEV) -->
@@ -106,7 +106,7 @@
       <div class="bg-blue-50/40 border border-blue-200/80 shadow-sm rounded-2xl p-4">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-blue-800">🏢 Java · .NET · Windows</span>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">사내 주력</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">주요 OS·개발</span>
         </div>
         <div id="kpi-core-stack" class="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-1.5 tracking-tight">-</div>
         <p id="kpi-core-detail" class="text-[11px] text-blue-800/75 mt-2">Java/Spring · .NET/IIS/Windows</p>
@@ -226,8 +226,7 @@
         <div class="space-y-2 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="modal-priority-badge"
-              class="hidden items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">⭐ 최우선
-              대응(P1)</span>
+              class="hidden items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">🚨 긴급 대응</span>
             <span id="modal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
             <span class="relative inline-flex group/src">
               <span id="modal-source"
@@ -367,13 +366,13 @@
   <script>
     const SOURCE_INFO = {
       'KISA 보호나라': '한국인터넷진흥원(KISA)이 국내 기업·기관을 대상으로 발표하는 공식 보안 업데이트 및 취약점 권고입니다.',
-      'CISA KEV': '미국 사이버보안국(CISA)이 실제 해킹 공격에 악용되고 있음을 공식 확인한 최우선 대응 취약점 목록입니다.',
+      'CISA KEV': '미국 사이버보안국(CISA)이 실제 해킹 공격에 악용되고 있음을 공식 확인한 긴급 대응 취약점 목록입니다.',
       'NVD': '미국 국립표준기술연구소(NIST)가 운영하는 글로벌 공식 취약점(CVE) DB 중 기업 주요 스택을 선별한 항목입니다.'
     };
 
     const STACK_META = {
       ALL: { label: '전체 목록', short: '전체' },
-      P1: { label: '⭐ 최우선 필독', short: '최우선' },
+      P1: { label: '🚨 긴급 대응', short: '긴급 대응' },
       java: { label: '☕ Java · Spring · Tomcat', short: 'Java/Spring' },
       dotnet_win: { label: '🪟 .NET · IIS · Windows', short: '.NET/Windows' },
       linux_infra: { label: '🐧 Linux · 컨테이너', short: 'Linux/Infra' },
@@ -503,7 +502,7 @@
       if (p1Items.length > 0 && topThreat) {
         topBar.className = 'rounded-2xl border border-rose-200 bg-rose-50/50 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3';
         signalPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white shrink-0';
-        signalPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>최우선 주의 ${p1Items.length}건`;
+        signalPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>긴급 대응 ${p1Items.length}건`;
         spotlightBtn.textContent = `1순위 점검 권고: [${topThreat.id}] ${topThreat.title} →`;
         spotlightBtn.onclick = () => openModal(topThreat.id);
       } else if (topThreat) {
@@ -716,7 +715,7 @@
         const scoreLabel = hasCvss ? score.toFixed(1) : '';
 
         const p1Badge = item.priority === 'P1'
-          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white">⭐ 최우선</span>`
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white">🚨 긴급 대응</span>`
           : '';
 
         const reasonsHtml = (item.reasons || [])
