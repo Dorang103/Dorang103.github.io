@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-17 01:30 KST",
+  "updated_at": "2026-12-17 01:41 KST",
   "advisories": [
     {
       "id": "KISA-73329",
@@ -167,13 +167,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "ICTBroadcast before 7.3.01 contains a PHP code injection vulnerability in node.php and trunk.php that allows authenticated administrators to execute arbitrary PHP code. The multi-select flag fields gateway_flag and server_flag in node.php and service_flag in trunk.php are expected to hold numeric bitmask values, but the submitted values are joined and passed to eval() without validation. Attackers can execute code as the asterisk service user, and because the product ships a sudoers entry granting that user passwordless sudo for systemctl, asterisk and init scripts, can escalate to root.",
+      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-73691",
@@ -203,13 +204,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "ICTBroadcast before 7.3.01 contains an OS command injection vulnerability that allows authenticated administrators to execute arbitrary operating system commands. The campaign_id parameter of the campaign log viewer in log.php (action campaign_view) is placed without sanitization into a shell_exec() command, and the command output is reflected in the response. Similar unsanitized request values, including target_group and contact_group_id, reach shell commands in contact.php, contact_group.php and document.php. Attackers can execute commands as the asterisk service user and escalate to root through the passwordless sudo entry the product ships.",
+      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-123903",
@@ -220,7 +222,7 @@
       "date": "2026-12-15",
       "title": "Broadcom VMware vCenter Server 부적절한 인증 취약점",
       "affected": "Broadcom VMware vCenter Server",
-      "summary": "Broadcom VMware vCenter Server에는 VMware 디렉토리 서비스(vmdir)에 부적절한 인증 취약점이 포함되어 있습니다. 영향을 받는 서비스에 대한 네트워크 액세스 권한이 있는 인증되지 않은 원격 공격자는 인증을 우회하고 승인되지 않은 권한 있는 디렉터리 작업을 수행할 수 있으며, 이로 인해 잠재적으로 관리자 계정 생성 및 중요한 vCenter SSO 정보에 대한 액세스가 허용될 수 있습니다.",
+      "summary": "Broadcom VMware vCenter Server의 VMware Directory Service(vmdir)에 부적절한 인증 취약점이 존재합니다. 영향받는 서비스에 네트워크로 접근할 수 있는 인증되지 않은 원격 공격자는 인증을 우회하고 권한이 필요한 비인증 디렉터리 작업을 수행할 수 있으며, 잠재적으로 관리자 계정 생성 및 민감한 vCenter SSO 정보에 대한 접근이 가능해집니다.",
       "tags": [
         "Broadcom",
         "VMware vCenter Server",
@@ -241,7 +243,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-142119",
@@ -250,9 +252,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-15",
-      "title": "ONLYOFFICE Workspace 데이터 진위 여부 확인이 충분하지 않음 취약점",
+      "title": "ONLYOFFICE Workspace 데이터 진위 여부 검증 미흡 취약점",
       "affected": "ONLYOFFICE Workspace",
-      "summary": "ONLYOFFICE Workspace에는 Mono에서 실행되는 Linux 배포의 데이터 신뢰성 취약성에 대한 검증이 충분하지 않습니다. 영향받는 인증 페이지는 ViewState 데이터의 무결성을 검증하지 않으므로 인증되지 않은 원격 공격자가 ONLYOFFICE 서비스 계정의 권한으로 임의 명령을 실행할 수 있습니다.",
+      "summary": "Mono 환경에서 실행되는 Linux 배포판의 ONLYOFFICE Workspace에 데이터 진위 여부 검증 미흡 취약점이 존재합니다. 영향받는 인증 페이지는 ViewState 데이터의 무결성을 검증하지 않으며, 이를 통해 인증되지 않은 원격 공격자가 ONLYOFFICE 서비스 계정 권한으로 임의 명령을 실행할 수 있습니다.",
       "tags": [
         "ONLYOFFICE",
         "Workspace",
@@ -274,7 +276,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-151994",
@@ -285,7 +287,7 @@
       "date": "2026-12-15",
       "title": "D-Link AQUILA PRO AI M32 명령어 인젝션 취약점",
       "affected": "D-Link AQUILA PRO AI M32 (1.03.01, 1.10B02)",
-      "summary": "D-Link AQUILA PRO AI M32 1.03.01/1.10B02에서 취약점이 발견되었습니다. 이 문제는 flupl 업로드 핸들러 구성요소의 /usr/bin/httpd 파일에 대한 일부 알려지지 않은 처리에 영향을 미칩니다. 조작을 수행하면 OS 명령어 인젝션이 발생할 수 있습니다. 원격으로 공격을 시작하는 것이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
+      "summary": "D-Link AQUILA PRO AI M32 1.03.01/1.10B02 버전에서 취약점이 발견되었습니다. 이 문제는 flupl Upload Handler 구성 요소의 /usr/bin/httpd 파일 내 알 수 없는 처리 과정에 영향을 미칩니다. 조작을 수행하면 OS 명령 삽입(command injection)이 발생합니다. 원격에서 공격을 시작할 수 있으며, 익스플로잇이 공개되어 사용될 수 있습니다.",
       "tags": [
         "D-Link",
         "AQUILA PRO AI M32",
@@ -316,7 +318,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-152164",
@@ -327,7 +329,7 @@
       "date": "2026-12-15",
       "title": "D-Link AQUILA PRO AI M60 명령어 인젝션 취약점",
       "affected": "D-Link AQUILA PRO AI M60 (1.20.B02, 1.87.01)",
-      "summary": "D-Link AQUILA PRO AI M60 1.20.B02/1.87.01에서 보안 결함이 발견되었습니다. 영향을 받는 것은 flupl 모듈 업로드 처리기 구성 요소의 /usr/bin/httpd 파일에 대한 알 수 없는 기능입니다. 인수 파일 이름을 조작하면 OS 명령어 인젝션이 발생할 수 있습니다. 공격은 원격으로 실행될 수 있습니다. 이 익스플로잇은 대중에게 공개되었으며 공격에 사용될 수 있습니다.",
+      "summary": "D-Link AQUILA PRO AI M60 1.20.B02/1.87.01 버전에서 보안 결함이 발견되었습니다. flupl Module Upload Handler 구성 요소의 /usr/bin/httpd 파일 내 알 수 없는 함수가 영향을 받습니다. filename 인수를 조작하면 OS 명령 삽입(command injection)이 발생합니다. 원격에서 공격을 실행할 수 있으며, 익스플로잇이 공개되어 공격에 악용될 수 있습니다.",
       "tags": [
         "D-Link",
         "AQUILA PRO AI M60",
@@ -358,7 +360,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-151622",
@@ -369,7 +371,7 @@
       "date": "2026-12-15",
       "title": "Linksys WRT54GL 부적절한 인증 취약점",
       "affected": "Linksys WRT54GL (4.30.18)",
-      "summary": "Linksys WRT54GL 4.30.18에서 보안 취약점이 발견되었습니다. 영향받는 것은 httpd 구성 요소의 알 수 없는 기능입니다. 이러한 조작으로 인해 인증이 누락됩니다. 공격은 원격으로 시작될 수 있습니다. 해당 익스플로잇은 공개적으로 유출되었으며 사용될 수 있습니다.",
+      "summary": "Linksys WRT54GL 4.30.18 버전에서 보안 취약점이 감지되었습니다. httpd 구성 요소의 알 수 없는 함수가 영향을 받으며, 이러한 조작은 인증 누락(missing authentication)으로 이어집니다. 원격으로 공격을 수행할 수 있으며, 익스플로잇이 공개되어 악용될 수 있습니다.",
       "tags": [
         "Linksys",
         "WRT54GL",
@@ -395,7 +397,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-151623",
@@ -406,7 +408,7 @@
       "date": "2026-12-15",
       "title": "Linksys E2500 부적절한 인증 취약점",
       "affected": "Linksys E2500 (2.0.00.001)",
-      "summary": "Linksys E2500 2.0.00.001에서 취약점이 발견되었습니다. 영향받는 요소는 httpd 구성 요소의 알 수 없는 기능입니다. http_passwd 인수를 조작하면 인증이 누락됩니다. 공격의 원격 이용이 가능합니다. 이 익스플로잇은 이제 공개되었으며 사용할 수 있습니다.",
+      "summary": "Linksys E2500 2.0.00.001 버전에서 취약점이 발견되었습니다. 영향받는 요소는 httpd 구성 요소의 알 수 없는 함수입니다. http_passwd 인수를 조작하면 인증 누락(missing authentication)이 발생합니다. 원격 공격이 가능하며, 익스플로잇이 공개되어 사용될 수 있습니다.",
       "tags": [
         "Linksys",
         "E2500",
@@ -432,7 +434,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-127505",
@@ -443,7 +445,7 @@
       "date": "2026-12-15",
       "title": "Oracle Corporation Oracle Autonomous Database Serverles 중요 기능 인증 누락 취약점",
       "affected": "Oracle Corporation Oracle Autonomous Database Serverless (26.9.4.1 ~ 26ai, 26.9.4.2)",
-      "summary": "Oracle Autonomous Database Serverless의 Oracle Autonomous Database Serverless 제품(구성 요소: ADBS Docker 이미지)의 취약점. 영향을 받는 지원 버전은 26.9.4.1-26ai 및 26.9.4.2입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통해 네트워크에 액세스할 수 있는 높은 권한을 가진 공격자가 Oracle Autonomous Database Serverless를 손상시킬 수 있습니다. 취약점이 Oracle Autonomous Database Serverless에 있는 동안 공격은 추가 제품(범위 변경)에 심각한 영향을 미칠 수 있습니다. 이 취약점에 대한 공격이 성공하면 Oracle Autonomous Database Serverless가 탈취될 수 있습니다.",
+      "summary": "Oracle Autonomous Database Serverless 제품(구성요소: ADBS Docker Image)의 취약점. 영향받는 지원 버전은 26.9.4.1-26ai 및 26.9.4.2입니다. 쉽게 악용 가능한 이 취약점은 Oracle Net을 통해 네트워크에 접근할 수 있는 높은 권한의 공격자가 Oracle Autonomous Database Serverless를 손상시키도록 허용합니다. 취약점은 Oracle Autonomous Database Serverless에 있지만, 공격은 추가적인 제품에 심각한 영향을 미칠 수 있습니다(Scope 변경). 이 취약점에 대한 성공적인 공격은 Oracle Autonomous Database Serverless의 탈취로 이어질 수 있습니다.",
       "tags": [
         "Oracle Corporation",
         "Oracle Autonomous Database Serverles",
@@ -474,7 +476,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-127506",
@@ -485,7 +487,7 @@
       "date": "2026-12-15",
       "title": "Oracle Corporation Oracle Text 중요 기능 인증 누락 취약점",
       "affected": "Oracle Corporation Oracle Text (19.3 ~ 19.33, 21.3 ~ 21.24)",
-      "summary": "Oracle Database Server의 Oracle Text 구성 요소에 있는 취약점. 영향을 받는 지원되는 버전은 19.3-19.33, 21.3-21.24 및 23.4.0-23.26.4입니다. 쉽게 악용할 수 있는 취약점을 통해 Oracle Net을 통한 네트워크 액세스로 세션 생성 권한을 가진 낮은 권한의 공격자가 Oracle Text를 손상시킬 수 있습니다. 취약점이 Oracle Text에 있는 동안 공격은 추가 제품(범위 변경)에 심각한 영향을 미칠 수 있습니다. 이 취약점에 대한 성공적인 공격으로 인해 Oracle Text가 탈취될 수 있습니다. CVSS 3.1 기본 점수 9.9(기밀성, 무결성 및 가용성 영향) CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+      "summary": "Oracle Database Server의 Oracle Text 컴포넌트 취약점. 영향받는 지원 버전은 19.3-19.33, 21.3-21.24 및 23.4.0-23.26.4입니다. 쉽게 악용 가능한 이 취약점은 Create Session 권한을 가진 낮은 권한의 공격자가 Oracle Net을 통한 네트워크 접근을 통해 Oracle Text를 손상시키도록 허용합니다. 취약점은 Oracle Text에 있지만, 공격은 추가적인 제품에 심각한 영향을 미칠 수 있습니다(Scope 변경). 이 취약점의 성공적인 공격은 Oracle Text의 탈취로 이어질 수 있습니다. CVSS 3.1 기본 점수 9.9 (기밀성, 무결성, 가용성 영향). CVSS 벡터: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
       "tags": [
         "Oracle Corporation",
         "Oracle Text",
@@ -520,7 +522,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-152952",
@@ -531,7 +533,7 @@
       "date": "2026-12-15",
       "title": "sooperset mcp-atlassian 서버 측 요청 위조(SSRF) 취약점",
       "affected": "sooperset mcp-atlassian (0 ~ 0.24.1 미만)",
-      "summary": "0.24.1 미만 버전의 mcp-atlassian에는 도구 호출자가 confluence_download_attachment에 검증되지 않은 attachment_id를 제공하여 인증된 요청을 할 수 있도록 하는 경로 주입 및 SSRF 취약점이 포함되어 있습니다. 공격자는 ../ 시퀀스를 사용하여 READ_ONLY_MODE를 우회하는 임의의 Confluence REST 경로를 읽을 수 있으며 절대 _links.download URL은 Bearer 토큰을 외부 호스트로 전달할 수 있습니다.",
+      "summary": "0.24.1 미만 버전의 mcp-atlassian에는 경로 주입 및 SSRF 취약점이 포함되어 있어, 도구 호출자가 confluence_download_attachment에 검증되지 않은 attachment_id를 제공하여 인증된 요청을 생성할 수 있습니다. 공격자는 '../' 시퀀스를 사용하여 READ_ONLY_MODE를 우회하여 임의의 Confluence REST 경로를 읽을 수 있으며, 절대 _links.download URL은 Bearer 토큰을 외부 호스트로 전달합니다.",
       "tags": [
         "sooperset",
         "mcp-atlassian",
@@ -556,7 +558,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-152697",
@@ -567,7 +569,7 @@
       "date": "2026-12-15",
       "title": "Red Hat Compliance Operator 부적절한 권한 관리 취약점",
       "affected": "Red Hat Compliance Operator",
-      "summary": "규정 준수 운영자에서 권한 상승 결함이 발견되었습니다. 운영자가 감시하는 네임스페이스에서 특정 규정 준수 운영자 사용자 지정 리소스를 생성하거나 수정할 수 있는 권한이 있는 사용자는 권한 있는 서비스 계정을 사용하여 클러스터 수준 작업을 수행하도록 할 수 있습니다. 예를 들어, 조작된 규정 준수 해결로 인해 운영자는 사용자가 직접 수정할 수 없는 클러스터 범위 리소스를 적용하게 될 수 있습니다. 운영자의 권한 및 구성에 따라 이로 인해 노드 또는 클러스터가 손상되거나 클러스터 전체가 중단될 수 있습니다. 필요한 리소스 권한은 OLMv0 역할 집계 또는 명시적 역할 바인딩을 통해 얻을 수 있습니다.",
+      "summary": "Compliance Operator에서 권한 상승(privilege escalation) 결함이 발견되었습니다. 오퍼레이터가 모니터링하는 네임스페이스에서 특정 Compliance Operator 커스텀 리소스를 생성하거나 수정할 수 있는 사용자는, 오퍼레이터가 권한이 부여된 서비스 계정을 사용하여 클러스터 수준의 작업을 수행하도록 만들 수 있습니다. 예를 들어, 조작된 ComplianceRemediation을 사용하면 사용자가 직접 수정할 수 없는 클러스터 범위의 리소스를 오퍼레이터가 적용하게 만들 수 있습니다. 오퍼레이터의 권한 및 설정에 따라 이는 노드 또는 클러스터 손상, 혹은 클러스터 전체의 장애로 이어질 수 있습니다. 필요한 리소스 권한은 OLMv0 역할 집계(role aggregation) 또는 명시적 역할 바인딩을 통해 얻을 수 있습니다.",
       "tags": [
         "Red Hat",
         "Compliance Operator",
@@ -586,7 +588,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-151570",
@@ -616,14 +618,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "A vulnerability was found in Linksys WRT320N 1.0.05.002. This affects an unknown part of the file /tmUnblock.cgi of the component httpd. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit has been made public and could be used.",
+      "translation_pending": true,
       "epss": 1.0,
       "epss_percentile": 64.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152869",
@@ -652,13 +655,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Logseq through 2.0.4 contains an OS command injection vulnerability in its CLI on Windows that allows attackers to execute commands by supplying a malicious ./logseq/cli.edn. Attackers can place an oauth-authorize-endpoint or oauth-logout-endpoint value containing a double quote and & in a cloned repository, executing commands via cmd.exe when users run logseq login or logout.",
+      "translation_pending": true,
       "epss": 0.7,
       "epss_percentile": 55.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-147410",
@@ -683,14 +687,15 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
+      "en_summary": "The kqueue transport in Netty fails to handle a TCP connection that the client resets before the server accepts it. On macOS, `setsockopt` on an already-reset socket fails with `EINVAL`. The `KQueueSocketChannelConfig` constructor enables `TCP_NODELAY` by default without a try/catch, so the resulting `ChannelException` escapes the constructor of `KQueueSocketChannel`. `KQueueServerSocketUnsafe.readReady` then reports the exception on the server channel, and nothing closes the accepted file descriptor. The descriptor stays open, with the server side in `CLOSE_WAIT`. The NIO transport guards the same call and is not affected.",
+      "translation_pending": true,
       "epss": 0.7,
       "epss_percentile": 55.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152968",
@@ -720,14 +725,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian from 0.22.0 before 0.24.1 contains a missing path restriction in the ConfluenceFetcher download_attachment() and download_content_attachments() methods, which rely only on validate_safe_path() and therefore permit writing files into the current working-directory root, unlike the equivalent Jira guard. Attackers who can influence a download path passed to the fetcher API can overwrite an importable Python module in the working directory, achieving code execution when that module is imported.",
+      "translation_pending": true,
       "epss": 0.7,
       "epss_percentile": 56.6,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152966",
@@ -757,14 +763,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian from 0.22.0 before 0.24.1, when run with the streamable-http or sse transport, contains a server-side request forgery and authentication bypass because UserTokenMiddleware treats any non-empty X-Atlassian-Jira-Url/X-Atlassian-Confluence-Url and personal token headers as authentication, and _get_fetcher uses the URL header unvalidated as the base URL. Unauthenticated remote attackers can make the server send credential-bearing requests to attacker-chosen hosts, exfiltrating configured passthrough headers such as session cookies or reaching internal allowlisted hosts.",
+      "translation_pending": true,
       "epss": 0.7,
       "epss_percentile": 55.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-127484",
@@ -799,13 +806,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the Enterprise Manager for Fusion Middleware product of Oracle Enterprise Manager (component: Weblogic Discovery). Supported versions that are affected are 13.5 and 24.1. Easily exploitable vulnerability allows low privileged attacker with network access via HTTPS to compromise Enterprise Manager for Fusion Middleware. Successful attacks of this vulnerability can result in takeover of Enterprise Manager for Fusion Middleware. CVSS 3.1 Base Score 8.8 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "translation_pending": true,
       "epss": 0.6,
       "epss_percentile": 52.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152967",
@@ -835,14 +843,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian from 0.22.0 before 0.24.0 contains an information disclosure vulnerability in jira_add_comment that silently posts Jira Service Management internal notes as customer-visible comments. Comments requested with public=false are rewritten and sent through the regular Jira comment API, disclosing agent-only content to customers via portal and email notifications.",
+      "translation_pending": true,
       "epss": 0.6,
       "epss_percentile": 49.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152213",
@@ -866,13 +875,14 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
+      "en_summary": "Source review identified potential event interception in Kogito Serverless Operator. Tenant-supplied Knative broker namespace references can cause the controller to create Triggers in another namespace and route broker events to a tenant-controlled subscriber. A user able to create the applicable workflow or platform resources may therefore receive events outside their authorized scope.",
+      "translation_pending": true,
       "epss": 0.5,
       "epss_percentile": 46.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152945",
@@ -902,14 +912,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian before 0.24.5 contains a denial of service vulnerability that allows remote callers to stall HTTP transport servers by triggering blocking Jira and Confluence calls on the event loop. Attackers can choose slow upstream URLs or request content with many user mentions or comments, and shared circuit breaker state lets one site block others.",
+      "translation_pending": true,
       "epss": 0.5,
       "epss_percentile": 43.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152962",
@@ -939,14 +950,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian before 0.24.1 contains a credential disclosure vulnerability in its Jira and Confluence attachment download functions, which reuse the authenticated Atlassian session for absolute off-origin attachment URLs and retain custom secret headers across cross-origin redirects. Attackers who can influence attachment metadata or a redirect can capture Authorization or custom secret headers when a download tool is invoked.",
+      "translation_pending": true,
       "epss": 0.5,
       "epss_percentile": 41.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-127508",
@@ -976,13 +988,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the XML Database component of Oracle Database Server. Supported versions that are affected are 23.4.0-23.26.4. Easily exploitable vulnerability allows low privileged attacker having Create Session privilege with network access via Oracle Net to compromise XML Database. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of XML Database and unauthorized read access to a subset of XML Database accessible data. CVSS 3.1 Base Score 7.1 (Confidentiality and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H).",
+      "translation_pending": true,
       "epss": 0.5,
       "epss_percentile": 44.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-127471",
@@ -1012,13 +1025,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the Enterprise Manager for Miscellaneous Plug-ins product of Oracle Enterprise Manager (component: Apache Tomcat Plug-in). The supported version that is affected is 24.1.1.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Enterprise Manager for Miscellaneous Plug-ins. Successful attacks of this vulnerability can result in takeover of Enterprise Manager for Miscellaneous Plug-ins. CVSS 3.1 Base Score 8.8 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "translation_pending": true,
       "epss": 0.4,
       "epss_percentile": 31.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152975",
@@ -1048,13 +1062,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "mcp-atlassian before 0.24.1 contains an authorization bypass vulnerability that allows restricted users to escape JIRA_PROJECTS_FILTER and CONFLUENCE_SPACES_FILTER because only search and Jira get_issue enforce them. Attackers can call tools like download_attachments, get_page_content, delete_issue, or move_issue with arbitrary keys to read, modify, delete, or exfiltrate data in off-limits projects and spaces.",
+      "translation_pending": true,
       "epss": 0.4,
       "epss_percentile": 35.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-147407",
@@ -1078,14 +1093,15 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
+      "en_summary": "Netty's PEM certificate loading does not honor the trust settings in OpenSSL `TRUSTED CERTIFICATE` blocks. `PemReader` accepts any block whose label contains `CERTIFICATE` and Base64-decodes it into one buffer holding the certificate DER followed by the OpenSSL auxiliary trust data (X509_AUX). `generateCertificate` reads only the certificate and the leftover bytes are never checked. Every parsed certificate then becomes an unconditional trust anchor. A CA that the bundle marks as rejected, or as trusted only for other purposes, is therefore treated as fully trusted.",
+      "translation_pending": true,
       "epss": 0.4,
       "epss_percentile": 36.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152963",
@@ -1115,13 +1131,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "mcp-atlassian from 0.22.1 before 0.24.1 contains a server-side request forgery vulnerability in SsrfPinningAdapter that trusts caller-supplied hostnames from X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url headers for proxy retention. Attackers with header-based PAT access can rebind their DNS name after validation so the operator's proxy connects to internal hosts, enabling internal service discovery and request forgery.",
+      "translation_pending": true,
       "epss": 0.4,
       "epss_percentile": 38.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-114922",
@@ -1151,13 +1168,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the Enterprise Manager for Miscellaneous Plug-ins product of Oracle Enterprise Manager (component: WebSphere AS Plug-in). The supported version that is affected is 24.1.1.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Enterprise Manager for Miscellaneous Plug-ins. Successful attacks of this vulnerability can result in takeover of Enterprise Manager for Miscellaneous Plug-ins. CVSS 3.1 Base Score 8.8 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 22.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-114936",
@@ -1187,13 +1205,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the Enterprise Manager for Miscellaneous Plug-ins product of Oracle Enterprise Manager (component: JBoss EAP Plug-in). The supported version that is affected is 24.1.1.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Enterprise Manager for Miscellaneous Plug-ins. Successful attacks of this vulnerability can result in takeover of Enterprise Manager for Miscellaneous Plug-ins. CVSS 3.1 Base Score 8.8 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 22.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-151718",
@@ -1217,13 +1236,14 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
+      "en_summary": "A flaw was found in Evince. The DVI backend’s TFM/OFM, GF, VF, and PK font parsers mishandle attacker-controlled lengths from font files, causing out-of-bounds writes. Opening a crafted DVI document that resolves such a font can crash the application and may lead to memory corruption.",
+      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 18.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-152946",
@@ -1252,14 +1272,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "mcp-atlassian before 0.24.5 contains a DNS rebinding vulnerability that allows malicious web pages to use the operator's Atlassian credentials because HTTP transports skip Host and Origin header checks. When ALLOW_GLOBAL_CRED_FALLBACK or IGNORE_HEADER_AUTH is enabled, attackers can send credential-less requests through a browser to read operator data and invoke write tools.",
+      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 19.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-3127",
@@ -1283,13 +1304,14 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
+      "en_summary": "A flaw was found in realmd. A network attacker can exploit this vulnerability by impersonating an Active Directory (AD) Domain Controller during the realm discovery and domain join process of Linux machines to AD. This is possible because realmd hardcodes TLS (Transport Layer Security) certificate validation to disabled, allowing an attacker with a network position to use a rogue LDAPS (Lightweight Directory Access Protocol Secure) server with an invalid certificate. This impersonation can lead to unauthorized control over the domain join process of Linux machines.",
+      "translation_pending": true,
       "epss": 0.2,
       "epss_percentile": 7.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-115045",
@@ -1318,13 +1340,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "Vulnerability in the Enterprise Manager for Miscellaneous Plug-ins product of Oracle Enterprise Manager (component: Apache Tomcat Plug-in). The supported version that is affected is 24.1.1.0.0. Easily exploitable vulnerability allows low privileged attacker with logon to the infrastructure where Enterprise Manager for Miscellaneous Plug-ins executes to compromise Enterprise Manager for Miscellaneous Plug-ins. Successful attacks of this vulnerability can result in takeover of Enterprise Manager for Miscellaneous Plug-ins. CVSS 3.1 Base Score 7.8 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).",
+      "translation_pending": true,
       "epss": 0.1,
       "epss_percentile": 3.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-151973",
@@ -1472,14 +1495,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "image-size prior to 2.1.0 contains a denial of service vulnerability in the PNM parser, where the header handlers decode the entire input as a string, split it into lines, and consume them with repeated Array.prototype.shift() calls. Because each shift() is linear in the remaining number of lines, a crafted PNM file containing many short comment lines is processed in quadratic time. Attackers who can supply image data to an application that passes it to imageSize() can block the Node.js event loop and exhaust CPU with a small crafted file.",
+      "translation_pending": true,
       "epss": 0.8,
       "epss_percentile": 59.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-151909",
@@ -1508,13 +1532,14 @@
         }
       ],
       "pre_auth_remote": false,
+      "en_summary": "BaaRai ARTEX before 0.7.1 contains an unchecked error handling vulnerability in the Docker sandbox runner where Kill and Delete report success without verifying container removal. When Docker transport or status failures occur, worker and egress-proxy containers can keep running after operators pause or delete tasks, undermining the kill switch and losing state needed for retry.",
+      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 26.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-150724",
@@ -1525,7 +1550,7 @@
       "date": "2026-12-13",
       "title": "D-Link E15 명령어 인젝션 취약점",
       "affected": "D-Link E15 (1.20)",
-      "summary": "D-Link E15 1.20에서 취약점이 확인되었습니다. 이 취약점은 DHMAPI 구성 요소의 /bin/httpd 파일에 있는 nf_handle_time 함수에 영향을 미칩니다. NTPServer 인수를 조작하면 OS 명령어 인젝션이 발생할 수 있습니다. 공격의 원격 이용이 가능합니다. 해당 익스플로잇은 공개적으로 유출되었으며 활용될 수 있습니다.",
+      "summary": "D-Link E15 1.20 버전에서 취약점이 발견되었습니다. 이 취약점은 DHMAPI 구성 요소의 /bin/httpd 파일 내 nf_handle_time 함수에 영향을 미칩니다. NTPServer 인수를 조작하면 OS 명령 삽입(command injection)이 발생합니다. 원격 공격이 가능하며, 익스플로잇 코드가 공개되어 악용될 수 있습니다.",
       "tags": [
         "D-Link",
         "E15",
@@ -1550,7 +1575,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "KISA-73324",
@@ -1626,7 +1651,7 @@
       "date": "2026-12-12",
       "title": "letta-ai letta 명령어 인젝션 취약점",
       "affected": "letta-ai letta (0 ~ 0.16.8)",
-      "summary": "Letta 0.16.8에는 기본 letta/letta 자격 증명을 사용하여 포트 5432의 letta_db PostgreSQL 수퍼유저를 노출하는 compose.yaml의 안전하지 않은 기본 구성이 포함되어 있습니다. 인증되지 않은 원격 공격자는 로그인하여 모든 테넌트의 에이전트, 메시지 및 비밀을 읽고 수정할 수 있으며 COPY FROM PROGRAM을 통해 OS 명령을 실행할 수 있습니다.",
+      "summary": "0.16.8 버전 이하의 Letta는 compose.yaml 파일에 보안상 취약한 기본 설정이 포함되어 있어 letta_db PostgreSQL 슈퍼유저가 기본 계정 정보(letta/letta)와 함께 5432 포트에 노출됩니다. 인증되지 않은 원격 공격자가 로그인하여 모든 테넌트의 에이전트, 메시지, 비밀 정보를 읽고 수정할 수 있으며, COPY FROM PROGRAM을 통해 OS 명령을 실행할 수 있습니다.",
       "tags": [
         "letta-ai",
         "letta",
@@ -1652,7 +1677,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130877",
@@ -1663,7 +1688,7 @@
       "date": "2026-12-12",
       "title": "Red Hat External Secrets Operator for Red Ha 민감 정보 노출 취약점",
       "affected": "Red Hat External Secrets Operator for Red Hat OpenShift",
-      "summary": "외부 비밀 연산자에서 결함이 발견되었습니다. 이 문제는 비밀 리소스를 관리할 수 있는 권한이 있는 인증된 사용자가 컨트롤러가 내부 서비스 계정 토큰을 공격자가 제어하는 ​​대상으로 보내도록 하는 공급자 설정을 구성할 때 권한 상승을 허용합니다. 공격자는 가로채는 이 자격 증명을 사용하여 민감한 클러스터 데이터에 액세스하고 전체 클러스터 관리자 권한을 얻을 수 있습니다.",
+      "summary": "external-secrets-operator에서 취약점이 발견되었습니다. 이 문제는 비밀(secret) 리소스 관리 권한이 있는 인증된 사용자가 컨트롤러가 내부 서비스 계정 토큰을 공격자가 제어하는 목적지로 전송하도록 강제하는 공급자 설정을 구성할 때 권한 상승을 허용합니다. 공격자는 이 탈취된 자격 증명을 사용하여 민감한 클러스터 데이터에 접근하고 완전한 클러스터 관리자 권한을 얻을 수 있습니다.",
       "tags": [
         "Red Hat",
         "External Secrets Operator for Red Ha",
@@ -1682,7 +1707,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-150494",
@@ -1706,13 +1731,14 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
+      "en_summary": "Source review identified potential unauthorized OAuthClient lifecycle operations in the reviewed RHODS/OpenDataHub Operator. An annotated Secret in a tenant namespace can cause its SecretGenerator to create an OAuthClient with tenant-controlled redirect behavior or delete a selected client. A namespace user may thereby influence cluster-wide authentication configuration through an ordinary Secret.",
+      "translation_pending": true,
       "epss": 0.9,
       "epss_percentile": 62.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "KISA-73321",
@@ -1841,9 +1867,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-11",
-      "title": "Vite 부적절한 인코딩 또는 출력 취약점 탈출",
+      "title": "Vite 출력의 부적절한 인코딩 또는 이스케이핑 취약점",
       "affected": "Vite",
-      "summary": "Vite에는 인증되지 않은 원격 공격자가 조작된 모듈 식별자를 통해 코드를 삽입할 수 있는 부적절한 인코딩 또는 출력 탈출 취약점이 포함되어 있습니다. 악용에 성공하면 임의 코드가 실행될 수 있습니다.",
+      "summary": "Vite에 출력의 부적절한 인코딩 또는 이스케이핑 취약점이 존재하여, 인증되지 않은 원격 공격자가 조작된 모듈 식별자를 통해 코드를 인젝션할 수 있습니다. 성공적으로 악용될 경우 임의 코드 실행으로 이어질 수 있습니다.",
       "tags": [
         "Vite",
         "악용확인"
@@ -1861,7 +1887,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "KISA-73319",
@@ -2036,14 +2062,15 @@
         }
       ],
       "pre_auth_remote": true,
+      "en_summary": "Sudo 1.9.8 through 1.9.17p2 contains a NULL pointer dereference vulnerability in sudo_logsrvd that allows unauthenticated remote attackers to crash the log server. Attackers can send an AlertMessage followed by two AcceptMessages, or an AcceptMessage and RejectMessage, on one connection to trigger strdup on a NULL iolog_path, stopping central sudo log collection.",
+      "translation_pending": true,
       "epss": 1.3,
       "epss_percentile": 71.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2",
-      "translator": "google"
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-105519",
@@ -2052,9 +2079,9 @@
       "cvss": 8.1,
       "kev": true,
       "date": "2026-12-10",
-      "title": "Microsoft Windows의 경로 동일성 취약점에 대한 부적절한 해결",
+      "title": "Microsoft Windows 경로 동등성 부적절한 해결 취약점",
       "affected": "Microsoft Windows",
-      "summary": "Microsoft Windows 인터넷 정보 서비스(IIS)에는 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있도록 허용하는 경로 동등성 취약점에 대한 부적절한 해결 방법이 포함되어 있습니다. 악용에 성공하려면 영향을 받는 응용 프로그램이 보호된 끝점에서 ASP.NET 양식 인증 및 구성 기반 액세스 제한을 사용해야 합니다.",
+      "summary": "Microsoft Windows Internet Information Services (IIS)에 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있는 경로 동등성 부적절한 해결 취약점이 존재합니다. 성공적인 악용을 위해서는 영향받는 애플리케이션이 보호된 엔드포인트에서 ASP.NET 폼 인증 및 설정 기반 접근 제한을 사용해야 합니다.",
       "tags": [
         "Microsoft",
         "Windows",
@@ -2075,7 +2102,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-136858",
@@ -2084,9 +2111,9 @@
       "cvss": 9.1,
       "kev": true,
       "date": "2026-12-10",
-      "title": "사용자 제어 키 취약점을 통한 JetBrains TeamCity 인증 우회",
+      "title": "JetBrains TeamCity 사용자 제어 키를 통한 권한 우회 취약점",
       "affected": "JetBrains TeamCity",
-      "summary": "JetBrains TeamCity On-Premises에는 인증되지 않은 원격 공격자가 인증된 빌드 에이전트를 가장하고 장악할 수 있도록 허용하는 빌드 에이전트 등록의 사용자 제어 키 취약점을 통한 인증 우회가 포함되어 있습니다. 악용에 성공하면 공격자가 빌드를 가로채고, 빌드 비밀에 액세스하고, 빌드 결과 및 아티팩트를 변조할 수 있습니다.",
+      "summary": "JetBrains TeamCity On-Premises의 빌드 에이전트 등록 기능에 사용자 제어 키를 통한 권한 우회 취약점이 존재하여, 인증되지 않은 원격 공격자가 인증된 빌드 에이전트를 사칭하고 탈취할 수 있습니다. 성공적으로 악용될 경우 공격자가 빌드를 가로채고, 빌드 시크릿에 접근하며, 빌드 결과물과 아티팩트를 변조할 수 있습니다.",
       "tags": [
         "JetBrains",
         "TeamCity",
@@ -2105,7 +2132,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-147577",
@@ -2114,9 +2141,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-10",
-      "title": "Fortinet FortiAnalyzer 및 FortiManager의 부적절한 인증 취약점",
+      "title": "Fortinet FortiAnalyzer 및 FortiManager 부적절한 인증 취약점",
       "affected": "Fortinet FortiAnalyzer and FortiManager",
-      "summary": "Fortinet FortiAnalyzer 및 FortiManager에는 인증되지 않은 공격자가 조작된 HTTP 또는 HTTPS 요청을 통해 영향을 받는 장치에서 관리 명령을 실행할 수 있도록 허용하는 부적절한 인증 취약점이 포함되어 있습니다.",
+      "summary": "Fortinet FortiAnalyzer 및 FortiManager에 부적절한 인증 취약점이 존재하여, 인증되지 않은 공격자가 조작된 HTTP 또는 HTTPS 요청을 통해 영향받는 장비에서 관리자 명령을 실행할 수 있습니다.",
       "tags": [
         "Fortinet",
         "FortiAnalyzer and FortiManager",
@@ -2137,7 +2164,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-0342",
@@ -2146,9 +2173,9 @@
       "cvss": 7.5,
       "kev": true,
       "date": "2026-12-10",
-      "title": "Palo Alto PAN-OS의 암호화 서명 취약점에 대한 부적절한 확인",
+      "title": "Palo Alto PAN-OS 암호화 서명 검증 미흡 취약점",
       "affected": "Palo Alto Networks PAN-OS",
-      "summary": "Palo Alto Networks PAN-OS에는 인증되지 않은 공격자가 서비스 거부를 유발하거나 영향을 받는 방화벽이 내부 서비스에 무단 요청을 하도록 하는 SAML 인증의 암호화 서명 취약점에 대한 부적절한 확인이 포함되어 있습니다.",
+      "summary": "Palo Alto Networks PAN-OS의 SAML 인증에 암호화 서명 검증 미흡 취약점이 존재하여, 인증되지 않은 공격자가 서비스 거부(DoS)를 유발하거나 영향받는 방화벽이 내부 서비스로 무단 요청을 보내도록 만들 수 있습니다.",
       "tags": [
         "Palo Alto Networks",
         "PAN-OS",
@@ -2169,7 +2196,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-139933",
@@ -2180,7 +2207,7 @@
       "date": "2026-12-10",
       "title": "Microsoft Teams SDK 보안 취약점",
       "affected": "Microsoft Teams SDK (1.0.0 ~ 2.2.2 미만)",
-      "summary": "Microsoft Teams SDK에서 암호화 서명을 잘못 확인하면 무단 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
+      "summary": "Microsoft Teams SDK의 암호화 서명 검증 미흡으로 인해 인증되지 않은 공격자가 네트워크를 통해 스푸핑(Spoofing)을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft Teams SDK"
@@ -2205,7 +2232,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-149763",
@@ -2216,7 +2243,7 @@
       "date": "2026-12-10",
       "title": "Sudo project Sudo 보안 취약점",
       "affected": "Sudo project Sudo (1.9.8 ~ 1.9.17p2)",
-      "summary": "Sudo 1.9.8~1.9.17p2에는 인증되지 않은 원격 공격자가 RestartMessage를 통해 로그 서버를 중단시킬 수 있는 sudo_logsrvd의 NULL 포인터 역참조 취약점이 포함되어 있습니다. 공격자는 log_id를 획득하고 RestartMessage 및 ExitMessage로 다시 연결하여 do_syslog_sudo() NULL 역참조를 트리거하고 세션을 삭제하고 sudo 클라이언트를 차단할 수 있습니다.",
+      "summary": "Sudo 1.9.8부터 1.9.17p2 버전의 sudo_logsrvd에 NULL 포인터 역참조 취약점이 존재하여, 인증되지 않은 원격 공격자가 RestartMessage를 통해 로그 서버를 다운시킬 수 있습니다. 공격자는 log_id를 얻은 후 RestartMessage와 ExitMessage로 재연결하여 do_syslog_sudo() NULL 역참조를 유발함으로써 세션을 끊고 sudo 클라이언트를 차단할 수 있습니다.",
       "tags": [
         "Sudo project",
         "Sudo"
@@ -2241,7 +2268,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-142748",
@@ -2250,9 +2277,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-09",
-      "title": "Microsoft .NET Framework 코드 삽입 취약점",
+      "title": "Microsoft .NET Framework 코드 주입 취약점",
       "affected": "Microsoft .NET Framework",
-      "summary": "Microsoft .NET Framework에는 인증되지 않은 공격자가 영향을 받는 응용 프로그램에서 처리하는 특별히 제작된 HTTP 요청 경로를 통해 임의 코드를 실행할 수 있도록 허용하는 ASP.NET 동적 컴파일 파이프라인의 코드 주입 취약점이 포함되어 있습니다.",
+      "summary": "Microsoft .NET Framework의 ASP.NET 동적 컴파일 파이프라인에 코드 주입 취약점이 존재합니다. 이를 통해 인증되지 않은 공격자가 영향받는 애플리케이션에서 처리되는 특별히 조작된 HTTP 요청 경로를 통해 임의의 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         ".NET Framework",
@@ -2274,7 +2301,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145717",
@@ -2283,9 +2310,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-09",
-      "title": "F5 BIG-IP APM 동적으로 평가된 코드에서 지시어의 부적절한 무효화('평가 주입') 취약성",
+      "title": "F5 BIG-IP APM 동적으로 평가되는 코드의 지시어 부적절한 중화('Eval Injection') 취약점",
       "affected": "F5 BIG-IP APM",
-      "summary": "F5 BIG-IP APM(액세스 정책 관리자)에는 APM이 프로비저닝되고 VDI(가상 데스크톱 인프라) 프로필이 구성될 때 동적으로 평가된 코드 취약점에 대한 지시어의 부적절한 무력화가 포함되어 있습니다. 인증되지 않은 원격 공격자는 트래픽 관리 마이크로커널(TMM)이 공격자가 제공한 코드를 실행하도록 조작된 요청을 보낼 수 있습니다.",
+      "summary": "F5 BIG-IP Access Policy Manager (APM)가 프로비저닝되고 가상 데스크톱 인프라(VDI) 프로필이 설정된 경우, 동적으로 평가되는 코드의 지시어 부적절한 중화 취약점이 존재합니다. 인증되지 않은 원격 공격자가 조작된 요청을 보내 Traffic Management Microkernel (TMM)이 공격자가 제공한 코드를 실행하게 만들 수 있습니다.",
       "tags": [
         "F5",
         "BIG-IP APM",
@@ -2306,7 +2333,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-131530",
@@ -2315,9 +2342,9 @@
       "cvss": 6.5,
       "kev": true,
       "date": "2026-12-09",
-      "title": "Cisco Secure Email Gateway 동적으로 평가된 코드 취약점에서 지시문의 부적절한 무효화",
+      "title": "Cisco Secure Email Gateway 동적 평가 코드 내 지시어 부적절한 중립화 취약점",
       "affected": "Cisco Secure Email Gateway",
-      "summary": "Cisco Secure Email Gateway용 Cisco AsyncOS 소프트웨어에는 안티 스팸 엔진의 이메일 헤더 구문 분석 논리에서 동적으로 평가된 코드 취약점에 대한 부적절한 지시문 무력화 기능이 포함되어 있습니다. 인증되지 않은 원격 공격자는 특정 SMTP 헤더에 임의 코드가 포함된 조작된 이메일을 보낼 수 있으며, 이로 인해 기본 운영 체제에서 루트 수준 명령이 실행될 수 있습니다.",
+      "summary": "Cisco Secure Email Gateway용 Cisco AsyncOS 소프트웨어의 안티스팸 엔진 이메일 헤더 파싱 로직에 동적 평가 코드 내 지시어 부적절한 중립화 취약점이 존재합니다. 인증되지 않은 원격 공격자가 특정 SMTP 헤더에 임의의 코드가 포함된 조작된 이메일을 전송할 수 있으며, 이로 인해 기본 운영체제에서 root 권한의 커맨드 실행이 발생할 수 있습니다.",
       "tags": [
         "Cisco",
         "Secure Email Gateway",
@@ -2338,7 +2365,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-144435",
@@ -2347,9 +2374,9 @@
       "cvss": 6.5,
       "kev": true,
       "date": "2026-12-09",
-      "title": "F5 AI 가드레일 및 레드팀 서버측 요청 위조 취약점",
+      "title": "F5 AI Guardrails 및 Red Team 서버 요청 위조(SSRF) 취약점",
       "affected": "F5 AI Guardrails and Red Team",
-      "summary": "F5 AI Guardrails 및 F5 AI Red Team에는 서버 측 요청 위조 취약점이 포함되어 있습니다. 기본값이 아닌 CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL 설정을 활성화하여 구성하면 높은 수준의 관리 액세스 권한이 있는 인증된 공격자가 영향을 받는 시스템에서 로컬 네트워크의 서비스에 HTTP 요청을 보낼 수 있습니다.",
+      "summary": "F5 AI Guardrails 및 F5 AI Red Team에 서버 요청 위조(SSRF) 취약점이 존재합니다. 기본값이 아닌 CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL 설정이 활성화된 경우, 높은 수준의 관리자 권한을 가진 인증된 공격자가 영향받는 시스템으로 하여금 로컬 네트워크의 서비스로 HTTP 요청을 보내도록 유발할 수 있습니다.",
       "tags": [
         "F5",
         "AI Guardrails and Red Team",
@@ -2370,7 +2397,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-23871",
@@ -2379,9 +2406,9 @@
       "cvss": 3.5,
       "kev": true,
       "date": "2026-12-09",
-      "title": "메타 플랫폼 WhatsApp 부적절한 입력 검증 취약점",
+      "title": "Meta Platforms WhatsApp 부적절한 입력 검증 취약점",
       "affected": "Meta Platforms WhatsApp",
-      "summary": "Meta Platforms WhatsApp에는 조작된 Click to WhatsApp 광고 응답 메시지가 렌더링되어 메시지 스레드에 표시될 때 공격자가 제어하는 URL에서 미디어를 보낸 경우 대상 장치의 IP 정보가 공격자에게 공개되도록 할 수 있는 부적절한 입력 유효성 검사가 포함되어 있습니다.",
+      "summary": "Meta Platforms WhatsApp에 부적절한 입력 검증 취약점이 존재합니다. 공격자가 조작된 'Click to WhatsApp' 광고 답장 메시지가 메시지 스레드에 렌더링되어 표시될 때 공격자가 제어하는 URL에서 미디어를 전송하면, 타겟 기기가 공격자에게 IP 정보를 노출하게 될 수 있습니다.",
       "tags": [
         "Meta Platforms",
         "WhatsApp",
@@ -2398,7 +2425,7 @@
         "⚡ 실제 해킹 악용(KEV)"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-52910",
@@ -2407,9 +2434,9 @@
       "cvss": 7.8,
       "kev": true,
       "date": "2026-12-09",
-      "title": "Linux 커널 BPF 재사용 포트 경쟁 조건 취약점",
+      "title": "Linux Kernel BPF Reuseport 경쟁 조건 취약점",
       "affected": "Linux Kernel",
-      "summary": "Linux 커널에는 기존 리더가 계속 액세스할 수 있는 동안 cBPF 프로그램이 분리될 때 부적절한 동기화로 인해 BPF 재사용 포트 메커니즘에 경쟁 조건이 포함되어 있습니다. 이 조건은 use-after-free 및 메모리 손상을 초래할 수 있습니다. 로컬 액세스 권한이 있는 공격자는 이 취약점을 악용하여 권한을 상승시키고 잠재적으로 루트 수준 실행을 얻을 수 있습니다.",
+      "summary": "Linux Kernel의 BPF reuseport 메커니즘에 경쟁 조건 취약점이 존재합니다. 이는 기존 리더가 여전히 접근할 수 있는 상태에서 cBPF 프로그램이 분리될 때 동기화가 부적절하게 처리되기 때문입니다. 이 상태는 Use-After-Free 및 메모리 손상을 유발할 수 있습니다. 로컬 접근 권한을 가진 공격자는 이 취약점을 악용하여 권한을 상승시키고 잠재적으로 root 수준의 코드 실행 권한을 얻을 수 있습니다.",
       "tags": [
         "Linux",
         "Kernel",
@@ -2429,7 +2456,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-147792",
@@ -2440,7 +2467,7 @@
       "date": "2026-12-09",
       "title": "OpenL Tablets OpenL Studio 코드 인젝션 취약점",
       "affected": "OpenL Tablets OpenL Studio (5.26.0 ~ 7.0.0 미만)",
-      "summary": "5.26.0 이상 7.0.0 미만 버전의 OpenL Studio에는 인증되지 않은 원격 공격자가 제작된 통합 문서를 POST /web/public/compare/xls에 업로드하여 임의 코드를 실행할 수 있도록 허용하는 익명 Excel 비교 엔드포인트에 코드 주입 취약점이 포함되어 있습니다. 비교를 구축하기 위해 XlsDiff2는 업로드된 각 통합 문서에 대해 OpenL XlsBinder를 실행합니다. 이 통합 문서는 상수 테이블 셀 값을 Java 식으로 평가하고 /web/public/**는 인증이 비활성화된 상태로 제공되므로 공격자는 OpenL 서비스 계정으로 운영 체제 명령을 실행할 수 있습니다.",
+      "summary": "5.26.0 버전부터 7.0.0 미만의 OpenL Studio는 익명 Excel 비교 엔드포인트에 코드 주입 취약점이 있어, 공격자가 조작된 워크북을 POST /web/public/compare/xls에 업로드하여 인증 없이 임의의 코드를 실행할 수 있습니다. 비교를 수행하기 위해 XlsDiff2는 업로드된 각 워크북에 대해 OpenL XlsBinder를 실행하며, 이는 Constants 테이블 셀 값을 Java 식으로 평가하고 /web/public/**은 인증이 비활성화된 상태로 제공되므로 공격자는 OpenL 서비스 계정 권한으로 운영체제 명령을 실행할 수 있습니다.",
       "tags": [
         "OpenL Tablets",
         "OpenL Studio",
@@ -2466,7 +2493,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-148718",
@@ -2477,7 +2504,7 @@
       "date": "2026-12-09",
       "title": "TooTallNate plist.js 보안 취약점",
       "affected": "TooTallNate plist.js (5.0.1 ~ 5.1.2 미만)",
-      "summary": "plist(npm) 버전 5.0.1~5.1.1에는 오프셋 테이블이 경계에 대해서는 검증되지만 중복 항목에 대해서는 검증되지 않는 이진 속성 목록 파서의 서비스 거부 취약점이 포함되어 있습니다. 이를 통해 여러 개별 객체 인덱스가 대규모 배열을 설명하는 단일 오프셋의 별칭을 지정할 수 있고 CVE-2026-124078을 수정하기 위해 도입된 인덱스 키 캐시를 우회할 수 있습니다. 공격자는 ParsBinary를 통해 구문 분석하는 동안 2차(O(S 제곱)) 메모리 증가를 유발하여 Node.js 힙을 소진시키고 프로세스를 중단시키는 수십 킬로바이트의 작은 악성 bplist 파일을 제작할 수 있습니다.",
+      "summary": "plist (npm) 5.0.1부터 5.1.1까지의 버전은 바이너리 프로퍼티 리스트 파서에 서비스 거부(DoS) 취약점이 포함되어 있습니다. 오프셋 테이블의 경계는 검증하지만 중복 항목은 검증하지 않아, 여러 개의 서로 다른 객체 인덱스가 대규모 배열을 설명하는 단일 오프셋을 가리키게(alias) 만들 수 있습니다. 이를 통해 CVE-2026-124078을 해결하기 위해 도입된 인덱스 기반 캐시를 우회합니다. 공격자는 수십 킬로바이트 크기의 악성 bplist 파일을 제작하여 parseBinary 중 이차(O(S^2)) 메모리 증가를 유발함으로써 Node.js 힙을 고갈시키고 프로세스를 중단시킬 수 있습니다.",
       "tags": [
         "TooTallNate",
         "plist.js"
@@ -2502,7 +2529,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-147994",
@@ -2513,7 +2540,7 @@
       "date": "2026-12-09",
       "title": "Google Chrome 부적절한 인가 검증 취약점",
       "affected": "Google Chrome (159.0.8154.58 ~ 159.0.8154.58 미만)",
-      "summary": "159.0.8154.58 미만 버전의 Google Chrome 모듈화에서 잘못된 인증으로 인해 원격 공격자가 조작된 HTML 페이지를 통해 시스템 액세스 제한을 우회할 수 있었습니다. (Chromium 보안 심각도: 높음)",
+      "summary": "159.0.8154.58 이전 버전의 Google Chrome 모듈화(Modularization) 기능에서 잘못된 권한 부여로 인해 원격 공격자가 조작된 HTML 페이지를 통해 시스템 액세스 제한을 우회할 수 있었습니다. (Chromium 보안 심각도: 높음)",
       "tags": [
         "Google",
         "Chrome",
@@ -2538,7 +2565,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-136678",
@@ -2549,7 +2576,7 @@
       "date": "2026-12-09",
       "title": "Red Hat Enterprise Linux 10 메모리 경계 밖 쓰기(OOB Write) 취약점",
       "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 4종",
-      "summary": "grub2의 XFS 파일 시스템 드라이버에서 결함이 발견되었습니다. 단일 범위 XFS 디렉터리를 구문 분석할 때 grub2는 신뢰할 수 없는 온디스크의 leaf_count를 사용하여 적절한 경계 검사 없이 디렉터리 항목의 끝을 계산합니다. GRUB에 조작된 XFS 파일 시스템을 제공할 수 있는 로컬 공격자는 힙에서 범위를 벗어난 NUL 쓰기를 트리거하여 잠재적으로 임의 코드 실행 및 보안 부팅 잠금 우회로 이어질 수 있습니다.",
+      "summary": "grub2의 XFS 파일 시스템 드라이버에서 결함이 발견되었습니다. grub2는 단일 익스텐트(single-extent) XFS 디렉토리를 파싱할 때 적절한 경계 검사 없이 신뢰할 수 없는 디스크 내 leaf_count를 사용하여 디렉토리 항목의 끝을 계산합니다. 조작된 XFS 파일 시스템을 GRUB에 제공할 수 있는 로컬 공격자는 힙 영역에 범위를 벗어난 NUL 쓰기를 유발할 수 있으며, 잠재적으로 임의 코드 실행 및 Secure Boot 잠금 우회로 이어질 수 있습니다.",
       "tags": [
         "Red Hat",
         "Red Hat Enterprise Linux 10",
@@ -2568,7 +2595,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130134",
@@ -2579,7 +2606,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 보안 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
-      "summary": "Microsoft Office Visio의 잘못된 유형 변환 또는 캐스트로 인해 권한이 없는 공격자가 로컬에서 코드를 실행할 수 있습니다.",
+      "summary": "Microsoft Office Visio의 잘못된 형식 변환 또는 캐스팅 취약점으로 인해, 인증되지 않은 공격자는 로컬에서 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise"
@@ -2613,7 +2640,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-124243",
@@ -2624,7 +2651,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
       "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "SQL Server의 SQL 인젝션(SQLi) 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SQL Server 2017 (GDR)",
@@ -2685,7 +2712,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130191",
@@ -2696,7 +2723,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SharePoint Server Subscrip 크로스사이트 스크립팅(XSS) 취약점",
       "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint에서 웹 페이지 생성('교차 사이트 스크립팅') 중 입력을 부적절하게 무력화하면 인증된 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
+      "summary": "Microsoft Office SharePoint의 웹 페이지 생성 중 입력값의 부적절한 중화(XSS) 취약점으로 인해, 인증된 공격자는 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SharePoint Server Subscrip",
@@ -2721,7 +2748,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130201",
@@ -2732,7 +2759,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SharePoint Server Subscrip 크로스사이트 스크립팅(XSS) 취약점",
       "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint에서 웹 페이지 생성('교차 사이트 스크립팅') 중 입력을 부적절하게 무력화하면 인증된 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
+      "summary": "Microsoft Office SharePoint의 웹 페이지 생성 중 입력값의 부적절한 중화(XSS) 취약점으로 인해, 인증된 공격자는 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SharePoint Server Subscrip",
@@ -2757,7 +2784,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-141655",
@@ -2768,7 +2795,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
-      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로를 통해 승인되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise",
@@ -2804,7 +2831,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130200",
@@ -2815,7 +2842,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SharePoint Server Subscrip 보안 취약점",
       "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint의 잘못된 권한 할당으로 인해 승인된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "Microsoft Office SharePoint의 잘못된 권한 할당 취약점으로 인해, 인증된 공격자는 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SharePoint Server Subscrip"
@@ -2839,7 +2866,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-141583",
@@ -2850,7 +2877,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
-      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로를 통해 승인되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise",
@@ -2886,7 +2913,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-139930",
@@ -2897,7 +2924,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Visual Studio Code 부적절한 인가 검증 취약점",
       "affected": "Microsoft Visual Studio Code (1.0.0 ~ 1.149.1 미만)",
-      "summary": "Visual Studio Code의 잘못된 인증으로 인해 권한이 없는 공격자가 보안 기능을 로컬로 우회할 수 있습니다.",
+      "summary": "Visual Studio Code의 잘못된 권한 부여로 인해 인증되지 않은 공격자가 로컬에서 보안 기능을 우회할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Visual Studio Code",
@@ -2922,7 +2949,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-129202",
@@ -2933,7 +2960,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SharePoint Server Subscrip 크로스사이트 스크립팅(XSS) 취약점",
       "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint에서 웹 페이지 생성('교차 사이트 스크립팅') 중 입력을 부적절하게 무력화하면 인증된 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
+      "summary": "Microsoft Office SharePoint의 웹 페이지 생성 중 입력값의 부적절한 중화(XSS) 취약점으로 인해, 인증된 공격자는 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SharePoint Server Subscrip",
@@ -2958,7 +2985,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-124241",
@@ -2969,7 +2996,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
       "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "SQL Server의 SQL 인젝션(SQLi) 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SQL Server 2017 (GDR)",
@@ -3030,7 +3057,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-124246",
@@ -3041,7 +3068,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SQL Server 2017 (GDR) SQL 인젝션 취약점",
       "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 sql 명령('sql 주입')에 사용된 특수 요소를 부적절하게 무력화하면 권한 있는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "SQL Server에서 SQL 명령에 사용되는 특수 문자의 부적절한 중화(SQLi) 취약점으로 인해, 인증된 공격자는 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SQL Server 2017 (GDR)",
@@ -3102,7 +3129,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-88108",
@@ -3113,7 +3140,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 메시지 큐의 스택 기반 버퍼 오버플로를 통해 무단 공격자가 네트워크를 통한 서비스를 거부할 수 있습니다.",
+      "summary": "Windows Message Queuing의 스택 기반 버퍼 오버플로우 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3174,7 +3201,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122617",
@@ -3185,7 +3212,7 @@
       "date": "2026-12-08",
       "title": "Microsoft SharePoint Server Subscrip 크로스사이트 스크립팅(XSS) 취약점",
       "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint에서 웹 페이지 생성('교차 사이트 스크립팅') 중 입력을 부적절하게 무력화하면 인증된 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
+      "summary": "Microsoft Office SharePoint의 웹 페이지 생성 중 입력값의 부적절한 무력화(XSS)로 인해 인증된 공격자가 네트워크를 통해 스푸핑을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft SharePoint Server Subscrip",
@@ -3210,7 +3237,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145709",
@@ -3221,7 +3248,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 팩스 및 스캔 서비스의 힙 기반 버퍼 오버플로를 통해 무단 공격자가 인접 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "summary": "Windows 팩스 및 스캔 서비스의 힙 기반 버퍼 오버플로우로 인해 인증되지 않은 공격자가 인접 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3281,7 +3308,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122874",
@@ -3292,7 +3319,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3352,7 +3379,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122947",
@@ -3363,7 +3390,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 생체 인식 서비스에서 무료로 사용하면 승인된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 Use after free 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3423,7 +3450,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122972",
@@ -3434,7 +3461,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우(Heap-based buffer overflow) 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3494,7 +3521,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145281",
@@ -3505,7 +3532,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows 인쇄 스풀러 구성 요소에서 무료로 사용하면 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows 인쇄 스풀러 구성 요소의 Use-After-Free 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3565,7 +3592,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145328",
@@ -3576,7 +3603,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 21H2 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) / Microsoft Windows 10 Version 22H2 (10.0.19045.0 ~ 10.0.19045.7940 미만) 외 7종",
-      "summary": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows 보안 커널 모드의 힙 기반 버퍼 오버플로우로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 21H2",
@@ -3636,7 +3663,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122787",
@@ -3647,7 +3674,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 보안 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 정수 오버플로 또는 랩어라운드를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 정수 오버플로우 또는 랩어라운드로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607"
@@ -3706,7 +3733,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122878",
@@ -3717,7 +3744,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3777,7 +3804,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122910",
@@ -3788,7 +3815,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3848,7 +3875,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122949",
@@ -3859,7 +3886,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우(Heap-based buffer overflow) 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3919,7 +3946,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122970",
@@ -3930,7 +3957,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9512 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9245 미만) 외 14종",
-      "summary": "Windows 생체 인식 서비스의 힙 기반 버퍼 오버플로를 통해 인증된 공격자가 로컬로 권한을 상승시킬 수 있습니다.",
+      "summary": "Windows Biometric Service의 힙 기반 버퍼 오버플로우(Heap-based buffer overflow) 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -3990,7 +4017,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-140210",
@@ -4001,7 +4028,7 @@
       "date": "2026-12-08",
       "title": "Adobe Acrobat 부적절한 인가 검증 취약점",
       "affected": "Adobe Acrobat (0 ~ 26.003.22182) / Adobe Acrobat Reader (0 ~ 26.003.22182) 외 1종",
-      "summary": "Acrobat Reader는 권한 상승을 초래할 수 있는 잘못된 인증 취약점의 영향을 받습니다. 권한이 낮은 공격자는 이 취약점을 악용하여 제한된 읽기 액세스 권한을 얻고 데이터를 수정할 수 있습니다. 이 문제를 악용하는 데에는 사용자 상호 작용이 필요하지 않습니다. 범위가 변경되었습니다.",
+      "summary": "Acrobat Reader에 권한 상승으로 이어질 수 있는 잘못된 권한 부여 취약점이 존재합니다. 낮은 권한의 공격자가 이 취약점을 악용하여 제한된 읽기 액세스 권한을 얻고 데이터를 수정할 수 있습니다. 이 취약점 악용에는 사용자 상호 작용이 필요하지 않으며, 영향 범위(Scope)가 변경됩니다.",
       "tags": [
         "Adobe",
         "Adobe Acrobat",
@@ -4036,7 +4063,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145693",
@@ -4045,9 +4072,9 @@
       "cvss": 9.3,
       "kev": true,
       "date": "2026-12-07",
-      "title": "Microsoft Exchange Server 웹 페이지 생성 중 입력의 부적절한 중립화(교차 사이트 스크립팅) 취약점",
+      "title": "Microsoft Exchange Server 웹페이지 생성 중 입력값 부적절한 중립화 (XSS) 취약점",
       "affected": "Microsoft Exchange Server",
-      "summary": "Microsoft Exchange Server에는 웹용 Outlook의 웹 페이지 생성 중 입력에 대한 부적절한 무력화 취약점이 포함되어 있습니다. 인증되지 않은 공격자는 OWA에서 사용자가 볼 때 사용자 세션에서 공격자가 제어하는 ​​스크립트를 실행할 수 있는 특수 제작된 전자 메일을 보낼 수 있으며, 이를 통해 공격자는 해당 사용자로서 메일을 읽거나 보낼 수 있습니다.",
+      "summary": "Microsoft Exchange Server의 Outlook on the web에 웹페이지 생성 중 입력값 부적절한 중립화 취약점이 존재합니다. 인증되지 않은 공격자가 특별히 조작된 이메일을 전송할 수 있으며, 사용자가 OWA에서 이를 열어볼 때 사용자의 세션에서 공격자가 제어하는 스크립트가 실행되어 공격자가 해당 사용자의 권한으로 메일을 읽거나 발송할 수 있게 됩니다.",
       "tags": [
         "Microsoft",
         "Exchange Server",
@@ -4068,7 +4095,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-80325",
@@ -4077,9 +4104,9 @@
       "cvss": 9.9,
       "kev": true,
       "date": "2026-12-04",
-      "title": "중요한 리소스 취약점에 대한 Ping ID PingIDM 잘못된 권한 할당",
+      "title": "Ping Identity PingIDM 중요 리소스에 대한 잘못된 권한 할당 취약점",
       "affected": "Ping Identity PingIDM",
-      "summary": "Ping ID PingIDM에는 인증된 사용자가 정책 개체 유효성 검사를 사용하여 IDM 서버에서 임의 스크립트를 실행할 수 있도록 허용하는 중요한 리소스 취약성에 대한 잘못된 권한 할당이 포함되어 있습니다. 이로 인해 사용자가 응용 프로그램을 무단으로 제어할 수 있습니다.",
+      "summary": "Ping Identity PingIDM에 중요 리소스에 대한 잘못된 권한 할당 취약점이 존재하여, 인증된 사용자가 정책 객체 유효성 검사를 사용하여 IDM 서버에서 임의의 스크립트를 실행할 수 있습니다. 이는 사용자가 애플리케이션에 대한 인가되지 않은 제어권을 획득하는 원인이 될 수 있습니다.",
       "tags": [
         "Ping Identity",
         "PingIDM",
@@ -4100,7 +4127,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-139934",
@@ -4109,9 +4136,9 @@
       "cvss": 9.8,
       "kev": true,
       "date": "2026-12-04",
-      "title": "Microsoft Azure API 관리 잘못된 인증 취약점",
+      "title": "Microsoft Azure API Management 잘못된 권한 부여 취약점",
       "affected": "Microsoft Azure API Management (APIM)",
-      "summary": "Microsoft Azure API Management에는 인증되지 않은 원격 공격자가 영향을 받는 APIM Classic 인스턴스에 특별히 제작된 요청을 보내고 비밀 관리 작업을 포함한 무단 관리 작업을 수행할 수 있는 잘못된 권한 부여 취약점이 포함되어 있습니다.",
+      "summary": "Microsoft Azure API Management에 잘못된 권한 부여 취약점이 존재하여, 인증되지 않은 원격 공격자가 취약한 APIM Classic 인스턴스에 특별히 조작된 요청을 보내고 비밀(secret) 관리 작업을 포함한 인가되지 않은 관리 작업을 수행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Azure API Management (APIM)",
@@ -4132,7 +4159,7 @@
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-80326",
@@ -4141,9 +4168,9 @@
       "cvss": 8.8,
       "kev": true,
       "date": "2026-12-04",
-      "title": "Ping ID PingIDM 부적절한 권한 보존 취약점",
+      "title": "Ping Identity PingIDM 권한 부적절 유지 취약점",
       "affected": "Ping Identity PingIDM",
-      "summary": "Ping ID PingIDM에는 권한이 낮은 사용자가 관리 개체 복사를 통해 필드 수준 액세스 제어를 우회할 수 있게 하는 부적절한 권한 보존 취약점이 포함되어 있습니다. 이를 통해 사용자는 높은 권한을 얻거나 응용 프로그램에 대한 무단 제어권을 얻을 수 있습니다.",
+      "summary": "Ping Identity PingIDM에 권한 부적절 유지 취약점이 존재하여, 권한이 낮은 사용자가 관리 대상 객체 복사를 통해 필드 수준의 액세스 제어를 우회할 수 있습니다. 이는 사용자가 상승된 권한을 획득하거나 애플리케이션에 대한 인가되지 않은 제어권을 획득하는 원인이 될 수 있습니다.",
       "tags": [
         "Ping Identity",
         "PingIDM",
@@ -4163,7 +4190,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-133300",
@@ -4174,7 +4201,7 @@
       "date": "2026-12-04",
       "title": "Microsoft Azure Center for SAP Solutions 부적절한 인가 검증 취약점",
       "affected": "Microsoft Azure Center for SAP Solutions (-)",
-      "summary": "SAP 솔루션용 Azure 센터의 잘못된 인증으로 인해 권한 없는 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "summary": "Azure Center for SAP Solutions의 잘못된 권한 부여로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Azure Center for SAP Solutions",
@@ -4196,7 +4223,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-69515",
@@ -4207,7 +4234,7 @@
       "date": "2026-12-04",
       "title": "Microsoft Azure Portal 부적절한 입력값 검증 취약점",
       "affected": "Microsoft Azure Portal (-)",
-      "summary": "Azure Portal의 부적절한 입력 유효성 검사로 인해 승인된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "Azure Portal의 부적절한 입력 검증으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Azure Portal",
@@ -4226,7 +4253,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-118743",
@@ -4237,7 +4264,7 @@
       "date": "2026-12-04",
       "title": "Microsoft Copilot 서버 측 요청 위조(SSRF) 취약점",
       "affected": "Microsoft Copilot (1.0.0 ~ 1.0.03567.57216 미만)",
-      "summary": "Microsoft Copilot의 서버측 요청 위조를 통해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "summary": "Microsoft Copilot의 서버 측 요청 위조(SSRF) 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft Copilot",
@@ -4262,7 +4289,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-87887",
@@ -4271,9 +4298,9 @@
       "cvss": 7.5,
       "kev": true,
       "date": "2026-12-03",
-      "title": "Acronis Acronis Backup 잘못된 인증 취약점",
+      "title": "Acronis Acronis Backup 잘못된 권한 부여 취약점",
       "affected": "Acronis Backup",
-      "summary": "cPanel 및 WHM용 Acronis Backup 플러그인과 Plesk용 Acronis Backup 확장에는 민감한 정보 공개를 허용하는 잘못된 인증 취약점이 포함되어 있습니다.",
+      "summary": "cPanel & WHM용 Acronis Backup 플러그인과 Plesk용 Acronis Backup 확장 프로그램에 민감 정보 노출을 유발할 수 있는 잘못된 권한 부여 취약점이 존재합니다.",
       "tags": [
         "Acronis",
         "Acronis Backup",
@@ -4291,7 +4318,7 @@
         "🔥 악용위험 상위 8%"
       ],
       "priority": "P1",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-18160",
@@ -4302,7 +4329,7 @@
       "date": "2026-12-03",
       "title": "IBM Financial Transaction Manager (FTM) 중요 기능 인증 누락 취약점",
       "affected": "IBM Financial Transaction Manager (FTM) (4.0.6.0 ~ 4.0.6.0 iFix6, 4.0.7.0)",
-      "summary": "IBM FTM(Financial Transaction Manager) 4.0.6.0~4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0 및 4.0.11.0~4.0.11.1에서는 중요한 기능에 대한 인증 누락으로 인해 원격 공격자가 임의 코드를 실행할 수 있습니다.",
+      "summary": "IBM Financial Transaction Manager (FTM) 4.0.6.0부터 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0 및 4.0.11.0부터 4.0.11.1 버전은 중요 기능에 대한 인증 누락으로 인해 원격 공격자가 임의의 코드를 실행할 수 있는 취약점이 존재합니다.",
       "tags": [
         "IBM",
         "Financial Transaction Manager (FTM)",
@@ -4352,7 +4379,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-133741",
@@ -4363,7 +4390,7 @@
       "date": "2026-12-03",
       "title": "Apache Software Foundation Apache OFBiz 보안 취약점",
       "affected": "Apache Software Foundation Apache OFBiz (24.09 ~ 24.09.09 미만)",
-      "summary": "모든 플랫폼에서 24.09.09 이전 Apache OFBiz 24.09의 LoginServices 인증에서 중요한 단계가 누락되어 컨테이너 영역 뒤에서 Tomcat 싱글 사인온(security.login.tomcat.sso=true, 기본적으로 꺼짐)을 활성화하는 설치에서 서블릿 컨테이너에 의해 이미 인증된 사용자가 로그인 요청에 제출된 사용자 이름을 통해 관리자를 포함한 다른 사용자로 OFBiz에 로그인할 수 있습니다. 사용자는 이 문제를 해결하는 버전 24.09.09로 업그레이드하는 것이 좋습니다.",
+      "summary": "모든 플랫폼의 Apache OFBiz 24.09.09 미만 버전(24.09)의 LoginServices에서 인증 시 중요 단계 누락으로 인해, Tomcat 싱글 사인온(security.login.tomcat.sso=true, 기본값은 비활성화)이 활성화되고 컨테이너 영역 뒤에 있는 설치 환경에서 이미 서블릿 컨테이너에 의해 인증된 사용자가 로그인 요청 시 제출된 사용자 이름을 통해 관리자를 포함한 다른 사용자로 OFBiz에 로그인할 수 있습니다. 이 문제가 해결된 24.09.09 버전으로 업그레이드하는 것을 권장합니다.",
       "tags": [
         "Apache Software Foundation",
         "Apache OFBiz"
@@ -4387,7 +4414,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-102498",
@@ -4398,7 +4425,7 @@
       "date": "2026-12-03",
       "title": "Red Hat Enterprise Linux 10 보안 취약점",
       "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 9 외 3종",
-      "summary": "FreeIPA에서 결함이 발견되었습니다. VLV 기능 항목의 ACI는 인증되지 않은 클라이언트에 프록시 권한을 부여합니다. 인증되지 않은 LDAP 클라이언트는 이를 디렉토리 서버가 프록시 인증을 평가하는 방법과 결합하여 활용하여 ACI 범위 내 작업에 대한 기본 관리자로 인증을 받고 별도로 위임된 권한을 통해 구성 항목을 추가할 수 있습니다. 이를 통해 인증되지 않은 원격 공격자가 cn=config에서 관리자와 동일한 쓰기 액세스 권한을 얻을 수 있으며, 이는 다음 서버 재시작 시 설치된 구성이 로드되면 전체 FreeIPA 관리자 손상으로 더욱 확대될 수 있습니다.",
+      "summary": "FreeIPA에서 결함이 발견되었습니다. VLV 기능 항목의 ACI는 인증되지 않은 클라이언트에 프록시 권한을 부여합니다. 인증되지 않은 LDAP 클라이언트는 디렉토리 서버가 대리 권한 부여(proxied authorization)를 평가하는 방식과 결합하여 이를 악용함으로써, ACI 범위 내의 작업에 대해 내장된 관리자로 권한을 부여받고, 별도로 위임된 권한을 통해 해당 위치에 설정 항목을 추가할 수 있습니다. 이를 통해 원격의 인증되지 않은 공격자가 cn=config 하위에서 관리자 수준의 쓰기 권한을 획득할 수 있으며, 다음 서버 재시작 시 심어진 설정이 로드될 때 완전한 FreeIPA 관리자 권한 탈취로 격상될 수 있습니다.",
       "tags": [
         "Red Hat",
         "Red Hat Enterprise Linux 10"
@@ -4417,7 +4444,7 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "translator": "google"
+      "translator": "gemini (gemini-flash-lite-latest)"
     }
   ]
 }
