@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-17 00:45 KST",
+  "updated_at": "2026-12-17 01:13 KST",
   "advisories": [
     {
       "id": "KISA-73329",
@@ -1508,6 +1508,70 @@
       ]
     },
     {
+      "id": "KISA-73324",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-12",
+      "title": "텔레그램 Mini App 악용 계정탈취 피싱 주의 권고",
+      "affected": "① (채팅방 이전 메시지를 받고 클릭하지 않은 경우) / ② (채팅방 이전 메시지를 받고 클릭만 한 경우) / ③ (채팅방 이전 메시지를 클릭하고 5자리 코드를 입력한 경우) 외 4건",
+      "summary": "○ 최근 업무용 텔레그램 단체방에 \"채팅방이 이전됩니다\" 메시지와 함께 가짜 Mini App을 악용한 계정탈취 피싱 링크가 유포되고 있어 이용자 주의 필요",
+      "tags": [
+        "텔레그램",
+        "CVE-2026-105519"
+      ],
+      "action": "• ①: 클릭 금지 버전으로 업데이트\n• ②: 5자리 코드(인증번호) 입력 등 추가 진행 금지 버전으로 업데이트\n• ③: 비밀번호 변경 및 인증 강화 설정 버전으로 업데이트\n• ④: 비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료 버전으로 업데이트\n※ 중요한 자료·메시지는 백업 후 해당 텔레그램방 탈퇴 또는 폭파 권고",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73324",
+      "versions": [
+        {
+          "product": "①",
+          "affected": "채팅방 이전 메시지를 받고 클릭하지 않은 경우",
+          "fixed": "클릭 금지"
+        },
+        {
+          "product": "②",
+          "affected": "채팅방 이전 메시지를 받고 클릭만 한 경우",
+          "fixed": "5자리 코드(인증번호) 입력 등 추가 진행 금지"
+        },
+        {
+          "product": "③",
+          "affected": "채팅방 이전 메시지를 클릭하고 5자리 코드를 입력한 경우",
+          "fixed": "비밀번호 변경 및 인증 강화 설정"
+        },
+        {
+          "product": "④",
+          "affected": "내 계정으로 채팅방 이전 메시지가 발송된 경우",
+          "fixed": "비밀번호 변경 및 인증 강화 설정, 접속 기기 점검 후 의심 세션 종료"
+        },
+        {
+          "product": "2단계 인증",
+          "affected": "설정 → 개인정보 및 보안 → 2단계 인증",
+          "fixed": ""
+        },
+        {
+          "product": "패스키",
+          "affected": "설정 → 개인정보 및 보안 → 패스키 → 패스키 추가 → Face ID·지문·PIN 인증",
+          "fixed": ""
+        },
+        {
+          "product": "접속 기기 점검",
+          "affected": "설정 → 개인정보 및 보안 → 기기 → 모르는 기기·해외 접속 터치 → 세션 종료",
+          "fixed": ""
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 95.8,
+      "epss_percentile": 99.9,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 1%"
+      ],
+      "priority": "P1"
+    },
+    {
       "id": "CVE-2026-150649",
       "source": "NVD",
       "severity": "Critical",
@@ -2699,6 +2763,52 @@
           "fixed": "16.0.20326.20440 이상"
         }
       ]
+    },
+    {
+      "id": "CVE-2026-141583",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로를 통해 승인되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141583",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.2,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-129202",
