@@ -44,7 +44,7 @@ NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 EPSS_API_URL = "https://api.first.org/data/v1/epss"
 GTX_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 CLIENTS5_TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
-GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
 CWE_KO_LABELS = {
     "CWE-79": "크로스사이트 스크립팅(XSS)",
@@ -1114,11 +1114,59 @@ def gtx_translate_chunk(session: requests.Session, text: str) -> str:
     return txt
 
 
-def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[str]) -> list[str] | None:
-    """Translate a batch of English vulnerability texts into natural Korean via Gemini API (header auth, never logs key)."""
-    if not api_key or not texts:
+def resolve_gemini_model(session: requests.Session, api_key: str) -> str | None:
+    """Discover the best available live Gemini Flash model for this API key (never hardcodes retired model IDs)."""
+    try:
+        resp = session.get(
+            GEMINI_MODELS_URL,
+            headers={"x-goog-api-key": api_key},
+            timeout=20,
+        )
+        if not resp.ok:
+            print(f"[WARN] Gemini model list returned HTTP {resp.status_code}", file=sys.stderr)
+            return None
+        models = resp.json().get("models") or []
+        valid: list[str] = []
+        for m in models:
+            name = str(m.get("name") or "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods:
+                continue
+            short = name.removeprefix("models/")
+            low = short.lower()
+            if "flash" not in low:
+                continue
+            if any(bad in low for bad in ("tts", "image", "audio", "live", "thinking", "exp", "robotics", "computer-use")):
+                continue
+            valid.append(short)
+
+        if not valid:
+            return None
+
+        # Prefer newest non-lite stable flash (e.g., gemini-3-flash, gemini-2.5-flash, gemini-flash-latest)
+        def rank(m_name: str) -> tuple[int, int, str]:
+            low = m_name.lower()
+            is_lite = 0 if "lite" in low else 1
+            is_preview = 0 if "preview" in low else 1
+            return (is_lite, is_preview, m_name)
+
+        valid.sort(key=rank, reverse=True)
+        chosen = valid[0]
+        print(f"[INFO] Resolved live Gemini model: {chosen} (candidates: {', '.join(valid[:5])})")
+        return chosen
+    except Exception as exc:
+        print(f"[WARN] Failed to resolve Gemini model ({type(exc).__name__})", file=sys.stderr)
         return None
 
+
+def gemini_translate_batch(
+    session: requests.Session, api_key: str, model_name: str, texts: list[str]
+) -> list[str] | None:
+    """Translate a batch of English vulnerability texts into natural Korean via Gemini API (header auth, never logs key)."""
+    if not api_key or not model_name or not texts:
+        return None
+
+    url = f"{GEMINI_MODELS_URL}/{model_name}:generateContent"
     prompt = (
         "당신은 한국 기업 보안 담당자를 위한 보안 취약점 브리핑 번역가입니다.\n"
         "아래 JSON 배열의 각 영문 보안 취약점 설명/제목을 자연스럽고 정확한 한국어로 번역하세요.\n"
@@ -1140,13 +1188,13 @@ def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[
     for attempt in range(2):
         try:
             resp = session.post(
-                GEMINI_API_URL,
+                url,
                 headers={
                     "Content-Type": "application/json",
                     "x-goog-api-key": api_key,
                 },
                 json=payload,
-                timeout=45,
+                timeout=60,
             )
             if resp.status_code == 429:
                 if attempt == 0:
@@ -1164,7 +1212,7 @@ def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[
                     if isinstance(parsed, list) and len(parsed) == len(texts) and all(isinstance(x, str) for x in parsed):
                         return [polish_korean_text(x) for x in parsed]
             else:
-                print(f"[WARN] Gemini API returned HTTP {resp.status_code}, falling back.", file=sys.stderr)
+                print(f"[WARN] Gemini API ({model_name}) returned HTTP {resp.status_code}, falling back.", file=sys.stderr)
         except Exception as exc:
             if attempt == 1:
                 print(f"[WARN] Gemini API call failed ({type(exc).__name__}), falling back to Google Translate.", file=sys.stderr)
@@ -1201,17 +1249,18 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     remaining_tasks: list[tuple[dict[str, Any], str, str]] = []
     gemini_ok = 0
 
-    if gemini_key:
-        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API (gemini-2.5-flash)...")
+    gemini_model = resolve_gemini_model(session, gemini_key) if gemini_key else None
+    if gemini_key and gemini_model:
+        print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API ({gemini_model})...")
         batch_size = 10
         for i in range(0, len(tasks), batch_size):
             chunk = tasks[i : i + batch_size]
-            ko_list = gemini_translate_batch(session, gemini_key, [entry[2] for entry in chunk])
+            ko_list = gemini_translate_batch(session, gemini_key, gemini_model, [entry[2] for entry in chunk])
             if ko_list is not None:
                 for (target_item, field_name, _), ko_val in zip(chunk, ko_list):
                     if ko_val:
                         target_item[field_name] = ko_val
-                        target_item["translator"] = "gemini"
+                        target_item["translator"] = f"gemini ({gemini_model})"
                         gemini_ok += 1
                 if i + batch_size < len(tasks):
                     time.sleep(4.5)
@@ -1220,7 +1269,7 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
                 print(f"[WARN] Switching to Google Translate fallback starting at: {first_fallback_id}")
                 remaining_tasks.extend(tasks[i:])
                 break
-        print(f"[INFO] Gemini API translated {gemini_ok}/{len(tasks)} fields.")
+        print(f"[INFO] Gemini API ({gemini_model}) translated {gemini_ok}/{len(tasks)} fields.")
     else:
         remaining_tasks = tasks
 
