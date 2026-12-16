@@ -134,6 +134,10 @@ def contains_korean(text: str) -> bool:
     return bool(re.search(r"[가-힣]", text or ""))
 
 
+def is_force_retranslate() -> bool:
+    return os.environ.get("FORCE_RETRANSLATE", "").strip().lower() in ("1", "true", "yes")
+
+
 def clean_spaces(text: str) -> str:
     return re.sub(r"[ \t]+", " ", (text or "")).strip()
 
@@ -556,7 +560,8 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
         action_ko = "\n".join(action_lines)
 
         if (
-            cve_id in existing
+            not is_force_retranslate()
+            and cve_id in existing
             and existing[cve_id].get("source") == "CISA KEV"
             and contains_korean(existing[cve_id].get("summary", ""))
             and contains_korean(existing[cve_id].get("title", ""))
@@ -862,7 +867,11 @@ def collect_nvd(
     delay_sec = 0.8 if nvd_api_key else 6.5
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
-    if existing_schema_version >= SCHEMA_VERSION and any(v.get("source") == "NVD" for v in existing.values()):
+    if (
+        not is_force_retranslate()
+        and existing_schema_version >= SCHEMA_VERSION
+        and any(v.get("source") == "NVD" for v in existing.values())
+    ):
         query_start = max(START_DATE, today_utc - dt.timedelta(days=14))
     else:
         query_start = START_DATE
@@ -943,7 +952,8 @@ def collect_nvd(
 
         # Reuse cached Korean translation if already translated & title is healthy
         if (
-            cve_id in existing
+            not is_force_retranslate()
+            and cve_id in existing
             and contains_korean(existing[cve_id].get("summary", ""))
             and contains_korean(existing[cve_id].get("title", ""))
             and not is_broken_title(existing[cve_id].get("title", ""))
@@ -979,9 +989,9 @@ def collect_nvd(
             raw_title = first_sentence_safe(en_desc, max_chars=110)
             title_needs_tr = True
 
-        # Reuse cached Korean summary if only the title was broken
+        # Reuse cached Korean summary if only the title was broken (skip when force_retranslate)
         cached_summary = ""
-        if cve_id in existing and contains_korean(existing[cve_id].get("summary", "")):
+        if not is_force_retranslate() and cve_id in existing and contains_korean(existing[cve_id].get("summary", "")):
             cached_summary = polish_korean_text(existing[cve_id]["summary"])
 
         refs = cve_obj.get("references") or []
@@ -1136,10 +1146,14 @@ def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[
                     "x-goog-api-key": api_key,
                 },
                 json=payload,
-                timeout=35,
+                timeout=45,
             )
             if resp.status_code == 429:
-                print("[WARN] Gemini API rate limit (429), falling back to Google Translate.", file=sys.stderr)
+                if attempt == 0:
+                    print("[WARN] Gemini API 429 (RPM/quota), waiting 15s and retrying once...", file=sys.stderr)
+                    time.sleep(15)
+                    continue
+                print("[WARN] Gemini API quota/rate limit (429), falling back to Google Translate.", file=sys.stderr)
                 return None
             if resp.ok:
                 data = resp.json()
@@ -1154,7 +1168,7 @@ def gemini_translate_batch(session: requests.Session, api_key: str, texts: list[
         except Exception as exc:
             if attempt == 1:
                 print(f"[WARN] Gemini API call failed ({type(exc).__name__}), falling back to Google Translate.", file=sys.stderr)
-        time.sleep(0.8)
+        time.sleep(1.5)
 
     return None
 
@@ -1163,8 +1177,10 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     tasks: list[tuple[dict[str, Any], str, str]] = []
     for item in items:
         if item.get("source") == "KISA 보호나라":
+            item["translator"] = "kisa_original"
             continue
         if not item.get("_needs_translation") and contains_korean(item.get("summary", "")) and contains_korean(item.get("title", "")):
+            item.setdefault("translator", "google")
             continue
 
         if item.get("title") and not contains_korean(item["title"]):
@@ -1187,7 +1203,7 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
 
     if gemini_key:
         print(f"[INFO] Translating {len(tasks)} foreign text fields via Gemini API (gemini-2.5-flash)...")
-        batch_size = 8
+        batch_size = 10
         for i in range(0, len(tasks), batch_size):
             chunk = tasks[i : i + batch_size]
             ko_list = gemini_translate_batch(session, gemini_key, [entry[2] for entry in chunk])
@@ -1195,9 +1211,13 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
                 for (target_item, field_name, _), ko_val in zip(chunk, ko_list):
                     if ko_val:
                         target_item[field_name] = ko_val
+                        target_item["translator"] = "gemini"
                         gemini_ok += 1
-                time.sleep(0.4)
+                if i + batch_size < len(tasks):
+                    time.sleep(4.5)
             else:
+                first_fallback_id = chunk[0][0].get("id")
+                print(f"[WARN] Switching to Google Translate fallback starting at: {first_fallback_id}")
                 remaining_tasks.extend(tasks[i:])
                 break
         print(f"[INFO] Gemini API translated {gemini_ok}/{len(tasks)} fields.")
@@ -1235,12 +1255,14 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]
             for (target_item, field_name, _), ko_val in zip(b, parts):
                 if ko_val:
                     target_item[field_name] = polish_korean_text(ko_val)
+                    target_item["translator"] = "google"
                     translated_ok += 1
         else:
             for target_item, field_name, orig_val in b:
                 ko_val = clean_spaces(gtx_translate_chunk(session, orig_val))
                 if ko_val:
                     target_item[field_name] = polish_korean_text(ko_val)
+                    target_item["translator"] = "google"
                     translated_ok += 1
                 time.sleep(0.2)
 
