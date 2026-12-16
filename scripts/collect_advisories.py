@@ -347,6 +347,8 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
             and existing[cve_id].get("source") == "CISA KEV"
             and contains_korean(existing[cve_id].get("summary", ""))
             and contains_korean(existing[cve_id].get("title", ""))
+            and contains_korean(existing[cve_id].get("action", ""))
+            and "Apply mitigations" not in existing[cve_id].get("action", "")
         ):
             results.append(existing[cve_id])
             continue
@@ -371,7 +373,7 @@ def collect_cisa_kev(existing: dict[str, dict[str, Any]]) -> tuple[list[dict[str
 
         action_en = req_action
         if due_date:
-            action_en = f"{req_action} (CISA 권고 패치 기한: {due_date})"
+            action_en = f"{req_action} (CISA remediation due date: {due_date})"
 
         results.append({
             "id": cve_id,
