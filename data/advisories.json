@@ -1,7 +1,154 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-17 12:00 KST",
+  "updated_at": "2026-12-17 20:10 KST",
   "advisories": [
+    {
+      "id": "KISA-73331",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": true,
+      "date": "2026-12-17",
+      "title": "Cisco 제품 보안 업데이트 권고",
+      "affected": "Secure Firewall ASA (9.16 이하 (9.16.4.103 미만)) / Secure Firewall ASA (9.18 (9.18.4.94 미만, 9.18.4.135)) / Secure Firewall ASA (9.20 (9.20.4.49 미만, 9.20.4.235)) 외 21건",
+      "summary": "Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 ~. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Heap-based Buffer Overflow 취약점(CVE-2026-131524)",
+      "tags": [
+        "Cisco",
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "보안업데이트"
+      ],
+      "action": "• Secure Firewall ASA: 9.16.4.103 버전으로 업데이트\n• Secure Firewall ASA: 9.18.4.94 버전으로 업데이트\n• Secure Firewall ASA: 9.20.4.49 버전으로 업데이트\n• Secure Firewall ASA: 9.22.3.26 버전으로 업데이트\n• Secure Firewall ASA: 9.23.1.47 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73331",
+      "versions": [
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.16 이하 (9.16.4.103 미만)",
+          "fixed": "9.16.4.103"
+        },
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.18 (9.18.4.94 미만, 9.18.4.135)",
+          "fixed": "9.18.4.94"
+        },
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.20 (9.20.4.49 미만, 9.20.4.235)",
+          "fixed": "9.20.4.49"
+        },
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.22 (9.22.3.26 미만, 9.22.3.191)",
+          "fixed": "9.22.3.26"
+        },
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.23 (9.23.1.47 미만, 9.23.1.195, 9.23.1.211)",
+          "fixed": "9.23.1.47"
+        },
+        {
+          "product": "Secure Firewall ASA",
+          "affected": "9.24 (9.24.1.26 미만, 9.24.1.155, 9.24.1.221)",
+          "fixed": "9.24.1.26"
+        },
+        {
+          "product": "Secure Firewall FTD",
+          "affected": "7.0 이하 (7.0.10 미만)",
+          "fixed": "7.0.10"
+        },
+        {
+          "product": "Secure Firewall FTD",
+          "affected": "7.2 (7.2.12 미만)",
+          "fixed": "7.2.12"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73330",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Apache 제품 보안 업데이트 권고",
+      "affected": "Apache Tomcat (11.0.28 이상 11.0.30 미만) / Apache Tomcat (10.1.62) / Apache Tomcat (9.0.124) 외 22건",
+      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 ~. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Apache Tomcat에서 발생하는 Key Exchange without Entity Authentication 취약점(CVE-2026-133325)",
+      "tags": [
+        "Apache",
+        "CVE-2026-118580",
+        "CVE-2026-132614",
+        "보안업데이트"
+      ],
+      "action": "• Apache Tomcat: 11.0.30 이상 버전으로 업데이트\n• Apache Tomcat: 10.1.63 이상 버전으로 업데이트\n• Apache Tomcat: 9.0.125 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행 ~",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73330",
+      "versions": [
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.28 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.62",
+          "fixed": "10.1.63 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "9.0.124",
+          "fixed": "9.0.125 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.0-M23 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.27 이상 10.1.63 미만",
+          "fixed": "10.1.63 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "9.0.92 이상 9.0.125 미만",
+          "fixed": "9.0.125 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.0-M1 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.0-M1 이상 10.1.63 미만",
+          "fixed": "10.1.63 이상"
+        }
+      ],
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 58.5,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "CVE-2025-29927",
       "source": "CISA KEV",
