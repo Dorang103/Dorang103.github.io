@@ -211,14 +211,17 @@
     </section>
 
     <!-- 5. 취약점 카드 피드 -->
-    <main id="advisory-list" class="space-y-3.5 pb-4">
+    <main id="advisory-list" class="space-y-3.5">
       <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
         보안 취약점 피드를 불러오는 중입니다...
       </div>
     </main>
 
-    <!-- 우측 하단 저작권 및 출처 안내 -->
-    <footer class="pt-3 pb-4 text-right text-[11px] text-slate-400 leading-relaxed">
+    <!-- 6. 페이지네이션 -->
+    <nav id="pagination" aria-label="페이지 이동" class="hidden pt-2 flex items-center justify-center gap-1.5 flex-wrap"></nav>
+
+    <!-- 7. 우측 하단 저작권 및 출처 안내 (구분선으로 영역 분리) -->
+    <footer class="mt-8 pt-4 pb-6 border-t border-slate-200 text-right text-[11px] text-slate-400 leading-relaxed">
       © 2026 Dorang103. 사이트 디자인 및 코드의 저작권은 운영자에게 있으며, 각 보안 권고 원문의 출처 및 권리는 해당 기관(KISA, CISA, NVD)에 있습니다.
     </footer>
   </div>
@@ -392,6 +395,8 @@
       web_app: { label: '🌐 웹서버 · 브라우저 · 기업앱', short: 'Web/Enterprise' }
     };
 
+    const PAGE_SIZE = 10;
+
     const state = {
       advisories: [],
       updatedAt: '-',
@@ -401,7 +406,7 @@
       cveOnly: false,
       sortBy: 'PRIORITY_DATE',
       query: '',
-      visibleLimit: 30,
+      page: 1,
       activeId: null
     };
 
@@ -562,7 +567,7 @@
       container.querySelectorAll('.stack-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.stackTab = btn.dataset.stack;
-          state.visibleLimit = 30;
+          state.page = 1;
           renderStackTabs();
           renderList();
         });
@@ -623,7 +628,7 @@
       container.querySelectorAll('.sev-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.severity = btn.dataset.sev;
-          state.visibleLimit = 30;
+          state.page = 1;
           renderFilterButtons();
           renderList();
         });
@@ -681,12 +686,67 @@
       });
     }
 
+    function renderPagination(totalItems) {
+      const nav = document.getElementById('pagination');
+      const totalPages = Math.ceil(totalItems / PAGE_SIZE);
+      if (totalPages <= 1) {
+        nav.innerHTML = '';
+        nav.classList.add('hidden');
+        return;
+      }
+
+      nav.classList.remove('hidden');
+      const cur = state.page;
+
+      // Build compact page list with ellipsis (e.g. 1 ... 4 5 6 ... 11)
+      const pages = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - cur) <= 2) {
+          pages.push(p);
+        } else if (pages[pages.length - 1] !== '...') {
+          pages.push('...');
+        }
+      }
+
+      const prevDisabled = cur <= 1;
+      const nextDisabled = cur >= totalPages;
+
+      const prevBtn = `<button type="button" data-page="${cur - 1}" ${prevDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${prevDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">‹ 이전</button>`;
+      const nextBtn = `<button type="button" data-page="${cur + 1}" ${nextDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${nextDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">다음 ›</button>`;
+
+      const numBtns = pages.map(p => {
+        if (p === '...') {
+          return `<span class="px-1.5 text-xs text-slate-400">…</span>`;
+        }
+        const active = p === cur;
+        const cls = active
+          ? 'bg-slate-900 text-white border-slate-900 font-bold shadow-sm'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 font-medium';
+        return `<button type="button" data-page="${p}" class="pg-btn min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs font-mono-code border cursor-pointer transition ${cls}">${p}</button>`;
+      }).join('');
+
+      nav.innerHTML = prevBtn + numBtns + nextBtn;
+      nav.querySelectorAll('.pg-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.page);
+          if (target >= 1 && target <= totalPages && target !== state.page) {
+            state.page = target;
+            renderList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
     function renderList() {
       const listEl = document.getElementById('advisory-list');
       const items = getFilteredAndSorted();
+      const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
       document.getElementById('result-count').textContent = `총 ${items.length}건`;
 
       if (items.length === 0) {
+        renderPagination(0);
         listEl.innerHTML = `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-12 text-center space-y-3">
             <div class="text-sm font-semibold text-slate-700">선택한 조건에 해당하는 취약점이 없습니다</div>
@@ -704,7 +764,7 @@
             state.source = 'ALL';
             state.cveOnly = false;
             state.query = '';
-            state.visibleLimit = 30;
+            state.page = 1;
             document.getElementById('search-input').value = '';
             document.getElementById('source-select').value = 'ALL';
             renderStackTabs();
@@ -715,8 +775,8 @@
         return;
       }
 
-      const visibleItems = items.slice(0, state.visibleLimit);
-      const remaining = items.length - visibleItems.length;
+      const startIdx = (state.page - 1) * PAGE_SIZE;
+      const visibleItems = items.slice(startIdx, startIdx + PAGE_SIZE);
 
       const cardsHtml = visibleItems.map(item => {
         const theme = getSeverityTheme(item.severity);
@@ -815,23 +875,8 @@
         `;
       }).join('');
 
-      const loadMoreHtml = remaining > 0
-        ? `<div class="pt-2 text-center">
-             <button id="load-more-btn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300 cursor-pointer transition">
-               더 보기 (남은 ${remaining}건)
-             </button>
-           </div>`
-        : '';
-
-      listEl.innerHTML = cardsHtml + loadMoreHtml;
-
-      const moreBtn = document.getElementById('load-more-btn');
-      if (moreBtn) {
-        moreBtn.addEventListener('click', () => {
-          state.visibleLimit += 30;
-          renderList();
-        });
-      }
+      listEl.innerHTML = cardsHtml;
+      renderPagination(items.length);
 
       listEl.querySelectorAll('.adv-card').forEach(card => {
         card.addEventListener('click', (e) => {
@@ -839,7 +884,7 @@
           if (stackChip) {
             e.stopPropagation();
             state.stackTab = stackChip.dataset.stack || 'ALL';
-            state.visibleLimit = 30;
+            state.page = 1;
             renderStackTabs();
             renderList();
             return;
@@ -849,7 +894,7 @@
             e.stopPropagation();
             const tag = tagChip.dataset.tag || '';
             state.query = tag;
-            state.visibleLimit = 30;
+            state.page = 1;
             document.getElementById('search-input').value = tag;
             renderList();
             return;
@@ -1191,14 +1236,14 @@
 
     document.getElementById('kpi-card-p1').addEventListener('click', () => {
       state.stackTab = 'P1';
-      state.visibleLimit = 30;
+      state.page = 1;
       renderStackTabs();
       renderList();
     });
 
     document.getElementById('kpi-card-all').addEventListener('click', () => {
       state.stackTab = 'ALL';
-      state.visibleLimit = 30;
+      state.page = 1;
       renderStackTabs();
       renderList();
     });
@@ -1248,24 +1293,25 @@
 
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.query = e.target.value;
-      state.visibleLimit = 30;
+      state.page = 1;
       renderList();
     });
 
     document.getElementById('source-select').addEventListener('change', (e) => {
       state.source = e.target.value;
-      state.visibleLimit = 30;
+      state.page = 1;
       renderList();
     });
 
     document.getElementById('sort-select').addEventListener('change', (e) => {
       state.sortBy = e.target.value;
+      state.page = 1;
       renderList();
     });
 
     document.getElementById('cve-toggle').addEventListener('click', () => {
       state.cveOnly = !state.cveOnly;
-      state.visibleLimit = 30;
+      state.page = 1;
       renderFilterButtons();
       renderList();
     });
