@@ -48,6 +48,75 @@
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
+
+    /* 모던 슬림 스크롤바 (메인 페이지) */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(100, 116, 139, 0.7);
+    }
+
+    /* 상세 팝업 전용 초슬림 스크롤바 */
+    #modal-panel {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+      scrollbar-gutter: stable;
+    }
+
+    #modal-panel::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    #modal-panel::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 12px 0;
+    }
+
+    #modal-panel::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    #modal-panel::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(71, 85, 105, 0.75);
+    }
+
+    /* 코드 블록 다크 슬림 가로 스크롤바 */
+    #vc-cmd::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #vc-cmd::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+
+    #vc-cmd::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(148, 163, 184, 0.6);
+    }
   </style>
 </head>
 
