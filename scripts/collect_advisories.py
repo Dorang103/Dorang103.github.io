@@ -29,6 +29,7 @@ DATA_PATH = ROOT_DIR / "data" / "advisories.json"
 
 START_DATE_STR = "2026-12-01"
 START_DATE = dt.date(2026, 12, 1)
+URGENT_WINDOW_DAYS = 14
 KST = dt.timezone(dt.timedelta(hours=9))
 SCHEMA_VERSION = 5
 
@@ -1415,15 +1416,33 @@ def finalize_intelligence_metadata(
             reasons.append("🏢 기업 핵심 스택")
         item["reasons"] = reasons[:3]
 
-        # Priority tier: P1 (최우선 필독/대응) vs P2 (주요 기술스택 점검)
-        is_p1 = (
+        # Priority tier: P1 (긴급 대응 — 최근 14일 이내 또는 CISA 패치 마감일 미경과) vs P2 (일반 보관)
+        is_high_risk = (
             bool(item.get("kev"))
             or src == "KISA 보호나라"
             or epss_val >= 0.10
             or epss_pct >= 0.95
             or (bool(stacks) and item.get("severity") == "Critical" and pre_auth)
         )
-        item["priority"] = "P1" if is_p1 else "P2"
+        today_kst = dt.datetime.now(KST).date()
+        within_window = True
+        try:
+            pub_d = dt.date.fromisoformat(str(item.get("date") or "")[:10])
+            within_window = (today_kst - pub_d).days <= URGENT_WINDOW_DAYS
+        except ValueError:
+            within_window = True
+
+        # Keep CISA KEV urgent if its official remediation due date has not passed yet
+        due_active = False
+        due_match = re.search(r"CISA 권장 패치 기한:\s*(\d{4}-\d{2}-\d{2})", str(item.get("action") or ""))
+        if due_match:
+            try:
+                due_d = dt.date.fromisoformat(due_match.group(1))
+                due_active = today_kst <= due_d
+            except ValueError:
+                due_active = False
+
+        item["priority"] = "P1" if (is_high_risk and (within_window or due_active)) else "P2"
 
     return all_items
 
