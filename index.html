@@ -783,8 +783,10 @@
       const prevDisabled = cur <= 1;
       const nextDisabled = cur >= totalPages;
 
-      const prevBtn = `<button type="button" data-page="${cur - 1}" ${prevDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${prevDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">‹ 이전</button>`;
-      const nextBtn = `<button type="button" data-page="${cur + 1}" ${nextDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${nextDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">다음 ›</button>`;
+      const firstBtn = `<button type="button" data-page="1" title="첫 페이지" aria-label="첫 페이지" ${prevDisabled ? 'disabled' : ''} class="pg-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${prevDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">«</button>`;
+      const prevBtn = `<button type="button" data-page="${cur - 1}" title="이전 페이지" ${prevDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${prevDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">‹ 이전</button>`;
+      const nextBtn = `<button type="button" data-page="${cur + 1}" title="다음 페이지" ${nextDisabled ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${nextDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">다음 ›</button>`;
+      const lastBtn = `<button type="button" data-page="${totalPages}" title="마지막 페이지" aria-label="마지막 페이지" ${nextDisabled ? 'disabled' : ''} class="pg-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${nextDisabled ? 'bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'}">»</button>`;
 
       const numBtns = pages.map(p => {
         if (p === '...') {
@@ -797,7 +799,7 @@
         return `<button type="button" data-page="${p}" class="pg-btn min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs font-mono-code border cursor-pointer transition ${cls}">${p}</button>`;
       }).join('');
 
-      nav.innerHTML = prevBtn + numBtns + nextBtn;
+      nav.innerHTML = firstBtn + prevBtn + numBtns + nextBtn + lastBtn;
       nav.querySelectorAll('.pg-btn:not([disabled])').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = Number(btn.dataset.page);
