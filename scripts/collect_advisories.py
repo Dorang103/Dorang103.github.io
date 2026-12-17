@@ -1143,10 +1143,10 @@ def gemini_translate_batch(
     url = f"{GEMINI_MODELS_URL}/{model_name}:generateContent"
     prompt = (
         "당신은 한국 기업 보안 담당자를 위한 보안 취약점 브리핑 번역가입니다.\n"
-        "아래 JSON 배열의 각 영문 보안 취약점 설명/제목을 자연스럽고 정확한 한국어로 번역하세요.\n"
+        "아래 JSON 배열의 각 항목을 규칙에 맞게 자연스러운 한국어로 변환하세요.\n"
         "규칙:\n"
-        "1. 제품명, 버전 번호, CVE ID, 핵심 영문 보안 약어(RCE, SSRF, XSS, SQLi 등)는 원문을 유지하세요.\n"
-        "2. 어색한 직역을 피하고 실무자가 바로 이해할 수 있는 간결한 한국어 문장으로 작성하세요.\n"
+        "1. 일반 영문 텍스트는 제품명, 버전 번호, CVE ID, 핵심 영문 보안 약어(RCE, SSRF, XSS, SQLi 등)를 유지하고 실무자가 바로 이해할 수 있는 간결한 한국어로 번역하세요.\n"
+        "2. 항목이 'PRODUCT_INTRO:'로 시작하면 해당 제품이 어떤 S/W 또는 H/W인지 일반 사용자도 3초 만에 이해할 수 있게 '[S/W] ...', '[H/W] ...', '[H/W·S/W] ...', '[OS] ...' 형식의 짧은 한국어 한 줄 소개(35자 이내)만 작성하세요.\n"
         "3. 입력 배열과 정확히 같은 개수·순서의 JSON 문자열 배열로만 응답하세요.\n\n"
         f"입력 JSON:\n{json.dumps(texts, ensure_ascii=False)}"
     )
@@ -1250,6 +1250,11 @@ def translate_foreign_items(items: list[dict[str, Any]]) -> tuple[int, int]:
             if it.get("en_summary"):
                 field_refs.append((it, "summary"))
                 texts.append(clean_spaces(it["en_summary"]))
+            if not it.get("product_intro"):
+                prod_hint = clean_spaces(it.get("affected") or it.get("en_title") or it.get("title") or "")
+                if prod_hint:
+                    field_refs.append((it, "product_intro"))
+                    texts.append(f"PRODUCT_INTRO: {prod_hint}")
 
         if not texts:
             for it in chunk_items:
