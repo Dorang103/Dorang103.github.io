@@ -141,13 +141,26 @@ def is_gemini_translated(item: dict[str, Any]) -> bool:
     )
 
 
-def should_run_full_collect() -> bool:
-    """Run full feed collection at the top of every hour (00-09 min KST) or on manual dispatch."""
+def parse_updated_at_kst(updated_at_str: str) -> dt.datetime | None:
+    s = clean_spaces(updated_at_str).replace("KST", "").strip()
+    if not s:
+        return None
+    try:
+        return dt.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    except ValueError:
+        return None
+
+
+def should_run_full_collect(last_updated_str: str) -> bool:
+    """Run full feed collection on manual dispatch or whenever >= 55 minutes have elapsed since last sync."""
     event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip().lower()
     if event_name != "schedule":
         return True
-    now_kst = dt.datetime.now(KST)
-    return now_kst.minute < 10
+    last_dt = parse_updated_at_kst(last_updated_str)
+    if last_dt is None:
+        return True
+    elapsed_sec = (dt.datetime.now(KST) - last_dt).total_seconds()
+    return elapsed_sec >= 55 * 60
 
 
 def clean_spaces(text: str) -> str:
@@ -278,19 +291,20 @@ def detect_pre_auth_remote(vector_str: str, text_blob: str) -> bool:
     return False
 
 
-def load_existing() -> tuple[dict[str, dict[str, Any]], int]:
+def load_existing() -> tuple[dict[str, dict[str, Any]], int, str]:
     if not DATA_PATH.exists():
-        return {}, 0
+        return {}, 0, ""
     try:
         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         version = int(raw.get("schema_version") or 1)
+        updated_at = str(raw.get("updated_at") or "")
         items = raw.get("advisories", [])
         if not isinstance(items, list):
-            return {}, version
-        return {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}, version
+            return {}, version, updated_at
+        return {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}, version, updated_at
     except Exception as exc:
         print(f"[WARN] Failed to parse existing advisories.json: {exc}", file=sys.stderr)
-        return {}, 0
+        return {}, 0, ""
 
 
 # ---------------------------------------------------------------------------
@@ -1429,15 +1443,15 @@ def sort_key(item: dict[str, Any]) -> tuple[str, int, int, int, float, float]:
 
 
 def main() -> int:
-    existing, schema_ver = load_existing()
-    print(f"[INFO] Loaded {len(existing)} existing advisories (schema_version={schema_ver}).")
+    existing, schema_ver, last_updated_at = load_existing()
+    print(f"[INFO] Loaded {len(existing)} existing advisories (schema_version={schema_ver}, last_updated={last_updated_at}).")
 
-    full_collect = should_run_full_collect()
+    full_collect = should_run_full_collect(last_updated_at)
     pending_existing = [v for v in existing.values() if v.get("translation_pending")]
 
     if not full_collect:
         if not pending_existing:
-            print("[INFO] 10-min retry tick: no pending Gemini translations. Skipping until top of the hour.")
+            print("[INFO] 10-min tick: <55m since last sync and no pending Gemini translations. Skipping.")
             return 0
         print(f"[INFO] 10-min retry tick: resuming Gemini translation for {len(pending_existing)} pending items...")
         items_list = [dict(v) for v in existing.values()]
