@@ -1,7 +1,67 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 03:32 KST",
+  "updated_at": "2026-12-18 05:03 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-151754",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.2,
+      "kev": true,
+      "date": "2026-12-17",
+      "title": "Barracuda Email Security Gateway OS 명령어 삽입 취약점",
+      "affected": "Barracuda Networks Email Security Gateway (ESG)",
+      "summary": "Barracuda Email Security Gateway (ESG)에 OS 명령어 삽입 취약점이 존재하여, 웹 인터페이스에 접근 가능한 미인증 원격 공격자가 임의의 OS 명령어를 실행할 수 있습니다. 공격 성공 시 어플라이언스에 대한 root 권한을 탈취당할 수 있습니다.",
+      "tags": [
+        "Barracuda Networks",
+        "Email Security Gateway (ESG)",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Barracuda Networks Email Security Gateway (ESG)) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-20",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 68.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W·S/W] 스팸 및 악성 메일을 차단하는 이메일 보안 장비",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-154269",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-17",
+      "title": "Drupal Core 권한 검증 누락 취약점",
+      "affected": "Drupal Core",
+      "summary": "Drupal Core의 JSON:API 컴포넌트에서 특정 데이터 및 값에 대한 접근 제한이 미흡하여 권한 검증 누락 취약점이 발생했습니다. 미인증 원격 공격자가 이를 악용해 비공개 대상 정보에 접근하고 유출할 수 있습니다.",
+      "tags": [
+        "Drupal",
+        "Core",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Drupal Core) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-20",
+      "url": "https://www.drupal.org/sa-core-2026-020",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹사이트 구축 및 관리를 위한 오픈소스 CMS",
+      "translator": "gemini (gemini-flash-latest)"
+    },
     {
       "id": "KISA-73331",
       "source": "KISA 보호나라",
@@ -109,6 +169,39 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2022-51036",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Shenzhen Landray Software Co., Ltd. Landray Office Automation (OA) 코드 인젝션 취약점",
+      "affected": "Shenzhen Landray Software Co., Ltd. Landray Office Automation (OA) (0)",
+      "summary": "Landray OA의 /data/sys-common/treexml.tmpl 엔드포인트에 미인증 RCE(원격 코드 실행) 취약점이 존재합니다. 해당 엔드포인트는 인증 없이 서버 측 bean을 선택하는 s_bean 파라미터를 허용합니다. s_bean을 ruleFormulaValidate로 설정할 경우 수식 검증 엔진에 의해 script 파라미터가 Java 코드로 실행됩니다. 미인증 원격 공격자는 조작된 POST 요청을 전송해 애플리케이션 서버 프로세스 권한으로 임의의 Java 코드 및 OS 명령어를 실행할 수 있습니다. 악용 정황은 Shadowserver Foundation에 의해 2026-06-26(UTC)에 처음 관측되었습니다.",
+      "tags": [
+        "Shenzhen Landray Software Co., Ltd.",
+        "Landray Office Automation (OA)",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Shenzhen Landray Software Co., Ltd. Landray Office Automation (OA) (0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-51036",
+      "stacks": [
+        "java",
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업 업무 및 결재 처리를 지원하는 그룹웨어 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-155113",
       "source": "NVD",
       "severity": "Critical",
@@ -144,6 +237,50 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 실험실 대시보드 관리용 웹 애플리케이션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-137661",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM WebSphere Application Server 중요 기능 인증 누락 취약점",
+      "affected": "IBM WebSphere Application Server (8.5, 9.0)",
+      "summary": "IBM WebSphere Application Server 8.5 및 9.0 버전을 사용하는 원격 공격자는 인증 누락으로 인한 임의 파일 삭제로 인해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "WebSphere Application Server",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(IBM WebSphere Application Server (8.5, 9.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137661",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "8.5",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "9.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] IBM의 웹 애플리케이션 서버",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -251,6 +388,79 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155139",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Kernel Module Management Operator fo 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Kernel Module Management Operator for Red Hat Openshift",
+      "summary": "소스 코드 검토 결과, Kernel Module Management의 BootModuleConfig 리소스를 통해 잠재적인 노드 침해가 발생할 수 있음이 확인되었습니다. 테넌트가 제공한 MachineConfig, 풀 및 워커 이미지를 통해 오퍼레이터가 클러스터 범위의 부팅 구성을 변경하고 상승된 노드 권한으로 특정 이미지를 실행할 수 있습니다. 또한 별도의 Module 경로를 통해 특권 워크로드를 실행하거나 무제한 노드 선택이 가능하여 테넌트의 네임스페이스 및 노드 권한 경계를 침범할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Kernel Module Management Operator fo",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Kernel Module Management Operator for Red Hat Openshift)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155139",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] OpenShift 클러스터 커널 모듈 관리 오퍼레이터",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-119541",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 코드 인젝션 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전을 사용하는 원격 인증된 공격자는 코드 생성 제어 미흡으로 인해 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119541",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 기업용 콘텐츠 관리 및 처리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-152219",
       "source": "NVD",
       "severity": "Critical",
@@ -282,6 +492,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-137380",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM WebSphere Extreme Scale 민감 정보 노출 취약점",
+      "affected": "IBM WebSphere Extreme Scale (8.6.1.0 ~ 8.6.2.2)",
+      "summary": "IBM WebSphere Extreme Scale 8.6.1.0부터 8.6.2.2 버전을 사용하는 원격 인증된 공격자는 민감 정보 노출로 인해 중요 정보를 탈취당할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "WebSphere Extreme Scale",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM WebSphere Extreme Scale (8.6.1.0 ~ 8.6.2.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137380",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM WebSphere Extreme Scale",
+          "affected": "8.6.1.0 ~ 8.6.2.2",
+          "fixed": "8.6.2.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 대규모 인메모리 데이터 그리드 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-154998",
       "source": "NVD",
       "severity": "Critical",
@@ -310,6 +558,48 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] AWS 쿠버네티스 환경에서 부하 분산기를 관리하는 오퍼레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119540",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.0,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전을 사용하는 원격 인증된 공격자는 웹 페이지 생성 시 입력값 검증 미흡으로 인해 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119540",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 기업용 콘텐츠 관리 및 처리 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -453,6 +743,599 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-128863",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.1 버전의 부적절한 코드 생성 제어 취약점으로, 인증된 원격 공격자가 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128863",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 개발 및 배포 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132158",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS OS 명령어 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전에서 원격 인증된 공격자가 OS 명령어의 특수문자 부적절한 검증으로 인해 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132158",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132160",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전의 웹훅 엔드포인트에서 보안 제한이 제대로 적용되지 않아, 공격자가 악성 커스텀 컴포넌트를 통해 임의 코드 실행, 민감 정보 접근, 플로우 설정을 변경할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132160",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132162",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전에서 코드 내 특수문자 부적절한 검증으로 인해, 원격 공격자가 어시스턴트 프로세스에 악성 지시사항을 삽입하여 피해자가 이를 실행할 경우 임의 코드가 실행될 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132162",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132167",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 부적절한 인증 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전의 자동 로그인 엔드포인트에서 인증 처리가 미흡하여, 인증된 공격자가 유효한 자격 증명 없이 관리자 세션 토큰을 획득하고 관리자 권한을 우회하여 획득할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132167",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132168",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 명령어 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 커스텀 컴포넌트 엔드포인트의 부적절한 권한 관리로 인해, 인증된 공격자가 임의의 코드를 실행할 수 있는 취약점이 있습니다. 유효한 계정을 가진 공격자가 서버 프로세스에서 실행되는 악성 Python 코드를 제출할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132168",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132171",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 AST 샌드박스 우회로 인한 코드 인젝션 취약점이 존재하며, 원격에서 인증된 공격자가 임의의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132171",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-134532",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 부적절한 인가 검증 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.2)",
+      "summary": "부적절한 권한 부여로 인해 원격 인증된 공격자가 RCE를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134532",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.2",
+          "fixed": "1.13.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136205",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "코드 생성 제어 미흡으로 인해 원격 인증된 공격자가 RCE를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136205",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136634",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "Kafka 클라이언트 설정의 네이티브 라이브러리 로딩과 관련된 코드 인젝션으로 인해 원격 인증된 공격자가 RCE를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136634",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136636",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 코드 보안 스캐너의 불완전한 차단 목록으로 인해, 원격 인증된 공격자가 코드 인젝션 취약점을 악용하여 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136636",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136662",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 부적절한 접근 제어로 인해, 원격 인증된 공격자가 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136662",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136664",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 코드 생성 제어 미흡으로 인해, 원격 인증된 공격자가 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136664",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-137608",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 모듈 이름을 해결하는 표준 라이브러리 함수 사용과 관련된 코드 인젝션으로 인해, 원격 인증된 공격자가 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137608",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-124592",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM CCX (26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 버전은 JNDI 참조 내 특수 문자 처리 미흡으로 인해, 원격 인증된 공격자가 임의의 코드를 실행(RCE)할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124592",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 콘텐츠 및 문서 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125290",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM CCX (26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 버전은 안전하지 않은 리플렉션(reflection) 사용으로 인해, 인증된 공격자가 임의의 코드를 실행(RCE)할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125290",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 콘텐츠 및 문서 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-122089",
       "source": "NVD",
       "severity": "High",
@@ -496,6 +1379,55 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-148670",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.7,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM WebSphere Application Server - Liber 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM WebSphere Application Server - Liberty (17.0.0.3 ~ 26.0.0.11) / IBM WebSphere Application Server (8.5, 9.0)",
+      "summary": "IBM WebSphere Application Server - Liberty 17.0.0.3부터 26.0.0.11 버전 및 IBM WebSphere Application Server 8.5, 9.0 버전은 SSRF 취약점으로 인해, 원격 공격자가 보안 제한을 우회할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "WebSphere Application Server - Liber",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM WebSphere Application Server - Liberty (17.0.0.3 ~ 26.0.0.11) / IBM WebSphere Application Server (8.5, 9.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148670",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM WebSphere Application Server - Liberty",
+          "affected": "17.0.0.3 ~ 26.0.0.11",
+          "fixed": "26.0.0.11 이후 패치 버전"
+        },
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "8.5",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "9.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 웹 애플리케이션 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-154975",
       "source": "NVD",
       "severity": "High",
@@ -524,6 +1456,467 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] API 및 스키마 레지스트리 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132164",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.6,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전에서 SSRF(Server-Side Request Forgery) 취약점으로 인해 원격 공격자가 민감 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132164",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132163",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전에서 코드 생성이 적절히 통제되지 않아, 원격 인증된 공격자가 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132163",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155143",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "SigNoz SQL 인젝션 취약점",
+      "affected": "signoz (0.18.0 ~ 0.156.0 미만)",
+      "summary": "SigNoz 0.18.0~0.156.0 미만 버전에는 인증된 Viewer 사용자가 악의적인 쿼리를 주입하여 시스템 테이블을 조회하고 성능 저하를 유발할 수 있는 SQLi 취약점이 존재합니다.",
+      "tags": [
+        "SigNoz",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(signoz (0.18.0 ~ 0.156.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155143",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "signoz",
+          "affected": "0.18.0 ~ 0.156.0 미만",
+          "fixed": "0.156.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 애플리케이션 모니터링 및 로깅 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119537",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전에서는 SSRF 취약점으로 인해, 원격 인증된 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119537",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119539",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전에서는 SSRF 취약점으로 인해, 원격 인증된 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119539",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-128873",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.1 버전의 SSRF 취약점으로, 인증된 원격 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128873",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 개발 및 배포 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136239",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 보안 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "부적절한 액세스 제어로 인해 원격 인증된 공격자가 보안 제한을 우회할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136239",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-140345",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.3 버전은 부적절한 접근 제어로 인해 원격 공격자가 민감 정보를 탈취할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140345",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-127175",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127175",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-129791",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 부적절한 인증 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.1 버전의 신뢰할 수 있는 토큰 검증 미흡 취약점으로, 권한이 낮은 공격자가 인증을 우회하여 관리자 권한을 탈취하거나 데이터를 유출할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129791",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 개발 및 배포 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132170",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 X-Forwarded-Prefix 헤더의 부적절한 검증으로 인해, 원격에서 인증된 공격자가 민감한 정보를 탈취할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132170",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132193",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 부적절한 인증 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 웹훅 엔드포인트의 인증 누락으로 인해, 특정 조건에서 인증되지 않은 원격 공격자가 권한 없는 워크플로우 작업을 실행할 수 있는 취약점이 있습니다. 공격자는 플로우 소유자의 권한과 저장된 자격 증명을 사용하여 플로우를 강제로 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132193",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -564,49 +1957,6 @@
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-127175",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
-      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
-      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
-      "tags": [
-        "IBM",
-        "SDK, Java Technology Edition",
-        "메모리 경계 밖 쓰기"
-      ],
-      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127175",
-      "stacks": [
-        "java",
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "IBM SDK, Java Technology Edition",
-          "affected": "7.1.5.33",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "IBM SDK, Java Technology Edition",
-          "affected": "8.0.8.75",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
@@ -742,6 +2092,617 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136661",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 자격 증명이 의도하지 않은 대상으로 유출되는 것을 보호하지 못해, 원격 인증된 공격자가 민감한 정보를 획득할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136661",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136658",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM WebSphere Application Server - Liber 민감 정보 노출 취약점",
+      "affected": "IBM WebSphere Application Server - Liberty (17.0.0.3 ~ 26.0.0.11)",
+      "summary": "IBM WebSphere Application Server - Liberty 17.0.0.3부터 26.0.0.11 버전은 민감 정보가 포함된 오류 메시지 생성으로 인해, 원격 인증된 공격자가 민감 정보를 탈취할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "WebSphere Application Server - Liber",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM WebSphere Application Server - Liberty (17.0.0.3 ~ 26.0.0.11))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136658",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM WebSphere Application Server - Liberty",
+          "affected": "17.0.0.3 ~ 26.0.0.11",
+          "fixed": "26.0.0.11 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 웹 애플리케이션 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-127059",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.1 버전의 부적절한 접근 제어 취약점으로, 원격 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127059",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 개발 및 배포 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132178",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 코드 내 특수 문자 검증 미흡으로 인해, 원격에서 인증된 공격자가 임의의 코드를 실행할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132178",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136646",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "IBM Langflow OSS 1.0.0 ~ 1.13.3 버전은 부적절한 접근 제어로 인해, 원격 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136646",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155155",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "ffalt pdf.js-extract 경로 탐색(Path Traversal) 취약점",
+      "affected": "ffalt pdf.js-extract (1.0.0 ~ 1.0.2 미만)",
+      "summary": "pdf.js-extract 1.0.0~1.0.2 미만 버전은 getAttachments() 함수의 경로 순회(Path Traversal) 취약점으로 인해 임의의 파일이 생성되거나 덮어써질 수 있습니다.",
+      "tags": [
+        "ffalt",
+        "pdf.js-extract",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(ffalt pdf.js-extract (1.0.0 ~ 1.0.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155155",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "ffalt pdf.js-extract",
+          "affected": "1.0.0 ~ 1.0.2 미만",
+          "fixed": "1.0.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] PDF 파일에서 텍스트 및 첨부파일을 추출하는 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155165",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "baynezy Html2Markdown 보안 취약점",
+      "affected": "baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만)",
+      "summary": "Html2Markdown 8.1.5.39 미만 버전의 MarkdownRenderer에서 제어되지 않는 재귀 취약점이 존재합니다. 공격자가 약 2만 개의 중첩된 HTML 요소를 입력하여 처리할 수 없는 StackOverflowException을 유발함으로써, 호스트 .NET 프로세스를 강제 종료시키고 애플리케이션을 다운시킬 수 있습니다.",
+      "tags": [
+        "baynezy",
+        "Html2Markdown"
+      ],
+      "action": "영향받는 대상(baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155165",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "baynezy Html2Markdown",
+          "affected": "8.0.0.21 ~ 8.1.5.39 미만",
+          "fixed": "8.1.5.39 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] HTML을 마크다운으로 변환하는 .NET 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119453",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전에서는 외부에서 제어되는 포맷 스트링 사용으로 인해, 원격 인증된 공격자가 임의의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119453",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119538",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 코드 인젝션 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전에서는 부적절한 코드 생성 제어로 인해, 원격 인증된 공격자가 임의의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119538",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-123143",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM CCX 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM CCX (26.0.1.0, 26.0.0.0)",
+      "summary": "IBM Content Cortex 26.0.0.0 및 26.0.1.0 버전에서는 외부에서 제어된 입력으로 클래스나 코드를 선택하는 문제로 인해, 원격 인증된 공격자가 임의의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "CCX",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM CCX (26.0.1.0, 26.0.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123143",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.1.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM CCX",
+          "affected": "26.0.0.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-135900",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 부적절한 인증 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "부적절한 인증으로 인해 원격 공격자가 보안 제한을 우회할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135900",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-132174",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.1)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.1 버전은 사용자가 커스텀 베이스 URL을 설정하고 개인 API 키가 없는 모델을 활성화할 때 서버 환경의 API 키가 노출되어, 원격에서 인증된 공격자가 민감한 정보를 획득할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132174",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.1",
+          "fixed": "1.13.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136176",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.3)",
+      "summary": "자격 증명 보호 미흡으로 인해 원격 인증된 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136176",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.3",
+          "fixed": "1.13.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-141278",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 민감 정보 노출 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.4)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.4 버전은 인증된 원격 공격자가 민감 정보 노출로 인해 중요 정보를 탈취할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141278",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.4",
+          "fixed": "1.13.4 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-141284",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.4)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.4 버전은 부적절한 코드 생성 제어로 인해 인증된 원격 공격자가 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141284",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.4",
+          "fixed": "1.13.4 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155156",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "chrome-php chrome 보안 취약점",
+      "affected": "chrome-php chrome (0 ~ 1.17.1 미만)",
+      "summary": "chrome-php/chrome 1.17.1 미만 버전은 임시 파일 생성 과정의 취약점으로 인해 로컬 공격자가 세션 쿠키를 탈취하거나 임의 프로그램을 실행할 수 있습니다.",
+      "tags": [
+        "chrome-php",
+        "chrome"
+      ],
+      "action": "영향받는 대상(chrome-php chrome (0 ~ 1.17.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155156",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "chrome-php chrome",
+          "affected": "1.17.1 미만",
+          "fixed": "1.17.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] PHP 환경에서 구글 크롬을 제어하기 위한 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -2466,7 +4427,9 @@
       ],
       "action": "영향받는 대상(Logseq (0 ~ 2.0.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152869",
-      "stacks": [],
+      "stacks": [
+        "dotnet_win"
+      ],
       "versions": [
         {
           "product": "Logseq",
@@ -2477,7 +4440,9 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 55.2,
-      "reasons": [],
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
@@ -2499,6 +4464,7 @@
       "action": "영향받는 대상(Red Hat AMQ Broker 7 / Red Hat AMQ Clients 외 10종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147410",
       "stacks": [
+        "java",
         "linux_infra"
       ],
       "versions": [],
@@ -4464,6 +6430,152 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-125554",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows NetBIOS의 힙 기반 버퍼 오버플로우로 인해 비인가 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125554",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 55.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[OS] 마이크로소프트의 PC 및 워크스테이션용 운영체제",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-133381",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2017 (GDR) 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
+      "summary": "SQL Server의 힙 기반 버퍼 오버플로우로 인해 인가된 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2017 (GDR)",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133381",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.9,
+      "epss_percentile": 61.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 엔터프라이즈 관계형 DBMS",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-133382",
       "source": "NVD",
       "severity": "Critical",
@@ -5053,6 +7165,68 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 마이크로소프트의 관계형 데이터베이스 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-145332",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 11 Version 24H2 보안 취약점",
+      "affected": "Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 4종",
+      "summary": "Windows Failover Cluster의 널 포인터 역참조(Null pointer dereference) 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 DoS(서비스 거부) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 11 Version 24H2"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145332",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025 (Server Core installation)",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 61.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 윈도우 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -6109,6 +8283,222 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125534",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows NetBIOS의 Use-After-Free 취약점으로 인해 권한을 가진 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125534",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 20.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 Windows 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125541",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows NetBIOS의 Use-After-Free 취약점으로 인해 권한을 가진 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125541",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 20.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 Windows 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125550",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows NetBIOS의 Use after free 취약점으로, 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125550",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 20.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 윈도우 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
