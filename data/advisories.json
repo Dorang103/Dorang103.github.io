@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-17 20:10 KST",
+  "updated_at": "2026-12-18 02:17 KST",
   "advisories": [
     {
       "id": "KISA-73331",
@@ -66,15 +66,85 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 9.4,
+      "epss_percentile": 95.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
-        "🌐 로그인 없이 원격 공격 가능"
+        "🔥 악용위험 상위 4%"
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-147386",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Connectivity Link 1 원격 코드 실행(RCE) 취약점",
+      "affected": "Red Hat Connectivity Link 1 / Red Hat Enterprise Linux 10 외 1종",
+      "summary": "Wasmtime의 Cranelift 코드 생성기에서 취약점이 발견되었습니다. 메모리 경계 근처의 코드 처리 중 점프 오프셋 계산에서 오버플로우가 발생하여 메모리 손상을 유발할 수 있으며, 이를 통해 임의 코드 실행이나 DoS(서비스 거부)로 이어질 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Connectivity Link 1",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(Red Hat Connectivity Link 1 / Red Hat Enterprise Linux 10 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147386",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.4,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 레드햇의 하이브리드 클라우드 연결 및 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155113",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.4,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "AnthonyGress lab-dash 원격 코드 실행(RCE) 취약점",
+      "affected": "AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만)",
+      "summary": "2.0.0 버전 미만의 AnthonyGress lab-dash는 여러 백엔드 소스 파일에 하드코딩된 JWT 서명 비밀키를 포함하고 있어, SECRET 환경 변수가 설정되지 않은 경우 인증되지 않은 공격자가 유효한 관리자 JWT를 위조할 수 있습니다. 공격자는 공개된 하드코딩 비밀키로 관리자 권한의 JWT를 서명하고 /api/config 엔드포인트에 접근해 저장된 서비스 자격 증명을 탈취하거나, /api/system/update-container를 호출하여 서버 측 docker exec() 실행을 유발할 수 있으며, 이를 통해 완전한 관리자 권한 획득, 자격 증명 탈취, Docker 배포 환경에서의 RCE가 발생합니다.",
+      "tags": [
+        "AnthonyGress",
+        "lab-dash",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155113",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "AnthonyGress lab-dash",
+          "affected": "1.0.9 ~ 2.0.0 미만",
+          "fixed": "2.0.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 실험실 대시보드 관리용 웹 애플리케이션",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "KISA-73330",
@@ -140,14 +210,571 @@
         "java"
       ],
       "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 58.5,
+      "epss": 1.0,
+      "epss_percentile": 63.3,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-154890",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Openshift Data Foundation 4 권한 상승 취약점",
+      "affected": "Red Hat Openshift Data Foundation 4 / Red Hat Openshift Data Foundation 5",
+      "summary": "OpenShift Data Foundation이 사용하는 OLMv0 역할 집계에서 권한 상승 취약점이 발견되었습니다. 사용자가 인가 검증 없이 권한이 부여된 사용자 정의 자원을 생성하여 저장소 관리자의 권한을 획득할 수 있으며, 이를 통해 민감한 비밀 정보 접근이나 클러스터 관리자 권한으로 상승할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Openshift Data Foundation 4",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(Red Hat Openshift Data Foundation 4 / Red Hat Openshift Data Foundation 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154890",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 49.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 레드햇의 쿠버네티스 기반 스토리지 및 데이터 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152219",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Cost Management Metrics Operator 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Cost Management Metrics Operator",
+      "summary": "Cost Management Metrics Operator에서 자격 증명 및 지표 유출 가능성이 발견되었습니다. 입력된 경로 필드가 API 기본 경로와 검증 없이 결합되어, 사용자가 업로드 데이터를 공격자의 엔드포인트로 리다이렉트할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Cost Management Metrics Operator",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Cost Management Metrics Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152219",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 레드햇의 클라우드 비용 관리 지표 수집기",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154998",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat AWS Load Balancer Operator 부적절한 권한 관리 취약점",
+      "affected": "Red Hat AWS Load Balancer Operator",
+      "summary": "OpenShift OLMv0을 통해 배포된 AWS Load Balancer Operator에서 취약점이 발견되었습니다. OLMv0의 역할 집계 기능으로 인해 편집 또는 관리자 권한을 가진 네임스페이스 범위 사용자가 자신의 네임스페이스 내 TargetGroupBinding 커스텀 리소스에 대한 쓰기 권한을 갖게 됩니다. 사용자는 TargetGroupBinding의 대상 그룹 ARN을 클러스터 계정의 임의 AWS 대상 그룹으로 설정할 수 있습니다. 클러스터 전역에서 이러한 바인딩을 조정하는 AWS Load Balancer Controller는 요청자 승인 없이 오퍼레이터가 제공한 클라우드 자격 증명을 사용하여 해당 대상 그룹의 타겟을 등록 또는 등록 해제할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "AWS Load Balancer Operator",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat AWS Load Balancer Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154998",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AWS 쿠버네티스 환경에서 부하 분산기를 관리하는 오퍼레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-145198",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Enterprise Linux 10 서비스 거부(DoS) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "GStreamer의 SDP 키 관리 속성 내 MIKEY 보안 정책 처리 과정에서 취약점이 발견되었습니다. 길이가 0인 보안 정책 파라미터를 가진 조작된 MIKEY 데이터는 MIKEY 메시지를 caps로 변환할 때 NULL 포인터 역참조를 유발할 수 있습니다. 원격 공격자는 신뢰할 수 없는 SDP/MIKEY 콘텐츠를 처리하는 애플리케이션을 중단시켜 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145198",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 65.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업용 리unz스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-145199",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Enterprise Linux 10 보안 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "GStreamer의 caps/value 문자열 파싱 및 FLV AMF 메타데이터 파싱에서 제어되지 않는 재귀로 인해 스택 고갈이 발생하는 취약점이 발견되었습니다. 원격 공격자는 조작된 caps 데이터나 FLV 파일/스트림을 통해 GStreamer 프로세스의 비정상 종료(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145199",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": 0.3,
+      "epss_percentile": 22.2,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업용 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154754",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "FFmpeg 메모리 버퍼 오류 취약점",
+      "affected": "FFmpeg (7.0 ~ 7.1.6 미만, 8.0 ~ 8.0.4 미만)",
+      "summary": "FFmpeg 7.0(7.1.6 미만), 8.0(8.0.4 미만), 8.1(8.1.3 미만) 버전의 libavcodec/d3d12va_av1.c 내 update_input_arguments() 함수에서 비트스트림 크기 미검증으로 인한 힙 기반 버퍼 오버플로우가 발생합니다. 공격자는 Windows D3D12VA 하드웨어 디코딩 중 업로드 버퍼를 초과하는 조작된 AV1 파일을 이용해 임의 바이트를 기록할 수 있습니다.",
+      "tags": [
+        "FFmpeg",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(FFmpeg (7.0 ~ 7.1.6 미만, 8.0 ~ 8.0.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154754",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "FFmpeg",
+          "affected": "7.0 ~ 7.1.6 미만",
+          "fixed": "7.1.6 이상"
+        },
+        {
+          "product": "FFmpeg",
+          "affected": "8.0 ~ 8.0.4 미만",
+          "fixed": "8.0.4 이상"
+        },
+        {
+          "product": "FFmpeg",
+          "affected": "8.1 ~ 8.1.3 미만",
+          "fixed": "8.1.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 10.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 멀티미디어 스트리밍 및 변환 오픈소스 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-127014",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat Enterprise Linux 10 원격 코드 실행(RCE) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "GStreamer에서 취약점이 발견되었습니다. 사용자가 조작된 MOV 또는 MP4 미디어 파일을 열거나 재생, 썸네일 생성 시 암호화 메타데이터 충돌로 인해 미디어 디멀서에서 타입 혼동(type confusion) 취약점이 발생합니다. 이로 인해 메모리 손상, 애플리케이션 중단 및 DoS(서비스 거부)가 발생하며, 잠재적으로 임의 코드 실행(RCE)이 가능할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127014",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업용 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-122089",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122089",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154975",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.7,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Red Hat build of Apicurio Registry 3 부적절한 권한 관리 취약점",
+      "affected": "Red Hat build of Apicurio Registry 3",
+      "summary": "OpenShift용 Red Hat Apicurio Registry 3 Operator에서 권한 상승 취약점이 발견되었습니다. 콘솔 플러그인이 설정되고 오퍼레이터에 ConsolePlugin 리소스 관리 권한이 부여된 경우, 네임스페이스 편집 권한을 가진 인증된 사용자가 클러스터 전체의 콘솔 플러그인을 무단으로 제어할 수 있습니다. 권한 있는 콘솔 사용자가 영향받는 플러그인을 열면 세션 자격 증명이 노출되어 클러스터 리소스에 대한 무단 접근이 허용될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat build of Apicurio Registry 3",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat build of Apicurio Registry 3)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154975",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] API 및 스키마 레지스트리 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-120510",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "Power 하드웨어 환경의 IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전의 하드웨어 가속 AES 구현에서 범위를 벗어난 읽기 및 쓰기를 유발할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120510",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 자바 개발 및 실행 환경 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-123825",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123825",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125919",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 읽기(OOB Read) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 읽기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125919",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-127175",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 암/복호화 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127175",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125899",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM SDK, Java Technology Edition 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75)",
+      "summary": "IBM SDK, Java Technology Edition 7.1.5.33 및 8.0.8.75 버전은 하드웨어 가속 난수 생성기 구현 결함으로 인해 공격자가 범위를 벗어난 읽기 및 쓰기를 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "SDK, Java Technology Edition",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(IBM SDK, Java Technology Edition (7.1.5.33, 8.0.8.75))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125899",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "7.1.5.33",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM SDK, Java Technology Edition",
+          "affected": "8.0.8.75",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM 자바 개발 키트(SDK)",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2022-0342",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Zyxel 다중 방화벽 부적절한 인증 취약점",
+      "affected": "Zyxel Multiple Firewalls",
+      "summary": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN 및 NSG 시리즈 방화벽의 CGI 프로그램은 적절한 접근 제어 메커니즘이 없어 부적절한 인증 취약점이 존재합니다. 인증되지 않은 원격 공격자는 이 취약점을 악용하여 웹 인증을 우회하고 영향받은 장비에 대한 관리자 권한을 획득할 수 있습니다.",
+      "tags": [
+        "Zyxel",
+        "Multiple Firewalls",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Zyxel Multiple Firewalls) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml",
+      "versions": [],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": 99.9,
+      "epss_percentile": 100.0,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 1%",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2025-29927",
@@ -182,32 +809,64 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
-      "id": "CVE-2022-0342",
+      "id": "CVE-2026-131524",
       "source": "CISA KEV",
       "severity": "Critical",
-      "cvss": 9.8,
+      "cvss": 10.0,
       "kev": true,
       "date": "2026-12-16",
-      "title": "Zyxel 다중 방화벽 부적절한 인증 취약점",
-      "affected": "Zyxel Multiple Firewalls",
-      "summary": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN 및 NSG 시리즈 방화벽의 CGI 프로그램은 적절한 접근 제어 메커니즘이 없어 부적절한 인증 취약점이 존재합니다. 인증되지 않은 원격 공격자는 이 취약점을 악용하여 웹 인증을 우회하고 영향받은 장비에 대한 관리자 권한을 획득할 수 있습니다.",
+      "title": "Cisco Secure Firewall ASA(Adaptive Security Appliance) 소프트웨어 및 Secure Firewall FTD(Threat Defense) 소프트웨어 힙 기반 버퍼 오버플로우 취약점",
+      "affected": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "summary": "Cisco Secure Firewall ASA 소프트웨어 및 Secure Firewall FTD 소프트웨어에는 힙 기반 버퍼 오버플로우 취약점이 존재하여, 인증되지 않은 원격 공격자가 영향받은 장비에서 임의의 코드를 실행할 수 있습니다.",
       "tags": [
-        "Zyxel",
-        "Multiple Firewalls",
+        "Cisco",
+        "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
         "악용확인"
       ],
-      "action": "1) 제조사(Zyxel Multiple Firewalls) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml",
+      "action": "1) 제조사(Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
       "versions": [],
       "stacks": [
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 94.9,
-      "epss_percentile": 99.9,
+      "epss": 9.4,
+      "epss_percentile": 95.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 1%",
+        "🔥 악용위험 상위 4%",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-142383",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Fortinet FortiWeb 경로 순회 취약점",
+      "affected": "Fortinet FortiWeb",
+      "summary": "Fortinet FortiWeb GUI에는 경로 순회 취약점이 존재하며, 이를 통해 인증되지 않은 원격 공격기가 인증을 우회하고 관리자 권한으로 요청을 실행할 수 있습니다.",
+      "tags": [
+        "Fortinet",
+        "FortiWeb",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Fortinet FortiWeb) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+      "versions": [],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": 4.8,
+      "epss_percentile": 92.3,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 8%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
@@ -235,44 +894,12 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 2.5,
-      "epss_percentile": 85.2,
+      "epss": 4.1,
+      "epss_percentile": 91.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-142383",
-      "source": "CISA KEV",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Fortinet FortiWeb 경로 순회 취약점",
-      "affected": "Fortinet FortiWeb",
-      "summary": "Fortinet FortiWeb GUI에는 경로 순회 취약점이 존재하며, 이를 통해 인증되지 않은 원격 공격기가 인증을 우회하고 관리자 권한으로 요청을 실행할 수 있습니다.",
-      "tags": [
-        "Fortinet",
-        "FortiWeb",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Fortinet FortiWeb) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://www.fortiguard.com/psirt/FG-IR-26-280",
-      "versions": [],
-      "stacks": [
-        "network_sec"
-      ],
-      "pre_auth_remote": true,
-      "epss": 2.5,
-      "epss_percentile": 85.3,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
+        "🔥 악용위험 상위 9%",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -300,14 +927,43 @@
         "web_app"
       ],
       "pre_auth_remote": false,
-      "epss": 0.9,
-      "epss_percentile": 60.1,
+      "epss": 1.6,
+      "epss_percentile": 77.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-58073",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Veeam Service Provider Console 대체 경로 또는 채널을 이용한 인증 우회 취약점",
+      "affected": "Veeam Service Provider Console",
+      "summary": "Veeam Service Provider Console은 인증되지 않은 공격자가 관리되는 에이전트를 사칭하고 해당 에이전트의 자격 증명을 획득할 수 있도록 허용하는 대체 경로 또는 채널 사용 인증 우회 취약점을 포함하고 있습니다.",
+      "tags": [
+        "Veeam",
+        "Service Provider Console",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Veeam Service Provider Console) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://www.veeam.com/kb4893",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 1.5,
+      "epss_percentile": 76.1,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2025-46337",
@@ -330,8 +986,8 @@
         "db"
       ],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 57.4,
+      "epss": 1.4,
+      "epss_percentile": 73.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -360,8 +1016,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 0.5,
-      "epss_percentile": 42.5,
+      "epss": 1.3,
+      "epss_percentile": 71.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -390,12 +1046,41 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 0.4,
-      "epss_percentile": 39.9,
+      "epss": 1.0,
+      "epss_percentile": 63.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-86934",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Claris FileMaker Server 사용자 제어 키를 통한 권한 우회 취약점",
+      "affected": "Claris FileMaker Server",
+      "summary": "Claris FileMaker Server에 권한 우회 취약점이 존재하여, 확장 권한 헤더가 포함된 요청을 통해 'XML 기반 Custom Web Publishing' 비활성화 설정을 우회하고 XML 웹 발행 인터페이스에 무단 접근할 수 있습니다.",
+      "tags": [
+        "Claris",
+        "FileMaker Server",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Claris FileMaker Server) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-latest)"
@@ -422,100 +1107,10 @@
         "network_sec"
       ],
       "pre_auth_remote": false,
-      "epss": 0.4,
-      "epss_percentile": 32.4,
+      "epss": 0.8,
+      "epss_percentile": 58.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-58073",
-      "source": "CISA KEV",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Veeam Service Provider Console 대체 경로 또는 채널을 이용한 인증 우회 취약점",
-      "affected": "Veeam Service Provider Console",
-      "summary": "Veeam Service Provider Console은 인증되지 않은 공격자가 관리되는 에이전트를 사칭하고 해당 에이전트의 자격 증명을 획득할 수 있도록 허용하는 대체 경로 또는 채널 사용 인증 우회 취약점을 포함하고 있습니다.",
-      "tags": [
-        "Veeam",
-        "Service Provider Console",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Veeam Service Provider Console) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://www.veeam.com/kb4893",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 26.3,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-86934",
-      "source": "CISA KEV",
-      "severity": "Critical",
-      "cvss": 9.1,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Claris FileMaker Server 사용자 제어 키를 통한 권한 우회 취약점",
-      "affected": "Claris FileMaker Server",
-      "summary": "Claris FileMaker Server에 권한 우회 취약점이 존재하여, 확장 권한 헤더가 포함된 요청을 통해 'XML 기반 Custom Web Publishing' 비활성화 설정을 우회하고 XML 웹 발행 인터페이스에 무단 접근할 수 있습니다.",
-      "tags": [
-        "Claris",
-        "FileMaker Server",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Claris FileMaker Server) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 26.1,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-131524",
-      "source": "CISA KEV",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Cisco Secure Firewall ASA(Adaptive Security Appliance) 소프트웨어 및 Secure Firewall FTD(Threat Defense) 소프트웨어 힙 기반 버퍼 오버플로우 취약점",
-      "affected": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-      "summary": "Cisco Secure Firewall ASA 소프트웨어 및 Secure Firewall FTD 소프트웨어에는 힙 기반 버퍼 오버플로우 취약점이 존재하여, 인증되지 않은 원격 공격자가 영향받은 장비에서 임의의 코드를 실행할 수 있습니다.",
-      "tags": [
-        "Cisco",
-        "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
-      "versions": [],
-      "stacks": [
-        "network_sec"
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
@@ -543,8 +1138,8 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 76.9,
-      "epss_percentile": 99.6,
+      "epss": 74.6,
+      "epss_percentile": 99.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
@@ -573,43 +1168,15 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 2.3,
-      "epss_percentile": 84.5,
+      "epss": 18.6,
+      "epss_percentile": 97.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 3%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2022-32793",
-      "source": "CISA KEV",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Apple 다수 제품 경계 밖 쓰기(Out-of-Bounds Write) 취약점",
-      "affected": "Apple Multiple Products",
-      "summary": "Apple iOS, iPadOS, macOS, tvOS 및 watchOS의 GPU 드라이버 컴포넌트에 경계 밖 쓰기 취약점이 존재하여, 애플리케이션이 커널 메모리를 유출할 수 있습니다.",
-      "tags": [
-        "Apple",
-        "Multiple Products",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Apple Multiple Products) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://support.apple.com/en-us/HT213345",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": true,
-      "epss": 1.2,
-      "epss_percentile": 69.5,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2022-26771",
@@ -631,10 +1198,39 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 1.1,
-      "epss_percentile": 67.4,
+      "epss": 2.3,
+      "epss_percentile": 84.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2022-32793",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Apple 다수 제품 경계 밖 쓰기(Out-of-Bounds Write) 취약점",
+      "affected": "Apple Multiple Products",
+      "summary": "Apple iOS, iPadOS, macOS, tvOS 및 watchOS의 GPU 드라이버 컴포넌트에 경계 밖 쓰기 취약점이 존재하여, 애플리케이션이 커널 메모리를 유출할 수 있습니다.",
+      "tags": [
+        "Apple",
+        "Multiple Products",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Apple Multiple Products) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://support.apple.com/en-us/HT213345",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 1.9,
+      "epss_percentile": 80.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-latest)"
@@ -658,7 +1254,7 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 97.4,
+      "epss": 98.8,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -689,41 +1285,11 @@
         "java"
       ],
       "pre_auth_remote": true,
-      "epss": 5.9,
-      "epss_percentile": 93.5,
+      "epss": 25.2,
+      "epss_percentile": 98.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 6%",
-        "🌐 로그인 없이 원격 공격 가능"
-      ],
-      "priority": "P1",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2025-4388",
-      "source": "CISA KEV",
-      "severity": "Medium",
-      "cvss": 6.1,
-      "kev": true,
-      "date": "2026-12-16",
-      "title": "Liferay Portal 및 DXP XSS 취약점",
-      "affected": "Liferay Portal and DXP",
-      "summary": "Liferay Portal 및 Liferay DXP의 Marketplace App Manager 컴포넌트에 반영형 XSS 취약점이 존재하며, 인증되지 않은 원격 공격자가 사용자의 브라우저에서 실행되는 자바스크립트를 주입할 수 있습니다.",
-      "tags": [
-        "Liferay",
-        "Portal and DXP",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Liferay Portal and DXP) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
-      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": true,
-      "epss": 3.9,
-      "epss_percentile": 90.7,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 9%",
+        "🔥 악용위험 상위 2%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
@@ -751,39 +1317,42 @@
         "web_app"
       ],
       "pre_auth_remote": false,
-      "epss": 2.2,
-      "epss_percentile": 83.8,
+      "epss": 24.6,
+      "epss_percentile": 98.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 2%",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2024-25608",
+      "id": "CVE-2025-4388",
       "source": "CISA KEV",
       "severity": "Medium",
       "cvss": 6.1,
       "kev": true,
       "date": "2026-12-16",
-      "title": "Liferay Portal 및 DXP 오픈 리다이렉트 취약점",
+      "title": "Liferay Portal 및 DXP XSS 취약점",
       "affected": "Liferay Portal and DXP",
-      "summary": "Liferay Portal 및 Liferay DXP에 오픈 리다이렉트 취약점이 존재하여, 원격 공격자가 리다이렉트 검증을 우회하고 사용자를 임의의 외부 URL로 유도할 수 있습니다.",
+      "summary": "Liferay Portal 및 Liferay DXP의 Marketplace App Manager 컴포넌트에 반영형 XSS 취약점이 존재하며, 인증되지 않은 원격 공격자가 사용자의 브라우저에서 실행되는 자바스크립트를 주입할 수 있습니다.",
       "tags": [
         "Liferay",
         "Portal and DXP",
         "악용확인"
       ],
-      "action": "1) 제조사(Liferay Portal and DXP) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-30",
-      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608",
+      "action": "1) 제조사(Liferay Portal and DXP) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-19",
+      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388",
       "versions": [],
       "stacks": [],
-      "pre_auth_remote": false,
-      "epss": 1.0,
-      "epss_percentile": 63.5,
+      "pre_auth_remote": true,
+      "epss": 16.6,
+      "epss_percentile": 97.2,
       "reasons": [
-        "⚡ 실제 해킹 악용(KEV)"
+        "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 3%",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -808,11 +1377,39 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 52.7,
+      "epss": 3.5,
+      "epss_percentile": 89.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2024-25608",
+      "source": "CISA KEV",
+      "severity": "Medium",
+      "cvss": 6.1,
+      "kev": true,
+      "date": "2026-12-16",
+      "title": "Liferay Portal 및 DXP 오픈 리다이렉트 취약점",
+      "affected": "Liferay Portal and DXP",
+      "summary": "Liferay Portal 및 Liferay DXP에 오픈 리다이렉트 취약점이 존재하여, 원격 공격자가 리다이렉트 검증을 우회하고 사용자를 임의의 외부 URL로 유도할 수 있습니다.",
+      "tags": [
+        "Liferay",
+        "Portal and DXP",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Liferay Portal and DXP) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-30",
+      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 2.0,
+      "epss_percentile": 81.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
       ],
       "priority": "P1",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -855,8 +1452,8 @@
         "db"
       ],
       "pre_auth_remote": false,
-      "epss": 0.9,
-      "epss_percentile": 62.0,
+      "epss": 1.5,
+      "epss_percentile": 75.6,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -916,8 +1513,8 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.9,
+      "epss_percentile": 62.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -950,255 +1547,8 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-151698",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.5,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat OpenShift Pipelines 부적절한 권한 관리 취약점",
-      "affected": "Red Hat OpenShift Pipelines",
-      "summary": "소스 검토에서는 레거시 구성에서 Tekton Operator의 NamespaceSync 동작을 통해 잠재적인 SCC 권한 상승이 확인되었습니다. TektonConfig에 OpenShift SCC 설정이 없으면 테넌트 제어 네임스페이스 주석이 최대 SCC 확인을 우회하고 파이프라인 ServiceAccount가 요청된 SCC를 수신하게 할 수 있습니다. 이를 통해 테넌트 자신의 권한을 넘어서는 작업 부하 제한을 완화할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "OpenShift Pipelines",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift Pipelines)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151698",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
       "epss": 0.5,
-      "epss_percentile": 42.8,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "google"
-    },
-    {
-      "id": "CVE-2026-154227",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.5,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat OpenShift Serverless 부적절한 권한 관리 취약점",
-      "affected": "Red Hat OpenShift Serverless",
-      "summary": "소스 코드 검토를 통해 KnativeKafka 리소스를 통한 공유 Kafka 이벤트 인프라의 잠재적인 무단 제어 가능성이 확인되었습니다. fail-open 어드미션 웹훅을 사용할 수 없을 때 컨트롤러가 의도한 네임스페이스 외부의 리소스를 처리할 수 있으며, 이를 통해 테넌트 리소스가 공유 데이터 플레인에 영향을 미칠 수 있습니다. 추가적인 엔드포인트 및 Secret 참조로 인해 테넌트의 권한 범위를 넘어선 특권 피연산자 동작이 유발될 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "OpenShift Serverless",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift Serverless)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154227",
-      "stacks": [
-        "java",
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154329",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.5,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Logging Subsystem for Red Hat OpenSh 부적절한 권한 관리 취약점",
-      "affected": "Red Hat Logging Subsystem for Red Hat OpenShift",
-      "summary": "Red Hat OpenShift Logging Operator(Cluster Logging Operator)에서 권한 상승 취약점이 발견되었습니다. 테넌트 네임스페이스에서 수신자(receiver) 타입 입력만 선언하는 ClusterLogForwarder 커스텀 리소스가 생성될 때, 오퍼레이터는 생성자의 권한을 검증하지 않고 자체 클러스터 전체 권한으로 이를 조정합니다. 클러스터 전체의 metadata-reader ClusterRole(클러스터 내 모든 파드, 네임스페이스, 노드에 대한 get, list, watch)을 커스텀 리소스에 명시된 ServiceAccount에 바인딩하고, 해당 ServiceAccount에 logging-scc 보안 컨텍스트 제약 조건(hostPath 볼륨, 임의 UID) 사용 권한을 부여하며, 모든 노드에 컬렉터 DaemonSet을 배포합니다.",
-      "tags": [
-        "Red Hat",
-        "Logging Subsystem for Red Hat OpenSh",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat Logging Subsystem for Red Hat OpenShift)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154329",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154484",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.5,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "SigNoz SQL 인젝션 취약점",
-      "affected": "signoz (0.52.0 ~ 0.154.1 미만)",
-      "summary": "0.52.0 버전부터 0.154.1 버전 미만의 SigNoz에는 인증된 Viewer 사용자가 레거시 /api/v1/messaging-queues/kafka 엔드포인트로 전송되는 변수를 통해 SQL을 주입할 수 있는 ClickHouse SQL 인젝션 취약점이 존재합니다. 공격자는 topic, partition, consumer_group 또는 service_name 값에 작은따옴표를 삽입하여 필터를 우회하고, 접근 가능한 ClickHouse 테이블을 읽으며, ClickHouse 성능을 저하시킬 수 있습니다.",
-      "tags": [
-        "SigNoz",
-        "SQL 인젝션"
-      ],
-      "action": "영향받는 대상(signoz (0.52.0 ~ 0.154.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154484",
-      "stacks": [
-        "java",
-        "db"
-      ],
-      "versions": [
-        {
-          "product": "signoz",
-          "affected": "0.52.0 ~ 0.154.1 미만",
-          "fixed": "0.154.1 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154639",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.4,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat AMQ Broker 7 부적절한 권한 관리 취약점",
-      "affected": "Red Hat AMQ Broker 7",
-      "summary": "소스 코드 검토 결과 ActiveMQ Artemis Operator의 스케일다운(scaledown) 컨트롤러에서 권한이 없는 크로스 네임스페이스 작업이 발생할 수 있는 잠재적 취약점이 확인되었습니다. 테넌트가 제어하는 주석(annotation)을 통해 다른 네임스페이스의 StatefulSet을 선택하고 해당 위치에서 RBAC 쓰기 또는 드레인(drain) Pod 생성을 유발할 수 있습니다. 추가적인 정리 조건 하에서는 이 경로를 통해 다른 네임스페이스의 PVC가 삭제될 수도 있습니다. 별도의 설정을 통해 드레인 Pod가 오퍼레이터 자신의 신원을 사용하도록 만들 수도 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat AMQ Broker 7",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat AMQ Broker 7)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154639",
-      "stacks": [
-        "java",
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-149590",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Enterprise Linux 10 코드 인젝션 취약점",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
-      "summary": "emacs에서 결함이 발견되었습니다. VHDL 모드는 사용자 확인을 요청하지 않고 작업 디렉터리의 프로젝트 설정 파일에서 스크립트 코드를 자동으로 로드하고 실행합니다. 공격자는 사용자를 속여 특별히 제작된 프로젝트 파일이 포함된 디렉터리에서 VHDL 파일을 열도록 할 수 있으며, 이로 인해 피해자 사용자의 권한으로 임의 코드가 실행될 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10",
-        "코드 인젝션"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149590",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "google"
-    },
-    {
-      "id": "CVE-2026-154124",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.7,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat OpenShift distributed tracin 부적절한 권한 관리 취약점",
-      "affected": "Red Hat OpenShift distributed tracing 3",
-      "summary": "Red Hat OpenShift 분산 추적용 Tempo Operator에서 결함이 발견되었습니다. operator의 Subscription이 ROLEARN 환경 변수로 설정된 경우, 네임스페이스 수준의 편집 또는 관리자 권한을 가진 사용자가 피연산자(operand) ServiceAccount에 대한 CredentialsRequest 커스텀 리소스 생성을 간접적으로 트리거하여 AWS 클라우드 자격 증명이 테넌트 네임스페이스로 전달되게 할 수 있습니다. Cloud Credential Operator의 credentialsMode에 따라 이는 클러스터의 기존 AWS 자격 증명을 노출하거나(Passthrough 모드), 모든 S3 버킷에 대한 목록 조회, 읽기, 쓰기 및 삭제 권한을 부여하는 새 자격 증명을 발급할 수 있습니다(Mint 모드).",
-      "tags": [
-        "Red Hat",
-        "Red Hat OpenShift distributed tracin",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift distributed tracing 3)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154124",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-93692",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.6,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat OpenShift Container Platform 보안 취약점",
-      "affected": "Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5",
-      "summary": "에이전트 기반 설치 프로그램에서 에이전트와 assisted-service API 간의 연결이 일반 HTTP를 통해 이루어집니다. 에이전트는 서버에 실행할 '다음 단계(next step)'를 폴링한 후 이를 실행합니다. MitM(Man-in-the-Middle) 공격 시나리오에서 공격자는 '다음 단계' 워크플로우를 악용하여 호스트 시스템에 명령을 실행할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat OpenShift Container Platform"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93692",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss_percentile": 47.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -1267,8 +1617,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 1.1,
+      "epss_percentile": 67.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1303,6 +1653,312 @@
           "fixed": "7.3.01 이상"
         }
       ],
+      "pre_auth_remote": false,
+      "epss": 0.9,
+      "epss_percentile": 62.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154227",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat OpenShift Serverless 부적절한 권한 관리 취약점",
+      "affected": "Red Hat OpenShift Serverless",
+      "summary": "소스 코드 검토를 통해 KnativeKafka 리소스를 통한 공유 Kafka 이벤트 인프라의 잠재적인 무단 제어 가능성이 확인되었습니다. fail-open 어드미션 웹훅을 사용할 수 없을 때 컨트롤러가 의도한 네임스페이스 외부의 리소스를 처리할 수 있으며, 이를 통해 테넌트 리소스가 공유 데이터 플레인에 영향을 미칠 수 있습니다. 추가적인 엔드포인트 및 Secret 참조로 인해 테넌트의 권한 범위를 넘어선 특권 피연산자 동작이 유발될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "OpenShift Serverless",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Serverless)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154227",
+      "stacks": [
+        "java",
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 57.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154329",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Logging Subsystem for Red Hat OpenSh 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Logging Subsystem for Red Hat OpenShift",
+      "summary": "Red Hat OpenShift Logging Operator(Cluster Logging Operator)에서 권한 상승 취약점이 발견되었습니다. 테넌트 네임스페이스에서 수신자(receiver) 타입 입력만 선언하는 ClusterLogForwarder 커스텀 리소스가 생성될 때, 오퍼레이터는 생성자의 권한을 검증하지 않고 자체 클러스터 전체 권한으로 이를 조정합니다. 클러스터 전체의 metadata-reader ClusterRole(클러스터 내 모든 파드, 네임스페이스, 노드에 대한 get, list, watch)을 커스텀 리소스에 명시된 ServiceAccount에 바인딩하고, 해당 ServiceAccount에 logging-scc 보안 컨텍스트 제약 조건(hostPath 볼륨, 임의 UID) 사용 권한을 부여하며, 모든 노드에 컬렉터 DaemonSet을 배포합니다.",
+      "tags": [
+        "Red Hat",
+        "Logging Subsystem for Red Hat OpenSh",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Logging Subsystem for Red Hat OpenShift)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154329",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 55.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154639",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.4,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat AMQ Broker 7 부적절한 권한 관리 취약점",
+      "affected": "Red Hat AMQ Broker 7",
+      "summary": "소스 코드 검토 결과 ActiveMQ Artemis Operator의 스케일다운(scaledown) 컨트롤러에서 권한이 없는 크로스 네임스페이스 작업이 발생할 수 있는 잠재적 취약점이 확인되었습니다. 테넌트가 제어하는 주석(annotation)을 통해 다른 네임스페이스의 StatefulSet을 선택하고 해당 위치에서 RBAC 쓰기 또는 드레인(drain) Pod 생성을 유발할 수 있습니다. 추가적인 정리 조건 하에서는 이 경로를 통해 다른 네임스페이스의 PVC가 삭제될 수도 있습니다. 별도의 설정을 통해 드레인 Pod가 오퍼레이터 자신의 신원을 사용하도록 만들 수도 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat AMQ Broker 7",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat AMQ Broker 7)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154639",
+      "stacks": [
+        "java",
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 54.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154124",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat OpenShift distributed tracin 부적절한 권한 관리 취약점",
+      "affected": "Red Hat OpenShift distributed tracing 3",
+      "summary": "Red Hat OpenShift 분산 추적용 Tempo Operator에서 결함이 발견되었습니다. operator의 Subscription이 ROLEARN 환경 변수로 설정된 경우, 네임스페이스 수준의 편집 또는 관리자 권한을 가진 사용자가 피연산자(operand) ServiceAccount에 대한 CredentialsRequest 커스텀 리소스 생성을 간접적으로 트리거하여 AWS 클라우드 자격 증명이 테넌트 네임스페이스로 전달되게 할 수 있습니다. Cloud Credential Operator의 credentialsMode에 따라 이는 클러스터의 기존 AWS 자격 증명을 노출하거나(Passthrough 모드), 모든 S3 버킷에 대한 목록 조회, 읽기, 쓰기 및 삭제 권한을 부여하는 새 자격 증명을 발급할 수 있습니다(Mint 모드).",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift distributed tracin",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift distributed tracing 3)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154124",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 48.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-151698",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat OpenShift Pipelines 부적절한 권한 관리 취약점",
+      "affected": "Red Hat OpenShift Pipelines",
+      "summary": "소스 검토에서는 레거시 구성에서 Tekton Operator의 NamespaceSync 동작을 통해 잠재적인 SCC 권한 상승이 확인되었습니다. TektonConfig에 OpenShift SCC 설정이 없으면 테넌트 제어 네임스페이스 주석이 최대 SCC 확인을 우회하고 파이프라인 ServiceAccount가 요청된 SCC를 수신하게 할 수 있습니다. 이를 통해 테넌트 자신의 권한을 넘어서는 작업 부하 제한을 완화할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "OpenShift Pipelines",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Pipelines)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151698",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 42.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "google"
+    },
+    {
+      "id": "CVE-2026-154484",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "SigNoz SQL 인젝션 취약점",
+      "affected": "signoz (0.52.0 ~ 0.154.1 미만)",
+      "summary": "0.52.0 버전부터 0.154.1 버전 미만의 SigNoz에는 인증된 Viewer 사용자가 레거시 /api/v1/messaging-queues/kafka 엔드포인트로 전송되는 변수를 통해 SQL을 주입할 수 있는 ClickHouse SQL 인젝션 취약점이 존재합니다. 공격자는 topic, partition, consumer_group 또는 service_name 값에 작은따옴표를 삽입하여 필터를 우회하고, 접근 가능한 ClickHouse 테이블을 읽으며, ClickHouse 성능을 저하시킬 수 있습니다.",
+      "tags": [
+        "SigNoz",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(signoz (0.52.0 ~ 0.154.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154484",
+      "stacks": [
+        "java",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "signoz",
+          "affected": "0.52.0 ~ 0.154.1 미만",
+          "fixed": "0.154.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 30.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154197",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Enterprise Linux 10 보안 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종",
+      "summary": "cryptsetup에서 취약점이 발견되었습니다. 조작된 LUKS(Linux Unified Key Setup) 디스크 이미지를 제공하거나 디스크 헤더를 수정하는 공격자는 사용자가 볼륨을 열 때 이 취약점을 악용할 수 있습니다. 공격자는 암호화 매개변수 문자열에 검증되지 않은 공백을 삽입하여 초기화 중 디스크 매핑 설정을 조작할 수 있으며, 이를 통해 시스템의 다른 스토리지 장치에 있는 임의의 데이터를 읽거나 덮어쓸 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154197",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 29.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154195",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Enterprise Linux 10 원격 코드 실행(RCE) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종",
+      "summary": "cryptsetup에서 결함이 발견되었습니다. 로컬 공격자가 OPAL 자기 암호화 드라이브(self-encrypting drive)를 지원하는 시스템에서 사용자나 관리자를 속여 특수하게 조작된 LUKS2(Linux Unified Key Setup) 스토리지 볼륨을 열게 함으로써 이 취약점을 악용할 수 있습니다. 과도하게 큰 키를 처리하는 과정에서 볼륨 활성화 시 힙 버퍼 오버플로우가 발생하며, 이를 통해 공격자는 임의 코드를 실행하거나 root 권한으로 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154195",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 14.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-149590",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Enterprise Linux 10 코드 인젝션 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "emacs에서 결함이 발견되었습니다. VHDL 모드는 사용자 확인을 요청하지 않고 작업 디렉터리의 프로젝트 설정 파일에서 스크립트 코드를 자동으로 로드하고 실행합니다. 공격자는 사용자를 속여 특별히 제작된 프로젝트 파일이 포함된 디렉터리에서 VHDL 파일을 열도록 할 수 있으며, 이로 인해 피해자 사용자의 권한으로 임의 코드가 실행될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149590",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "google"
+    },
+    {
+      "id": "CVE-2026-93692",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.6,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat OpenShift Container Platform 보안 취약점",
+      "affected": "Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5",
+      "summary": "에이전트 기반 설치 프로그램에서 에이전트와 assisted-service API 간의 연결이 일반 HTTP를 통해 이루어집니다. 에이전트는 서버에 실행할 '다음 단계(next step)'를 폴링한 후 이를 실행합니다. MitM(Man-in-the-Middle) 공격 시나리오에서 공격자는 '다음 단계' 워크플로우를 악용하여 호스트 시스템에 명령을 실행할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift Container Platform"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93692",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
       "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
@@ -1349,65 +2005,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-154195",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.0,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Enterprise Linux 10 원격 코드 실행(RCE) 취약점",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종",
-      "summary": "cryptsetup에서 결함이 발견되었습니다. 로컬 공격자가 OPAL 자기 암호화 드라이브(self-encrypting drive)를 지원하는 시스템에서 사용자나 관리자를 속여 특수하게 조작된 LUKS2(Linux Unified Key Setup) 스토리지 볼륨을 열게 함으로써 이 취약점을 악용할 수 있습니다. 과도하게 큰 키를 처리하는 과정에서 볼륨 활성화 시 힙 버퍼 오버플로우가 발생하며, 이를 통해 공격자는 임의 코드를 실행하거나 root 권한으로 서비스 거부(DoS)를 유발할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10",
-        "원격 코드 실행"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154195",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154197",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.0,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Enterprise Linux 10 보안 취약점",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종",
-      "summary": "cryptsetup에서 취약점이 발견되었습니다. 조작된 LUKS(Linux Unified Key Setup) 디스크 이미지를 제공하거나 디스크 헤더를 수정하는 공격자는 사용자가 볼륨을 열 때 이 취약점을 악용할 수 있습니다. 공격자는 암호화 매개변수 문자열에 검증되지 않은 공백을 삽입하여 초기화 중 디스크 매핑 설정을 조작할 수 있으며, 이를 통해 시스템의 다른 스토리지 장치에 있는 임의의 데이터를 읽거나 덮어쓸 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154197",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-123903",
       "source": "CISA KEV",
       "severity": "Critical",
@@ -1429,7 +2026,7 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 85.2,
+      "epss": 85.6,
       "epss_percentile": 99.7,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -1462,8 +2059,8 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 26.5,
-      "epss_percentile": 98.1,
+      "epss": 28.4,
+      "epss_percentile": 98.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 2%",
@@ -1585,7 +2182,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 65.9,
+      "epss_percentile": 66.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1711,7 +2308,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.1,
+      "epss_percentile": 58.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -1813,7 +2410,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 64.7,
+      "epss_percentile": 64.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1996,7 +2593,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 52.2,
+      "epss_percentile": 52.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2269,7 +2866,6 @@
       "action": "영향받는 대상(Red Hat Exploit Intelligence / Red Hat OpenShift Serverless 외 17종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147407",
       "stacks": [
-        "java",
         "linux_infra"
       ],
       "versions": [],
@@ -2669,7 +3265,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 59.2,
+      "epss_percentile": 59.3,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -2803,7 +3399,7 @@
       ],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 95.8,
+      "epss": 98.6,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -2903,7 +3499,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.4,
+      "epss_percentile": 62.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2973,7 +3569,7 @@
         "dotnet_win"
       ],
       "pre_auth_remote": false,
-      "epss": 95.8,
+      "epss": 98.6,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -3020,7 +3616,7 @@
       ],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 95.8,
+      "epss": 98.6,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -3049,8 +3645,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 56.4,
-      "epss_percentile": 99.1,
+      "epss": 59.5,
+      "epss_percentile": 99.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
@@ -3233,7 +3829,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.3,
-      "epss_percentile": 71.8,
+      "epss_percentile": 71.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -3263,7 +3859,7 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 95.8,
+      "epss": 98.6,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -3431,7 +4027,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.3,
+      "epss_percentile": 66.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -3462,7 +4058,7 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 100.0,
+      "epss": 99.8,
       "epss_percentile": 100.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -3526,8 +4122,8 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 10.0,
-      "epss_percentile": 95.8,
+      "epss": 10.2,
+      "epss_percentile": 95.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 4%",
@@ -3559,7 +4155,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 5.1,
-      "epss_percentile": 92.7,
+      "epss_percentile": 92.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 7%",
@@ -3589,7 +4185,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.7,
-      "epss_percentile": 86.4,
+      "epss_percentile": 86.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -3656,7 +4252,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 2.2,
-      "epss_percentile": 83.4,
+      "epss_percentile": 83.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -3692,7 +4288,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.2,
-      "epss_percentile": 69.8,
+      "epss_percentile": 69.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -3767,6 +4363,223 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-133386",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2017 (GDR) 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 7종",
+      "summary": "SQL Server의 힙 기반 버퍼 오버플로우 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2017 (GDR)",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133386",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 67.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 마이크로소프트의 관계형 데이터베이스 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-133382",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2022 (GDR) 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft SQL Server 2022 (GDR) (16.0.0 ~ 16.0.1230.4 미만) / Microsoft SQL Server 2022 for x64-based Systems (CU28) (16.0.4003.1 ~ 16.0.4335.5 미만) 외 2종",
+      "summary": "SQL Server의 힙 기반 버퍼 오버플로우 취약점으로, 인증된 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2022 (GDR)",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2022 (GDR) (16.0.0 ~ 16.0.1230.4 미만) / Microsoft SQL Server 2022 for x64-based Systems (CU28) (16.0.4003.1 ~ 16.0.4335.5 미만) 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133382",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 54.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 관계형 데이터베이스 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-133383",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2022 (GDR) 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft SQL Server 2022 (GDR) (16.0.0 ~ 16.0.1230.4 미만) / Microsoft SQL Server 2022 for x64-based Systems (CU28) (16.0.4003.1 ~ 16.0.4335.5 미만) 외 2종",
+      "summary": "SQL Server의 힙 기반 버퍼 오버플로우 취약점으로, 인증된 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2022 (GDR)",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2022 (GDR) (16.0.0 ~ 16.0.1230.4 미만) / Microsoft SQL Server 2022 for x64-based Systems (CU28) (16.0.4003.1 ~ 16.0.4335.5 미만) 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133383",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 54.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 관계형 데이터베이스 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-133372",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SharePoint Server Subscrip 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
+      "summary": "Microsoft Office SharePoint의 신뢰할 수 없는 데이터 역참조 취약점으로 인해 인증된 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SharePoint Server Subscrip",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133372",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.9,
+      "epss_percentile": 80.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 관리 및 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-134075",
       "source": "NVD",
       "severity": "High",
@@ -3831,7 +4644,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.3,
-      "epss_percentile": 71.2,
+      "epss_percentile": 72.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3866,9 +4679,71 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": 1.1,
-      "epss_percentile": 67.7,
+      "epss": 1.2,
+      "epss_percentile": 69.6,
       "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-135342",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우(Heap-based buffer overflow) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135342",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 64.9,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
@@ -3912,7 +4787,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.0,
-      "epss_percentile": 65.5,
+      "epss_percentile": 65.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4102,12 +4977,55 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 62.7,
+      "epss_percentile": 60.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-133283",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2025 for x64-ba 보안 취약점",
+      "affected": "Microsoft SQL Server 2025 for x64-based Systems (CU11) (17.0.4006.2 ~ 17.0.5075.4 미만) / Microsoft SQL Server 2025 for x64-based Systems (GDR) (17.0.1050.2 ~ 17.0.1165.4 미만)",
+      "summary": "SQL Server의 신뢰할 수 없는 포인터 역참조 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 DoS(서비스 거부) 공격을 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2025 for x64-ba"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2025 for x64-based Systems (CU11) (17.0.4006.2 ~ 17.0.5075.4 미만) / Microsoft SQL Server 2025 for x64-based Systems (GDR) (17.0.1050.2 ~ 17.0.1165.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133283",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 60.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 관계형 데이터베이스 관리 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -4175,7 +5093,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 59.8,
+      "epss_percentile": 59.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4227,7 +5145,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.5,
+      "epss_percentile": 57.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4301,53 +5219,6 @@
       "epss": 0.7,
       "epss_percentile": 56.2,
       "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-141655",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
-      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
-      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft 365 Apps for Enterprise",
-        "메모리 버퍼 오류"
-      ],
-      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141655",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft 365 Apps for Enterprise",
-          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
-          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC 2021",
-          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
-          "fixed": "16.0.14334.21116 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC 2024",
-          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
-          "fixed": "16.0.17932.21216 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.7,
-      "epss_percentile": 55.0,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
@@ -4442,69 +5313,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 51.4,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-135342",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
-      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종",
-      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우(Heap-based buffer overflow) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft 365 Apps for Enterprise",
-        "메모리 버퍼 오류"
-      ],
-      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135342",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft 365 Apps for Enterprise",
-          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
-          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
-        },
-        {
-          "product": "Microsoft Office 365 for Mac",
-          "affected": "1.0.0 ~ 16.118.26120614 미만",
-          "fixed": "16.118.26120614 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC 2021",
-          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
-          "fixed": "16.0.14334.21116 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC 2024",
-          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
-          "fixed": "16.0.17932.21216 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC for Mac 2021",
-          "affected": "16.0.1 ~ 16.118.26120614 미만",
-          "fixed": "16.118.26120614 이상"
-        },
-        {
-          "product": "Microsoft Office LTSC for Mac 2024",
-          "affected": "16.0.0 ~ 16.118.26120614 미만",
-          "fixed": "16.118.26120614 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 51.4,
+      "epss_percentile": 48.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -4551,7 +5360,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 51.2,
+      "epss_percentile": 49.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -4560,36 +5369,47 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-139930",
+      "id": "CVE-2026-141655",
       "source": "NVD",
       "severity": "High",
-      "cvss": 7.8,
+      "cvss": 8.1,
       "kev": false,
       "date": "2026-12-08",
-      "title": "Microsoft Visual Studio Code 부적절한 인가 검증 취약점",
-      "affected": "Microsoft Visual Studio Code (1.0.0 ~ 1.149.1 미만)",
-      "summary": "Visual Studio Code의 잘못된 권한 부여로 인해 인증되지 않은 공격자가 로컬에서 보안 기능을 우회할 수 있습니다.",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
+      "summary": "Microsoft Office Outlook의 힙 기반 버퍼 오버플로우로 인해 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
-        "Visual Studio Code",
-        "부적절한 인가 검증"
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
       ],
-      "action": "영향받는 대상(Microsoft Visual Studio Code (1.0.0 ~ 1.149.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139930",
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141655",
       "stacks": [
         "dotnet_win"
       ],
       "versions": [
         {
-          "product": "Microsoft Visual Studio Code",
-          "affected": "1.0.0 ~ 1.149.1 미만",
-          "fixed": "1.149.1 이상"
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
         }
       ],
-      "pre_auth_remote": false,
+      "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 49.4,
+      "epss_percentile": 51.9,
       "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
@@ -4848,6 +5668,42 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-139930",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Visual Studio Code 부적절한 인가 검증 취약점",
+      "affected": "Microsoft Visual Studio Code (1.0.0 ~ 1.149.1 미만)",
+      "summary": "Visual Studio Code의 잘못된 권한 부여로 인해 인증되지 않은 공격자가 로컬에서 보안 기능을 우회할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Visual Studio Code",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(Microsoft Visual Studio Code (1.0.0 ~ 1.149.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139930",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Visual Studio Code",
+          "affected": "1.0.0 ~ 1.149.1 미만",
+          "fixed": "1.149.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-122617",
       "source": "NVD",
       "severity": "High",
@@ -4947,11 +5803,72 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 39.1,
+      "epss_percentile": 39.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-144378",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 11 Version 24H2 보안 취약점",
+      "affected": "Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 4종",
+      "summary": "Windows PowerShell의 신뢰할 수 없는 검색 경로 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 11 Version 24H2"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144378",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025 (Server Core installation)",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 34.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -5168,6 +6085,78 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-145698",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9773 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows Update Stack의 UAF(Use After Free) 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9773 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145698",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9773 미만",
+          "fixed": "10.0.14393.9773 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 17.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-145281",
       "source": "NVD",
       "severity": "High",
@@ -5302,7 +6291,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 18.7,
+      "epss_percentile": 18.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5702,7 +6691,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.8,
+      "epss_percentile": 16.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5892,7 +6881,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 2.1,
-      "epss_percentile": 83.0,
+      "epss_percentile": 83.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5928,7 +6917,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.5,
-      "epss_percentile": 74.9,
+      "epss_percentile": 75.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5955,7 +6944,7 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 4.8,
+      "epss": 4.9,
       "epss_percentile": 92.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
