@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 07:30 KST",
+  "updated_at": "2026-12-18 08:41 KST",
   "advisories": [
     {
       "id": "CVE-2026-151754",
@@ -235,6 +235,38 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
+      "id": "CVE-2026-125148",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Purview 인증 우회 취약점",
+      "affected": "Microsoft Purview (-)",
+      "summary": "Microsoft Purview의 스푸핑을 통한 인증 우회 취약점으로 인해 권한 없는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Purview",
+        "인증 우회"
+      ],
+      "action": "영향받는 대상(Microsoft Purview (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 데이터 거버넌스 및 규정 준수 관리 통합 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-155113",
       "source": "NVD",
       "severity": "Critical",
@@ -271,6 +303,38 @@
       "priority": "P1",
       "product_intro": "[S/W] 실험실 대시보드 관리용 웹 애플리케이션",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-122186",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Dataverse SQL 인젝션 취약점",
+      "affected": "Microsoft Dataverse (-)",
+      "summary": "Microsoft Dataverse의 SQL 명령어 내 특수 요소 부적절한 중화(SQLi) 취약점으로 인해 권한 없는 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Dataverse",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft Dataverse (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 비즈니스 앱용 클라우드 데이터 스토리지 및 관리 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-137661",
@@ -1530,6 +1594,69 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-116716",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.6,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Azure AI Foundry 인가 검증 누락 취약점",
+      "affected": "Microsoft Azure AI Foundry (-)",
+      "summary": "Azure AI Foundry의 인가 누락 취약점으로 인해 권한 없는 공격자가 네트워크를 통해 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Azure AI Foundry",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(Microsoft Azure AI Foundry (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116716",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 AI 앱 개발 및 관리를 위한 클라우드 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-124115",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.6,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft 365 Copilot 보안 취약점",
+      "affected": "Microsoft 365 Copilot (-) / Microsoft 365 Copilot's Business Chat (-)",
+      "summary": "M365 Copilot의 특수 문자 부적절한 중화 취약점으로 인해 권한 없는 공격자가 네트워크를 통해 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Copilot"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Copilot (-) / Microsoft 365 Copilot's Business Chat (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124115",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 생성형 AI 기반 업무 지원 어시스턴트",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-132163",
       "source": "NVD",
       "severity": "High",
@@ -1756,6 +1883,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-124132",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft 365 Copilot 명령어 인젝션 취약점",
+      "affected": "Microsoft 365 Copilot (-)",
+      "summary": "M365 Copilot의 명령어 삽입(Command Injection) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Copilot",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Copilot (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124132",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-140345",
       "source": "NVD",
       "severity": "High",
@@ -1950,6 +2108,73 @@
       "priority": "P2",
       "product_intro": "[S/W] 데이터베이스 보안 및 감사 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-109489",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Entra 보안 취약점",
+      "affected": "Microsoft Entra (-)",
+      "summary": "Microsoft Entra ID가 보안 결정 시 신뢰할 수 없는 입력값에 의존하여, 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Entra"
+      ],
+      "action": "영향받는 대상(Microsoft Entra (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109489",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 기반 사용자 신원 및 접근 권한 관리 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-125457",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft 365 Copilot 민감 정보 노출 취약점",
+      "affected": "Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만)",
+      "summary": "M365 Copilot의 민감 정보 노출 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Copilot",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125457",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Copilot",
+          "affected": "1.0 ~ 2.20261110.59.0 미만",
+          "fixed": "2.20261110.59.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-129791",
@@ -2435,6 +2660,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-139928",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Exchange Online 보안 취약점",
+      "affected": "Microsoft Exchange Online (-)",
+      "summary": "Microsoft Exchange Online의 데이터 무결성 검증 미흡 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 스푸핑(Spoofing) 공격을 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Exchange Online"
+      ],
+      "action": "영향받는 대상(Microsoft Exchange Online (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139928",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] MS의 클라우드 기반 기업용 비즈니스 이메일 서비스",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-127059",
       "source": "NVD",
       "severity": "High",
@@ -2623,6 +2879,73 @@
       "priority": "P2",
       "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-136560",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Azure Synapse 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "Microsoft Azure Synapse (-)",
+      "summary": "Azure Synapse의 크로스 사이트 스크립팅(XSS) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 스푸핑(Spoofing) 공격을 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Azure Synapse",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(Microsoft Azure Synapse (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136560",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대규모 데이터 통합 및 엔터프라이즈 분석 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-155369",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Rocket.Chat SQL 인젝션 취약점",
+      "affected": "Rocket.Chat (0 ~ 9.0.0 미만)",
+      "summary": "Rocket.Chat 9.0.0 미만 버전에서 NoSQL injection 취약점이 발견되었습니다. 'manage-own integrations' 권한을 가진 인증된 사용자가 integrationId에 $ne 또는 $regex와 같은 MongoDB 연산자 객체를 전달할 경우, 소유권 검증을 통과하면서 findOneAndUpdate 동작을 통해 다른 사용자의 연동 토큰, URL, 대상 채널 및 스크립트를 덮어쓰고 변조할 수 있습니다.",
+      "tags": [
+        "Rocket.Chat",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(Rocket.Chat (0 ~ 9.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155369",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Rocket.Chat",
+          "affected": "9.0.0 미만",
+          "fixed": "9.0.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 사내 협업 및 커뮤니케이션용 오픈소스 메신저",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-136176",
@@ -8006,6 +8329,78 @@
       ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125478",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Microsoft Color Management의 힙 기반 버퍼 오버플로우 취약점으로 인해 권한 없는 공격자가 로컬에서 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125478",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 42.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 및 워크스테이션용 운영체제",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-139930",
