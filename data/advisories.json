@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 02:36 KST",
+  "updated_at": "2026-12-18 03:32 KST",
   "advisories": [
     {
       "id": "KISA-73331",
@@ -760,9 +760,7 @@
       ],
       "action": "영향받는 대상(n/a Malwarebytes (5.7.3.376))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154876",
-      "stacks": [
-        "dotnet_win"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "n/a Malwarebytes",
@@ -773,9 +771,7 @@
       "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 악성코드 탐지 및 제거 프로그램",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -2470,9 +2466,7 @@
       ],
       "action": "영향받는 대상(Logseq (0 ~ 2.0.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152869",
-      "stacks": [
-        "dotnet_win"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "Logseq",
@@ -2483,9 +2477,7 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 55.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
@@ -2507,7 +2499,6 @@
       "action": "영향받는 대상(Red Hat AMQ Broker 7 / Red Hat AMQ Clients 외 10종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147410",
       "stacks": [
-        "java",
         "linux_infra"
       ],
       "versions": [],
