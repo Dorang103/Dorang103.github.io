@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19 02:49 KST",
+  "updated_at": "2026-12-19 03:21 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -8320,7 +8320,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 메모리 경계 밖 읽기(OOB Read) 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
-      "summary": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
+      "summary": "Microsoft Office Excel의 범위를 벗어난 읽기(Out-of-bounds read) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise",
@@ -8369,15 +8369,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
-      "translation_pending": true,
       "epss": 0.9,
       "epss_percentile": 62.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 문서 작성, 표 계산 등을 제공하는 오피스 소프트웨어 모음",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130292",
@@ -8693,7 +8693,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 해제 후 메모리 사용(Use-After-Free) 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
-      "summary": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "summary": "Microsoft Office Excel의 해제된 메모리 재참조(Use after free) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise",
@@ -8742,15 +8742,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
-      "translation_pending": true,
       "epss": 0.7,
       "epss_percentile": 55.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 문서 작성, 표 계산 등을 제공하는 오피스 소프트웨어 모음",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130264",
@@ -8864,7 +8864,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 보안 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
-      "summary": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "summary": "Microsoft Office Excel의 수치 절삭(Numeric truncation) 오류로 인해 인증되지 않은 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise"
@@ -8912,15 +8912,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
-      "translation_pending": true,
       "epss": 0.6,
       "epss_percentile": 51.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 문서 작성, 표 계산 등을 제공하는 오피스 소프트웨어 모음",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130259",
@@ -8931,7 +8931,7 @@
       "date": "2026-12-08",
       "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
       "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
-      "summary": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "summary": "Microsoft Office Excel의 힙 기반 버퍼 오버플로우 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 임의 코드를 실행할 수 있습니다.",
       "tags": [
         "Microsoft",
         "Microsoft 365 Apps for Enterprise",
@@ -8980,15 +8980,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
-      "translation_pending": true,
       "epss": 0.6,
       "epss_percentile": 51.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 문서 작성, 표 계산 등을 제공하는 오피스 소프트웨어 모음",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-130262",
