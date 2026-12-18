@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19 05:35 KST",
+  "updated_at": "2026-12-19 06:55 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -346,6 +346,59 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-128891",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "IBM Netezza Appliance - CallHome 원격 코드 실행(RCE) 취약점",
+      "affected": "IBM Netezza Appliance - CallHome (1.0.0.0 ~ 1.0.2.7) / IBM Netezza Appliance - NPS (11.3.0.2 ~ 11.3.1.5 Interim Fix 002) 외 2종",
+      "summary": "IBM Netezza Appliance CallHome 1.0.0.0 - 1.0.2.7, NPS 11.3.0.2-IF2 - 11.3.1.5, Cyclops 11.3.0.2-IF2 - 11.3.1.5, Platform 1.0.0.0 - 1.0.2.0 SP04 버전은 '%s' 형식 문자열 제한 누락 취약점으로 인해 원격 공격자가 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Netezza Appliance - CallHome",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(IBM Netezza Appliance - CallHome (1.0.0.0 ~ 1.0.2.7) / IBM Netezza Appliance - NPS (11.3.0.2 ~ 11.3.1.5 Interim Fix 002) 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128891",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Netezza Appliance - CallHome",
+          "affected": "1.0.0.0 ~ 1.0.2.7",
+          "fixed": "1.0.2.7 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance - NPS",
+          "affected": "11.3.0.2 ~ 11.3.1.5 Interim Fix 002",
+          "fixed": "11.3.1.5 Interim Fix 002 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance -Cyclops",
+          "affected": "11.3.0.2 ~ 11.3.1.5 Interim Fix 002",
+          "fixed": "11.3.1.5 Interim Fix 002 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance - Platform",
+          "affected": "1.0.0.0 ~ 1.0.2.0 SP04",
+          "fixed": "1.0.2.0 SP04 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W·S/W] IBM 데이터 분석 어플라이언스 및 관리 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -929,6 +982,99 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155809",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "qcadoo MES 인가 검증 누락 취약점",
+      "affected": "qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만)",
+      "summary": "qcadoo MES 3.2.3 미만 버전의 qcadoo 프레임워크 플러그인 설치기에 권한 검증 누락 취약점이 존재합니다. PluginManagmentUrlController의 performDownload.html 액션에 역할 검증이 없고 인증된 세션만 요구하므로, 관리자 권한이 없는 로그인 사용자도 JSP 코드와 플러그인 설명서가 포함된 파일을 업로드할 수 있습니다. 해당 파일은 webapps/ROOT/tmp에 웹 루트 아래에 저장되며, ResourceFilter가 HTML 리소스로 취급하는 /tmp/name.jsp;a.html과 같은 경로 인자로 요청하면 톰캣이 이를 JSP로 실행하여 인증되지 않은 클라이언트의 요청도 처리하게 됩니다.",
+      "tags": [
+        "Qcadoo",
+        "qcadoo MES",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155809",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "qcadoo MES",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        },
+        {
+          "product": "qcadoo framework",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 제조 공정 관리(MES) 및 비즈니스 앱 개발을 위한 오픈소스 프레임워크",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-128888",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "IBM Netezza Appliance - CallHome 보안 취약점",
+      "affected": "IBM Netezza Appliance - CallHome (1.0.0.0 ~ 1.0.2.7) / IBM Netezza Appliance - NPS (11.3.0.2 ~ 11.3.1.5 Interim Fix 002) 외 2종",
+      "summary": "IBM Netezza Appliance CallHome 1.0.0.0 - 1.0.2.7, NPS 11.3.0.2-IF2 - 11.3.1.5, Cyclops 11.3.0.2-IF2 - 11.3.1.5, Platform 1.0.0.0 - 1.0.2.0 SP04 버전은 부적절한 접근 제어로 인해 로컬 공격자가 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Netezza Appliance - CallHome"
+      ],
+      "action": "영향받는 대상(IBM Netezza Appliance - CallHome (1.0.0.0 ~ 1.0.2.7) / IBM Netezza Appliance - NPS (11.3.0.2 ~ 11.3.1.5 Interim Fix 002) 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128888",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Netezza Appliance - CallHome",
+          "affected": "1.0.0.0 ~ 1.0.2.7",
+          "fixed": "1.0.2.7 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance - NPS",
+          "affected": "11.3.0.2 ~ 11.3.1.5 Interim Fix 002",
+          "fixed": "11.3.1.5 Interim Fix 002 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance -Cyclops",
+          "affected": "11.3.0.2 ~ 11.3.1.5 Interim Fix 002",
+          "fixed": "11.3.1.5 Interim Fix 002 이후 패치 버전"
+        },
+        {
+          "product": "IBM Netezza Appliance - Platform",
+          "affected": "1.0.0.0 ~ 1.0.2.0 SP04",
+          "fixed": "1.0.2.0 SP04 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 데이터 분석 어플라이언스 및 관리 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-151697",
       "source": "NVD",
       "severity": "High",
@@ -975,9 +1121,7 @@
       ],
       "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155808",
-      "stacks": [
-        "java"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "qcadoo MES",
@@ -993,53 +1137,9 @@
       "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 제조 실행 시스템(MES) 및 개발 프레임워크",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-155809",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-18",
-      "title": "qcadoo MES 인가 검증 누락 취약점",
-      "affected": "qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만)",
-      "summary": "qcadoo MES 3.2.3 미만 버전의 qcadoo 프레임워크 플러그인 설치기에 권한 검증 누락 취약점이 존재합니다. PluginManagmentUrlController의 performDownload.html 액션에 역할 검증이 없고 인증된 세션만 요구하므로, 관리자 권한이 없는 로그인 사용자도 JSP 코드와 플러그인 설명서가 포함된 파일을 업로드할 수 있습니다. 해당 파일은 webapps/ROOT/tmp에 웹 루트 아래에 저장되며, ResourceFilter가 HTML 리소스로 취급하는 /tmp/name.jsp;a.html과 같은 경로 인자로 요청하면 톰캣이 이를 JSP로 실행하여 인증되지 않은 클라이언트의 요청도 처리하게 됩니다.",
-      "tags": [
-        "Qcadoo",
-        "qcadoo MES",
-        "인가 검증 누락"
-      ],
-      "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155809",
-      "stacks": [
-        "java"
-      ],
-      "versions": [
-        {
-          "product": "qcadoo MES",
-          "affected": "3.2.3 미만",
-          "fixed": "3.2.3 이상"
-        },
-        {
-          "product": "qcadoo framework",
-          "affected": "3.2.3 미만",
-          "fixed": "3.2.3 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 제조 공정 관리(MES) 및 비즈니스 앱 개발을 위한 오픈소스 프레임워크",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1080,6 +1180,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155490",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Red Hat Migration Toolkit for Virtualization 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Migration Toolkit for Virtualization",
+      "summary": "Migration Toolkit for Virtualization(MTV)에서 권한 상승 취약점이 발견되었습니다. 네임스페이스 수준의 사용자가 클러스터 전체 권한을 악용하여 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Migration Toolkit for Virtualization",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Migration Toolkit for Virtualization)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155490",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 가상화 환경 전환을 지원하는 레드햇 마이그레이션 툴킷",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-155240",
       "source": "NVD",
       "severity": "High",
@@ -1108,6 +1239,74 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 기업용 엔터프라이즈 쿠버네티스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13085",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Red Hat Enterprise Linux 10 경로 탐색(Path Traversal) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "클래식 DNF 백엔드를 사용하는 PackageKit에서 취약점이 발견되었습니다. UpgradeSystem이 경로 순회 문자를 검증하지 않아 로컬 권한 상승이 발생할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13085",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 레드햇 엔터프라이즈 리눅스 운영체제 및 관련 패키지",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155918",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "sudo-project sudo 권한 상승 취약점",
+      "affected": "sudo-project sudo (1.8.6 ~ 1.9.17p2)",
+      "summary": "Sudo 1.8.6부터 1.9.17p2 버전은 SSSD 설정 조회 오류 처리 미흡으로 로컬 사용자가 root 권한을 획득할 수 있는 권한 상승 취약점이 존재합니다.",
+      "tags": [
+        "sudo-project",
+        "sudo",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(sudo-project sudo (1.8.6 ~ 1.9.17p2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155918",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "sudo-project sudo",
+          "affected": "1.8.6 ~ 1.9.17p2",
+          "fixed": "1.9.17p2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 유닉스·리눅스 시스템 관리자용 명령어 실행 유틸리티",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
