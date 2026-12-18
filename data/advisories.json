@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 12:31 KST",
+  "updated_at": "2026-12-18 14:14 KST",
   "advisories": [
     {
       "id": "KISA-73332",
@@ -66,6 +66,49 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 55.0,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73333",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "지란지교시큐리티 제품 보안 업데이트 권고",
+      "affected": "지란지교시큐리티 (MobileKeeper)",
+      "summary": "지란지교시큐리티社는 자사 제품에서 발생하는 취약점을 해결한 보안 패치 지원. 영향을 받는 버전을 사용 중인 사용자는 지란지교시큐리티 기술지원을 통해 최신 보안 패치 적용. MobileKeeper 솔루션에서 발생하는 입력값 검증 미흡 취약점",
+      "tags": [
+        "지란지교시큐리티",
+        "보안업데이트"
+      ],
+      "action": "• 지란지교시큐리티: 4.0 버전으로 업데이트\n• 지란지교시큐리티: 4.1 버전으로 업데이트\n• 지란지교시큐리티: 5.0.2 이하 버전으로 업데이트\n※ 보안 패치를 제조사 담당 엔지니어를 통해 고객사별로 순차 적용 중이므로, 제조사에 문의하여 패치 적용 권고\n※ 패치 적용 전까지 서비스 일시 중단 권고",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73333",
+      "versions": [
+        {
+          "product": "지란지교시큐리티",
+          "affected": "MobileKeeper",
+          "fixed": "4.0"
+        },
+        {
+          "product": "지란지교시큐리티",
+          "affected": "MobileKeeper",
+          "fixed": "4.1"
+        },
+        {
+          "product": "지란지교시큐리티",
+          "affected": "MobileKeeper",
+          "fixed": "5.0.2 이하"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
