@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 10:57 KST",
+  "updated_at": "2026-12-18 12:31 KST",
   "advisories": [
     {
       "id": "KISA-73332",
@@ -71,6 +71,245 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-152148",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "DigiWin EasyFlow .NET 위험한 파일 업로드 취약점",
+      "affected": "DigiWin EasyFlow .NET (6.1.*, 6.6.*)",
+      "summary": "DigiWin의 EasyFlow .NET에 임의 파일 업로드 취약점이 존재합니다. 인증된 원격 공격자는 웹셸 백도어를 업로드 및 실행하여 서버에서 임의의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "DigiWin",
+        "EasyFlow .NET",
+        "위험한 파일 업로드"
+      ],
+      "action": "영향받는 대상(DigiWin EasyFlow .NET (6.1.*, 6.6.*))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152148",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.1.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.6.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "8.1.*",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152143",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "DigiWin EasyFlow .NET 경로 탐색 취약점",
+      "affected": "DigiWin EasyFlow .NET (6.1.*, 6.6.*)",
+      "summary": "DigiWin의 EasyFlow .NET에 임의 파일 읽기 취약점이 존재합니다. 인증되지 않은 원격 공격자는 절대 경로 순회(Path Traversal)를 악용하여 임의의 시스템 파일을 다운로드할 수 있습니다.",
+      "tags": [
+        "DigiWin",
+        "EasyFlow .NET",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(DigiWin EasyFlow .NET (6.1.*, 6.6.*))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152143",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.1.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.6.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "8.1.*",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152144",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "DigiWin EasyFlow .NET SQL 인젝션 취약점",
+      "affected": "DigiWin EasyFlow .NET (6.1.*, 6.6.*)",
+      "summary": "DigiWin의 EasyFlow .NET에 SQLi 취약점이 존재합니다. 인증되지 않은 원격 공격자는 임의의 SQL 명령을 주입하여 데이터베이스 내용을 읽고, 수정 및 삭제할 수 있습니다.",
+      "tags": [
+        "DigiWin",
+        "EasyFlow .NET",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(DigiWin EasyFlow .NET (6.1.*, 6.6.*))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152144",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.1.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.6.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "8.1.*",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152145",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "DigiWin EasyFlow .NET SQL 인젝션 취약점",
+      "affected": "DigiWin EasyFlow .NET (6.1.*, 6.6.*)",
+      "summary": "DigiWin의 EasyFlow .NET에 SQLi 취약점이 존재합니다. 인증되지 않은 원격 공격자는 임의의 SQL 명령을 주입하여 데이터베이스 내용을 읽고, 수정 및 삭제할 수 있습니다.",
+      "tags": [
+        "DigiWin",
+        "EasyFlow .NET",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(DigiWin EasyFlow .NET (6.1.*, 6.6.*))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152145",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.1.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.6.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "8.1.*",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152146",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "DigiWin EasyFlow .NET SQL 인젝션 취약점",
+      "affected": "DigiWin EasyFlow .NET (6.1.*, 6.6.*)",
+      "summary": "DigiWin의 EasyFlow .NET에 SQLi 취약점이 존재합니다. 인증되지 않은 원격 공격자는 임의의 SQL 명령을 주입하여 데이터베이스 내용을 읽고, 수정 및 삭제할 수 있습니다.",
+      "tags": [
+        "DigiWin",
+        "EasyFlow .NET",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(DigiWin EasyFlow .NET (6.1.*, 6.6.*))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152146",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.1.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "6.6.*",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DigiWin EasyFlow .NET",
+          "affected": "8.1.*",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-151754",
