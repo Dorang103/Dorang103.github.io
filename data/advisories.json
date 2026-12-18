@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19 01:30 KST",
+  "updated_at": "2026-12-19 02:49 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -5623,9 +5623,7 @@
       ],
       "action": "영향받는 대상(Logseq (0 ~ 2.0.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152869",
-      "stacks": [
-        "dotnet_win"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "Logseq",
@@ -5636,9 +5634,7 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 55.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
@@ -5660,7 +5656,6 @@
       "action": "영향받는 대상(Red Hat AMQ Broker 7 / Red Hat AMQ Clients 외 10종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147410",
       "stacks": [
-        "java",
         "linux_infra"
       ],
       "versions": [],
@@ -8317,6 +8312,74 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-130190",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 경계 밖 읽기(OOB Read) 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 경계 밖 읽기"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130190",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
+      "translation_pending": true,
+      "epss": 0.9,
+      "epss_percentile": 62.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-130292",
       "source": "NVD",
       "severity": "High",
@@ -8622,6 +8685,74 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-130194",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130194",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "translation_pending": true,
+      "epss": 0.7,
+      "epss_percentile": 55.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-130264",
       "source": "NVD",
       "severity": "High",
@@ -8723,6 +8854,141 @@
       ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130258",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 보안 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130258",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "translation_pending": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-130259",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130259",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+      "translation_pending": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-130262",
