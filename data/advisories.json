@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19 03:21 KST",
+  "updated_at": "2026-12-19 05:35 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -54,6 +54,299 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-146868",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 및 MiVoice 위험한 형식의 파일 무단 업로드 취약점",
+      "affected": "Mitel MiCollab and MiVoice",
+      "summary": "Mitel MiCollab 및 MiVoice Business Solution Virtual Instance(MiVB SVI)의 MiCollab 클라이언트 서비스 구성 요소에 위험한 형식의 파일 무단 업로드 취약점이 존재합니다. 업로드된 콘텐츠에 대한 검증 미흡으로 인증된 원격 공격자가 특수 제작된 파일을 업로드할 수 있으며, 웹 서버 권한으로 임의 코드가 실행되어 민감 정보 유출, 시스템 설정 및 데이터 변조, 서비스 중단 등의 피해가 발생할 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab and MiVoice",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab and MiVoice) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 통합 커뮤니케이션 및 비즈니스 전화 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-146888",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.0,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 운영체제(OS) 명령어 삽입 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab은 공격자가 제어하는 입력값에 대한 검증 부족으로 인해 인증되지 않은 원격 공격자가 취약한 시스템에서 임의의 명령을 실행할 수 있는 OS 명령어 삽입 취약점을 포함하고 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152079",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Acronis Backup 운영체제(OS) 명령어 삽입 취약점",
+      "affected": "Acronis Backup",
+      "summary": "Acronis Backup의 cPanel 및 WHM용 플러그인에 OS 명령어 삽입 취약점이 존재하여 로컬 권한 상승이 발생할 수 있습니다.",
+      "tags": [
+        "Acronis",
+        "Acronis Backup",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Acronis Backup) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12778",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 59.0,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 데이터 백업 및 복구를 지원하는 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152070",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Acronis Backup 부적절한 권한 부여 취약점",
+      "affected": "Acronis Backup",
+      "summary": "Acronis Backup의 cPanel 및 WHM용 플러그인 시스템 로그 수집 기능에 부적절한 권한 부여 취약점이 존재하여 로컬 권한 상승이 발생할 수 있습니다.",
+      "tags": [
+        "Acronis",
+        "Acronis Backup",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Acronis Backup) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12765",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.1,
+      "epss_percentile": 3.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 데이터 백업 및 복구를 지원하는 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155112",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab OS 명령 주입 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 AWV 컴포넌트 내 매개변수 살균(Sanitization) 미흡으로 인해, 인증된 공격자가 시스템 권한으로 임의 명령어를 실행할 수 있는 취약점이 존재합니다. 공격 성공 시 RCE가 가능하여 시스템의 기밀성, 무결성, 가용성에 악영향을 미칠 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155111",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 안전하지 않은 기본값을 가진 리소스 초기화 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 AWV 컴포넌트 내 안전하지 않은 웹 서버 설정으로 인해, 인증되지 않은 공격자가 사전 준비된 악성 콘텐츠를 실행할 수 있는 취약점이 존재합니다. 공격 성공 시 웹 서버 권한으로 임의 코드가 실행될 수 있으며, 민감 정보 접근, 시스템 설정 및 애플리케이션 데이터 변조, 서비스 중단을 초래할 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155117",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 신뢰할 수 없는 검색 경로 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 NPM(NuPoint Unified Messaging) 컴포넌트 내 외부 설정 파일 검증 미흡으로 인해, 인증된 로컬 공격자가 높은 권한으로 임의의 명령어를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-146859",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 운영체제(OS) 명령어 삽입 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 AWV(Audio, Web and Video Conferencing) 구성 요소에 사용자 제어 입력값의 부적절한 처리로 인한 OS 명령어 삽입 취약점이 존재합니다. 관리자 권한을 가진 인증된 원격 공격자가 시스템 내에서 임의의 명령을 실행할 수 있으며, RCE로 이어져 시스템의 기밀성, 무결성, 가용성에 영향을 미칠 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-146857",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab SQLi 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 AWV(Audio, Web and Video Conferencing) 컴포넌트 내 입력값 검증 미흡으로 인해, 관리자 권한을 가진 인증된 원격 공격자가 SQLi 공격을 수행할 수 있는 취약점이 존재합니다. 공격 성공 시 임의의 운영체제(OS) 명령어를 실행할 수 있으며, 시스템의 기밀성, 무결성, 가용성에 악영향을 미칠 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-146879",
+      "source": "CISA KEV",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 하드코딩된 자격 증명 사용 취약점",
+      "affected": "Mitel MiCollab",
+      "summary": "Mitel MiCollab의 AWV(Audio, Web and Video Conferencing) 구성 요소에 하드코딩된 자격 증명 사용 취약점이 존재합니다. 내장된 서비스 계정 자격 증명으로 인해 인증되지 않은 원격 공격자가 회의 기능에 무단으로 접근할 수 있으며, 회의 생성 및 예약, 자원 무단 사용, 메타데이터 접근 등의 피해가 발생할 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "KISA-73337",
@@ -636,6 +929,120 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-151697",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Red Hat Ansible Automation Platform 보안 취약점",
+      "affected": "Red Hat Ansible Automation Platform 2",
+      "summary": "Ansible Automation Platform(AAP) 게이트웨이에서 AAP 2.6 또는 2.7로 현장 업그레이드 시 역할 할당의 고유 식별자가 기록되지 않고 모호한 키로 매칭되는 취약점이 발견되었습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Ansible Automation Platform"
+      ],
+      "action": "영향받는 대상(Red Hat Ansible Automation Platform 2)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151697",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IT 자동화 및 오케스트레이션을 위한 엔터프라이즈 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155808",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "qcadoo MES 인가 검증 누락 취약점",
+      "affected": "qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만)",
+      "summary": "qcadoo MES 3.2.3 미만 버전의 권한 부적절 검증 취약점으로 인해, 일반 사용자가 임의의 코드 실행 및 비밀번호 해시를 포함한 사용자 테이블을 탈취할 수 있습니다.",
+      "tags": [
+        "Qcadoo",
+        "qcadoo MES",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155808",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "qcadoo MES",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        },
+        {
+          "product": "qcadoo framework",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 제조 실행 시스템(MES) 및 개발 프레임워크",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155809",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "qcadoo MES 인가 검증 누락 취약점",
+      "affected": "qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만)",
+      "summary": "qcadoo MES 3.2.3 미만 버전의 qcadoo 프레임워크 플러그인 설치기에 권한 검증 누락 취약점이 존재합니다. PluginManagmentUrlController의 performDownload.html 액션에 역할 검증이 없고 인증된 세션만 요구하므로, 관리자 권한이 없는 로그인 사용자도 JSP 코드와 플러그인 설명서가 포함된 파일을 업로드할 수 있습니다. 해당 파일은 webapps/ROOT/tmp에 웹 루트 아래에 저장되며, ResourceFilter가 HTML 리소스로 취급하는 /tmp/name.jsp;a.html과 같은 경로 인자로 요청하면 톰캣이 이를 JSP로 실행하여 인증되지 않은 클라이언트의 요청도 처리하게 됩니다.",
+      "tags": [
+        "Qcadoo",
+        "qcadoo MES",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155809",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "qcadoo MES",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        },
+        {
+          "product": "qcadoo framework",
+          "affected": "3.2.3 미만",
+          "fixed": "3.2.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 제조 공정 관리(MES) 및 비즈니스 앱 개발을 위한 오픈소스 프레임워크",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-155660",
       "source": "NVD",
       "severity": "High",
@@ -734,6 +1141,39 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
+      "id": "CVE-2026-133146",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-17",
+      "title": "Ping Identity PingAM 허용되지 않는 입력 목록 불완전 취약점",
+      "affected": "Ping Identity PingAM",
+      "summary": "Ping Identity PingAM에 허용되지 않는 입력 목록이 불완전하게 포함되어 있어, 공격자가 예약된 ID와 일치하는 사용자 이름을 등록하고 일시적으로 의도치 않은 권한 상승을 획득할 수 있는 취약점이 존재합니다. 이 문제는 최상위 렐름에 셀프 서비스 등록이 노출된 기본 상태의 자체 호스팅 배포(PingIDM 또는 ForgeOps 사용하는 일부 배포 포함)에 영향을 미칩니다.",
+      "tags": [
+        "Ping Identity",
+        "PingAM",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Ping Identity PingAM) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-20",
+      "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments",
+      "versions": [],
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 60.0,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 인증 및 액세스 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "KISA-73331",
       "source": "KISA 보호나라",
       "severity": "High",
@@ -806,39 +1246,6 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
-    },
-    {
-      "id": "CVE-2026-133146",
-      "source": "CISA KEV",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": true,
-      "date": "2026-12-17",
-      "title": "Ping Identity PingAM 허용되지 않는 입력 목록 불완전 취약점",
-      "affected": "Ping Identity PingAM",
-      "summary": "Ping Identity PingAM에 허용되지 않는 입력 목록이 불완전하게 포함되어 있어, 공격자가 예약된 ID와 일치하는 사용자 이름을 등록하고 일시적으로 의도치 않은 권한 상승을 획득할 수 있는 취약점이 존재합니다. 이 문제는 최상위 렐름에 셀프 서비스 등록이 노출된 기본 상태의 자체 호스팅 배포(PingIDM 또는 ForgeOps 사용하는 일부 배포 포함)에 영향을 미칩니다.",
-      "tags": [
-        "Ping Identity",
-        "PingAM",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Ping Identity PingAM) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-20",
-      "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments",
-      "versions": [],
-      "stacks": [
-        "web_app"
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 60.0,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 기업용 통합 인증 및 액세스 관리 솔루션",
-      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-154269",
@@ -7694,6 +8101,54 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
+      "id": "CVE-2026-129213",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 경계 밖 읽기(OOB Read) 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
+      "summary": "Microsoft Office Visio의 범위를 벗어난 읽기(Out-of-bounds read) 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 경계 밖 읽기"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 55.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 문서 작성 및 오피스 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-133381",
       "source": "NVD",
       "severity": "Critical",
@@ -8685,6 +9140,53 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-130112",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 보안 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종",
+      "summary": "Microsoft Office의 숫자 타입 간 잘못된 변환 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office LTSC 2021 (16.0.1 ~ 16.0.14334.21116 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130112",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 55.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 문서 작성, 표 계산 등 업무를 수행하는 오피스 프로그램",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-130194",
       "source": "NVD",
       "severity": "High",
@@ -8853,6 +9355,267 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130104",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종",
+      "summary": "Microsoft Office OneNote의 힙 메모리 해제 후 사용(Use after free) 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130104",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 작성 및 오피스 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130209",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Microsoft Office Excel의 힙 기반 버퍼 오버플로우 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130209",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 기반 구독형 오피스 및 문서 편집 프로그램",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130210",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종",
+      "summary": "Microsoft Office Excel의 힙 기반 버퍼 오버플로우 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130210",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 기반 구독형 오피스 및 문서 편집 프로그램",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130214",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft 365 Apps for Enterprise 보안 취약점",
+      "affected": "Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종",
+      "summary": "Microsoft Office Excel의 이중 해제(Double Free) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Apps for Enterprise"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Apps for Enterprise (16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만) / Microsoft Office 365 for Mac (1.0.0 ~ 16.118.26120614 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130214",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Apps for Enterprise",
+          "affected": "16.0.1 ~ https://aka.ms/OfficeSecurityReleases 미만",
+          "fixed": "https://aka.ms/OfficeSecurityReleases 이상"
+        },
+        {
+          "product": "Microsoft Office 365 for Mac",
+          "affected": "1.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2021",
+          "affected": "16.0.1 ~ 16.0.14334.21116 미만",
+          "fixed": "16.0.14334.21116 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC 2024",
+          "affected": "16.0.0 ~ 16.0.17932.21216 미만",
+          "fixed": "16.0.17932.21216 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2021",
+          "affected": "16.0.1 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office LTSC for Mac 2024",
+          "affected": "16.0.0 ~ 16.118.26120614 미만",
+          "fixed": "16.118.26120614 이상"
+        },
+        {
+          "product": "Microsoft Office Online Server",
+          "affected": "16.0.0.0 ~ 16.0.10417.20251 미만",
+          "fixed": "16.0.10417.20251 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 기반 구독형 오피스 및 문서 편집 프로그램",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -10870,7 +11633,33 @@
       ],
       "action": "1) 제조사(Ping Identity PingIDM) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-07",
       "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
-      "versions": [],
+      "versions": [
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.1.0 ~ 8.1.1",
+          "fixed": "8.1.1 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.0.0 ~ 8.0.2",
+          "fixed": "8.0.2 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.5.0 ~ 7.5.3",
+          "fixed": "7.5.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.4.0 ~ 7.4.3",
+          "fixed": "7.4.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.3.0 ~ 7.3.3",
+          "fixed": "7.3.3 이후 패치 버전"
+        }
+      ],
       "stacks": [
         "web_app"
       ],
@@ -10934,7 +11723,38 @@
       ],
       "action": "1) 제조사(Ping Identity PingIDM) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-07",
       "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
-      "versions": [],
+      "versions": [
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.1.0 ~ 8.1.1",
+          "fixed": "8.1.1 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.0.0 ~ 8.0.2",
+          "fixed": "8.0.2 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.5.0 ~ 7.5.3",
+          "fixed": "7.5.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.4.0 ~ 7.4.3",
+          "fixed": "7.4.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.3.0 ~ 7.3.3",
+          "fixed": "7.3.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.2.0 ~ 7.2.2",
+          "fixed": "7.2.2 이후 패치 버전"
+        }
+      ],
       "stacks": [
         "web_app"
       ],
