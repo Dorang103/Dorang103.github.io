@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 21:24 KST",
+  "updated_at": "2026-12-18 22:29 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -373,6 +373,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155660",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "robusta-dev robusta 중요 기능 인증 누락 취약점",
+      "affected": "robusta-dev robusta (0 ~ 0.55.0 미만)",
+      "summary": "Robusta 0.55.0 미만 버전에는 네트워크 인접 공격자가 러너의 POST /api/trigger 엔드포인트를 통해 플레이북 작업을 호출할 수 있는 인증 누락 취약점이 존재합니다. 침해된 파드와 같이 네트워크 접근 권한이 있는 공격자는 러너의 Kubernetes 서비스 계정을 사용하여 action_name 및 action_params를 전달함으로써 노드를 고갈시키거나 워크로드를 재시작할 수 있습니다.",
+      "tags": [
+        "robusta-dev",
+        "robusta",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(robusta-dev robusta (0 ~ 0.55.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155660",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "robusta-dev robusta",
+          "affected": "0.55.0 미만",
+          "fixed": "0.55.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Kubernetes 클러스터 모니터링 및 자동화 오픈소스 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
