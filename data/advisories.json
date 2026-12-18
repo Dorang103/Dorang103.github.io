@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-19 06:55 KST",
+  "updated_at": "2026-12-19 08:01 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -9140,6 +9140,74 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트 윈도우 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-145708",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 11 Version 24H2 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 5종",
+      "summary": "Microsoft QUIC의 범위를 벗어난 쓰기(Out-of-bounds write) 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 11 Version 24H2",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 11 Version 24H2 (10.0.26100.0 ~ 10.0.26100.10248 미만) / Microsoft Windows 11 Version 25H2 (10.0.26200.0 ~ 10.0.26200.10248 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145708",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2022",
+          "affected": "10.0.20348.0 ~ 10.0.20348.6016 미만",
+          "fixed": "10.0.20348.6016 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025 (Server Core installation)",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 60.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 및 태블릿용 운영체제 Windows 11",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
