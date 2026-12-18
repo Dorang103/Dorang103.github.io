@@ -1,7 +1,77 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 08:41 KST",
+  "updated_at": "2026-12-18 10:01 KST",
   "advisories": [
+    {
+      "id": "KISA-73332",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Trellix 제품 보안 업데이트 권고",
+      "affected": "HX Primary (10.0.5) / HX Primary (10.0.4) / HX Primary (10.0.2) 외 7건",
+      "summary": "Trellix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Trellix HX Console에서 발생하는 SSRF 취약점(CVE-2026-13403)",
+      "tags": [
+        "Trellix",
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "보안업데이트"
+      ],
+      "action": "• HX Primary: 보안 콘텐츠 999.108/999.208 이상 버전으로 업데이트\n• HX Primary: 보안 콘텐츠 999.109/999.209 이상 버전으로 업데이트\n• HX-DMZ: 보안 콘텐츠 999.110/999.210 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73332",
+      "versions": [
+        {
+          "product": "HX Primary",
+          "affected": "10.0.5",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.4",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.2",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.1",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.3",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.2",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.1",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.0",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 55.0,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "CVE-2026-151754",
       "source": "CISA KEV",
