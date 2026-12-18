@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 16:54 KST",
+  "updated_at": "2026-12-18 18:29 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -121,6 +121,80 @@
       "epss_percentile": 55.0,
       "reasons": [
         "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73337",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Node.js 제품 보안 업데이트 권고",
+      "affected": "Node.js (26.0.0 이상 26.15.1 미만)",
+      "summary": "OpenJS 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Node.js에서 발생하는 Use After Free 취약점(CVE-2026-143945)",
+      "tags": [
+        "Node.js",
+        "CVE-2026-143945",
+        "보안업데이트"
+      ],
+      "action": "• Node.js: 26.15.1 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73337",
+      "versions": [
+        {
+          "product": "Node.js",
+          "affected": "26.0.0 이상 26.15.1 미만",
+          "fixed": "26.15.1 이상"
+        }
+      ],
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73336",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "SonicWall 제품 보안 업데이트 권고",
+      "affected": "SMA1000 (6210, 7210, 8200v) (12.4.3-03670 (platform-hotfix) 이하)",
+      "summary": "SonicWall社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SonicWall SMA1000에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-152654)",
+      "tags": [
+        "SonicWall",
+        "CVE-2026-152654",
+        "보안업데이트"
+      ],
+      "action": "• SMA1000 (6210, 7210, 8200v): 12.4.3-04052 (platform-hotfix) 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73336",
+      "versions": [
+        {
+          "product": "SMA1000 (6210, 7210, 8200v)",
+          "affected": "12.4.3-03670 (platform-hotfix) 이하",
+          "fixed": "12.4.3-04052 (platform-hotfix) 이상"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "kisa_original"
@@ -4474,6 +4548,36 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-154329",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-16",
+      "title": "Red Hat Logging Subsystem for Red Hat OpenSh 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Logging Subsystem for Red Hat OpenShift",
+      "summary": "Red Hat OpenShift Logging Operator(Cluster Logging Operator)에서 권한 상승 취약점이 발견되었습니다. 테넌트 네임스페이스에서 수신자(receiver) 타입 입력만 선언하는 ClusterLogForwarder 커스텀 리소스가 생성될 때, 오퍼레이터는 생성자의 권한을 검증하지 않고 자체 클러스터 전체 권한으로 이를 조정합니다. 클러스터 전체의 metadata-reader ClusterRole(클러스터 내 모든 파드, 네임스페이스, 노드에 대한 get, list, watch)을 커스텀 리소스에 명시된 ServiceAccount에 바인딩하고, 해당 ServiceAccount에 logging-scc 보안 컨텍스트 제약 조건(hostPath 볼륨, 임의 UID) 사용 권한을 부여하며, 모든 노드에 컬렉터 DaemonSet을 배포합니다.",
+      "tags": [
+        "Red Hat",
+        "Logging Subsystem for Red Hat OpenSh",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Logging Subsystem for Red Hat OpenShift)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154329",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 55.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-28706",
       "source": "NVD",
       "severity": "Critical",
@@ -4639,36 +4743,6 @@
       "pre_auth_remote": false,
       "epss": 0.8,
       "epss_percentile": 57.4,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154329",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.5,
-      "kev": false,
-      "date": "2026-12-16",
-      "title": "Red Hat Logging Subsystem for Red Hat OpenSh 부적절한 권한 관리 취약점",
-      "affected": "Red Hat Logging Subsystem for Red Hat OpenShift",
-      "summary": "Red Hat OpenShift Logging Operator(Cluster Logging Operator)에서 권한 상승 취약점이 발견되었습니다. 테넌트 네임스페이스에서 수신자(receiver) 타입 입력만 선언하는 ClusterLogForwarder 커스텀 리소스가 생성될 때, 오퍼레이터는 생성자의 권한을 검증하지 않고 자체 클러스터 전체 권한으로 이를 조정합니다. 클러스터 전체의 metadata-reader ClusterRole(클러스터 내 모든 파드, 네임스페이스, 노드에 대한 get, list, watch)을 커스텀 리소스에 명시된 ServiceAccount에 바인딩하고, 해당 ServiceAccount에 logging-scc 보안 컨텍스트 제약 조건(hostPath 볼륨, 임의 UID) 사용 권한을 부여하며, 모든 노드에 컬렉터 DaemonSet을 배포합니다.",
-      "tags": [
-        "Red Hat",
-        "Logging Subsystem for Red Hat OpenSh",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat Logging Subsystem for Red Hat OpenShift)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154329",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": 0.7,
-      "epss_percentile": 55.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
