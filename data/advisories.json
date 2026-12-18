@@ -1,7 +1,60 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-18 14:14 KST",
+  "updated_at": "2026-12-18 15:55 KST",
   "advisories": [
+    {
+      "id": "KISA-73335",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Fortinet 제품 보안 업데이트 권고",
+      "affected": "FortiWeb (7.2.12) / FortiWeb (7.4.10 이상 7.4.14 미만) / FortiWeb (7.6.5 이상 7.6.10 미만) 외 1건",
+      "summary": "Fortinet社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. FortiWeb에서 발생하는 Path Traversal 취약점(CVE-2026-142383)",
+      "tags": [
+        "Fortinet",
+        "CVE-2026-142383",
+        "보안업데이트"
+      ],
+      "action": "• FortiWeb: 7.2.13 이상 버전으로 업데이트\n• FortiWeb: 7.4.14 이상 버전으로 업데이트\n• FortiWeb: 7.6.10 이상 버전으로 업데이트\n• FortiWeb: 8.0.6 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73335",
+      "versions": [
+        {
+          "product": "FortiWeb",
+          "affected": "7.2.12",
+          "fixed": "7.2.13 이상"
+        },
+        {
+          "product": "FortiWeb",
+          "affected": "7.4.10 이상 7.4.14 미만",
+          "fixed": "7.4.14 이상"
+        },
+        {
+          "product": "FortiWeb",
+          "affected": "7.6.5 이상 7.6.10 미만",
+          "fixed": "7.6.10 이상"
+        },
+        {
+          "product": "FortiWeb",
+          "affected": "8.0.2 이상 8.0.6 미만",
+          "fixed": "8.0.6 이상"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": false,
+      "epss": 4.8,
+      "epss_percentile": 92.3,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 8%"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "KISA-73332",
       "source": "KISA 보호나라",
@@ -66,6 +119,61 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 55.0,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73334",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "PHP 제품 보안 업데이트 권고",
+      "affected": "PHP 8.2 (8.2.37 미만) / PHP 8.3 (8.3.38 미만) / PHP 8.4 (8.4.29 미만) 외 2건",
+      "summary": "The PHP Group은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. PHP에서 발생하는 Improper Encoding or Escaping of Output, SQL Injection 취약점(CVE-2026-151070)",
+      "tags": [
+        "PHP",
+        "CVE-2026-128988",
+        "CVE-2026-150185",
+        "보안업데이트"
+      ],
+      "action": "• PHP 8.2: 8.2.37 이상 버전으로 업데이트\n• PHP 8.3: 8.3.38 이상 버전으로 업데이트\n• PHP 8.4: 8.4.29 이상 버전으로 업데이트\n• PHP 8.5: 8.5.14 이상 버전으로 업데이트\n• PHP 8.6: 8.6.1 이상 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73334",
+      "versions": [
+        {
+          "product": "PHP 8.2",
+          "affected": "8.2.37 미만",
+          "fixed": "8.2.37 이상"
+        },
+        {
+          "product": "PHP 8.3",
+          "affected": "8.3.38 미만",
+          "fixed": "8.3.38 이상"
+        },
+        {
+          "product": "PHP 8.4",
+          "affected": "8.4.29 미만",
+          "fixed": "8.4.29 이상"
+        },
+        {
+          "product": "PHP 8.5",
+          "affected": "8.5.14 미만",
+          "fixed": "8.5.14 이상"
+        },
+        {
+          "product": "PHP 8.6",
+          "affected": "8.6.1 미만",
+          "fixed": "8.6.1 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
@@ -160,6 +268,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-151236",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Samba talloc 보안 취약점",
+      "affected": "Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종",
+      "summary": "libtalloc 라이브러리 패키지의 array allocator 내 talloc.c 파일에 있는 _talloc_realloc_array 함수에서 **숫자형 절단 오류(numeric truncation error)**가 발견되었습니다. 요소 개수는 라이브러리가 크기 제한을 확인하기 전에 32비트 값으로 저장됩니다. 64비트 시스템에서는 4GB를 초과하는 개수가 하위 32비트로 축소됩니다. 검증 로직은 이 작은 값을 확인하고 호출이 성공하여, 호출자는 요청한 것보다 훨씬 작은 버퍼를 받게 됩니다. 네트워크 공격자나 사용자는 네트워크에서 가져온 요소 개수를 이 함수에 전달한 후 원래의 개수만큼 쓰기 작업을 수행하도록 프로그램을 조작할 수 있습니다. 이로 인해 할당된 짧은 버퍼의 범위를 초과하여 데이터가 써지는 버퍼 오버플로우가 발생합니다.",
+      "tags": [
+        "Samba",
+        "talloc"
+      ],
+      "action": "영향받는 대상(Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151236",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Samba talloc",
+          "affected": "2.6.0 미만",
+          "fixed": "2.6.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 삼바 talloc 메모리 할당 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
