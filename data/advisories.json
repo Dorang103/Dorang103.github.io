@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-20 03:29 KST",
+  "updated_at": "2026-12-20 04:52 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -740,7 +740,9 @@
       ],
       "action": "영향받는 대상(qcadoo MES (0 ~ 3.2.3 미만) / qcadoo framework (0 ~ 3.2.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155809",
-      "stacks": [],
+      "stacks": [
+        "java"
+      ],
       "versions": [
         {
           "product": "qcadoo MES",
@@ -756,7 +758,9 @@
       "pre_auth_remote": false,
       "epss": 0.7,
       "epss_percentile": 54.5,
-      "reasons": [],
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
       "priority": "P2",
       "product_intro": "[S/W] 제조 공정 관리(MES) 및 비즈니스 앱 개발을 위한 오픈소스 프레임워크",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -1990,7 +1994,10 @@
       ],
       "action": "영향받는 대상(jedrichards rsyncwrapper (0 ~ 4.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150239",
-      "stacks": [],
+      "stacks": [
+        "dotnet_win",
+        "web_app"
+      ],
       "versions": [
         {
           "product": "jedrichards rsyncwrapper",
@@ -2002,7 +2009,8 @@
       "epss": 2.7,
       "epss_percentile": 86.9,
       "reasons": [
-        "🌐 로그인 없이 원격 공격 가능"
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] Node.js용 rsync 명령어 래퍼 라이브러리",
@@ -12219,6 +12227,69 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-80326",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": true,
+      "date": "2026-12-02",
+      "title": "Ping Identity PingIDM 보안 취약점",
+      "affected": "Ping Identity PingIDM (8.1.0 ~ 8.1.1, 8.0.0 ~ 8.0.2)",
+      "summary": "PingIDM의 부적절한 권한 유지 취약점으로 인해 낮은 권한의 사용자가 관리 대상 객체 복사를 통해 필드 수준의 액세스 제어를 우회할 수 있습니다. 이를 통해 사용자는 권한을 상승시키거나 애플리케이션에 대한 무단 제어권을 얻을 수 있습니다.",
+      "tags": [
+        "Ping Identity",
+        "PingIDM",
+        "악용확인"
+      ],
+      "action": "영향받는 대상(Ping Identity PingIDM (8.1.0 ~ 8.1.1, 8.0.0 ~ 8.0.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.1.0 ~ 8.1.1",
+          "fixed": "8.1.1 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "8.0.0 ~ 8.0.2",
+          "fixed": "8.0.2 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.5.0 ~ 7.5.3",
+          "fixed": "7.5.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.4.0 ~ 7.4.3",
+          "fixed": "7.4.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.3.0 ~ 7.3.3",
+          "fixed": "7.3.3 이후 패치 버전"
+        },
+        {
+          "product": "Ping Identity PingIDM",
+          "affected": "7.2.0 ~ 7.2.2",
+          "fixed": "7.2.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.2,
+      "epss_percentile": 69.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 디지털 아이덴티티 및 권한 통합 관리 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     }
   ]
