@@ -1,7 +1,678 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-21 04:59 KST",
+  "updated_at": "2026-12-21 06:42 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-108370",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM TRIRIGA Application Platform 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10)",
+      "summary": "IBM TRIRIGA Application Platform 5.0.0 ~ 5.0.10 버전은 신뢰할 수 없는 데이터의 역직렬화로 인해 원격의 인증되지 않은 공격자가 시스템에서 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "TRIRIGA Application Platform",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108370",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM TRIRIGA Application Platform",
+          "affected": "5.0.0 ~ 5.0.10",
+          "fixed": "5.0.10 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 60.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업 자산 및 공간 통합 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-18088",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM Financial Transaction Manager 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "IBM Financial Transaction Manager (4.0.6.0 ~ 4.0.6.0 iFix6, 4.0.7.0)",
+      "summary": "IBM Financial Transaction Manager (FTM) 4.0.6.0 ~ 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, 4.0.11.0 ~ 4.0.11.2 버전은 XSS로 인해 원격 공격자가 민감 정보를 탈취하고 권한 없는 작업을 수행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Financial Transaction Manager",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(IBM Financial Transaction Manager (4.0.6.0 ~ 4.0.6.0 iFix6, 4.0.7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18088",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.6.0 ~ 4.0.6.0 iFix6",
+          "fixed": "4.0.6.0 iFix6 이후 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.7.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.8.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.9.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.10.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM Financial Transaction Manager",
+          "affected": "4.0.11.0 ~ 4.0.11.2",
+          "fixed": "4.0.11.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 41.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 금융 거래 및 결제 데이터 통합 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-107374",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM TRIRIGA Application Platform 경로 탐색(Path Traversal) 취약점",
+      "affected": "IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10)",
+      "summary": "IBM TRIRIGA Application Platform 5.0.0 ~ 5.0.10 버전은 경로 제한 미흡으로 인해 원격의 인증된 공격자가 임의 파일을 읽고 쓸 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "TRIRIGA Application Platform",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107374",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM TRIRIGA Application Platform",
+          "affected": "5.0.0 ~ 5.0.10",
+          "fixed": "5.0.10 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 53.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업 자산 및 공간 통합 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-108369",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM TRIRIGA Application Platform 부적절한 인증 취약점",
+      "affected": "IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10)",
+      "summary": "IBM TRIRIGA Application Platform 5.0.0 ~ 5.0.10 버전은 인증 처리 미흡으로 인해 원격 공격자가 민감 정보를 획득할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "TRIRIGA Application Platform",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM TRIRIGA Application Platform (5.0.0 ~ 5.0.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108369",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM TRIRIGA Application Platform",
+          "affected": "5.0.0 ~ 5.0.10",
+          "fixed": "5.0.10 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 50.3,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업 자산 및 공간 통합 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156006",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "jshemas openGraphScraper 보안 취약점",
+      "affected": "jshemas openGraphScraper (0 ~ 6.14.1)",
+      "summary": "openGraphScraper 6.14.1 이하 버전의 request.ts 내 requestAndResultsFormatter() 함수에서 자원 고갈 취약점이 존재합니다. 크기 확인 없이 전체 응답 본문을 버퍼링합니다. 공격자가 ogs()에 전달된 URL을 조작하여 수백 메가바이트의 응답을 반환하게 함으로써, Node.js 프로세스 메모리를 소모시키고 애플리케이션을 다운시킬 수 있습니다.",
+      "tags": [
+        "jshemas",
+        "openGraphScraper"
+      ],
+      "action": "영향받는 대상(jshemas openGraphScraper (0 ~ 6.14.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156006",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "jshemas openGraphScraper",
+          "affected": "6.14.1 이하",
+          "fixed": "6.14.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹페이지 오픈그래프 메타데이터 추출용 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156024",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "fontello svgpath 서비스 거부(DoS) 취약점",
+      "affected": "fontello svgpath (0 ~ 2.7.3 미만)",
+      "summary": "svgpath 2.7.3 미만 버전의 lib/transform_parse.js 내 CMD_SPLIT_RE 패턴에 정규식 서비스 거부(ReDoS) 취약점이 존재합니다. 닫히는 괄호가 없고 공백이 긴 명령어 문자열을 전달하여 수 초간 Node.js 이벤트 루프를 차단할 수 있습니다.",
+      "tags": [
+        "fontello",
+        "svgpath",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(fontello svgpath (0 ~ 2.7.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156024",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "fontello svgpath",
+          "affected": "2.7.3 미만",
+          "fixed": "2.7.3 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 51.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] SVG 경로 조작 및 변환용 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125928",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Quay 3.10 보안 취약점",
+      "affected": "Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종",
+      "summary": "Red Hat Quay의 레거시 v1 API에서 취약점이 발견되었습니다. 요청 본문의 이미지 식별자가 해당 매니페스트가 요청에 지정된 저장소에 속하는지 확인하지 않고 해결됩니다. 쓰기 권한이 있는 사용자는 다른 저장소에서 태그를 생성하거나 이동할 수 있으며, 읽기 권한이 있는 사용자는 다른 저장소의 v1 이미지 메타데이터를 읽을 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3.10"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125928",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 49.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 컨테이너 레지스트리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125930",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Quay 3.10 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종",
+      "summary": "Red Hat Quay의 레거시 v1 API에서 취약점이 발견되었습니다. v1 API에서 발급된 서명된 권한 부여는 이를 얻는 데 사용된 자격 증명의 범위와 관계없이 그 안에 명명된 계정의 모든 권한을 가집니다. 따라서 읽기 전용 액세스 권한이 있는 OAuth 토큰과 같은 모든 범위의 자격 증명을 사용하여 비공개 저장소 메타데이터를 읽고 계정 비밀번호를 설정할 수 있으며, 이는 계정 탈취로 이어집니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3.10",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125930",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 41.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 컨테이너 레지스트리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125931",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Quay 3.10 부적절한 인가 검증 취약점",
+      "affected": "Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종",
+      "summary": "Red Hat Quay에서 취약점이 발견되었습니다. OAuth 애플리케이션 승인 엔드포인트는 새 토큰에 대해 요청된 범위를 애플리케이션을 승인하는 데 사용된 자격 증명의 범위와 비교하지 않습니다. 제한된 범위의 토큰을 보유한 공격자는 사용자가 승인할 수 있는 모든 범위의 토큰을 얻을 수 있어, 읽기 전용 자격 증명을 저장소, 조직 또는 사용자 관리 권한으로 상승시킬 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3.10",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125931",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 41.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 컨테이너 레지스트리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156059",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "parse-community parse-server 보안 취약점",
+      "affected": "parse-community parse-server (9.12.0-alpha.9 ~ 9.12.0-alpha.10 미만)",
+      "summary": "Parse Server 9.12.0-alpha.9 버전 이상 9.12.0-alpha.10 미만 버전의 쿼리 조건 처리 과정에 비효율적인 알고리즘 복잡도 결함이 존재합니다. 중첩된 객체나 배열이 과도하게 포함된 경우 검색 속도가 현저히 느려집니다. 인증되지 않은 공격자가 대용량 REST API 쿼리를 전송하여 1분 이상 Node.js 이벤트 루프를 차단할 수 있습니다.",
+      "tags": [
+        "parse-community",
+        "parse-server"
+      ],
+      "action": "영향받는 대상(parse-community parse-server (9.12.0-alpha.9 ~ 9.12.0-alpha.10 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156059",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "parse-community parse-server",
+          "affected": "9.12.0-alpha.9 ~ 9.12.0-alpha.10 미만",
+          "fixed": "9.12.0-alpha.10 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.5,
+      "epss_percentile": 45.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 백엔드 BaaS(Backend-as-a-Service) 프레임워크",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125929",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Quay 3.17 보안 취약점",
+      "affected": "Red Hat Quay 3.17 / Red Hat Quay 3.18 외 1종",
+      "summary": "Red Hat Quay의 업스트림 프록시에서 취약점이 발견되었습니다. 프록시 캐시가 활성화된 경우, 프록시는 세션 쿠키를 포함한 브라우징 사용자의 쿠키를 조직 관리자가 구성한 업스트림으로 전달하고 레지스트리 오리진에서 업스트림의 응답 헤더와 본문을 반환합니다. 업스트림을 제어하는 공격자는 사용자가 조작된 링크를 열 때 사용자의 세션을 탈취하거나 해당 사용자의 세션에서 스크립트를 실행할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3.17"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3.17 / Red Hat Quay 3.18 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125929",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 컨테이너 레지스트리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125962",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Quay 3.10 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종",
+      "summary": "Red Hat Quay의 OAuth 동의 페이지에서 취약점이 발견되었습니다. 애플리케이션 이름이 바인딩되지 않음으로 표시되지 않은 상태로 AngularJS를 부트스트랩하는 페이지에 렌더링되므로, 조작된 애플리케이션 이름이 AngularJS 표현식으로 평가됩니다. 조직 관리자는 공동 관리자와 슈퍼사용자를 포함하여 동의 페이지를 여는 모든 사용자의 세션에서 스크립트를 실행하는 이름을 저장할 수 있으며, 이는 세션 손상으로 이어질 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3.10",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3.10 / Red Hat Quay 3.12 외 7종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125962",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 41.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 엔터프라이즈 컨테이너 레지스트리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-102575",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.7,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM Sterling B2B Integrator SQL 인젝션 취약점",
+      "affected": "IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2)",
+      "summary": "IBM Sterling B2B Integrator 6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2 및 IBM Sterling File Gateway 6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2 버전은 SQL 인젝션 취약점으로 인해 원격의 인증된 공격자가 임의의 SQL 명령을 실행할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Sterling B2B Integrator",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102575",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.1.0 ~ 6.2.1.3",
+          "fixed": "6.2.1.3 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.1.0 ~ 6.2.1.3",
+          "fixed": "6.2.1.3 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 39.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업 간 B2B 데이터 연동 및 파일 전송 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155963",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "DataLinkDC dinky 코드 인젝션 취약점",
+      "affected": "DataLinkDC dinky (1.2.0, 1.2.1)",
+      "summary": "DataLinkDC dinky 1.2.5 버전 이하에서 취약점이 식별되었습니다. 이 문제는 WebSocket Endpoint 컴포넌트의 SqlGateway.java 파일 내 onOpen 함수에 영향을 미칩니다. initSql 인자의 조작은 코드 인젝션으로 이어집니다. 원격으로 공격을 수행할 수 있으며, 익스플로잇이 공개되어 악용될 수 있습니다.",
+      "tags": [
+        "DataLinkDC",
+        "dinky",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(DataLinkDC dinky (1.2.0, 1.2.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155963",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.1",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.2",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.3",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.4",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "DataLinkDC dinky",
+          "affected": "1.2.5",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.4,
+      "epss_percentile": 36.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 데이터 통합 및 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155979",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "open-hand hzero 코드 인젝션 취약점",
+      "affected": "open-hand hzero (1.5.0, 1.5.1)",
+      "summary": "open-hand hzero 1.5.6 이하 버전에서 취약점이 발견되었습니다. hzero-oauth 컴포넌트의 OauthPageServiceImpl.java 파일 내 renderView 함수가 영향을 받습니다. template 인자 조작을 통해 코드 인젝션(Code Injection)이 발생하며, 원격 공격이 가능합니다. 익스플로잇이 공개되어 악용될 수 있으며, 제조사에 문의했으나 응답이 없었습니다.",
+      "tags": [
+        "open-hand",
+        "hzero",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(open-hand hzero (1.5.0, 1.5.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155979",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.1",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.2",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.3",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.4",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "open-hand hzero",
+          "affected": "1.5.5",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.4,
+      "epss_percentile": 34.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 오픈소스 마이크로서비스 아키텍처(MSA) 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-105462",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM Sterling File Gateway 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2)",
+      "summary": "IBM Sterling File Gateway 6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2 및 IBM Sterling B2B Integrator 6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2 버전은 Stored XSS 취약점에 취약합니다.",
+      "tags": [
+        "IBM",
+        "Sterling File Gateway",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.2_1, 6.2.2.0 ~ 6.2.2.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105462",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.1.0 ~ 6.2.1.2_1",
+          "fixed": "6.2.1.2_1 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.1.0 ~ 6.2.1.2_1",
+          "fixed": "6.2.1.2_1 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.3,
+      "epss_percentile": 29.3,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대용량 파일 전송 및 B2B 연동 게이트웨이 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "KISA-73335",
       "source": "KISA 보호나라",
@@ -2327,6 +2998,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155165",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "baynezy Html2Markdown 보안 취약점",
+      "affected": "baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만)",
+      "summary": "Html2Markdown 8.1.5.39 미만 버전의 MarkdownRenderer에서 제어되지 않는 재귀 취약점이 존재합니다. 공격자가 약 2만 개의 중첩된 HTML 요소를 입력하여 처리할 수 없는 StackOverflowException을 유발함으로써, 호스트 .NET 프로세스를 강제 종료시키고 애플리케이션을 다운시킬 수 있습니다.",
+      "tags": [
+        "baynezy",
+        "Html2Markdown"
+      ],
+      "action": "영향받는 대상(baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155165",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "baynezy Html2Markdown",
+          "affected": "8.0.0.21 ~ 8.1.5.39 미만",
+          "fixed": "8.1.5.39 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 62.4,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] HTML을 마크다운으로 변환하는 .NET 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-136646",
       "source": "NVD",
       "severity": "High",
@@ -2362,43 +3070,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] AI 및 LLM 워크플로우 구성을 위한 오픈소스 시각적 플랫폼",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-155165",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "baynezy Html2Markdown 보안 취약점",
-      "affected": "baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만)",
-      "summary": "Html2Markdown 8.1.5.39 미만 버전의 MarkdownRenderer에서 제어되지 않는 재귀 취약점이 존재합니다. 공격자가 약 2만 개의 중첩된 HTML 요소를 입력하여 처리할 수 없는 StackOverflowException을 유발함으로써, 호스트 .NET 프로세스를 강제 종료시키고 애플리케이션을 다운시킬 수 있습니다.",
-      "tags": [
-        "baynezy",
-        "Html2Markdown"
-      ],
-      "action": "영향받는 대상(baynezy Html2Markdown (8.0.0.21 ~ 8.1.5.39 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155165",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "baynezy Html2Markdown",
-          "affected": "8.0.0.21 ~ 8.1.5.39 미만",
-          "fixed": "8.1.5.39 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 62.4,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] HTML을 마크다운으로 변환하는 .NET 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -6036,37 +6707,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-152749",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.9,
-      "kev": false,
-      "date": "2026-12-15",
-      "title": "Red Hat Security Profiles Operator 부적절한 권한 관리 취약점",
-      "affected": "Red Hat Security Profiles Operator",
-      "summary": "Operator Lifecycle Manager v0(OLMv0)를 사용하여 역할 집계(role aggregation)가 활성화된 클러스터에 Security Profiles Operator(SPO)를 설치할 때 권한 상승 취약점이 발견되었습니다. CVE-2026-133354에 설명된 역할 집계 동작을 통해, 네임스페이스 범위의 편집(edit) 또는 관리자(admin) 권한을 가진 사용자는 명시적으로 부여받지 않은 SPO 커스텀 리소스에 대한 쓰기 권한을 상속받게 됩니다. 프로파일 종류가 네임스페이스별로 지정된 SPO 릴리스(지원 종료된 0.8.x, 0.9.0, 0.10.x 버전)에서는 이러한 사용자가 임의의 검증되지 않은 보안 정책이 포함된 RawSelinuxProfile 또는 AppArmorProfile을 생성할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Security Profiles Operator",
-        "부적절한 권한 관리"
-      ],
-      "action": "영향받는 대상(Red Hat Security Profiles Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152749",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 57.3,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] Kubernetes 클러스터의 보안 프로파일 관리를 자동화하는 오픈소스 연산자",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-127506",
       "source": "NVD",
       "severity": "Critical",
@@ -6110,6 +6750,37 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152749",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-15",
+      "title": "Red Hat Security Profiles Operator 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Security Profiles Operator",
+      "summary": "Operator Lifecycle Manager v0(OLMv0)를 사용하여 역할 집계(role aggregation)가 활성화된 클러스터에 Security Profiles Operator(SPO)를 설치할 때 권한 상승 취약점이 발견되었습니다. CVE-2026-133354에 설명된 역할 집계 동작을 통해, 네임스페이스 범위의 편집(edit) 또는 관리자(admin) 권한을 가진 사용자는 명시적으로 부여받지 않은 SPO 커스텀 리소스에 대한 쓰기 권한을 상속받게 됩니다. 프로파일 종류가 네임스페이스별로 지정된 SPO 릴리스(지원 종료된 0.8.x, 0.9.0, 0.10.x 버전)에서는 이러한 사용자가 임의의 검증되지 않은 보안 정책이 포함된 RawSelinuxProfile 또는 AppArmorProfile을 생성할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Security Profiles Operator",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Security Profiles Operator)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152749",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 57.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Kubernetes 클러스터의 보안 프로파일 관리를 자동화하는 오픈소스 연산자",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
