@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-20 22:51 KST",
+  "updated_at": "2026-12-21 00:24 KST",
   "advisories": [
     {
       "id": "KISA-73335",
@@ -281,7 +281,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.4,
+      "epss_percentile": 58.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -310,7 +310,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 50.3,
+      "epss_percentile": 50.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -339,7 +339,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 76.7,
+      "epss_percentile": 76.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -523,8 +523,8 @@
         "network_sec"
       ],
       "pre_auth_remote": false,
-      "epss": 0.9,
-      "epss_percentile": 61.4,
+      "epss": 1.9,
+      "epss_percentile": 81.1,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -845,6 +845,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-154579",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Red Hat Advanced Cluster Management 권한 상승 취약점",
+      "affected": "Red Hat Advanced Cluster Management for Kubernetes 2 / Red Hat Advanced Cluster Management for Kubernetes 5",
+      "summary": "Red Hat Advanced Cluster Management for Kubernetes(RHACM)의 multiclusterhub-operator에서 취약점이 발견되었습니다. 연산자 설치 후 첫 번째 MulticlusterHub 커스텀 리소스(CR)가 생성되기 전까지의 시간 동안, 네임스페이스 편집 권한을 가진 사용자가 자신이 제어하는 네임스페이스에 MulticlusterHub CR을 생성할 수 있습니다. 이로 인해 연산자가 해당 네임스페이스에 권한이 상승된 리소스를 생성하게 되어, 영향받는 클러스터에서 권한 상승이 발생할 수 있습니다. 이미 MulticlusterHub CR이 존재하는 클러스터는 연산자가 추가 인스턴스 생성을 거부하므로 영향을 받지 않습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Advanced Cluster Management",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(Red Hat Advanced Cluster Management for Kubernetes 2 / Red Hat Advanced Cluster Management for Kubernetes 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154579",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 56.1,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 여러 Kubernetes 클러스터를 중앙에서 통합 관리할 수 있는 Red Hat 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-151236",
       "source": "NVD",
       "severity": "High",
@@ -1023,37 +1054,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 대만 딩신(DigiWin)사의 그룹웨어 및 전자결재 솔루션",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-154579",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.1,
-      "kev": false,
-      "date": "2026-12-18",
-      "title": "Red Hat Advanced Cluster Management 권한 상승 취약점",
-      "affected": "Red Hat Advanced Cluster Management for Kubernetes 2 / Red Hat Advanced Cluster Management for Kubernetes 5",
-      "summary": "Red Hat Advanced Cluster Management for Kubernetes(RHACM)의 multiclusterhub-operator에서 취약점이 발견되었습니다. 연산자 설치 후 첫 번째 MulticlusterHub 커스텀 리소스(CR)가 생성되기 전까지의 시간 동안, 네임스페이스 편집 권한을 가진 사용자가 자신이 제어하는 네임스페이스에 MulticlusterHub CR을 생성할 수 있습니다. 이로 인해 연산자가 해당 네임스페이스에 권한이 상승된 리소스를 생성하게 되어, 영향받는 클러스터에서 권한 상승이 발생할 수 있습니다. 이미 MulticlusterHub CR이 존재하는 클러스터는 연산자가 추가 인스턴스 생성을 거부하므로 영향을 받지 않습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Advanced Cluster Management",
-        "권한 상승"
-      ],
-      "action": "영향받는 대상(Red Hat Advanced Cluster Management for Kubernetes 2 / Red Hat Advanced Cluster Management for Kubernetes 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154579",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": 0.6,
-      "epss_percentile": 47.7,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 여러 Kubernetes 클러스터를 중앙에서 통합 관리할 수 있는 Red Hat 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1332,7 +1332,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 2.8,
-      "epss_percentile": 87.1,
+      "epss_percentile": 87.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -1363,8 +1363,8 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 2.4,
-      "epss_percentile": 84.8,
+      "epss": 2.7,
+      "epss_percentile": 86.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -1468,8 +1468,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 1.6,
-      "epss_percentile": 76.8,
+      "epss": 1.7,
+      "epss_percentile": 78.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -2392,7 +2392,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 62.3,
+      "epss_percentile": 62.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -2472,7 +2472,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 60.9,
+      "epss_percentile": 61.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -2610,7 +2610,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.9,
+      "epss_percentile": 59.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2722,7 +2722,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 52.4,
+      "epss_percentile": 52.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2863,7 +2863,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 34.6,
+      "epss_percentile": 34.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4562,8 +4562,8 @@
         "web_app"
       ],
       "pre_auth_remote": true,
-      "epss": 99.5,
-      "epss_percentile": 99.9,
+      "epss": 99.7,
+      "epss_percentile": 100.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
@@ -4752,7 +4752,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 77.1,
+      "epss_percentile": 77.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -4782,7 +4782,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 77.5,
+      "epss_percentile": 77.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -4841,7 +4841,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.3,
-      "epss_percentile": 72.0,
+      "epss_percentile": 72.1,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -5019,7 +5019,7 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 98.7,
+      "epss": 98.8,
       "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
@@ -5279,8 +5279,8 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
-      "epss": 1.0,
-      "epss_percentile": 65.7,
+      "epss": 1.1,
+      "epss_percentile": 66.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5310,7 +5310,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.5,
+      "epss_percentile": 62.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -5414,7 +5414,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 67.8,
+      "epss_percentile": 67.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -5948,7 +5948,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.0,
+      "epss_percentile": 66.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -6028,7 +6028,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 60.8,
+      "epss_percentile": 60.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -8838,7 +8838,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 64.9,
+      "epss_percentile": 65.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9142,7 +9142,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 60.5,
+      "epss_percentile": 60.6,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9433,7 +9433,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 56.2,
+      "epss_percentile": 56.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -9469,7 +9469,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 56.2,
+      "epss_percentile": 56.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -9743,7 +9743,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 52.7,
+      "epss_percentile": 52.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9811,7 +9811,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 52.7,
+      "epss_percentile": 52.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -10013,7 +10013,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 52.7,
+      "epss_percentile": 52.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -10081,7 +10081,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 52.7,
+      "epss_percentile": 52.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -10144,7 +10144,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 47.9,
+      "epss_percentile": 48.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -10275,7 +10275,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.8,
+      "epss_percentile": 48.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -10347,7 +10347,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 51.1,
+      "epss_percentile": 51.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -10419,7 +10419,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 51.1,
+      "epss_percentile": 51.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
