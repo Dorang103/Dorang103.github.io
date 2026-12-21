@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 02:07 KST",
+  "updated_at": "2026-12-22 02:48 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -253,7 +253,7 @@
       "date": "2026-12-21",
       "title": "Openpanel-dev openpanel 코드 인젝션 취약점",
       "affected": "Openpanel-dev openpanel (0 ~ 3.38.0 미만)",
-      "summary": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
+      "summary": "OpenPanel 3.38.0 미만 버전의 웹훅 JavaScript 템플릿 검증기에는 샌드박스 탈출 취약점이 존재합니다. 쓰기 권한이 있는 프로젝트 멤버가 호스트 영역의 코드를 실행할 수 있으며, 공격자는 콜백 파라미터를 통해 globalThis와 Reflect를 섀도잉하고 화이트리스트에 등록된 메서드 이름으로 내장 기능을 재바인딩하여 호스트 Function에 도달함으로써 명령어 실행 및 워커 데이터베이스, ClickHouse, Redis 자격 증명을 탈취할 수 있습니다.",
       "tags": [
         "Openpanel-dev",
         "openpanel",
@@ -272,14 +272,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 호스팅 및 서버 관리를 위한 오픈소스 제어판",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-156309",
@@ -400,7 +400,7 @@
       "date": "2026-12-21",
       "title": "0xJacky nginx-ui 인가 검증 누락 취약점",
       "affected": "0xJacky nginx-ui (0 ~ 2.9.0 미만)",
-      "summary": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
+      "summary": "Nginx UI 2.9.0 미만 버전의 클러스터 노드 프록시 미들웨어에는 인증 우회 취약점이 존재합니다. 인증된 사용자가 X-Node-ID 헤더를 전송하여 보안 세션의 2단계 인증을 우회할 수 있으며, 최신 OTP나 패스키 검증이 없는 공격자도 설정 쓰기, Nginx 재시작, 암호화된 백업 및 복호화 키를 공격자가 지정한 S3 엔드포인트로 업로드하는 자동 백업 등의 보호된 피어 작업을 호출할 수 있습니다.",
       "tags": [
         "0xJacky",
         "nginx-ui",
@@ -419,14 +419,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] Nginx 웹 서버를 관리하기 위한 웹 기반 UI 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-148288",
@@ -437,7 +437,7 @@
       "date": "2026-12-21",
       "title": "Red Hat Enterprise Linux 10 메모리 경계 밖 쓰기(OOB Write) 취약점",
       "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종",
-      "summary": "iperf3 before the fix for JSON parameter parsing validates some peer-controlled numeric values as 64-bit integers and then stores them into 32-bit settings fields (including blksize and GRO/GSO buffer sizes). A remote unauthenticated client can send a crafted UDP parameter exchange that truncates these values and triggers an out-of-bounds write or process crash during stream creation or UDP GRO receive handling.",
+      "summary": "JSON 파라미터 파싱 수정 전의 iperf3는 피어가 제어하는 일부 수치 값을 64비트 정수로 검증한 후 32비트 설정 필드(blksize 및 GRO/GSO 버퍼 크기 포함)에 저장합니다. 원격의 인증되지 않은 클라이언트가 조작된 UDP 파라미터 교상을 전송하여 이 값들을 잘라내고, 스트림 생성 또는 UDP GRO 수신 처리 중에 범위를 벗어난 쓰기(out-of-bounds write)나 프로세스 중단을 유발할 수 있습니다.",
       "tags": [
         "Red Hat",
         "Red Hat Enterprise Linux 10",
@@ -450,15 +450,15 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
-      "en_summary": "iperf3 before the fix for JSON parameter parsing validates some peer-controlled numeric values as 64-bit integers and then stores them into 32-bit settings fields (including blksize and GRO/GSO buffer sizes). A remote unauthenticated client can send a crafted UDP parameter exchange that truncates these values and triggers an out-of-bounds write or process crash during stream creation or UDP GRO receive handling.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 네트워크 대역폭 측정 및 성능 테스트 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-156574",
@@ -469,7 +469,7 @@
       "date": "2026-12-21",
       "title": "FlowiseAI Flowise 인가 검증 누락 취약점",
       "affected": "FlowiseAI Flowise (0 ~ 3.1.4)",
-      "summary": "Flowise through 3.1.4 contains a missing authorization vulnerability in the NVIDIA NIM router that allows low-privileged authenticated users to manage Docker containers because the routes lack checkPermission middleware. Attackers with any workspace role can list running containers, pull and start NIM images with chosen tags, ports and NGC API keys, and stop containers on the server's Docker daemon.",
+      "summary": "Flowise 3.1.4 이하 버전의 NVIDIA NIM 라우터에는 checkPermission 미들웨어가 누락되어 있어, 권한이 낮은 인증된 사용자가 Docker 컨테이너를 관리할 수 있는 인증 우회 취약점이 존재합니다. 워크숍 역할이 있는 공격자는 서버의 Docker 데몬에서 실행 중인 컨테이너 목록을 확인하고, 선택한 태그·포트·NGC API 키로 NIM 이미지를 풀 및 시작하며, 컨테이너를 중지할 수 있습니다.",
       "tags": [
         "FlowiseAI",
         "Flowise",
@@ -488,14 +488,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "Flowise through 3.1.4 contains a missing authorization vulnerability in the NVIDIA NIM router that allows low-privileged authenticated users to manage Docker containers because the routes lack checkPermission middleware. Attackers with any workspace role can list running containers, pull and start NIM images with chosen tags, ports and NGC API keys, and stop containers on the server's Docker daemon.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] LLM 기반 애플리케이션 구축을 위한 오픈소스 노드 기반 UI",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-85465",
@@ -506,7 +506,7 @@
       "date": "2026-12-21",
       "title": "Red Hat Quay 3 보안 취약점",
       "affected": "Red Hat Quay 3 / Red Hat Quay 5",
-      "summary": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.",
+      "summary": "quay-bridge-operator에서 결함이 발견되었습니다. 이 오퍼레이터는 보안 연결을 강제하도록 설정된 경우에도 Quay API 클라이언트에 대한 전송 계층 보안(TLS) 인증서 검증을 무조건 비활성화합니다. 이 취약점으로 인해 네트워크 트래픽을 가로챌 수 있는 원격 공격자는 Quay 슈퍼유저 토큰을 탈취할 수 있으며, 이 토큰을 사용하여 대상 Quay 인스턴스 내의 모든 조직, 저장소, 로봇 계정을 무단으로 생성, 읽기, 삭제할 수 있습니다.",
       "tags": [
         "Red Hat",
         "Red Hat Quay 3"
@@ -518,15 +518,15 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
-      "en_summary": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] Kubernetes 환경에서 Quay 이미지 레지스트리를 관리하는 연동 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-2353",
@@ -537,7 +537,7 @@
       "date": "2026-12-21",
       "title": "Red Hat OpenShift AI (RHOAI) 권한 상승 취약점",
       "affected": "Red Hat OpenShift AI (RHOAI)",
-      "summary": "A flaw was found in the Red Hat Openshift AI (RHOAI). Operators are deployed with overly permissive cluster-wide Role-Based Access Control (RBAC) permissions. A local user with an edit role in the redhat-ods-applications namespace can exploit this to create pods using the feast-operator-controller-manager ServiceAccount. This enables them to extract a long-lived ServiceAccount token, granting persistent access to over 500 cluster-wide secrets, including sensitive credentials and private keys. This vulnerability results in significant information disclosure and potential privilege escalation.",
+      "summary": "Red Hat OpenShift AI(RHOAI)에서 결함이 발견되었습니다. 오퍼레이터가 과도하게 허용적인 클러스터 전체의 RBAC(역할 기반 접근 제어) 권한으로 배포됩니다. redhat-ods-applications 네임스페이스에서 edit 역할을 가진 로컬 사용자는 이를 악용하여 feast-operator-controller-manager ServiceAccount를 사용하는 파드를 생성할 수 있으며, 이를 통해 장기 지속형 ServiceAccount 토큰을 추출하여 민감한 자격 증명 및 개인키를 포함한 500개 이상의 클러스터 전체 시크릿에 대한 지속적인 접근 권한을 얻을 수 있습니다. 이 취약점은 상당한 정보 유출 및 잠재적인 권한 상승으로 이어집니다.",
       "tags": [
         "Red Hat",
         "Red Hat OpenShift AI (RHOAI)",
@@ -550,14 +550,14 @@
       ],
       "versions": [],
       "pre_auth_remote": false,
-      "en_summary": "A flaw was found in the Red Hat Openshift AI (RHOAI). Operators are deployed with overly permissive cluster-wide Role-Based Access Control (RBAC) permissions. A local user with an edit role in the redhat-ods-applications namespace can exploit this to create pods using the feast-operator-controller-manager ServiceAccount. This enables them to extract a long-lived ServiceAccount token, granting persistent access to over 500 cluster-wide secrets, including sensitive credentials and private keys. This vulnerability results in significant information disclosure and potential privilege escalation.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] AI 및 머신러닝 워크로드를 위한 오픈소스 쿠버네티스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-156558",
@@ -568,7 +568,7 @@
       "date": "2026-12-21",
       "title": "LewisOrton tailremote 중요 기능 인증 누락 취약점",
       "affected": "LewisOrton tailremote (2.0.0 ~ 2.3.0 미만)",
-      "summary": "TailRemote 2.0.0 before 2.3.0 on Linux contains a missing authentication vulnerability in the loopback control API that trusts requests based only on loopback peer address. Other local users can send POST /api/direct without a token to enable the Direct Network listener and obtain the access token, then control the victim's desktop session.",
+      "summary": "Linux 환경의 TailRemote 2.0.0~2.3.0 미만 버전은 루프백 제어 API에서 루프백 피어 주소만 신뢰하여 발생하는 인증 누락 취약점이 존재합니다. 로컬의 다른 사용자가 토큰 없이 POST /api/direct 요청을 보내 Direct Network 리스너를 활성화하고 액세스 토큰을 획득하여 피해자의 데스크톱 세션을 제어할 수 있습니다.",
       "tags": [
         "LewisOrton",
         "tailremote",
@@ -587,14 +587,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "TailRemote 2.0.0 before 2.3.0 on Linux contains a missing authentication vulnerability in the loopback control API that trusts requests based only on loopback peer address. Other local users can send POST /api/direct without a token to enable the Direct Network listener and obtain the access token, then control the victim's desktop session.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 원격 접속 및 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-108370",
@@ -12505,7 +12505,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1809 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) / Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) 외 10종",
-      "summary": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
+      "summary": "Windows Camera Frame Server의 힙 기반 버퍼 오버플로우 취약점으로, 로컬 인증된 공격자가 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1809",
@@ -12559,14 +12559,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
-      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 23.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 Windows 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-124109",
@@ -12577,7 +12577,7 @@
       "date": "2026-12-08",
       "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
       "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Stack-based buffer overflow in Windows Local Security Authority (LSA) allows an authorized attacker to elevate privileges locally.",
+      "summary": "Windows Local Security Authority(LSA)의 스택 기반 버퍼 오버플로우 취약점으로, 로컬 인증된 공격자가 권한을 상승시킬 수 있습니다.",
       "tags": [
         "Microsoft",
         "Windows 10 Version 1607",
@@ -12631,14 +12631,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "Stack-based buffer overflow in Windows Local Security Authority (LSA) allows an authorized attacker to elevate privileges locally.",
-      "translation_pending": true,
       "epss": 0.3,
       "epss_percentile": 20.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 Windows 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-125534",
