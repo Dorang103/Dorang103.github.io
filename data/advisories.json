@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 04:22 KST",
+  "updated_at": "2026-12-22 05:49 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -335,9 +335,7 @@
       ],
       "action": "영향받는 대상(getmaxun maxun (0.0.28 ~ 0.1.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156298",
-      "stacks": [
-        "web_app"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "getmaxun maxun",
@@ -349,8 +347,7 @@
       "epss": 0.6,
       "epss_percentile": 49.7,
       "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 맥선 오픈소스 웹 스크래핑 도구",
@@ -371,9 +368,7 @@
       ],
       "action": "영향받는 대상(Overwolf (0 ~ 0.314.1.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156319",
-      "stacks": [
-        "dotnet_win"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "Overwolf",
@@ -384,9 +379,7 @@
       "pre_auth_remote": false,
       "epss": 0.2,
       "epss_percentile": 4.5,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 게임 플레이를 돕는 앱과 커뮤니티를 통합 제공하는 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -477,9 +470,7 @@
       ],
       "action": "영향받는 대상(yiisoft db-pgsql (2.0.0 ~ 2.1.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156777",
-      "stacks": [
-        "db"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "yiisoft db-pgsql",
@@ -490,11 +481,40 @@
       "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
+      "reasons": [],
+      "priority": "P2",
+      "product_intro": "[S/W] PostgreSQL 데이터베이스 연동을 위한 PHP 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156644",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Red Hat Data Grid 8 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Data Grid 8",
+      "summary": "Infinispan Operator에서 결함이 발견되었습니다. 네임스페이스 편집 권한이 있는 인증된 사용자가 커스텀 리소스 설정 필드에 임의의 호스트 이름 값을 제공할 수 있습니다. 오퍼레이터가 충분한 권한 검사 없이 상승된 클러스터 기능을 사용하여 이러한 매개변수를 조정하므로, 사용자는 공유 클러스터 라우터에서 임의의 라우터 호스트 이름을 선점할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Data Grid 8",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Data Grid 8)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156644",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "product_intro": "[S/W] PostgreSQL 데이터베이스 연동을 위한 PHP 라이브러리",
+      "product_intro": "[S/W] 인메모리 데이터 그리드 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -10114,6 +10134,73 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-135321",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows Server 2016 명령어 인젝션 취약점",
+      "affected": "Microsoft Windows Server 2016 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows Server 2016 (Server Core installation) (10.0.14393.0 ~ 10.0.14393.9782 미만) 외 5종",
+      "summary": "Windows File Server Resource Management Service의 명령어 인젝션 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows Server 2016",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft Windows Server 2016 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows Server 2016 (Server Core installation) (10.0.14393.0 ~ 10.0.14393.9782 미만) 외 5종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135321",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows Server 2016",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2016 (Server Core installation)",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2019",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2019 (Server Core installation)",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2022",
+          "affected": "10.0.20348.0 ~ 10.0.20348.6016 미만",
+          "fixed": "10.0.20348.6016 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025 (Server Core installation)",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.7,
+      "epss_percentile": 77.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 서버 운영체제 제품군",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-134075",
       "source": "NVD",
       "severity": "High",
@@ -11085,6 +11172,78 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 클라우드 기반 구독형 오피스 및 문서 편집 프로그램",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-135325",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 보안 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows SMB Client의 초기화되지 않은 리소스 사용 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 노출시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135325",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 53.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 클라이언트 및 서버 운영체제 제품군",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13120,6 +13279,78 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트 윈도우 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-135322",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows Routing and Remote Access Service (RRAS)의 UAF(Use-after-free) 취약점으로 인해 인증된 공격자가 로컬에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135322",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 20.0,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 클라이언트 및 서버 운영체제 제품군",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
