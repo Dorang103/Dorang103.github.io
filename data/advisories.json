@@ -1,7 +1,46 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-21 08:10 KST",
+  "updated_at": "2026-12-21 09:31 KST",
   "advisories": [
+    {
+      "id": "KISA-73339",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-21",
+      "title": "Ascensio System 제품 보안 업데이트 권고",
+      "affected": "ONLYOFFICE Workspace (1.0 이상 12.9.0 미만)",
+      "summary": "Ascensio System社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. ONLYOFFICE Workspace에서 발생하는 Use of Hard-coded Cryptographic Key 취약점(CVE-2026-142118)",
+      "tags": [
+        "Ascensio",
+        "CVE-2026-142118",
+        "CVE-2026-142119",
+        "보안업데이트"
+      ],
+      "action": "• ONLYOFFICE Workspace: 12.9.0 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73339",
+      "versions": [
+        {
+          "product": "ONLYOFFICE Workspace",
+          "affected": "1.0 이상 12.9.0 미만",
+          "fixed": "12.9.0 이상"
+        }
+      ],
+      "stacks": [
+        "web_app"
+      ],
+      "pre_auth_remote": false,
+      "epss": 32.4,
+      "epss_percentile": 98.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 2%"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "CVE-2026-108370",
       "source": "NVD",
@@ -742,6 +781,58 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 기업용 오픈소스 마이크로서비스 아키텍처(MSA) 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-95681",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "IBM Sterling B2B Integrator 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2)",
+      "summary": "IBM Sterling B2B Integrator 6.2.1.0~6.2.1.3 및 6.2.2.0~6.2.2.2와 IBM Sterling File Gateway 6.2.1.0~6.2.1.3 및 6.2.2.0~6.2.2.2는 사용자 입력값의 부적절한 검증으로 인해 SSRF 취약점에 취약합니다.",
+      "tags": [
+        "IBM",
+        "Sterling B2B Integrator",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM Sterling B2B Integrator (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2) / IBM Sterling File Gateway (6.2.1.0 ~ 6.2.1.3, 6.2.2.0 ~ 6.2.2.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95681",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.1.0 ~ 6.2.1.3",
+          "fixed": "6.2.1.3 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling B2B Integrator",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.1.0 ~ 6.2.1.3",
+          "fixed": "6.2.1.3 이후 패치 버전"
+        },
+        {
+          "product": "IBM Sterling File Gateway",
+          "affected": "6.2.2.0 ~ 6.2.2.2",
+          "fixed": "6.2.2.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 25.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업 간 데이터 연계 및 파일 전송 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
