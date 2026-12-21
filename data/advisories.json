@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-21 11:00 KST",
+  "updated_at": "2026-12-21 12:48 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -37,6 +37,59 @@
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 2%"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73340",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-21",
+      "title": "F5 제품 보안 업데이트 권고",
+      "affected": "BIG-IP (all modules) (16.1.0 이상 16.1.6 이하) / BIG-IP (all modules) (17.1.0 이상 17.1.3.2 미만) / BIG-IP (all modules) (17.5.0 이상 17.5.1.6 미만) 외 1건",
+      "summary": "F5社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. BIG-IP에서 발생하는 Incorrect Use of Privileged APIs 취약점(CVE-2026-41225)",
+      "tags": [
+        "F5",
+        "CVE-2026-41225",
+        "보안업데이트"
+      ],
+      "action": "• BIG-IP (all modules): 미제공 버전으로 업데이트\n• BIG-IP (all modules): 17.1.3.2 이상 버전으로 업데이트\n• BIG-IP (all modules): 17.5.1.6 이상 버전으로 업데이트\n• BIG-IP (all modules): 21.0.0.2 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73340",
+      "versions": [
+        {
+          "product": "BIG-IP (all modules)",
+          "affected": "16.1.0 이상 16.1.6 이하",
+          "fixed": "미제공"
+        },
+        {
+          "product": "BIG-IP (all modules)",
+          "affected": "17.1.0 이상 17.1.3.2 미만",
+          "fixed": "17.1.3.2 이상"
+        },
+        {
+          "product": "BIG-IP (all modules)",
+          "affected": "17.5.0 이상 17.5.1.6 미만",
+          "fixed": "17.5.1.6 이상"
+        },
+        {
+          "product": "BIG-IP (all modules)",
+          "affected": "21.0.0 이상 21.0.0.2 미만",
+          "fixed": "21.0.0.2 이상"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.9,
+      "epss_percentile": 60.3,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "kisa_original"
