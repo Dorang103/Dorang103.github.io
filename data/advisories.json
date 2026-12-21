@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 05:49 KST",
+  "updated_at": "2026-12-22 07:09 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -451,6 +451,42 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 네트워크 대역폭 측정 및 성능 테스트 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-70625",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Teable 보안 취약점",
+      "affected": "Teable (1.7.0 ~ 1.10.0)",
+      "summary": "Teable self-hosted 1.7.0부터 1.10.0 버전(release.2026-12-19T13-35-10Z.4428 빌드 포함)은 백엔드 인증 설정에 취약한 기본 초기화 결함이 있어, 인증되지 않은 원격 공격자가 유효한 인증 토큰을 위조할 수 있습니다. BACKEND_JWT_SECRET과 SECRET_KEY가 모두 설정되지 않은 경우 백엔드는 소스코드에 공개된 기본 시크릿으로 JWT를 서명 및 검증하며, 인스턴스는 로그 경고만 출력한 채 시작됩니다. 공급사의 독립형 Docker 예제에서는 SECRET_KEY가 주석 처리되어 있습니다.",
+      "tags": [
+        "Teable"
+      ],
+      "action": "영향받는 대상(Teable (1.7.0 ~ 1.10.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70625",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Teable",
+          "affected": "1.7.0 ~ 1.10.0",
+          "fixed": "1.10.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 에어테이블 대안으로 쓰이는 스프레드시트 기반 데이터베이스 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
