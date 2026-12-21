@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 07:09 KST",
+  "updated_at": "2026-12-22 08:22 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -205,6 +205,117 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 헤드리스X 자동화 및 큐 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156925",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "ikaros-dev ikaros 중요 기능 인증 누락 취약점",
+      "affected": "ikaros-dev ikaros (0.11.0 ~ 1.2.7 미만)",
+      "summary": "Ikaros 1.2.7 미만 버전은 보안 필터 체인 설정 누락으로 인증되지 않은 공격자가 Spring Boot Actuator 엔드포인트에 접근할 수 있는 취약점이 있습니다. 공격자는 관리 데이터를 읽고, 로거 레벨을 변경하며, /actuator/logfile에서 평문 슈퍼 마스터 비밀번호를 탈취하여 /console 관리자 인터페이스에 로그인할 수 있습니다.",
+      "tags": [
+        "ikaros-dev",
+        "ikaros",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(ikaros-dev ikaros (0.11.0 ~ 1.2.7 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156925",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "ikaros-dev ikaros",
+          "affected": "0.11.0 ~ 1.2.7 미만",
+          "fixed": "1.2.7 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹 애플리케이션 개발 프레임워크 및 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156935",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "SModelS 보안 취약점",
+      "affected": "smodels (0 ~ 3.3.0 미만)",
+      "summary": "SModelS 3.3.0 미만 버전은 DatabaseServer.lookUpResult() 함수의 eval injection 취약점을 통해 인증되지 않은 공격자가 조작된 쿼리 패킷을 전송하여 코드를 실행할 수 있는 취약점이 있습니다. 인증되지 않은 데이터베이스 서버 소켓에 연결할 수 있는 공격자는 마지막 콜론 구분 쿼리 필드에 파이썬 코드를 삽입하여 서버 사용자 권한으로 코드를 실행할 수 있습니다.",
+      "tags": [
+        "SModelS"
+      ],
+      "action": "영향받는 대상(smodels (0 ~ 3.3.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156935",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "smodels",
+          "affected": "3.3.0 미만",
+          "fixed": "3.3.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 입자물리학 현상학 분석용 파이썬 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156964",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "khoj-ai khoj 보안 취약점",
+      "affected": "khoj-ai khoj (1.42.0 ~ 2.0.0 미만)",
+      "summary": "Khoj 2.0.0 미만 버전은 컴퓨터 서비스의 VNC 포트(5900)가 하드코딩된 비밀번호와 함께 모든 인터페이스에 노출되는 안전하지 않은 기본 설정 취약점이 있습니다. 인증되지 않은 원격 공격자가 VNC 데스크톱에 로그인하고 비밀번호 없는 sudo를 사용하여 root 권한으로 코드를 실행하고 다른 Khoj 서비스에 접근할 수 있습니다.",
+      "tags": [
+        "khoj-ai",
+        "khoj"
+      ],
+      "action": "영향받는 대상(khoj-ai khoj (1.42.0 ~ 2.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156964",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "khoj-ai khoj",
+          "affected": "1.42.0 ~ 2.0.0 미만",
+          "fixed": "2.0.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 오픈소스 AI 기반 개인 검색 및 비서 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -588,6 +699,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] LLM 기반 애플리케이션 구축을 위한 오픈소스 노드 기반 UI",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156956",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "bowser-js bowser 보안 취약점",
+      "affected": "bowser-js bowser (2.8.0 ~ 2.15.0 미만)",
+      "summary": "Bowser 2.15.0 미만 버전은 src/parser-os.js 및 src/parser-platforms.js의 iPad용 Firefox 규칙에 비효율적인 정규식 복잡도 취약점이 있습니다. 인증되지 않은 공격자가 Macintosh와 다수의 FxiOS 토큰이 포함된 User-Agent를 Bowser.getParser() 또는 Bowser.parse()에 전송하여 Node.js 이벤트 루프를 수 초 동안 차단할 수 있습니다.",
+      "tags": [
+        "bowser-js",
+        "bowser"
+      ],
+      "action": "영향받는 대상(bowser-js bowser (2.8.0 ~ 2.15.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156956",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "bowser-js bowser",
+          "affected": "2.8.0 ~ 2.15.0 미만",
+          "fixed": "2.15.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] JavaScript용 브라우저 감지 및 분석 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
