@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 00:26 KST",
+  "updated_at": "2026-12-22 02:07 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -245,6 +245,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-156530",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Openpanel-dev openpanel 코드 인젝션 취약점",
+      "affected": "Openpanel-dev openpanel (0 ~ 3.38.0 미만)",
+      "summary": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
+      "tags": [
+        "Openpanel-dev",
+        "openpanel",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Openpanel-dev openpanel (0 ~ 3.38.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156530",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Openpanel-dev openpanel",
+          "affected": "3.38.0 미만",
+          "fixed": "3.38.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-156309",
       "source": "NVD",
       "severity": "High",
@@ -353,6 +390,211 @@
       "priority": "P2",
       "product_intro": "[S/W] 게임 플레이를 돕는 앱과 커뮤니티를 통합 제공하는 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156548",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "0xJacky nginx-ui 인가 검증 누락 취약점",
+      "affected": "0xJacky nginx-ui (0 ~ 2.9.0 미만)",
+      "summary": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
+      "tags": [
+        "0xJacky",
+        "nginx-ui",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(0xJacky nginx-ui (0 ~ 2.9.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156548",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "0xJacky nginx-ui",
+          "affected": "2.9.0 미만",
+          "fixed": "2.9.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-148288",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Red Hat Enterprise Linux 10 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종",
+      "summary": "iperf3 before the fix for JSON parameter parsing validates some peer-controlled numeric values as 64-bit integers and then stores them into 32-bit settings fields (including blksize and GRO/GSO buffer sizes). A remote unauthenticated client can send a crafted UDP parameter exchange that truncates these values and triggers an out-of-bounds write or process crash during stream creation or UDP GRO receive handling.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 7 외 2종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148288",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "en_summary": "iperf3 before the fix for JSON parameter parsing validates some peer-controlled numeric values as 64-bit integers and then stores them into 32-bit settings fields (including blksize and GRO/GSO buffer sizes). A remote unauthenticated client can send a crafted UDP parameter exchange that truncates these values and triggers an out-of-bounds write or process crash during stream creation or UDP GRO receive handling.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-156574",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.6,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "FlowiseAI Flowise 인가 검증 누락 취약점",
+      "affected": "FlowiseAI Flowise (0 ~ 3.1.4)",
+      "summary": "Flowise through 3.1.4 contains a missing authorization vulnerability in the NVIDIA NIM router that allows low-privileged authenticated users to manage Docker containers because the routes lack checkPermission middleware. Attackers with any workspace role can list running containers, pull and start NIM images with chosen tags, ports and NGC API keys, and stop containers on the server's Docker daemon.",
+      "tags": [
+        "FlowiseAI",
+        "Flowise",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(FlowiseAI Flowise (0 ~ 3.1.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156574",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "FlowiseAI Flowise",
+          "affected": "3.1.4 이하",
+          "fixed": "3.1.4 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "Flowise through 3.1.4 contains a missing authorization vulnerability in the NVIDIA NIM router that allows low-privileged authenticated users to manage Docker containers because the routes lack checkPermission middleware. Attackers with any workspace role can list running containers, pull and start NIM images with chosen tags, ports and NGC API keys, and stop containers on the server's Docker daemon.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-85465",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Red Hat Quay 3 보안 취약점",
+      "affected": "Red Hat Quay 3 / Red Hat Quay 5",
+      "summary": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Quay 3"
+      ],
+      "action": "영향받는 대상(Red Hat Quay 3 / Red Hat Quay 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85465",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "en_summary": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-2353",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Red Hat OpenShift AI (RHOAI) 권한 상승 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "A flaw was found in the Red Hat Openshift AI (RHOAI). Operators are deployed with overly permissive cluster-wide Role-Based Access Control (RBAC) permissions. A local user with an edit role in the redhat-ods-applications namespace can exploit this to create pods using the feast-operator-controller-manager ServiceAccount. This enables them to extract a long-lived ServiceAccount token, granting persistent access to over 500 cluster-wide secrets, including sensitive credentials and private keys. This vulnerability results in significant information disclosure and potential privilege escalation.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-2353",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "en_summary": "A flaw was found in the Red Hat Openshift AI (RHOAI). Operators are deployed with overly permissive cluster-wide Role-Based Access Control (RBAC) permissions. A local user with an edit role in the redhat-ods-applications namespace can exploit this to create pods using the feast-operator-controller-manager ServiceAccount. This enables them to extract a long-lived ServiceAccount token, granting persistent access to over 500 cluster-wide secrets, including sensitive credentials and private keys. This vulnerability results in significant information disclosure and potential privilege escalation.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-156558",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "LewisOrton tailremote 중요 기능 인증 누락 취약점",
+      "affected": "LewisOrton tailremote (2.0.0 ~ 2.3.0 미만)",
+      "summary": "TailRemote 2.0.0 before 2.3.0 on Linux contains a missing authentication vulnerability in the loopback control API that trusts requests based only on loopback peer address. Other local users can send POST /api/direct without a token to enable the Direct Network listener and obtain the access token, then control the victim's desktop session.",
+      "tags": [
+        "LewisOrton",
+        "tailremote",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(LewisOrton tailremote (2.0.0 ~ 2.3.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156558",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "LewisOrton tailremote",
+          "affected": "2.0.0 ~ 2.3.0 미만",
+          "fixed": "2.3.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "TailRemote 2.0.0 before 2.3.0 on Linux contains a missing authentication vulnerability in the loopback control API that trusts requests based only on loopback peer address. Other local users can send POST /api/direct without a token to enable the Direct Network listener and obtain the access token, then control the victim's desktop session.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-108370",
@@ -1908,6 +2150,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-151236",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-18",
+      "title": "Samba talloc 보안 취약점",
+      "affected": "Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종",
+      "summary": "libtalloc 라이브러리 패키지의 array allocator 내 talloc.c 파일에 있는 _talloc_realloc_array 함수에서 **숫자형 절단 오류(numeric truncation error)**가 발견되었습니다. 요소 개수는 라이브러리가 크기 제한을 확인하기 전에 32비트 값으로 저장됩니다. 64비트 시스템에서는 4GB를 초과하는 개수가 하위 32비트로 축소됩니다. 검증 로직은 이 작은 값을 확인하고 호출이 성공하여, 호출자는 요청한 것보다 훨씬 작은 버퍼를 받게 됩니다. 네트워크 공격자나 사용자는 네트워크에서 가져온 요소 개수를 이 함수에 전달한 후 원래의 개수만큼 쓰기 작업을 수행하도록 프로그램을 조작할 수 있습니다. 이로 인해 할당된 짧은 버퍼의 범위를 초과하여 데이터가 써지는 버퍼 오버플로우가 발생합니다.",
+      "tags": [
+        "Samba",
+        "talloc"
+      ],
+      "action": "영향받는 대상(Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151236",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Samba talloc",
+          "affected": "2.6.0 미만",
+          "fixed": "2.6.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 60.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 삼바 talloc 메모리 할당 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-152148",
       "source": "NVD",
       "severity": "High",
@@ -2104,43 +2383,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 여러 Kubernetes 클러스터를 중앙에서 통합 관리할 수 있는 Red Hat 솔루션",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-151236",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-18",
-      "title": "Samba talloc 보안 취약점",
-      "affected": "Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종",
-      "summary": "libtalloc 라이브러리 패키지의 array allocator 내 talloc.c 파일에 있는 _talloc_realloc_array 함수에서 **숫자형 절단 오류(numeric truncation error)**가 발견되었습니다. 요소 개수는 라이브러리가 크기 제한을 확인하기 전에 32비트 값으로 저장됩니다. 64비트 시스템에서는 4GB를 초과하는 개수가 하위 32비트로 축소됩니다. 검증 로직은 이 작은 값을 확인하고 호출이 성공하여, 호출자는 요청한 것보다 훨씬 작은 버퍼를 받게 됩니다. 네트워크 공격자나 사용자는 네트워크에서 가져온 요소 개수를 이 함수에 전달한 후 원래의 개수만큼 쓰기 작업을 수행하도록 프로그램을 조작할 수 있습니다. 이로 인해 할당된 짧은 버퍼의 범위를 초과하여 데이터가 써지는 버퍼 오버플로우가 발생합니다.",
-      "tags": [
-        "Samba",
-        "talloc"
-      ],
-      "action": "영향받는 대상(Samba talloc (0 ~ 2.6.0 미만) / Red Hat Enterprise Linux 10 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151236",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Samba talloc",
-          "affected": "2.6.0 미만",
-          "fixed": "2.6.0 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 48.6,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 삼바 talloc 메모리 할당 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -12253,6 +12495,150 @@
       ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-124107",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1809 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) / Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) 외 10종",
+      "summary": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1809",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) / Microsoft Windows 10 Version 21H2 (10.0.19044.0 ~ 10.0.19044.7940 미만) 외 10종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124107",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2019",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
+      "translation_pending": true,
+      "epss": 0.3,
+      "epss_percentile": 23.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-124109",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Stack-based buffer overflow in Windows Local Security Authority (LSA) allows an authorized attacker to elevate privileges locally.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124109",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "Stack-based buffer overflow in Windows Local Security Authority (LSA) allows an authorized attacker to elevate privileges locally.",
+      "translation_pending": true,
+      "epss": 0.3,
+      "epss_percentile": 20.0,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-125534",
