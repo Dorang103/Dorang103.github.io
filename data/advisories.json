@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-21 18:07 KST",
+  "updated_at": "2026-12-21 19:05 KST",
   "advisories": [
     {
       "id": "KISA-73339",
@@ -93,6 +93,266 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-156301",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "saifyxpro HeadlessX 보안 취약점",
+      "affected": "saifyxpro HeadlessX (0 ~ 2.2.0 미만)",
+      "summary": "2.2.0 버전 미만의 HeadlessX는 Docker Compose 스택이 PostgreSQL과 Redis를 모든 인터페이스에 취약하거나 인증 없이 노출하는 기본 자격 증명 취약점이 있습니다. 인증되지 않은 원격 공격자가 postgres:postgres 계정으로 PostgreSQL에 로그인하거나 비밀번호가 없는 Redis에 접속하여 API 키, 작업 결과, 작업 큐 상태를 읽거나 변조할 수 있습니다.",
+      "tags": [
+        "saifyxpro",
+        "HeadlessX"
+      ],
+      "action": "영향받는 대상(saifyxpro HeadlessX (0 ~ 2.2.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156301",
+      "stacks": [
+        "linux_infra",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "saifyxpro HeadlessX",
+          "affected": "2.2.0 미만",
+          "fixed": "2.2.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 헤드리스X 자동화 및 큐 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156316",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "floci-io floci 부적절한 권한 관리 취약점",
+      "affected": "floci-io floci (1.5.10 ~ 2.7.0 미만)",
+      "summary": "2.7.0 버전 미만의 Floci 1.5.10 버전은 CodeBuild 에뮬레이션에서 인증되지 않은 공격자가 Docker 호스트를 탈취할 수 있는 부적절한 권한 관리 취약점이 있습니다. 공격자는 CreateProject에서 privilegedMode를 설정하거나 StartBuild에서 privilegedModeOverride를 설정하여 권한이 부여된 빌드 컨테이너를 실행하고, 호스트 블록 디바이스를 마운트하며 root 권한으로 명령을 실행할 수 있습니다.",
+      "tags": [
+        "floci-io",
+        "floci",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(floci-io floci (1.5.10 ~ 2.7.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156316",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "floci-io floci",
+          "affected": "1.5.10 ~ 2.7.0 미만",
+          "fixed": "2.7.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 플로시 AWS 서비스 에뮬레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156317",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "floci-io floci 보안 취약점",
+      "affected": "floci-io floci (1.5.8 ~ 2.7.0 미만)",
+      "summary": "2.7.0 버전 미만의 Floci 1.5.8 버전은 Lambda 핫 리로드(hot-reload) 기능에서 인증되지 않은 공격자가 Docker 호스트 파일 시스템에 접근할 수 있는 외부 파일 경로 제어 취약점이 있습니다. 공격자는 Code.S3Bucket을 핫 리로드로 설정하고 Code.S3Key에 절대 호스트 경로를 지정하여 CreateFunction 또는 UpdateFunctionCode를 호출함으로써 /var/task에 바인드 마운트하고 호스트 파일을 읽거나 쓸 수 있습니다.",
+      "tags": [
+        "floci-io",
+        "floci"
+      ],
+      "action": "영향받는 대상(floci-io floci (1.5.8 ~ 2.7.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156317",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "floci-io floci",
+          "affected": "1.5.8 ~ 2.7.0 미만",
+          "fixed": "2.7.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 플로시 AWS 서비스 에뮬레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156218",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Linksys WRT320N 메모리 버퍼 오류 취약점",
+      "affected": "Linksys WRT320N (1.0.05.002)",
+      "summary": "Linksys WRT320N 1.0.05.002 버전의 httpd 컴포넌트 내 get_merge_ipaddr 함수에서 취약점이 발견되었습니다. 조작을 통해 스택 기반 버퍼 오버플로우가 발생하며, 원격 공격이 가능합니다. 해당 익스플로잇은 공개되어 악용될 수 있습니다.",
+      "tags": [
+        "Linksys",
+        "WRT320N",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linksys WRT320N (1.0.05.002))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156218",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Linksys WRT320N",
+          "affected": "1.0.05.002",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W] 링크시스 Wi-Fi 공유기",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156298",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.6,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "getmaxun maxun 중요 기능 인증 누락 취약점",
+      "affected": "getmaxun maxun (0.0.28 ~ 0.1.1 미만)",
+      "summary": "0.1.1 버전 미만의 Maxun 0.0.28 버전은 browser/server.ts 파일에 인증 누락 취약점이 있어 /health 및 / 경로를 통해 인증되지 않은 Playwright launchServer WebSocket 엔드포인트가 노출됩니다. 인증되지 않은 공격자는 wsEndpoint를 탈취하고 Playwright로 연결하여 헤드리스 Chromium을 제어하며 file: URL을 통해 브라우저 프로세스가 접근할 수 있는 파일을 읽을 수 있습니다.",
+      "tags": [
+        "getmaxun",
+        "maxun",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(getmaxun maxun (0.0.28 ~ 0.1.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156298",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "getmaxun maxun",
+          "affected": "0.0.28 ~ 0.1.1 미만",
+          "fixed": "0.1.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 맥선 오픈소스 웹 스크래핑 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156319",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "Overwolf 보안 취약점",
+      "affected": "Overwolf (0 ~ 0.314.1.1 미만)",
+      "summary": "0.314.1.1 미만의 Windows용 Overwolf는 SYSTEM 권한으로 실행되는 Overwolf Updater 서비스에서 데이터 무결성 검증이 미흡한 취약점이 있습니다. 로컬 비관리자 사용자는 콘텐츠 진위 여부를 검증하지 못하는 업데이터 서비스를 악용하여 SYSTEM 권한으로 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Overwolf"
+      ],
+      "action": "영향받는 대상(Overwolf (0 ~ 0.314.1.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156319",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Overwolf",
+          "affected": "0.314.1.1 미만",
+          "fixed": "0.314.1.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 게임 플레이를 돕는 앱과 커뮤니티를 통합 제공하는 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156309",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "OPCFoundation UA-.NETStandard 보안 취약점",
+      "affected": "OPCFoundation UA-.NETStandard (0 ~ 1.5.378.210 미만)",
+      "summary": "1.5.378.210 버전 미만의 OPC UA .NET Standard Stack은 SessionManager.CreateSessionAsync에서 인증되지 않은 공격자가 세션 테이블을 고갈시킬 수 있는 자원 무제한 할당 취약점이 있습니다. 공격자가 ActivateSession 없이 CreateSession을 반복 호출하여 MaxSessionCount를 채우면 BadTooManySessions 오류가 발생하여 신규 또는 재연결 클라이언트가 차단됩니다.",
+      "tags": [
+        "OPCFoundation",
+        "UA-.NETStandard"
+      ],
+      "action": "영향받는 대상(OPCFoundation UA-.NETStandard (0 ~ 1.5.378.210 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156309",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "OPCFoundation UA-.NETStandard",
+          "affected": "1.5.378.210 미만",
+          "fixed": "1.5.378.210 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] OPC 재단 OPC UA .NET 표준 통신 스택",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-108370",
