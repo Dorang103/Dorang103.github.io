@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 21:31 KST",
+  "updated_at": "2026-12-22 22:42 KST",
   "advisories": [
     {
       "id": "CVE-2026-157031",
@@ -635,6 +635,38 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-3122",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "odh-model-controller에서 취약점이 발견되었습니다. 이 취약점으로 인해 원격 공격자가 Kubernetes ConfigMaps에 예상치 못한 데이터를 주입할 수 있습니다. NVIDIA NIM API에서 모델 메타데이터를 가져오는 `getModelData()` 함수가 응답을 제대로 검증하지 않으며, 이로 인해 InferenceService 조정기가 신뢰할 수 없는 데이터를 처리하게 될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3122",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 인공지능 및 머신러닝 워크로드를 위한 레드햇의 기업용 인공지능 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-157208",
       "source": "NVD",
       "severity": "High",
@@ -666,6 +698,130 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-132203",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 10 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종",
+      "summary": "QEMU의 xHCI 컨트롤러에서 취약점이 발견되었습니다. 컨트롤러가 수행하는 전송 완료 쓰기(MSI-X 메시지 또는 DMA 바운스 버퍼 라이트백)가 상위 PCIe 루트 포트의 브리지 제어 레지스터에 도달하여 컨트롤러 내부에서 동기식으로 실행되는 보조 버스 리셋을 트리거할 수 있습니다. 이 리셋은 중단된 코드가 여전히 사용하는 엔드포인트 및 전송 상태를 해제하여 Use-After-Free로 이어집니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132203",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업 환경에 최적화된 레드햇의 엔터프라이즈 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-144214",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 10 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종",
+      "summary": "QEMU의 e1000 네트워크 장치에서 취약점이 발견되었습니다. PHY 루프백 모드에서는 전송된 프레임이 동기식으로 수신되며, 수신 경로는 페이로드를 게스트가 지정한 주소에 씁니다. 권한이 있는 게스트가 수신 디스크립터를 PCIe 루트 포트의 슬롯 제어 레지스터를 가리키도록 설정하면, 수신 경로가 실행되는 동안 e1000 장치가 언플러그되고 해제되어 Use-After-Free가 발생합니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144214",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업 환경에 최적화된 레드햇의 엔터프라이즈 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-148665",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 10 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종",
+      "summary": "QEMU의 virtio-pci 구현에서 취약점이 발견되었습니다. Virtio는 정상적인 완료 과정의 일환으로 게스트가 지정한 데이터를 게스트가 지정한 주소에 기록합니다(쓰기 가능한 디스크립터 쓰기백 및 사용된 링 업데이트). 권한이 있는 게스트가 장치가 위치한 PCIe 루트 포트의 슬롯 제어 레지스터를 가리키게 할 수 있으며, 기본 핫 언플러그 기능으로 인해 QEMU는 이를 처리 중인 코드 내부에서 장치를 동기식으로 해제하고, 완료 경로는 이미 해제된 상태를 사용하여 Use-After-Free를 발생시킵니다. 이 결함 유형은 공개적으로 시연된 게스트-투-호스트 탈출에 사용된 적이 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148665",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업 환경에 최적화된 레드햇의 엔터프라이즈 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157256",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 10 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종",
+      "summary": "QEMU의 virtio-gpu 장치에서 취약점이 발견되었습니다. 장치가 명령을 처리하는 동안 권한이 있는 게스트는 명령의 장치 쓰기 가능 응답 버퍼를 루트 포트의 브리지 제어 레지스터의 ECAM 주소를 가리키도록 설정할 수 있습니다. 완료 시 바운스 버퍼 라이트백이 게스트가 지정한 응답 바이트를 PCI 설정 공간에 기록하여 보조 버스 리셋을 설정합니다. 이 리셋은 완료 작업 내부에 중첩되어 virtio-gpu에 동기식으로 도달하며, 외부 호출 스택이 여전히 완료 처리 중인 진행 중인 명령을 해제합니다. 이후 언와인드 과정에서 해당 명령을 다시 사용하고 해제하게 되어 힙 Use-After-Free(읽기 및 쓰기)와 이중 해제(Double Free)로 이어집니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157256",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업 환경에 최적화된 레드햇의 엔터프라이즈 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-85041",
       "source": "NVD",
       "severity": "High",
@@ -694,6 +850,37 @@
       ],
       "priority": "P2",
       "product_intro": "[H/W·S/W] 레드햇 라이트스피드로 구동되는 레드햇 USB 드라이브 및 관련 엔터프라이즈 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-3123",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 민감 정보 노출 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "TrustyAI LMEvalJob에서 결함이 발견되었습니다. 이 취약점은 모든 네임스페이스의 표준 편집 권한을 가진 사용자가 악성 git 저장소를 참조하는 LMEvalJob을 생성하여 보안 정책을 우회할 수 있게 합니다. `permitOnline: allow`가 설정된 경우 시스템은 `permitCodeExecution: deny` 정책을 적용하지 못하여, 저장소의 임의 Python 코드가 무조건 실행되는 결과를 습니다. 이로 인해 마운트된 시크릿 및 파드의 Kubernetes ServiceAccount 토큰과 같은 민감한 정보가 무단으로 유출될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3123",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 인공기능 모델을 구축하고 배포하는 기업용 AI 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -732,6 +919,54 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 지정된 디렉토리를 웹으로 간편하게 공유하는 Node.js 기반 파일 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125632",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Samba Red Hat 메모리 버퍼 오류 취약점",
+      "affected": "Samba (3.4.0 ~ 4.23.15 미만, 4.24.0 ~ 4.24.11 미만) / Red Hat Enterprise Linux 10 외 6종",
+      "summary": "Samba 패키지의 svcctl 서비스 내 srv_svcctl_nt.c 파일의 _svcctl_QueryServiceStatusEx 함수에서 힙 기반 버퍼 오버리드 취약점이 발견되었습니다. 서버가 서비스 상태를 짧은 내부 버퍼에 저장하고 응답 시 클라이언트가 요청한 전체 길이를 해당 버퍼에서 전송합니다. 인증 계정이 없는 네트워크 공격자나 사용자가 서버에 연결하여 기본 제공 서비스의 상태를 요청할 수 있습니다. 해당 요청이 36바이트 초과에서 최대 8192바이트까지 요구할 경우, 응답에 서비스 상태와 함께 요청을 처리한 프로세스의 제한된 메모리 영역이 포함됩니다.",
+      "tags": [
+        "Samba",
+        "Red Hat",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Samba (3.4.0 ~ 4.23.15 미만, 4.24.0 ~ 4.24.11 미만) / Red Hat Enterprise Linux 10 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125632",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Samba",
+          "affected": "3.4.0 ~ 4.23.15 미만",
+          "fixed": "4.23.15 이상"
+        },
+        {
+          "product": "Samba",
+          "affected": "4.24.0 ~ 4.24.11 미만",
+          "fixed": "4.24.11 이상"
+        },
+        {
+          "product": "Samba",
+          "affected": "4.25.0 ~ 4.25.4 미만",
+          "fixed": "4.25.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 윈도우 파일 및 인쇄 서비스를 리눅스에서 구현해 주는 오픈소스 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
