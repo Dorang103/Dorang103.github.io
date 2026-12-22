@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 18:26 KST",
+  "updated_at": "2026-12-22 20:05 KST",
   "advisories": [
     {
       "id": "CVE-2026-157031",
@@ -39,6 +39,133 @@
       "priority": "P1",
       "product_intro": "[S/W] 웹 기반의 Redis 데이터베이스 관리 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "KISA-73342",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Keycloak 제품 보안 업데이트 권고",
+      "affected": "Keycloak (26.8.3 미만) / Red Hat build of Keycloak (26.4 이상 26.4.19 미만) / Red Hat build of Keycloak (26.6 이상 26.6.10 미만) 외 1건",
+      "summary": "Red Hat社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 ~. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Keycloak에서 발생하는 Improper Enforcement of Behavioral Workflow 취약점(CVE-2026-127227)",
+      "tags": [
+        "Keycloak",
+        "CVE-2026-114461",
+        "CVE-2026-127227",
+        "보안업데이트"
+      ],
+      "action": "• Keycloak: 26.8.3 이상 버전으로 업데이트\n• Red Hat build of Keycloak: 26.4.19 이상 버전으로 업데이트\n• Red Hat build of Keycloak: 26.6.10 이상 버전으로 업데이트\n• Red Hat Single Sign-On: 7.6.15 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행 ~",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73342",
+      "versions": [
+        {
+          "product": "Keycloak",
+          "affected": "26.8.3 미만",
+          "fixed": "26.8.3 이상"
+        },
+        {
+          "product": "Red Hat build of Keycloak",
+          "affected": "26.4 이상 26.4.19 미만",
+          "fixed": "26.4.19 이상"
+        },
+        {
+          "product": "Red Hat build of Keycloak",
+          "affected": "26.6 이상 26.6.10 미만",
+          "fixed": "26.6.10 이상"
+        },
+        {
+          "product": "Red Hat Single Sign-On",
+          "affected": "7.6 이상 7.6.15 미만",
+          "fixed": "7.6.15 이상"
+        }
+      ],
+      "stacks": [
+        "linux_infra",
+        "web_app"
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.5,
+      "epss_percentile": 75.3,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73343",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "VMware 제품 보안 업데이트 권고",
+      "affected": "VMware ESX (9.1.x.x 이상 ESXi-9.1.2.0-25946735 미만) / VMware ESX (9.0.x.x 이상 ESXi-9.0.2.0200-25953133 미만) / VMware ESX (8.0 이상 ESXi80U3m-25926933 미만) 외 17건",
+      "summary": "Broadcom社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. VMware ESX, VMware Workstation, VMware Fusion, VMware Cloud Foundation, VMware Telco Cloud Platform에서 발생하는 Improper Restriction of Operations within the Bounds of a Memory Buffer 취약점(CVE-2026-149556)",
+      "tags": [
+        "VMware",
+        "CVE-2026-149556",
+        "CVE-2026-149557",
+        "보안업데이트"
+      ],
+      "action": "• VMware ESX: ESXi-9.1.2.0-25946735 이상 버전으로 업데이트\n• VMware ESX: ESXi-9.0.2.0200-25953133 이상 버전으로 업데이트\n• VMware ESX: ESXi80U3m-25926933 이상 버전으로 업데이트\n• VMware Workstation: 26H2 이상 버전으로 업데이트\n• VMware Fusion: 26H2 이상 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73343",
+      "versions": [
+        {
+          "product": "VMware ESX",
+          "affected": "9.1.x.x 이상 ESXi-9.1.2.0-25946735 미만",
+          "fixed": "ESXi-9.1.2.0-25946735 이상"
+        },
+        {
+          "product": "VMware ESX",
+          "affected": "9.0.x.x 이상 ESXi-9.0.2.0200-25953133 미만",
+          "fixed": "ESXi-9.0.2.0200-25953133 이상"
+        },
+        {
+          "product": "VMware ESX",
+          "affected": "8.0 이상 ESXi80U3m-25926933 미만",
+          "fixed": "ESXi80U3m-25926933 이상"
+        },
+        {
+          "product": "VMware Workstation",
+          "affected": "26H1 이상 26H2 미만",
+          "fixed": "26H2 이상"
+        },
+        {
+          "product": "VMware Fusion",
+          "affected": "26H1 이상 26H2 미만",
+          "fixed": "26H2 이상"
+        },
+        {
+          "product": "VMware Cloud Foundation (ESX)",
+          "affected": "5.x 이상 5.2.5 미만",
+          "fixed": "5.2.5 이상"
+        },
+        {
+          "product": "VMware Telco Cloud Platform (ESX)",
+          "affected": "5.0.x",
+          "fixed": "벤더 권고문 참고 (KB467817)"
+        },
+        {
+          "product": "VMware Telco Cloud Platform (ESX)",
+          "affected": "5.1.x",
+          "fixed": "벤더 권고문 참고 (KB467817)"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.3,
+      "epss_percentile": 71.3,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
     },
     {
       "id": "CVE-2026-135115",
@@ -89,6 +216,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-137688",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 10 해제 후 메모리 사용(Use-After-Free) 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종",
+      "summary": "QEMU의 vhost-net 구현체에서 취약점이 발견되었습니다. vhost-net 데이터 경로에 virtio-net 장치를 가진 게스트가 QEMU가 이미 해제한 링의 virtqueue를 다시 활성화(re-arm)할 수 있습니다. 이로 인해 호스트 커널의 vhost 워커가 게스트가 지정한 버퍼 인덱스와 길이를 포함한 사용된 링 항목을 해제된 QEMU 힙 메모리에 쓰게 됩니다. SELinux가 활성화된 빌드를 포함하여 QEMU 프로세스 내에서 코드 실행으로 이어지는 익스플로잇이 시연되었습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "해제 후 메모리 사용"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137688",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 전 세계 기업들이 서버용으로 널리 사용하는 레드햇의 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-156494",
       "source": "NVD",
       "severity": "High",
@@ -117,6 +275,37 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 레드햇사에서 기업 서버용으로 지원하는 안정성과 보안이 강화된 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-85041",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Pen Drive Powered by Red Hat Lightsp OS 명령어 인젝션 취약점",
+      "affected": "Red Hat Pen Drive Powered by Red Hat Lightspeed / Red Hat Enterprise Linux 10 외 4종",
+      "summary": "insights-core에서 취약점이 발견되었습니다. 실행 중인 프로세스 정보에서 파생된 실행 파일 경로에 대한 검증 부족으로, insights-client가 데이터를 수집하는 동안 로컬 공격자가 root 권한으로 임의 코드를 실행할 수 있습니다. 이 취약점은 자동으로 예약된 데이터 수집 중에 트리거될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Pen Drive Powered by Red Hat Lightsp",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat Pen Drive Powered by Red Hat Lightspeed / Red Hat Enterprise Linux 10 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85041",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] 레드햇 라이트스피드로 구동되는 레드햇 USB 드라이브 및 관련 엔터프라이즈 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
