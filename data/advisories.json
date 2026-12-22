@@ -1,12 +1,12 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-23 03:48 KST",
+  "updated_at": "2026-12-23 05:26 KST",
   "advisories": [
     {
       "id": "CVE-2026-138442",
       "source": "CISA KEV",
       "severity": "Critical",
-      "cvss": 9.3,
+      "cvss": 10.0,
       "kev": true,
       "date": "2026-12-22",
       "title": "ServiceNow AI Platform 안전하지 않은 리플렉션 취약점",
@@ -97,6 +97,44 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 웹 기반의 Redis 데이터베이스 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2021-48010",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "yibn2008 find-process OS 명령어 인젝션 취약점",
+      "affected": "yibn2008 find-process (1.0.1 ~ 1.4.5 미만)",
+      "summary": "find-process 1.4.5 미만(1.0.1 버전 이상) 버전의 lib/find_process.js에는 OS 명령 주입 취약점이 존재합니다. 공격자는 검증되지 않은 PID 값을 통해 ps 명령어에 셸 메타문자를 주입하여 Node.js 프로세스 권한으로 명령을 실행할 수 있습니다.",
+      "tags": [
+        "yibn2008",
+        "find-process",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(yibn2008 find-process (1.0.1 ~ 1.4.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-48010",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "yibn2008 find-process",
+          "affected": "1.0.1 ~ 1.4.5 미만",
+          "fixed": "1.4.5 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 프로세스 검색 및 관리를 지원하는 Node.js 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -254,44 +292,6 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 원격 Git 태그 조회를 지원하는 Node.js 라이브러리",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2021-48010",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": false,
-      "date": "2026-12-22",
-      "title": "yibn2008 find-process OS 명령어 인젝션 취약점",
-      "affected": "yibn2008 find-process (1.0.1 ~ 1.4.5 미만)",
-      "summary": "find-process 1.4.5 미만(1.0.1 버전 이상) 버전의 lib/find_process.js에는 OS 명령 주입 취약점이 존재합니다. 공격자는 검증되지 않은 PID 값을 통해 ps 명령어에 셸 메타문자를 주입하여 Node.js 프로세스 권한으로 명령을 실행할 수 있습니다.",
-      "tags": [
-        "yibn2008",
-        "find-process",
-        "OS 명령어 인젝션"
-      ],
-      "action": "영향받는 대상(yibn2008 find-process (1.0.1 ~ 1.4.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-48010",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "yibn2008 find-process",
-          "affected": "1.0.1 ~ 1.4.5 미만",
-          "fixed": "1.4.5 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 프로세스 검색 및 관리를 지원하는 Node.js 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -491,6 +491,131 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-119015",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Experience Manager Forms 6.5 ( 코드 인젝션 취약점",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종",
+      "summary": "Adobe Experience Manager Forms에 코드 생성 제어 부적절(코드 인젝션) 취약점이 존재하여 임의 코드 실행이 발생할 수 있습니다. 권한이 낮은 공격자가 사용자 상호작용 없이 악용할 수 있으며, 영향 범위가 변경됩니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Experience Manager Forms 6.5 (",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119015",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Experience Manager Forms 6.5 (OSGi)",
+          "affected": "6.5.25.0 이하",
+          "fixed": "6.5.25.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms 6.5 LTS (OSGi)",
+          "affected": "Service Pack 3 이하",
+          "fixed": "Service Pack 3 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms Cloud Service",
+          "affected": "2026.7.0 이하",
+          "fixed": "2026.7.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 및 양식 관리 웹 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-119016",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Experience Manager Forms 6.5 ( 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종",
+      "summary": "Adobe Experience Manager Forms에 신뢰할 수 없는 데이터의 역직렬화 취약점이 존재하여 임의 코드 실행이 발생할 수 있습니다. 권한이 낮은 공격자가 사용자 상호작용 없이 악용할 수 있으며, 영향 범위가 변경됩니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Experience Manager Forms 6.5 (",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119016",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Experience Manager Forms 6.5 (OSGi)",
+          "affected": "6.5.25.0 이하",
+          "fixed": "6.5.25.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms 6.5 LTS (OSGi)",
+          "affected": "Service Pack 3 이하",
+          "fixed": "Service Pack 3 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms Cloud Service",
+          "affected": "2026.7.0 이하",
+          "fixed": "2026.7.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 및 양식 관리 웹 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158189",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Multicluster Global Hub 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Multicluster Global Hub / Red Hat Multicluster Global Hub 5",
+      "summary": "Multicluster Global Hub 초기화 과정에서 잠재적인 권한 상승 취약점이 확인되었습니다. 테넌트가 생성한 인스턴스로 인해 테넌트 네임스페이스의 ServiceAccount가 과도한 클러스터 권한을 획득하여 시크릿(Secret) 등이 노출될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Multicluster Global Hub",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Multicluster Global Hub / Red Hat Multicluster Global Hub 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158189",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 멀티 클러스터 통합 관리 및 모니터링 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-121278",
       "source": "NVD",
       "severity": "Critical",
@@ -626,6 +751,42 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-77208",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Flowable 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Flowable (0 ~ 8.0.0)",
+      "summary": "Flowable 8.0.0 이하 버전은 process, case, task 변수 REST 엔드포인트에서 클래스 허용 목록 없이 ObjectInputStream으로 직렬화된 변수를 역직렬화하는 안전하지 않은 역직렬화 취약점을 포함합니다. access-rest-api 권한을 가진 인증된 공격자는 조작된 직렬화된 Java 객체를 업로드하여 애플리케이션 사용자 권한으로 임의의 운영체제 명령을 실행할 수 있습니다.",
+      "tags": [
+        "Flowable",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Flowable (0 ~ 8.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77208",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "Flowable",
+          "affected": "8.0.0 이하",
+          "fixed": "8.0.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 비즈니스 프로세스 관리(BPM) 및 워크플로우 엔진",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-126710",
       "source": "NVD",
       "severity": "High",
@@ -705,6 +866,54 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-71358",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.6,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Experience Manager Forms 6.5 ( 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종",
+      "summary": "Adobe Experience Manager Forms는 권한 상승을 유발할 수 있는 SSRF 취약점에 취약합니다. 이 취약점은 사용자 상호작용 없이 악용될 수 있으며, 영향 범위가 변경되었습니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Experience Manager Forms 6.5 (",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71358",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Experience Manager Forms 6.5 (OSGi)",
+          "affected": "6.5.25.0 이하",
+          "fixed": "6.5.25.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms 6.5 LTS (OSGi)",
+          "affected": "Service Pack 3 이하",
+          "fixed": "Service Pack 3 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms Cloud Service",
+          "affected": "2026.7.0 이하",
+          "fixed": "2026.7.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹사이트 및 디지털 양식 제작·관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-155128",
       "source": "NVD",
       "severity": "High",
@@ -764,6 +973,49 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 전 세계 기업들이 서버용으로 널리 사용하는 레드햇의 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-77229",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Camunda 8 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Camunda 8 (8.9.0 ~ 8.9.18 미만, 8.10.0-alpha4 ~ 8.10.0-alpha5)",
+      "summary": "Camunda 8.9.0(8.9.18 미만) 및 8.10.0-alpha4~8.10.0-alpha5 버전은 Zeebe 클러스터 전송 과정에서 안전하지 않은 역직렬화 취약점을 포함합니다. Namespaces.BASIC이 Guava의 Maps.immutableEntry가 반환하는 맵 엔트리 타입에 Kryo의 JavaSerializer를 등록하며, JavaSerializer는 Kryo의 등록 허용 목록을 무시하는 java.io.ObjectInputStream을 호출합니다. 이로 인해 SWIM 가십, 클러스터 이벤트, 유니캐스트, Raft 경로에서 setRegistrationRequired(true) 설정에도 불구하고 맵 엔트리의 키나 값에 중첩된 객체 그래프가 재구성됩니다.",
+      "tags": [
+        "Camunda",
+        "Camunda 8",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Camunda 8 (8.9.0 ~ 8.9.18 미만, 8.10.0-alpha4 ~ 8.10.0-alpha5))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77229",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "Camunda 8",
+          "affected": "8.9.0 ~ 8.9.18 미만",
+          "fixed": "8.9.18 이상"
+        },
+        {
+          "product": "Camunda 8",
+          "affected": "8.10.0-alpha4 ~ 8.10.0-alpha5",
+          "fixed": "8.10.0-alpha5 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 오픈 플랫폼 기반 워크플로우 및 BPM 엔진",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1100,6 +1352,53 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-132867",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Experience Manager Forms 6.5 ( 경로 탐색(Path Traversal) 취약점",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종",
+      "summary": "Adobe Experience Manager Forms에 디렉토리 경로 제한 부적절(패스 트래버설) 취약점이 존재하여 임의 파일 읽기가 발생할 수 있습니다. 공격자가 사용자 상호작용 없이 민간한 파일에 접근할 수 있으며, 영향 범위가 변경됩니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Experience Manager Forms 6.5 (",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(Adobe Experience Manager Forms 6.5 (OSGi) (0 ~ 6.5.25.0) / Adobe Experience Manager Forms 6.5 LTS (OSGi) (0 ~ Service Pack 3) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132867",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Experience Manager Forms 6.5 (OSGi)",
+          "affected": "6.5.25.0 이하",
+          "fixed": "6.5.25.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms 6.5 LTS (OSGi)",
+          "affected": "Service Pack 3 이하",
+          "fixed": "Service Pack 3 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager Forms Cloud Service",
+          "affected": "2026.7.0 이하",
+          "fixed": "2026.7.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 및 양식 관리 웹 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-3123",
       "source": "NVD",
       "severity": "High",
@@ -1195,9 +1494,7 @@
       ],
       "action": "영향받는 대상(cms-sw cmssw (0 ~ CMSSW_20_0_0_patch2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157271",
-      "stacks": [
-        "db"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "cms-sw cmssw",
@@ -1209,8 +1506,7 @@
       "epss": null,
       "epss_percentile": null,
       "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 입자물리학 연구를 위해 개발된 개방형 시뮬레이션 및 데이터 분석 소프트웨어",
@@ -1252,6 +1548,49 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 지정된 디렉토리를 웹으로 간편하게 공유하는 Node.js 기반 파일 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157079",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Weaver Network e-cology SQL 인젝션 취약점",
+      "affected": "Weaver Network e-cology (9.0.0, 9.00.2112.03.220528)",
+      "summary": "Weaver Network e-cology 9.0.0/9.00.2112.03.220528의 Public Browser API(RequestBrowserService.java) 내 getFromSql 함수에서 spellSqlWhere 인자 조작으로 인한 SQLi 취약점이 발견되었습니다. 원격 공격이 가능하며 공격 코드가 공개되었습니다.",
+      "tags": [
+        "Weaver Network",
+        "e-cology",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(Weaver Network e-cology (9.0.0, 9.00.2112.03.220528))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157079",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "Weaver Network e-cology",
+          "affected": "9.0.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Weaver Network e-cology",
+          "affected": "9.00.2112.03.220528",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 중국 기업용 통합 협업 및 사내 포털 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1422,42 +1761,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-156935",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": false,
-      "date": "2026-12-21",
-      "title": "SModelS 보안 취약점",
-      "affected": "smodels (0 ~ 3.3.0 미만)",
-      "summary": "SModelS 3.3.0 미만 버전은 DatabaseServer.lookUpResult() 함수의 eval injection 취약점을 통해 인증되지 않은 공격자가 조작된 쿼리 패킷을 전송하여 코드를 실행할 수 있는 취약점이 있습니다. 인증되지 않은 데이터베이스 서버 소켓에 연결할 수 있는 공격자는 마지막 콜론 구분 쿼리 필드에 파이썬 코드를 삽입하여 서버 사용자 권한으로 코드를 실행할 수 있습니다.",
-      "tags": [
-        "SModelS"
-      ],
-      "action": "영향받는 대상(smodels (0 ~ 3.3.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156935",
-      "stacks": [
-        "db"
-      ],
-      "versions": [
-        {
-          "product": "smodels",
-          "affected": "3.3.0 미만",
-          "fixed": "3.3.0 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 1.0,
-      "epss_percentile": 63.6,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 입자물리학 현상학 분석용 파이썬 소프트웨어",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-156316",
       "source": "NVD",
       "severity": "Critical",
@@ -1605,6 +1908,39 @@
       ],
       "priority": "P2",
       "product_intro": "[H/W] 링크시스 Wi-Fi 공유기",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156935",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-21",
+      "title": "SModelS 보안 취약점",
+      "affected": "smodels (0 ~ 3.3.0 미만)",
+      "summary": "SModelS 3.3.0 미만 버전은 DatabaseServer.lookUpResult() 함수의 eval injection 취약점을 통해 인증되지 않은 공격자가 조작된 쿼리 패킷을 전송하여 코드를 실행할 수 있는 취약점이 있습니다. 인증되지 않은 데이터베이스 서버 소켓에 연결할 수 있는 공격자는 마지막 콜론 구분 쿼리 필드에 파이썬 코드를 삽입하여 서버 사용자 권한으로 코드를 실행할 수 있습니다.",
+      "tags": [
+        "SModelS"
+      ],
+      "action": "영향받는 대상(smodels (0 ~ 3.3.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156935",
+      "stacks": [],
+      "versions": [
+        {
+          "product": "smodels",
+          "affected": "3.3.0 미만",
+          "fixed": "3.3.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 63.6,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 입자물리학 현상학 분석용 파이썬 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -14713,6 +15049,78 @@
       "pre_auth_remote": false,
       "epss": 0.3,
       "epss_percentile": 23.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 윈도우 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-125595",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows Shell의 힙 기반 버퍼 오버플로우 취약점으로 인해 로컬에서 인증된 공격자가 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125595",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 24.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
