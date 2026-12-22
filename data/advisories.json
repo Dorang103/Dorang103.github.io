@@ -1,7 +1,45 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 10:57 KST",
+  "updated_at": "2026-12-22 12:35 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-157031",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "joeferner redis-commander 중요 기능 인증 누락 취약점",
+      "affected": "joeferner redis-commander (0.7.0 ~ 1.0.2 미만)",
+      "summary": "Redis-commander 1.0.2 미만 버전의 createApp() 함수에서 인증 누락 취약점이 존재합니다. 정적 HTTP Basic 인증 자격 증명 없이 SSO JWT 로그인만 설정된 경우 인증이 비활성화됩니다. 인증되지 않은 공격자는 API v3 및 레거시 라우트를 직접 호출하거나 /api/v3/auth/sso 또는 빈 자격 증명 로그인을 통해 세션 토큰을 획득하여 키를 읽기, 수정, 삭제하고 Redis 명령어를 실행할 수 있습니다.",
+      "tags": [
+        "joeferner",
+        "redis-commander",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(joeferner redis-commander (0.7.0 ~ 1.0.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157031",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "joeferner redis-commander",
+          "affected": "0.7.0 ~ 1.0.2 미만",
+          "fixed": "1.0.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹 기반의 Redis 데이터베이스 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "KISA-73339",
       "source": "KISA 보호나라",
