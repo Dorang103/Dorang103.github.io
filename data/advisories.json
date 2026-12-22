@@ -1,7 +1,66 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-23 02:11 KST",
+  "updated_at": "2026-12-23 03:48 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-138442",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": true,
+      "date": "2026-12-22",
+      "title": "ServiceNow AI Platform 안전하지 않은 리플렉션 취약점",
+      "affected": "ServiceNow AI Platform",
+      "summary": "ServiceNow AI Platform에서 인증되지 않은 원격 공격자가 스크립트 샌드박스 제한을 우회하여 임의의 코드를 실행할 수 있는 안전하지 않은 리플렉션(외부 제어 입력에 의한 클래스/코드 선택) 취약점이 발견되었습니다.",
+      "tags": [
+        "ServiceNow",
+        "ServiceNow AI Platform",
+        "악용확인"
+      ],
+      "action": "1) 제조사(ServiceNow AI Platform) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-25",
+      "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 1.6,
+      "epss_percentile": 76.9,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업 업무 자동화 및 AI 솔루션 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-145459",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": true,
+      "date": "2026-12-22",
+      "title": "Apple iOS 및 iPadOS SQL 인젝션 취약점",
+      "affected": "Apple iOS and iPadOS",
+      "summary": "Apple iOS 및 iPadOS의 MobileBackup에서 백업 중 조작된 SQLite 데이터베이스를 처리할 때 임의 코드 실행으로 이어질 수 있는 SQL 인젝션 취약점이 존재합니다.",
+      "tags": [
+        "Apple",
+        "iOS and iPadOS",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Apple iOS and iPadOS) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-25",
+      "url": "https://support.apple.com/en-us/150281",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 30.9,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[OS] Apple 스마트폰 및 태블릿 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-157031",
       "source": "NVD",
@@ -401,37 +460,6 @@
       "translator": "kisa_original"
     },
     {
-      "id": "CVE-2026-11599",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.9,
-      "kev": false,
-      "date": "2026-12-22",
-      "title": "Red Hat OpenShift AI (RHOAI) 서버 측 요청 위조(SSRF) 취약점",
-      "affected": "Red Hat OpenShift AI (RHOAI)",
-      "summary": "Red Hat OpenShift AI (RHOAI) odh-model-controller에서 취약점이 발견되었습니다. 이 컨트롤러는 적절한 검증 없이 InferenceService 리소스의 URL 어노테이션을 처리합니다. 표준 편집 권한을 가진 사용자는 어노테이션을 공격자가 제어하는 URL로 설정하여 이를 악용할 수 있습니다. 이로 인해 컨트롤러가 공격자에게 Service Account(SA) 베어러 토큰을 전송하게 되어, 클러스터 전반에 영향을 미치는 cluster-admin으로의 권한 상승이 가능해집니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat OpenShift AI (RHOAI)",
-        "서버 측 요청 위조"
-      ],
-      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11599",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 기업용 인공지능(AI) 및 머신러닝(ML) 통합 플랫폼",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-156546",
       "source": "NVD",
       "severity": "Critical",
@@ -460,6 +488,79 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 기반의 클라우드 컴퓨팅 플랫폼 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-121278",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Experience Manager 6.5 LTS 경로 탐색(Path Traversal) 취약점",
+      "affected": "Adobe Experience Manager 6.5 LTS (0 ~ SP3) / Adobe Experience Manager 6.5 (0 ~ 6.5.26)",
+      "summary": "Adobe Experience Manager에 권한이 낮은 공격자가 사용자 상호작용 없이 임의의 코드를 실행할 수 있는 경로 순회(Path Traversal) 취약점이 존재합니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Experience Manager 6.5 LTS",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(Adobe Experience Manager 6.5 LTS (0 ~ SP3) / Adobe Experience Manager 6.5 (0 ~ 6.5.26))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121278",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Experience Manager 6.5 LTS",
+          "affected": "SP3 이하",
+          "fixed": "SP3 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Experience Manager 6.5",
+          "affected": "6.5.26 이하",
+          "fixed": "6.5.26 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Adobe 웹 콘텐츠 및 디지털 경험 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-11599",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "Red Hat OpenShift AI (RHOAI) odh-model-controller에서 취약점이 발견되었습니다. 이 컨트롤러는 적절한 검증 없이 InferenceService 리소스의 URL 어노테이션을 처리합니다. 표준 편집 권한을 가진 사용자는 어노테이션을 공격자가 제어하는 URL로 설정하여 이를 악용할 수 있습니다. 이로 인해 컨트롤러가 공격자에게 Service Account(SA) 베어러 토큰을 전송하게 되어, 클러스터 전반에 영향을 미치는 cluster-admin으로의 권한 상승이 가능해집니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11599",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 인공지능(AI) 및 머신러닝(ML) 통합 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -666,6 +767,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155942",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Connectivity Link 1 권한 상승 취약점",
+      "affected": "Red Hat Connectivity Link 1 / Red Hat OpenShift AI (RHOAI)",
+      "summary": "kuadrant-operator에서 취약점이 발견되었습니다. OLM(Operator Lifecycle Manager) 내의 부적절한 역할 집계 규칙으로 인해 네임스페이스 범위의 사용자가 커스텀 리소스를 통해 의도치 않은 RBAC 권한을 획득하게 됩니다. 제한된 네임스페이스 권한을 가진 인증된 사용자가 이 취약점을 악용하여 권한 상승을 달성할 수 있으며, 이를 통해 공격자는 네임스페이스 간의 민감한 시크릿 읽기를 포함하여 할당된 범위를 넘어선 리소스에 접근할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Connectivity Link 1",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(Red Hat Connectivity Link 1 / Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155942",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] API 관리 및 인공지능/머신러닝 워크로드를 지원하는 쿠버네티스 기반 통합 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-3122",
       "source": "NVD",
       "severity": "High",
@@ -695,6 +827,90 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 인공지능 및 머신러닝 워크로드를 위한 레드햇의 기업용 인공지능 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-140227",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Photoshop 2027 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "Adobe Photoshop 2027 (0 ~ 28.0) / Adobe Photoshop 2026 (0 ~ 27.11.1)",
+      "summary": "Photoshop Desktop에서 사용자가 악성 파일을 열어야만 트리거되며, 임의 코드 실행으로 이어질 수 있는 범위를 벗어난 쓰기(Out-of-bounds Write) 취약점이 존재합니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Photoshop 2027",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(Adobe Photoshop 2027 (0 ~ 28.0) / Adobe Photoshop 2026 (0 ~ 27.11.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140227",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Photoshop 2027",
+          "affected": "28.0 이하",
+          "fixed": "28.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Photoshop 2026",
+          "affected": "27.11.1 이하",
+          "fixed": "27.11.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Adobe 디지털 이미지 편집 및 디자인 프로그램",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-140228",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Adobe Photoshop 2027 원격 코드 실행(RCE) 취약점",
+      "affected": "Adobe Photoshop 2027 (0 ~ 28.0) / Adobe Photoshop 2026 (0 ~ 27.11.1)",
+      "summary": "Photoshop Desktop 제품에서 스택 기반 버퍼 오버플로우 취약점이 발견되었습니다. 현재 사용자의 권한으로 임의 코드 실행이 가능할 수 있으며, 공격을 위해서는 사용자가 악성 파일을 열어야 하는 상호작용이 필요합니다.",
+      "tags": [
+        "Adobe",
+        "Adobe Photoshop 2027",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(Adobe Photoshop 2027 (0 ~ 28.0) / Adobe Photoshop 2026 (0 ~ 27.11.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140228",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Adobe Photoshop 2027",
+          "affected": "28.0 이하",
+          "fixed": "28.0 이후 패치 버전"
+        },
+        {
+          "product": "Adobe Photoshop 2026",
+          "affected": "27.11.1 이하",
+          "fixed": "27.11.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 이미지 편집 및 디자인 작업을 수행하는 그래픽 디자인 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -10873,6 +11089,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-148706",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-09",
+      "title": "N-able N-central 원격 코드 실행(RCE) 취약점",
+      "affected": "N-able N-central (0 ~ 2026.4.1 HF5 미만)",
+      "summary": "N-able N-central 2026.4.1 HF5 미만 버전에서 인증된 저권한 공격자가 임의의 Java 클래스를 로드하여 N-central 서비스 권한으로 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "N-able",
+        "N-central",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(N-able N-central (0 ~ 2026.4.1 HF5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://me.n-able.com/s/security-advisory/aArVy0000002tYHKAY",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "N-able N-central",
+          "affected": "2026.4.1 HF5 미만",
+          "fixed": "2026.4.1 HF5 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.0,
+      "epss_percentile": 63.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IT 인프라 및 원격 모니터링 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-147994",
       "source": "NVD",
       "severity": "High",
@@ -13750,6 +14003,77 @@
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트의 PC 및 워크스테이션용 운영체제",
       "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-125605",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 보안 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows Hyper-V의 오프바이원(Off-by-one) 오류로 인해 인증된 공격자가 로컬에서 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125605",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 21.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] Microsoft 가상화 기술 및 운영체제 제품군",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-122874",
