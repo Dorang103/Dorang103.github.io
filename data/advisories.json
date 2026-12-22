@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-22 20:05 KST",
+  "updated_at": "2026-12-22 21:31 KST",
   "advisories": [
     {
       "id": "CVE-2026-157031",
@@ -38,6 +38,239 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 웹 기반의 Redis 데이터베이스 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2017-20293",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "espadrine localeval 코드 인젝션 취약점",
+      "affected": "espadrine localeval (0 ~ 15.3.0 미만)",
+      "summary": "localeval 15.3.0 미만 버전의 localeval() 및 child.js 메시지 핸들러에는 샌드박스 탈출 취약점이 존재합니다. 공격자는 vm.runInNewContext()를 우회하여 호스트의 Function 생성자에 접근하고, process 객체를 획득한 뒤 child_process를 로드하여 Node.js 프로세스 권한으로 OS 명령을 실행할 수 있습니다.",
+      "tags": [
+        "espadrine",
+        "localeval",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(espadrine localeval (0 ~ 15.3.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-20293",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "espadrine localeval",
+          "affected": "15.3.0 미만",
+          "fixed": "15.3.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 자바스크립트 코드 평가를 수행하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2019-25787",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "luoshaohua require-node 경로 탐색(Path Traversal) 취약점",
+      "affected": "luoshaohua require-node (1.1.5 ~ 1.3.4 미만, 2.0.0 ~ 2.0.4 미만)",
+      "summary": "require-node 1.3.4 미만(1.1.5 버전 이상) 및 2.0.4 미만(2.0.0 버전 이상)의 index.js 내 getModuleInstance()에는 경로 순회 취약점이 존재합니다. 인증되지 않은 공격자는 POST 요청 본문에 ../ 시퀀스를 포함하여 임의의 모듈을 로드하고, Node.js 프로세스 권한으로 명령을 실행할 수 있습니다.",
+      "tags": [
+        "luoshaohua",
+        "require-node",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(luoshaohua require-node (1.1.5 ~ 1.3.4 미만, 2.0.0 ~ 2.0.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-25787",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "luoshaohua require-node",
+          "affected": "1.1.5 ~ 1.3.4 미만",
+          "fixed": "1.3.4 이상"
+        },
+        {
+          "product": "luoshaohua require-node",
+          "affected": "2.0.0 ~ 2.0.4 미만",
+          "fixed": "2.0.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] Node.js 환경에서 모듈 로드를 지원하는 패키지",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2019-25789",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "friedrith node-wifi OS 명령어 인젝션 취약점",
+      "affected": "friedrith node-wifi (0 ~ 2.0.12 미만)",
+      "summary": "node-wifi 2.0.12 미만 버전에는 OS 명령 주입 취약점이 존재합니다. 공격자는 connect() 또는 deleteConnection()에 조작된 SSID나 비밀번호를 입력하여 nmcli, networksetup, netsh 명령어의 인용부호를 탈출하고 셸 메타문자를 삽입함으로써, Node.js 프로세스 권한으로 OS 명령을 실행할 수 있습니다.",
+      "tags": [
+        "friedrith",
+        "node-wifi",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(friedrith node-wifi (0 ~ 2.0.12 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-25789",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "friedrith node-wifi",
+          "affected": "2.0.12 미만",
+          "fixed": "2.0.12 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 와이파이 네트워크 관리를 지원하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2020-37292",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "sh0ji git-tags-remote OS 명령어 인젝션 취약점",
+      "affected": "sh0ji git-tags-remote (0 ~ 1.0.4 미만)",
+      "summary": "git-tags-remote 1.0.4 미만 버전의 lsRemoteTags() 헬퍼에는 OS 명령 주입 취약점이 존재합니다. 공격자는 get() 또는 latest()에 세미콜론, 백틱 등의 셸 메타문자가 포함된 조작된 저장소 인수를 전달하여 Node.js 프로세스 권한으로 OS 명령을 실행할 수 있습니다.",
+      "tags": [
+        "sh0ji",
+        "git-tags-remote",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(sh0ji git-tags-remote (0 ~ 1.0.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-37292",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "sh0ji git-tags-remote",
+          "affected": "1.0.4 미만",
+          "fixed": "1.0.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 원격 Git 태그 조회를 지원하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2020-37293",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "keymetrics vizion OS 명령어 인젝션 취약점",
+      "affected": "keymetrics vizion (0 ~ 2.1.0 미만)",
+      "summary": "Keymetrics vizion 2.1.0 미만 버전의 git.revert()에는 OS 명령 주입 취약점이 존재합니다. 공격자는 revertTo()의 revision 인자에 세미콜론, 백틱 등의 셸 메타문자를 주입하여 Node.js 프로세스 권한으로 OS 명령을 실행할 수 있습니다.",
+      "tags": [
+        "keymetrics",
+        "vizion",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(keymetrics vizion (0 ~ 2.1.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-37293",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "keymetrics vizion",
+          "affected": "2.1.0 미만",
+          "fixed": "2.1.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] Git 저장소 버전 추적을 지원하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2021-48010",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "yibn2008 find-process OS 명령어 인젝션 취약점",
+      "affected": "yibn2008 find-process (1.0.1 ~ 1.4.5 미만)",
+      "summary": "find-process 1.4.5 미만(1.0.1 버전 이상) 버전의 lib/find_process.js에는 OS 명령 주입 취약점이 존재합니다. 공격자는 검증되지 않은 PID 값을 통해 ps 명령어에 셸 메타문자를 주입하여 Node.js 프로세스 권한으로 명령을 실행할 수 있습니다.",
+      "tags": [
+        "yibn2008",
+        "find-process",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(yibn2008 find-process (1.0.1 ~ 1.4.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-48010",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "yibn2008 find-process",
+          "affected": "1.0.1 ~ 1.4.5 미만",
+          "fixed": "1.4.5 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 프로세스 검색 및 관리를 지원하는 Node.js 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -168,6 +401,68 @@
       "translator": "kisa_original"
     },
     {
+      "id": "CVE-2026-134857",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 권한 상승 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "trustyai-service-operator에서 취약점이 발견되었습니다. 과도하게 허용된 RBAC 권한과 누락된 Pod 사양 검증으로 인해, 인증된 사용자가 전체 클러스터 관리자 권한까지 권한 상승을 달성할 수 있습니다. 공격자는 임의의 볼륨 마운트와 커스텀 컨테이너를 사용하여 모든 클러스터 네임스페이스에 평가 작업을 생성함으로써, 클러스터 시크릿 및 암호화 서명 키를 포함한 민감한 데이터에 접근할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "권한 상승"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134857",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 인공지능(AI) 및 머신러닝(ML) 통합 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-11599",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "Red Hat OpenShift AI (RHOAI) odh-model-controller에서 취약점이 발견되었습니다. 이 컨트롤러는 적절한 검증 없이 InferenceService 리소스의 URL 어노테이션을 처리합니다. 표준 편집 권한을 가진 사용자는 어노테이션을 공격자가 제어하는 URL로 설정하여 이를 악용할 수 있습니다. 이로 인해 컨트롤러가 공격자에게 Service Account(SA) 베어러 토큰을 전송하게 되어, 클러스터 전반에 영향을 미치는 cluster-admin으로의 권한 상승이 가능해집니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11599",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 인공지능(AI) 및 머신러닝(ML) 통합 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-135115",
       "source": "NVD",
       "severity": "High",
@@ -213,6 +508,68 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 윈도우 파일/프린터 공유 기능을 리눅스에서 구현해 주는 오픈소스 S/W",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-126710",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift AI (RHOAI) 서비스 거부(DoS) 취약점",
+      "affected": "Red Hat OpenShift AI (RHOAI)",
+      "summary": "models-as-a-service에서 취약점이 발견되었습니다. 이 서비스는 OpenID Connect (OIDC) 인증 토큰에서 사용자 신원을 확인할 때 변경 불가능한 식별자 대신 변경 가능한 표시 이름을 잘못 사용합니다. 동일한 테넌트를 공유하는 인증된 공격자는 자신의 표시 이름을 타겟 사용자와 일치하도록 설정하여 이 취약점을 악용할 수 있습니다. 이를 통해 공격자는 피해자를 사칭하고, 모델 구독에 대한 무단 접근 권한을 얻으며, 피해자의 API 키를 생성 또는 취소하여 잠재적으로 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift AI (RHOAI)",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift AI (RHOAI))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126710",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 인공지능(AI) 및 머신러닝(ML) 통합 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155128",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat OpenShift API for Data Protection OS 명령어 인젝션 취약점",
+      "affected": "Red Hat OpenShift API for Data Protection",
+      "summary": "OADP self-service에서 취약점이 발견되었습니다. 비관리자 백업이 활성화된 경우, 네임스페이스 테넌트가 조작된 credential_process가 포함된 AWS 자격 증명 Secret을 제공할 수 있습니다. 컨트롤러는 해당 Secret을 openshift-adp로 복사하고, Velero가 이를 AWS 공유 설정으로 로드하여, 광범위한 클러스터 권한으로 Velero Pod 내에서 임의 명령 실행을 초래합니다.",
+      "tags": [
+        "Red Hat",
+        "OpenShift API for Data Protection",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift API for Data Protection)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155128",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] OpenShift 환경을 위한 데이터 보호 및 백업/복구 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -278,6 +635,37 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157208",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "Red Hat Enterprise Linux 6 메모리 버퍼 오류 취약점",
+      "affected": "Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7",
+      "summary": "ImageMagick에서 취약점이 발견되었습니다. 이 문제는 CVE-2026-116149에 대한 불완전한 수정으로 인해 발생합니다. bzip2 압축 이미지 처리 시 발생하던 스택 기반 버퍼 오버플로우에 대한 이전 조치에 상태 검사 작동에 필요한 필수 오류 기록 로직이 누락되었습니다. 그 결과, 조작된 bzip2 압축 이미지가 디코딩 중 여전히 스택 메모리를 덮어써 메모리 손상이나 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 6",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 6 / Red Hat Enterprise Linux 7)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157208",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 레드햇 엔터프라이즈 리눅스 6 및 7 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-85041",
       "source": "NVD",
       "severity": "High",
@@ -306,6 +694,81 @@
       ],
       "priority": "P2",
       "product_intro": "[H/W·S/W] 레드햇 라이트스피드로 구동되는 레드햇 USB 드라이브 및 관련 엔터프라이즈 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2018-25446",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "remy servedir 경로 탐색(Path Traversal) 취약점",
+      "affected": "remy servedir (0 ~ 1.0.1 미만)",
+      "summary": "1.0.1 이전 버전의 Servedir의 lib/servedir.js에 경로 순회(Path Traversal) 취약점이 존재하여, 인증되지 않은 원격 공격자가 제공된 루트 디렉토리 외부의 파일을 읽을 수 있습니다. 공격자는 검증 없이 디코딩 및 결합되는 일반 또는 URL 인코딩된 상위 디렉토리 이동 시퀀스를 포함한 요청을 보내어, Node.js 프로세스가 읽을 수 있는 모든 파일을 읽을 수 있습니다.",
+      "tags": [
+        "remy",
+        "servedir",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(remy servedir (0 ~ 1.0.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-25446",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "remy servedir",
+          "affected": "1.0.1 미만",
+          "fixed": "1.0.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 지정된 디렉토리를 웹으로 간편하게 공유하는 Node.js 기반 파일 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2021-48031",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "kellyselden rfc6902-ordered 보안 취약점",
+      "affected": "kellyselden rfc6902-ordered (0.1.0 ~ 11.1.1 미만)",
+      "summary": "11.1.1 이전 버전의 rfc6902-ordered 0.1.0에 applyPatch() 내 프로토타입 오염(Prototype Pollution) 취약점이 존재하여, 공격자가 add 작업의 __proto__ 경로 세그먼트를 통해 Object.prototype을 수정할 수 있습니다. JSON Patch와 대상 문서를 모두 제어하는 공격자는 addToObjectAtIndex()를 통해 속성을 주입하여 Node.js 프로세스의 모든 객체에 영향을 미칠 수 있습니다.",
+      "tags": [
+        "kellyselden",
+        "rfc6902-ordered"
+      ],
+      "action": "영향받는 대상(kellyselden rfc6902-ordered (0.1.0 ~ 11.1.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-48031",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "kellyselden rfc6902-ordered",
+          "affected": "0.1.0 ~ 11.1.1 미만",
+          "fixed": "11.1.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] JSON Patch 스펙을 순서대로 적용하는 JavaScript 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
