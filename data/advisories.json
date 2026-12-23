@@ -1,7 +1,97 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-23 08:13 KST",
+  "updated_at": "2026-12-23 09:45 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-158335",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Gravitee API Management 명령어 인젝션 취약점",
+      "affected": "Gravitee API Management (0 ~ 4.10.35 미만, 4.11.0 ~ 4.11.32 미만)",
+      "summary": "Gravitee API Management 4.10.35 미만, 4.11.32 미만, 4.12.26 미만, 4.13.2 미만 버전의 PlanBasedAuthenticationHandler.canHandleSelectionRule()에 표현식 언어 주입(Expression Language Injection) 취약점이 존재하여 플랜 관리자가 코드를 실행할 수 있습니다. API OWNER 플랜 관리 권한을 가진 사용자는 T(java.lang.Runtime).getRuntime().exec()를 호출하는 SpEL 선택 규칙을 저장할 수 있으며, 게이트웨이가 모든 요청 시 이를 평가하여 게이트웨이 서비스 계정 권한으로 OS 명령어를 실행합니다.",
+      "tags": [
+        "Gravitee",
+        "Gravitee API Management",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Gravitee API Management (0 ~ 4.10.35 미만, 4.11.0 ~ 4.11.32 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158335",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "Gravitee API Management",
+          "affected": "4.10.35 미만",
+          "fixed": "4.10.35 이상"
+        },
+        {
+          "product": "Gravitee API Management",
+          "affected": "4.11.0 ~ 4.11.32 미만",
+          "fixed": "4.11.32 이상"
+        },
+        {
+          "product": "Gravitee API Management",
+          "affected": "4.12.0 ~ 4.12.26 미만",
+          "fixed": "4.12.26 이상"
+        },
+        {
+          "product": "Gravitee API Management",
+          "affected": "4.13.0 ~ 4.13.2 미만",
+          "fixed": "4.13.2 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] API 게이트웨이 및 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158338",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "maugenst zip-a-folder 경로 탐색(Path Traversal) 취약점",
+      "affected": "maugenst zip-a-folder (2.0.0 ~ 7.0.1 미만)",
+      "summary": "zip-a-folder 2.0.0 이상 7.0.1 미만 버전의 collectGlobEntries()에 경로 순회 취약점이 존재하여 source 인자를 제어하는 공격자가 작업 디렉터리 외부에 있는 파일을 패키징할 수 있습니다. 공격자는 zip(), tar(), sevenZip()에 절대 경로 또는 '..' glob 패턴을 전달하여 Node.js 프로세스가 읽을 수 있는 모든 파일을 노출시킬 수 있습니다.",
+      "tags": [
+        "maugenst",
+        "zip-a-folder",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(maugenst zip-a-folder (2.0.0 ~ 7.0.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158338",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "maugenst zip-a-folder",
+          "affected": "2.0.0 ~ 7.0.1 미만",
+          "fixed": "7.0.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 디렉터리를 압축하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-138442",
       "source": "CISA KEV",
@@ -1458,6 +1548,44 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 인공기능 모델을 구축하고 배포하는 기업용 AI 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158276",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-22",
+      "title": "chrisbenincasa tunarr 경로 탐색(Path Traversal) 취약점",
+      "affected": "chrisbenincasa tunarr (0 ~ 2026.12.1 미만)",
+      "summary": "Tunarr 2026.12.1 미만 버전의 iconUtil.ts 내 extractLocalUploadFilename() 및 deleteIfLocalAndCleared() 함수에 경로 순회(Path Traversal) 취약점이 존재합니다. 인증되지 않은 공격자는 검증되지 않은 백슬래시 문자를 악용하여 파일을 삭제할 수 있습니다. 윈도우 환경에서 공격자는 채널 업데이트 API를 통해 백슬래시 순회 방식으로 채널 아이콘 경로를 설정한 뒤 아이콘을 지우는 방식으로 서버 프로세스가 쓰기 권한을 가진 모든 파일을 삭제할 수 있습니다.",
+      "tags": [
+        "chrisbenincasa",
+        "tunarr",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(chrisbenincasa tunarr (0 ~ 2026.12.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158276",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "chrisbenincasa tunarr",
+          "affected": "2026.12.1 미만",
+          "fixed": "2026.12.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 미디어 서버용 맞춤형 스트리밍 플레이어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
