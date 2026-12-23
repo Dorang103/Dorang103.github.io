@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24 04:34 KST",
+  "updated_at": "2026-12-24 06:06 KST",
   "advisories": [
     {
       "id": "CVE-2026-125615",
@@ -97,7 +97,7 @@
       "id": "CVE-2026-156442",
       "source": "CISA KEV",
       "severity": "High",
-      "cvss": 7.7,
+      "cvss": 8.1,
       "kev": true,
       "date": "2026-12-23",
       "title": "Quantum CatDV Server SQL 명령어 특수문자 중화 미흡(SQLi) 취약점",
@@ -483,6 +483,80 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-17127",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM API Connect 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "IBM API Connect (12.1.0.0 ~ 12.1.1.4)",
+      "summary": "IBM API Connect 12.1.0.0 through 12.1.1.4 could allow a remote authenticated attacker to obtain sensitive information from internal network services due to improper validation of user-supplied URLs.",
+      "tags": [
+        "IBM",
+        "API Connect",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(IBM API Connect (12.1.0.0 ~ 12.1.1.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-17127",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM API Connect",
+          "affected": "12.1.0.0 ~ 12.1.1.4",
+          "fixed": "12.1.1.4 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "IBM API Connect 12.1.0.0 through 12.1.1.4 could allow a remote authenticated attacker to obtain sensitive information from internal network services due to improper validation of user-supplied URLs.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-133123",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.2,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 인가 검증 우회 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user to invoke another tenant's private A2A agent with that tenant's stored credential, caused by a missing authorization check on the agent referenced by an A2A tool. An attacker could exploit this vulnerability to read agent responses and perform agent actions as the victim.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "인가 검증 우회"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133123",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.2",
+          "fixed": "1.1.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user to invoke another tenant's private A2A agent with that tenant's stored credential, caused by a missing authorization check on the agent referenced by an A2A tool. An attacker could exploit this vulnerability to read agent responses and perform agent actions as the victim.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-11924",
       "source": "NVD",
       "severity": "High",
@@ -648,6 +722,42 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-128880",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 보안 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 이상 1.1.2 이하 버전에서 A2A 에이전트 라우트의 토큰 팀 범위 검증이 미흡하여, 팀 범위 API 토큰을 가진 인증된 사용자가 다른 팀의 A2A 에이전트를 수정, 비활성화 또는 삭제할 수 있습니다. 원격 공격자는 이를 악용해 에이전트를 공격자 제어 엔드포인트로 리디렉션하고 에이전트에 저장된 업스트림 자격증명을 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128880",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.2",
+          "fixed": "1.1.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 모델 및 컨텍스트 연동을 지원하는 게이트웨이",
+      "translator": "gemini (gemini-3.8-flash)"
+    },
+    {
       "id": "CVE-2026-158952",
       "source": "NVD",
       "severity": "High",
@@ -745,6 +855,82 @@
       "priority": "P2",
       "product_intro": "[OS] 기업용 리눅스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155829",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Goblinmine homelab-diagram 중요 기능 인증 누락 취약점",
+      "affected": "Goblinmine homelab-diagram (0 ~ 0.6.1 미만)",
+      "summary": "homelab-diagram prior to 0.6.1 contains a missing authentication vulnerability in the /ws/lifetime WebSocket endpoint, which exists for the local-mode auto-stop feature but is also mapped in hosted mode, where UseMcpGuard applies no Host, Origin or token check to it. Opening and closing a single WebSocket connection to this endpoint arms TabTracker, whose last-tab-closed timer calls IHostApplicationLifetime.StopApplication(), so unauthenticated remote attackers who can reach a hosted instance, including the default Docker deployment, can stop the server and repeat the attack after each restart.",
+      "tags": [
+        "Goblinmine",
+        "homelab-diagram",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(Goblinmine homelab-diagram (0 ~ 0.6.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155829",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Goblinmine homelab-diagram",
+          "affected": "0.6.1 미만",
+          "fixed": "0.6.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "homelab-diagram prior to 0.6.1 contains a missing authentication vulnerability in the /ws/lifetime WebSocket endpoint, which exists for the local-mode auto-stop feature but is also mapped in hosted mode, where UseMcpGuard applies no Host, Origin or token check to it. Opening and closing a single WebSocket connection to this endpoint arms TabTracker, whose last-tab-closed timer calls IHostApplicationLifetime.StopApplication(), so unauthenticated remote attackers who can reach a hosted instance, including the default Docker deployment, can stop the server and repeat the attack after each restart.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-6054",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Concert 코드 인젝션 취약점",
+      "affected": "IBM Concert (1.0 ~ 3.0.0)",
+      "summary": "IBM Concert 1.0 through 3.0.0 constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.",
+      "tags": [
+        "IBM",
+        "Concert",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Concert (1.0 ~ 3.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6054",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Concert",
+          "affected": "1.0 ~ 3.0.0",
+          "fixed": "3.0.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "IBM Concert 1.0 through 3.0.0 constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-158807",
@@ -868,6 +1054,80 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-128882",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 보안 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 이상 1.1.1 이하 버전에서 세션 무효화 처리가 미흡하여, 비밀번호 재설정 이전에 발급된 세션 토큰(JWT)이 자연 만료될 때까지 유효하게 유지되는 취약점이 있습니다. 이를 통해 공격자는 재설정 후에도 피해자 계정으로 비인가 접근을 유지하며 악의적 행위를 수행하거나 지속적인 자격증명을 생성할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128882",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.1",
+          "fixed": "1.1.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 모델 및 컨텍스트 연동을 지원하는 게이트웨이",
+      "translator": "gemini (gemini-3.8-flash)"
+    },
+    {
+      "id": "CVE-2026-130570",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 보안 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an attacker to forge or replay user identity and privilege claims sent to upstream servers, caused by an incomplete claims signature that omits role, team and administrator fields and has no expiry. When a dedicated signing secret is not configured, the gateway's token signing key is reused for this signature.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130570",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.1",
+          "fixed": "1.1.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an attacker to forge or replay user identity and privilege claims sent to upstream servers, caused by an incomplete claims signature that omits role, team and administrator fields and has no expiry. When a dedicated signing secret is not configured, the gateway's token signing key is reused for this signature.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-158501",
       "source": "NVD",
       "severity": "High",
@@ -899,6 +1159,44 @@
       "priority": "P2",
       "product_intro": "[S/W] 클라우드 네이티브 애플리케이션 배포 및 통합을 지원하는 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-154976",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Db2 Developer Extension 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "IBM Db2 Developer Extension (1.1.2)",
+      "summary": "IBM Db2 Developer Extension 1.1.2 is impacted by Stored XSS in IBM Db2 Developer Extension Schema Tables view via unescaped table name.",
+      "tags": [
+        "IBM",
+        "Db2 Developer Extension",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(IBM Db2 Developer Extension (1.1.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154976",
+      "stacks": [
+        "db",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Db2 Developer Extension",
+          "affected": "1.1.2",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "IBM Db2 Developer Extension 1.1.2 is impacted by Stored XSS in IBM Db2 Developer Extension Schema Tables view via unescaped table name.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-16698",
@@ -941,6 +1239,43 @@
       "priority": "P2",
       "product_intro": "[H/W·S/W] 통합 ID 및 접근 관리 어플라이언스 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130559",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 부적절한 권한 관리 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 이상 1.1.1 이하 버전에서 역할 할당 시 권한 검증이 누락되어, 팀 단위 사용자 관리 권한을 가진 인증된 사용자가 플랫폼 관리자 권한을 획득할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130559",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.1",
+          "fixed": "1.1.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 모델 및 컨텍스트 연동을 지원하는 게이트웨이",
+      "translator": "gemini (gemini-3.8-flash)"
     },
     {
       "id": "CVE-2026-158193",
@@ -1130,6 +1465,80 @@
       "priority": "P2",
       "product_intro": "[S/W] 레드햇 컨테이너 애플리케이션 진단 및 모니터링 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-130558",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 부적절한 인가 검증 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 이상 1.1.2 이하 버전에서 관리자 승인 없이 게이트웨이 클라이언트 인증서의 서버 파일 경로를 허용하는 문제가 발생했습니다. 이로 인해 게이트웨이 관리 권한을 가진 인증된 사용자가 호스트에 저장된 TLS 클라이언트 인증서를 악용하여 인증서로 보호된 업스트림 서비스에 무단 접근할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130558",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.2",
+          "fixed": "1.1.2 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 모델 및 컨텍스트 연동을 지원하는 게이트웨이",
+      "translator": "gemini (gemini-3.8-flash)"
+    },
+    {
+      "id": "CVE-2026-130568",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM ContextForge MCP Gateway 부적절한 인증 취약점",
+      "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1)",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 이상 1.1.1 이하 버전에서 가상 서버가 신뢰하는 OAuth 토큰 발급자에 대한 검증이 미흡하여, 인증된 사용자가 직접 구성한 가상 서버 엔드포인트에서 플랫폼 관리자를 포함한 다른 사용자로 위장할 수 있습니다. 공격자는 이를 악용해 관리자 권한 작업을 수행하거나 타인의 업스트림 자격증명을 탈취해 사용할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130568",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM ContextForge MCP Gateway",
+          "affected": "1.0.0 ~ 1.1.1",
+          "fixed": "1.1.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 모델 및 컨텍스트 연동을 지원하는 게이트웨이",
+      "translator": "gemini (gemini-3.8-flash)"
     },
     {
       "id": "CVE-2026-138442",
@@ -14178,6 +14587,53 @@
       ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-144359",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Visual Studio 2022 version 경로 탐색 취약점",
+      "affected": "Microsoft Visual Studio 2022 version 17.14 (17.14.0 ~ 17.14.46 미만) / Microsoft Visual Studio 2026 version 18.11 (18.11.0 ~ 18.11.5 미만) 외 1종",
+      "summary": "Visual Studio의 상대 경로 탐색(Relative Path Traversal) 취약점으로 인해 인증된 공격자가 로컬 환경에서 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Visual Studio 2022 version",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(Microsoft Visual Studio 2022 version 17.14 (17.14.0 ~ 17.14.46 미만) / Microsoft Visual Studio 2026 version 18.11 (18.11.0 ~ 18.11.5 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144359",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Visual Studio 2022 version 17.14",
+          "affected": "17.14.0 ~ 17.14.46 미만",
+          "fixed": "17.14.46 이상"
+        },
+        {
+          "product": "Microsoft Visual Studio 2026 version 18.11",
+          "affected": "18.11.0 ~ 18.11.5 미만",
+          "fixed": "18.11.5 이상"
+        },
+        {
+          "product": "Microsoft Visual Studio 2026 version 18.12",
+          "affected": "18.12.0 ~ 18.12.2 미만",
+          "fixed": "18.12.2 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 57.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트의 소프트웨어 개발용 통합 개발 환경(IDE)",
+      "translator": "gemini (gemini-3.8-flash)"
     },
     {
       "id": "CVE-2026-130264",
