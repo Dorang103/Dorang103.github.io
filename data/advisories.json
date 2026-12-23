@@ -1,7 +1,127 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24 02:54 KST",
+  "updated_at": "2026-12-24 04:34 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-125615",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": true,
+      "date": "2026-12-23",
+      "title": "Six Apart Movable Type OS 커맨드 인젝션 취약점",
+      "affected": "Six Apart Movable Type",
+      "summary": "Six Apart Movable Type의 mt-wizard.cgi에 OS 커맨드 인젝션 취약점이 존재하여, 미인증 원격 공격자가 특수하게 조작된 요청을 전송해 임의의 운영체제 명령을 실행할 수 있습니다.",
+      "tags": [
+        "Six Apart",
+        "Movable Type",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Six Apart Movable Type) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 26.4,
+      "epss_percentile": 98.1,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 2%",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹사이트 및 블로그 콘텐츠 관리 시스템(CMS)",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-156441",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": true,
+      "date": "2026-12-23",
+      "title": "Quantum CatDV Server 중요 기능 인증 누락 취약점",
+      "affected": "Quantum CatDV",
+      "summary": "Quantum CatDV Server에 중요 기능에 대한 인증이 누락되는 취약점이 존재하여, 원격 미인증 공격자가 관리자 계정을 포함한 사용자 계정을 생성하고 해당 계정으로 애플리케이션에 인증된 접근 권한을 획득할 수 있습니다.",
+      "tags": [
+        "Quantum",
+        "CatDV",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Quantum CatDV) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
+      "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 59.1,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 대규모 영상·미디어 자산 관리 및 워크플로우 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-144980",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.7,
+      "kev": true,
+      "date": "2026-12-23",
+      "title": "Six Apart Movable Type 관측 가능한 불일치 취약점",
+      "affected": "Six Apart Movable Type",
+      "summary": "Six Apart Movable Type의 Data API에 관측 가능한 불일치 취약점이 존재하여, 원격 미인증 공격자가 목록(list) 엔드포인트를 통해 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "Six Apart",
+        "Movable Type",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Six Apart Movable Type) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 57.2,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹사이트 및 블로그 콘텐츠 관리 시스템(CMS)",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-156442",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": true,
+      "date": "2026-12-23",
+      "title": "Quantum CatDV Server SQL 명령어 특수문자 중화 미흡(SQLi) 취약점",
+      "affected": "Quantum CatDV",
+      "summary": "Quantum CatDV Server에 SQL 명령에 사용되는 특수문자를 적절히 중화하지 못하는 취약점이 존재하여, 높은 권한을 가진 인증된 사용자가 네트워크를 통해 애플리케이션의 기밀성과 무결성에 영향을 미칠 수 있습니다.",
+      "tags": [
+        "Quantum",
+        "CatDV",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Quantum CatDV) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
+      "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 41.3,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 대규모 영상·미디어 자산 관리 및 워크플로우 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
     {
       "id": "CVE-2026-125351",
       "source": "NVD",
@@ -265,6 +385,73 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-158196",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat OpenShift Container Platform 부적절한 권한 관리 취약점",
+      "affected": "Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5",
+      "summary": "OpenPERouter Operator에서 취약점이 발견되었습니다. OLM(Operator Lifecycle Manager)에 의해 통합된 CRD(Custom Resource Definitions)의 부적절한 권한 제어로 인해 네임스페이스 수준 사용자에게 특권 클러스터 리소스 권한이 자동 부여됩니다. 네임스페이스 편집 권한을 가진 인증된 사용자가 이를 악용해 노드 수준의 특권 컨트롤러 작업을 트리거할 수 있으며, 권한 상승, 호스트 네트워크 인터페이스 바인딩 조작 및 클러스터 노드 내 임의 코드 실행이 가능합니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat OpenShift Container Platform",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Container Platform 4 / Red Hat OpenShift Container Platform 5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158196",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 쿠버네티스 기반의 기업용 엔터프라이즈 컨테이너 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-158983",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "webmin 부적절한 인가 검증 취약점",
+      "affected": "webmin (0 ~ 2.680)",
+      "summary": "2.680 버전 이하의 Webmin 내 miniserv에는 잘못된 권한 부여 취약점이 존재하여, sudo 권한이 없는 로컬 유닉스 사용자도 sudo 권한 검사를 우회하여 root 권한의 Webmin 세션을 획득할 수 있습니다. 공격자는 자신의 비밀번호로 /pam_login.cgi를 통하거나 비밀번호 없이 localauth를 통해 로그인하여 root 권한으로 명령을 실행할 수 있습니다.",
+      "tags": [
+        "webmin",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(webmin (0 ~ 2.680))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158983",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "webmin",
+          "affected": "2.680 이하",
+          "fixed": "2.680 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 기반 시스템 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-158191",
       "source": "NVD",
       "severity": "High",
@@ -461,37 +648,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-155801",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-23",
-      "title": "Red Hat Enterprise Linux 10 코드 인젝션 취약점",
-      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
-      "summary": "Emacs에서 취약점이 발견되었습니다. SES(Simple Emacs Spreadsheet) 모드에서 스프레드시트를 열 때 비표준 셀 이름이 적절한 입력 검증 없이 처리됩니다. 공격자가 사용자를 속여 조작된 스프레드시트 파일을 열게 할 경우, 피해자 사용자의 권한으로 임의 코드 실행(RCE)이 발생할 수 있습니다.",
-      "tags": [
-        "Red Hat",
-        "Red Hat Enterprise Linux 10",
-        "코드 인젝션"
-      ],
-      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155801",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 기업용 리눅스 운영체제",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-158952",
       "source": "NVD",
       "severity": "High",
@@ -526,6 +682,68 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 프로토콜 버퍼 데이터 검증용 Java 코드 생성 S/W",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158641",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat Pen Drive Powered by Red Hat Lightsp 원격 코드 실행(RCE) 취약점",
+      "affected": "Red Hat Pen Drive Powered by Red Hat Lightspeed / Red Hat Enterprise Linux 10 외 6종",
+      "summary": "CVE-2026-85041의 불완전한 수정으로 인해 insights-core에서 취약점이 발견되었습니다. 실행 중인 프로세스의 실행 파일 경로 검증이 사용자 제어 FUSE 파일 시스템을 통해 조작될 수 있는 파일 소유권 및 권한 정보에 의존합니다. 권한 있는 프로세스의 해당 파일 시스템 접근이 허용된 시스템에서는, 권한 없는 로컬 사용자가 데이터 수집 중 root 권한으로 임의의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Pen Drive Powered by Red Hat Lightsp",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(Red Hat Pen Drive Powered by Red Hat Lightspeed / Red Hat Enterprise Linux 10 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158641",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] 레드햇 라이트스피드 기반의 USB 드라이브 및 운영체제 제품군",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155801",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat Enterprise Linux 10 코드 인젝션 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "Emacs에서 취약점이 발견되었습니다. SES(Simple Emacs Spreadsheet) 모드에서 스프레드시트를 열 때 비표준 셀 이름이 적절한 입력 검증 없이 처리됩니다. 공격자가 사용자를 속여 조작된 스프레드시트 파일을 열게 할 경우, 피해자 사용자의 권한으로 임의 코드 실행(RCE)이 발생할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155801",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 기업용 리눅스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -880,6 +1098,37 @@
       ],
       "priority": "P2",
       "product_intro": "[H/W·S/W] 통합 ID 및 접근 관리 어플라이언스 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155945",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat Cryostat 4 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Cryostat 4",
+      "summary": "Cryostat Operator에서 취약점이 발견되었습니다. Cryostat 커스텀 리소스가 조정될 때, 테넌트가 제공한 externalHost 값이 오퍼레이터의 routes/custom-host 권한을 사용하여 OpenShift Route에 기록될 수 있습니다. 오퍼레이터는 호스트 이름을 화이트리스트에 등록하지 않으며 요청자가 이를 청구할 권한이 있는지 확인하지 않습니다. 기타 네임스페이스 간 Cryostat 작업은 SubjectAccessReview 검사를 수행하는 실패 차단(fail-closed) 유효성 검사 웹훅에 의해 제어됩니다.",
+      "tags": [
+        "Red Hat",
+        "Cryostat 4",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Cryostat 4)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155945",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 레드햇 컨테이너 애플리케이션 진단 및 모니터링 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -4138,6 +4387,37 @@
       "priority": "P2",
       "product_intro": "[S/W] 데이터 통합 및 관리 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-156000",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-20",
+      "title": "Red Hat Trusted Artifact Signer 1.4 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Trusted Artifact Signer 1.4 / Red Hat Trusted Artifact Signer 1.5",
+      "summary": "Policy Controller Operator에서 취약점이 발견되었습니다. Helm 기반 설치 시 전달되는 PolicyController 커스텀 리소스가 컨테이너 이미지, ClusterRole 및 ClusterRoleBinding 생성, admission-webhook identity 및 failurePolicy에 영향을 미칠 수 있습니다. Operator가 자체 권한으로 설정을 적용하면서 각 특권 작업을 개별적으로 승인하지 않아 문제가 발생하며, fail-closed 방식의 유효성 검증 웹훅을 통해 PolicyController 생성을 고정된 policy-controller-operator 네임스페이스로 제한합니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Trusted Artifact Signer 1.4",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Trusted Artifact Signer 1.4 / Red Hat Trusted Artifact Signer 1.5)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156000",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 32.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 소프트웨어 공급망 보안을 위한 아티팩트 암호화 서명 도구",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-155979",
