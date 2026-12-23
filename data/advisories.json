@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24 06:06 KST",
+  "updated_at": "2026-12-24 06:38 KST",
   "advisories": [
     {
       "id": "CVE-2026-125615",
@@ -491,7 +491,7 @@
       "date": "2026-12-23",
       "title": "IBM API Connect 서버 측 요청 위조(SSRF) 취약점",
       "affected": "IBM API Connect (12.1.0.0 ~ 12.1.1.4)",
-      "summary": "IBM API Connect 12.1.0.0 through 12.1.1.4 could allow a remote authenticated attacker to obtain sensitive information from internal network services due to improper validation of user-supplied URLs.",
+      "summary": "IBM API Connect 12.1.0.0~12.1.1.4 버전에서 사용자 입력 URL에 대한 검증 미흡으로 인해 원격의 인증된 공격자가 내부 네트워크 서비스로부터 민감한 정보를 탈취할 수 있는 취약점이 존재합니다.",
       "tags": [
         "IBM",
         "API Connect",
@@ -510,14 +510,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "IBM API Connect 12.1.0.0 through 12.1.1.4 could allow a remote authenticated attacker to obtain sensitive information from internal network services due to improper validation of user-supplied URLs.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] API 생성·관리·보안을 지원하는 엔터프라이즈 API 관리 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-133123",
@@ -528,7 +528,7 @@
       "date": "2026-12-23",
       "title": "IBM ContextForge MCP Gateway 인가 검증 우회 취약점",
       "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.2)",
-      "summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user to invoke another tenant's private A2A agent with that tenant's stored credential, caused by a missing authorization check on the agent referenced by an A2A tool. An attacker could exploit this vulnerability to read agent responses and perform agent actions as the victim.",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0~1.1.2 버전에서 A2A 도구가 참조하는 에이전트에 대한 권한 검증 누락으로 인해, 인증된 사용자가 타 테넌트의 저장된 자격 증명을 이용해 해당 테넌트의 비공개 A2A 에이전트를 호출할 수 있습니다. 공격자는 이를 악용해 피해자의 권한으로 에이전트 응답을 확인하고 작업을 수행할 수 있습니다.",
       "tags": [
         "IBM",
         "ContextForge MCP Gateway",
@@ -547,14 +547,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user to invoke another tenant's private A2A agent with that tenant's stored credential, caused by a missing authorization check on the agent referenced by an A2A tool. An attacker could exploit this vulnerability to read agent responses and perform agent actions as the victim.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] AI 에이전트 간 통신(A2A) 및 도구를 연계·관리하는 게이트웨이",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-11924",
@@ -865,7 +865,7 @@
       "date": "2026-12-23",
       "title": "Goblinmine homelab-diagram 중요 기능 인증 누락 취약점",
       "affected": "Goblinmine homelab-diagram (0 ~ 0.6.1 미만)",
-      "summary": "homelab-diagram prior to 0.6.1 contains a missing authentication vulnerability in the /ws/lifetime WebSocket endpoint, which exists for the local-mode auto-stop feature but is also mapped in hosted mode, where UseMcpGuard applies no Host, Origin or token check to it. Opening and closing a single WebSocket connection to this endpoint arms TabTracker, whose last-tab-closed timer calls IHostApplicationLifetime.StopApplication(), so unauthenticated remote attackers who can reach a hosted instance, including the default Docker deployment, can stop the server and repeat the attack after each restart.",
+      "summary": "homelab-diagram 0.6.1 미만 버전의 /ws/lifetime 웹소켓 엔드포인트에 인증 부재 취약점이 존재합니다. 로컬 자동 종료 기능이 호스팅 모드에도 매핑되며 Host, Origin 및 토큰 검증이 누락되어 있습니다. 웹소켓 연결 후 종료 시 서버 중지 타이머가 트리거되므로, 비인증 원격 공격자가 기본 Docker 배포 환경을 포함한 서버를 임의로 종료시키고 서비스 거부 상태를 유발할 수 있습니다.",
       "tags": [
         "Goblinmine",
         "homelab-diagram",
@@ -884,15 +884,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "homelab-diagram prior to 0.6.1 contains a missing authentication vulnerability in the /ws/lifetime WebSocket endpoint, which exists for the local-mode auto-stop feature but is also mapped in hosted mode, where UseMcpGuard applies no Host, Origin or token check to it. Opening and closing a single WebSocket connection to this endpoint arms TabTracker, whose last-tab-closed timer calls IHostApplicationLifetime.StopApplication(), so unauthenticated remote attackers who can reach a hosted instance, including the default Docker deployment, can stop the server and repeat the attack after each restart.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 홈랩 인프라 구성 및 네트워크 토폴로지 시각화 도구",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-6054",
@@ -903,7 +903,7 @@
       "date": "2026-12-23",
       "title": "IBM Concert 코드 인젝션 취약점",
       "affected": "IBM Concert (1.0 ~ 3.0.0)",
-      "summary": "IBM Concert 1.0 through 3.0.0 constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.",
+      "summary": "IBM Concert 1.0~3.0.0 버전에서 업스트림 컴포넌트의 외부 입력을 사용해 코드 세그먼트를 생성하는 과정 중 특수 요소를 적절히 중화하지 않아, 의도한 코드의 구문이나 동작이 변조될 수 있는 취약점이 존재합니다.",
       "tags": [
         "IBM",
         "Concert",
@@ -922,15 +922,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "IBM Concert 1.0 through 3.0.0 constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] AI 기반 애플리케이션 운영 및 보안 위험 관리 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-158807",
@@ -1099,7 +1099,7 @@
       "date": "2026-12-23",
       "title": "IBM ContextForge MCP Gateway 보안 취약점",
       "affected": "IBM ContextForge MCP Gateway (1.0.0 ~ 1.1.1)",
-      "summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an attacker to forge or replay user identity and privilege claims sent to upstream servers, caused by an incomplete claims signature that omits role, team and administrator fields and has no expiry. When a dedicated signing secret is not configured, the gateway's token signing key is reused for this signature.",
+      "summary": "IBM ContextForge MCP Gateway 1.0.0~1.1.1 버전에서 역할, 팀, 관리자 필드가 누락되고 만료 시간이 없는 불완전한 클레임 서명으로 인해, 공격자가 업스트림 서버로 전달되는 사용자 신원 및 권한 클레임을 위조하거나 재전송할 수 있습니다. 전용 서명 시크릿이 없으면 게이트웨이 토큰 서명 키가 재사용되어 악용 위험이 커집니다.",
       "tags": [
         "IBM",
         "ContextForge MCP Gateway"
@@ -1117,15 +1117,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an attacker to forge or replay user identity and privilege claims sent to upstream servers, caused by an incomplete claims signature that omits role, team and administrator fields and has no expiry. When a dedicated signing secret is not configured, the gateway's token signing key is reused for this signature.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] AI 에이전트 간 통신(A2A) 및 도구를 연계·관리하는 게이트웨이",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-158501",
@@ -1169,7 +1169,7 @@
       "date": "2026-12-23",
       "title": "IBM Db2 Developer Extension 크로스사이트 스크립팅(XSS) 취약점",
       "affected": "IBM Db2 Developer Extension (1.1.2)",
-      "summary": "IBM Db2 Developer Extension 1.1.2 is impacted by Stored XSS in IBM Db2 Developer Extension Schema Tables view via unescaped table name.",
+      "summary": "IBM Db2 Developer Extension 1.1.2 버전의 Schema Tables 뷰에서 테이블 이름이 적절히 이스케이프되지 않아 Stored XSS 취약점이 발생합니다.",
       "tags": [
         "IBM",
         "Db2 Developer Extension",
@@ -1189,14 +1189,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "IBM Db2 Developer Extension 1.1.2 is impacted by Stored XSS in IBM Db2 Developer Extension Schema Tables view via unescaped table name.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] IDE 환경에서 IBM Db2 SQL 개발을 지원하는 확장 도구",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-16698",
