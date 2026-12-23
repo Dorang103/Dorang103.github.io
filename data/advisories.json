@@ -1,7 +1,179 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24 01:19 KST",
+  "updated_at": "2026-12-24 02:54 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-125351",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Verify Identity Access 보안 취약점",
+      "affected": "IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001) / IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001)",
+      "summary": "IBM Verify Identity Access 11.0~11.0.3.2 Interim Fix 001 및 IBM Security Verify Access 10.0~10.0.9.4 Interim Fix 001은 템플릿 엔진에서 특수문자 검증이 미흡하여, 원격의 인증되지 않은 공격자가 임의 시스템 명령을 실행(RCE)할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Verify Identity Access"
+      ],
+      "action": "영향받는 대상(IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001) / IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125351",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 계정 및 접근 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-17205",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 부적절한 인증 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0~10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0~11.0.3.2 Interim Fix 001 어플라이언스는 잘못된 인증 및 인증서 검증으로 인해 원격 공격자가 인증을 우회할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-17205",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 계정 및 접근 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13261",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 인가 검증 누락 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0~10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0~11.0.3.2 Interim Fix 001은 특정 설정에서 사용자 입력값에 대한 암호화 검증이 미흡할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13261",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 계정 및 접근 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-16995",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.0,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0~10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0~11.0.3.2 Interim Fix 001 어플라이언스는 안전하지 않은 자바 객체 역직렬화로 인해 원격 공격자가 임의 코드를 실행(RCE)할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16995",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 통합 계정 및 접근 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-158335",
       "source": "NVD",
@@ -93,6 +265,202 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-158191",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat Confidential Compute Attestation 부적절한 권한 관리 취약점",
+      "affected": "Red Hat Confidential Compute Attestation",
+      "summary": "Sandboxed Containers Operator의 PeerPod API에서 잠재적인 권한 부여 문제가 발견되었습니다. 테넌트가 제어하는 참조가 테넌트 네임스페이스를 초과하는 권한을 가진 별도의 리컨사일러에 의해 처리될 수 있습니다. 감사 결과 API 도달 가능성과 감시 범위 공백이 식별되었으나, 최종 권한 상승 행위는 확인되지 않았습니다.",
+      "tags": [
+        "Red Hat",
+        "Confidential Compute Attestation",
+        "부적절한 권한 관리"
+      ],
+      "action": "영향받는 대상(Red Hat Confidential Compute Attestation)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158191",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 레드햇 기밀 컴퓨팅 증명(Attestation) S/W",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-11924",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 경로 탐색(Path Traversal) 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0~10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0~11.0.3.2 Interim Fix 001의 관리 인터페이스 내 입력값 검증 미흡으로, 이미 권한을 가진 공격자가 임의의 파일을 읽고 삭제할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11924",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 통합 계정 및 접근 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-12096",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 부적절한 입력값 검증 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001 어플라이언스 제품에서 토큰 검증 미흡으로 인해 원격 공격자가 보안 제어 우회를 할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "부적절한 입력값 검증"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12096",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13296",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 인증 우회 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001 Federation Runtime에서 인증 우회 공격에 취약할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "인증 우회"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13296",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158947",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "cocoindex-io cocoindex SQL 인젝션 취약점",
+      "affected": "cocoindex-io cocoindex (1.0.0-alpha.7 ~ 1.0.4 미만)",
+      "summary": "CocoIndex 1.0.4 미만의 1.0.0-alpha.7 버전은 Postgres 및 SQLite 타겟 커넥터에 SQLi 취약점이 있습니다. 테이블, 스키마, 컬럼 식별자의 이중 따옴표 이스케이프 처리가 미흡하여, 공격자가 조작된 입력값을 전달해 커넥터 권한으로 임의 SQL을 실행할 수 있습니다.",
+      "tags": [
+        "cocoindex-io",
+        "cocoindex",
+        "SQL 인젝션"
+      ],
+      "action": "영향받는 대상(cocoindex-io cocoindex (1.0.0-alpha.7 ~ 1.0.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158947",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "cocoindex-io cocoindex",
+          "affected": "1.0.0-alpha.7 ~ 1.0.4 미만",
+          "fixed": "1.0.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 데이터 인덱싱 및 파이프라인 개발용 S/W",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-155801",
       "source": "NVD",
       "severity": "High",
@@ -121,6 +489,43 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 기업용 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158952",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "bufbuild protoc-gen-validate 코드 인젝션 취약점",
+      "affected": "bufbuild protoc-gen-validate (0 ~ 1.3.4 미만)",
+      "summary": "Bufbuild protoc-gen-validate 1.3.4 미만 버전의 Java 코드 생성기에는 문자열 규칙 값과 Any 타입 URL을 안전하게 인용하지 못하는 코드 주입 취약점이 있습니다. 공격자가 조작된 .proto 스키마를 이용해 생성된 검증기를 사용하는 애플리케이션 내에서 임의의 Java 코드를 실행할 수 있습니다.",
+      "tags": [
+        "bufbuild",
+        "protoc-gen-validate",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(bufbuild protoc-gen-validate (0 ~ 1.3.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158952",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "bufbuild protoc-gen-validate",
+          "affected": "1.3.4 미만",
+          "fixed": "1.3.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 프로토콜 버퍼 데이터 검증용 Java 코드 생성 S/W",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -161,6 +566,90 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-13254",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 보안 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001의 특정 설정에서 사용자 입력 데이터에 대한 암호화 검증이 기대 수준보다 취약할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13254",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13255",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 보안 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001의 특정 설정에서 사용자 입력 데이터에 대한 암호화 검증이 기대 수준보다 취약할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13255",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-158501",
       "source": "NVD",
       "severity": "High",
@@ -194,6 +683,48 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-16698",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 보안 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0부터 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0부터 11.0.3.2 Interim Fix 001 어플라이언스는 토큰 검증 미흡으로 인해 원격 공격자가 보안 제한을 우회할 수 있는 취약점이 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16698",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] 통합 ID 및 접근 관리 어플라이언스 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-158193",
       "source": "NVD",
       "severity": "High",
@@ -222,6 +753,133 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 아파치 카멜 기반 웹 관리 콘솔",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-12140",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001 어플라이언스 제품에서 안전하지 않은 Java 객체 역직렬화로 인해 원격 공격자가 RCE를 수행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12140",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13274",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 민감 정보 노출 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0 ~ 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0 ~ 11.0.3.2 Interim Fix 001은 XML 데이터 처리 시 XXE 취약점이 존재하며, 원격 공격자가 이를 악용해 민감 정보 노출 또는 메모리 자원 고갈을 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13274",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] IBM 통합 접근 및 신원 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-19497",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "IBM Security Verify Access 민감 정보 노출 취약점",
+      "affected": "IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001)",
+      "summary": "IBM Security Verify Access 10.0부터 10.0.9.4 Interim Fix 001 및 IBM Verify Identity Access 11.0부터 11.0.3.2 Interim Fix 001 어플라이언스는 XXE 취약점으로 인해 원격 인증된 공격자가 민감한 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "Security Verify Access",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(IBM Security Verify Access (10.0 ~ 10.0.9.4 Interim Fix 001) / IBM Verify Identity Access (11.0 ~ 11.0.3.2 Interim Fix 001))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19497",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Security Verify Access",
+          "affected": "10.0 ~ 10.0.9.4 Interim Fix 001",
+          "fixed": "10.0.9.4 Interim Fix 001 이후 패치 버전"
+        },
+        {
+          "product": "IBM Verify Identity Access",
+          "affected": "11.0 ~ 11.0.3.2 Interim Fix 001",
+          "fixed": "11.0.3.2 Interim Fix 001 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] 통합 ID 및 접근 관리 어플라이언스 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -11410,7 +12068,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 64.3,
+      "epss_percentile": 64.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15918,6 +16576,78 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트의 PC 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-127964",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 메모리 버퍼 오류 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows 사설 문자 편집기(Private Character Editor)의 힙 기반 버퍼 오버플로우 취약점으로, 로컬에서 권한을 가진 공격자가 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-127964",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 29.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] Microsoft Windows 운영체제 구성 요소",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
