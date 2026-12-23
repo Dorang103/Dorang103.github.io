@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-23 16:12 KST",
+  "updated_at": "2026-12-23 17:26 KST",
   "advisories": [
     {
       "id": "CVE-2026-158335",
@@ -90,6 +90,39 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 디렉터리를 압축하는 Node.js 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-158501",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Red Hat OpenShift Serverless 메모리 경계 밖 쓰기(OOB Write) 취약점",
+      "affected": "Red Hat OpenShift Serverless / Red Hat build of Apache Camel 4 for Quarkus 3 외 12종",
+      "summary": "xerial snappy-java에서 취약점이 발견되었습니다. BitShuffle.unshuffle 메서드가 출력 버퍼의 가용 공간은 검증하면서 결과는 입력 버퍼의 위치에 기록합니다. 입력 버퍼의 위치가 출력 버퍼보다 큰 상태로 이 메서드를 호출하면, 네이티브 라이브러리가 출력 버퍼의 끝을 초과하여 데이터를 기록할 수 있습니다. 이로 인해 네이티브 메모리가 손상되고 JVM(Java Virtual Machine)이 중단될 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "OpenShift Serverless",
+        "메모리 경계 밖 쓰기"
+      ],
+      "action": "영향받는 대상(Red Hat OpenShift Serverless / Red Hat build of Apache Camel 4 for Quarkus 3 외 12종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158501",
+      "stacks": [
+        "java",
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 네이티브 애플리케이션 배포 및 통합을 지원하는 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
