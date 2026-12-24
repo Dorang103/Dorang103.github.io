@@ -1,7 +1,117 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-24 09:12 KST",
+  "updated_at": "2026-12-24 10:30 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-159141",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-24",
+      "title": "filegator 인증 우회 취약점",
+      "affected": "filegator (8.0.0-rc1 ~ 8.1.3 미만)",
+      "summary": "FileGator 8.1.3 미만 버전을 포함한 8.0.0-rc1 버전의 Provider.fetch()에서 인증 우회 취약점이 존재합니다. PostgreSQL과 같이 대소문자를 구분하는 데이터베이스에서 공격자는 대소문자가 다른 사용자 이름으로 캐시를 오염시켜 계정을 잠그거나 연동된 SSO 로그인을 통해 세션을 탈취할 수 있습니다.",
+      "tags": [
+        "filegator",
+        "인증 우회"
+      ],
+      "action": "영향받는 대상(filegator (8.0.0-rc1 ~ 8.1.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159141",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "filegator",
+          "affected": "8.0.0-rc1 ~ 8.1.3 미만",
+          "fixed": "8.1.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 웹 기반 파일 관리자",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-159184",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-24",
+      "title": "mickael-kerjean Filestash 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "mickael-kerjean Filestash (f3e6c8c030688a1a4380e48890f405f317dd18d7 ~ efb675213c74d250f2f444b7b57e548ca6ca7f24 미만)",
+      "summary": "efb6752 커밋 이전의 Filestash 내 OnlyOfficeEventHandler()에서 서버 사이드 요청 위조(SSRF) 취약점이 존재합니다. 문서 키를 보유한 공격자는 서버가 임의의 URL을 가져오도록 강제할 수 있습니다. 인증되지 않은 /onlyoffice/event 경로에 조작된 url 필드가 포함된 상태 6 콜백을 보내어, 덮어씌워진 문서를 통해 루프백, 사내망 또는 클라우드 메타데이터 응답을 탈취할 수 있습니다.",
+      "tags": [
+        "mickael-kerjean",
+        "Filestash",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(mickael-kerjean Filestash (f3e6c8c030688a1a4380e48890f405f317dd18d7 ~ efb675213c74d250f2f444b7b57e548ca6ca7f24 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159184",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "mickael-kerjean Filestash",
+          "affected": "f3e6c8c030688a1a4380e48890f405f317dd18d7 ~ efb675213c74d250f2f444b7b57e548ca6ca7f24 미만",
+          "fixed": "efb675213c74d250f2f444b7b57e548ca6ca7f24 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 기반 파일 클라이언트 및 클라우드 저장소 허브",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-159169",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-24",
+      "title": "directus 서비스 거부(DoS) 취약점",
+      "affected": "directus (0 ~ 12.8.0 미만)",
+      "summary": "Directus 12.8.0 미만 버전의 convertWildcards()에서 서비스 거부(DoS) 취약점이 존재합니다. 컬렉션 읽기 권한이 있는 공격자는 와일드카드 별칭 키를 전달하여 메모리를 고갈시킬 수 있습니다. fields=*와 alias[*]를 결합한 단일 요청으로 와일드카드를 반복 삽입하여 Node.js 힙 메모리를 고갈시키고 API를 중단시킬 수 있습니다.",
+      "tags": [
+        "directus",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(directus (0 ~ 12.8.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159169",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "directus",
+          "affected": "12.8.0 미만",
+          "fixed": "12.8.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 헤드리스 CMS 및 데이터 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-125615",
       "source": "CISA KEV",
