@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-25 06:15 KST",
+  "updated_at": "2026-12-25 07:33 KST",
   "advisories": [
     {
       "id": "KISA-73344",
@@ -253,6 +253,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-159580",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.5,
+      "kev": false,
+      "date": "2026-12-24",
+      "title": "argoproj argo-cd 부적절한 인가 검증 취약점",
+      "affected": "argoproj argo-cd (2.8.0 ~ 2.10.0 미만)",
+      "summary": "Argo CD의 Bitbucket Cloud 및 Azure DevOps 풀 리퀘스트 생성기에서 --allowed-scm-providers 화이트리스트를 강제하지 못하는 취약점이 있습니다. ApplicationSet을 관리할 수 있는 비관리자 사용자가 생성기를 공격자 제어 호스트로 지정하고 tokenRef를 사용하여 argocd-secret과 같은 민감 정보를 유출하고 관리자 토큰을 생성할 수 있습니다.",
+      "tags": [
+        "argoproj",
+        "argo-cd",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(argoproj argo-cd (2.8.0 ~ 2.10.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159580",
+      "stacks": [
+        "dotnet_win",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "argoproj argo-cd",
+          "affected": "2.8.0 ~ 2.10.0 미만",
+          "fixed": "2.10.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 쿠버네티스 환경을 위한 선언형 지속적 배포(CD) 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-159430",
       "source": "NVD",
       "severity": "High",
@@ -287,6 +325,58 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 웹 기반 Redis 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-159579",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-24",
+      "title": "argoproj argo-cd 민감 정보 노출 취약점",
+      "affected": "argoproj argo-cd (2.4.0 ~ 2.14.21) / argoproj argo-cd (3.0.0 ~ 3.3.19 미만)",
+      "summary": "Argo CD는 ApplicationSet 클러스터 생성기가 클러스터 Secret의 kubectl.kubernetes.io/last-applied-configuration 어노테이션을 템플릿에 파라미터로 전달하여 클러스터 자격 증명이 노출되는 취약점이 있습니다. ApplicationSet 생성/수정 및 생성된 Application을 읽을 수 있는 사용자는 이 어노테이션을 복사하여 등록된 클러스터의 자격 증명을 탈취할 수 있습니다.",
+      "tags": [
+        "argoproj",
+        "argo-cd",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(argoproj argo-cd (2.4.0 ~ 2.14.21) / argoproj argo-cd (3.0.0 ~ 3.3.19 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159579",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "argoproj argo-cd",
+          "affected": "2.4.0 ~ 2.14.21",
+          "fixed": "2.14.21 이후 패치 버전"
+        },
+        {
+          "product": "argoproj argo-cd",
+          "affected": "3.0.0 ~ 3.3.19 미만",
+          "fixed": "3.3.19 이상"
+        },
+        {
+          "product": "argoproj argo-cd",
+          "affected": "3.4.0 ~ 3.4.13 미만",
+          "fixed": "3.4.13 이상"
+        },
+        {
+          "product": "argoproj argo-cd",
+          "affected": "3.5.0 ~ 3.5.7 미만",
+          "fixed": "3.5.7 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 쿠버네티스 환경을 위한 선언형 지속적 배포(CD) 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -6366,7 +6456,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 3.7,
-      "epss_percentile": 90.4,
+      "epss_percentile": 90.5,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 10%"
@@ -12902,7 +12992,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.3,
-      "epss_percentile": 84.3,
+      "epss_percentile": 84.4,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
