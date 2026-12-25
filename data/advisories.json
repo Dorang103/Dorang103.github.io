@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-25 10:48 KST",
+  "updated_at": "2026-12-25 12:27 KST",
   "advisories": [
     {
       "id": "KISA-73344",
@@ -6456,7 +6456,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 3.7,
-      "epss_percentile": 90.5,
+      "epss_percentile": 90.4,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 10%"
@@ -12992,7 +12992,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.3,
-      "epss_percentile": 84.4,
+      "epss_percentile": 84.3,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
