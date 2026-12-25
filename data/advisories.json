@@ -1,7 +1,116 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-26 00:00 KST",
+  "updated_at": "2026-12-26 01:27 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-160024",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-25",
+      "title": "Websoft9 중요 기능 인증 누락 취약점",
+      "affected": "websoft9 (0 ~ 2.4.7 미만)",
+      "summary": "2.4.7 미만의 Websoft9는 apphub 제어면 API에 인증 누락 취약점이 존재하여, /integrations/, /apps/, /settings/, /host-access/terminal/ws 경로에 대한 API 키 검증을 건너뜁니다. 공유 websoft9 Docker 네트워크 내의 호스팅된 애플리케이션 컨테이너에서 코드 실행이 가능한 공격자는 POST /api/integrations/session을 호출하여 Portainer, Gitea, Nginx Proxy Manager 관리자 세션을 획득하고, 호스트 터미널 웹소켓을 사용하며, 호스트 Docker 데몬을 제어할 수 있습니다.",
+      "tags": [
+        "Websoft9",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(websoft9 (0 ~ 2.4.7 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160024",
+      "stacks": [
+        "linux_infra",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "websoft9",
+          "affected": "2.4.7 미만",
+          "fixed": "2.4.7 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 애플리케이션 배포 및 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160021",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-25",
+      "title": "Taskosaur 인가 검증 우회 취약점",
+      "affected": "Taskosaur (0 ~ 0.1.4 미만)",
+      "summary": "0.1.4 미만의 Taskosaur는 JiraSyncService에 권한 우회 취약점이 존재하여, 인증된 사용자가 전역으로 jiraIssueId 값을 일치시켜 다른 테넌트의 작업을 탈취할 수 있습니다. 공격자는 자신이 제어하는 Jira 사이트에 프로젝트를 연결하고 일치하는 이슈 ID를 제공한 뒤, POST /jira-sync/:projectId/sync를 호출하여 피해자의 작업을 이동시키고 설명과 댓글을 탈취할 수 있습니다.",
+      "tags": [
+        "Taskosaur",
+        "인가 검증 우회"
+      ],
+      "action": "영향받는 대상(Taskosaur (0 ~ 0.1.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160021",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Taskosaur",
+          "affected": "0.1.4 미만",
+          "fixed": "0.1.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 업무 관리 및 Jira 연동을 지원하는 플러그인",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160022",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.6,
+      "kev": false,
+      "date": "2026-12-25",
+      "title": "Taskosaur 부적절한 인가 검증 취약점",
+      "affected": "Taskosaur (0 ~ 0.1.4 미만)",
+      "summary": "0.1.4 미만의 Taskosaur는 RolesGuard에 잘못된 권한 부여 취약점이 존재하여, 인증된 사용자가 자신의 organizationId를 제공함으로써 다른 테넌트의 Jira 및 Trello 연동 기능에 접근할 수 있습니다. 피해자의 프로젝트 또는 워크스페이스 UUID를 아는 공격자는 organizationId 쿼리 파라미터를 추가하여 저장된 자격 증명을 사용하고, 프로젝트를 가져오거나, 동기화 설정을 변경하고, 연동을 삭제할 수 있습니다.",
+      "tags": [
+        "Taskosaur",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(Taskosaur (0 ~ 0.1.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160022",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Taskosaur",
+          "affected": "0.1.4 미만",
+          "fixed": "0.1.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 업무 관리 및 Jira 연동을 지원하는 플러그인",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2022-51037",
       "source": "NVD",
@@ -13452,7 +13561,7 @@
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 1%"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -13499,7 +13608,7 @@
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 1%"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -13528,7 +13637,7 @@
         "🔥 악용위험 상위 1%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13601,7 +13710,7 @@
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 8%"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -13674,7 +13783,7 @@
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
