@@ -1,7 +1,202 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-26 10:44 KST",
+  "updated_at": "2026-12-26 12:18 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-160086",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "goauthentik authentik 인증 우회 취약점",
+      "affected": "goauthentik authentik (0 ~ 2026.5.9 미만, 2026.8.0 ~ 2026.8.7 미만)",
+      "summary": "authentik의 proxy outpost 내 nginx forward-auth 핸들러에서 세션 검사를 우회하는 인증 우회 취약점이 존재합니다. 인증되지 않은 공격자가 인코딩된 경로 순회 시퀀스가 포함된 /outpost.goauthentik.io 형태의 조작된 경로를 전송하여 보호된 업스트림 리소스에 접근할 수 있으며, 이를 통해 보호된 애플리케이션에 대한 익명 읽기 및 쓰기 권한을 획득할 수 있습니다.",
+      "tags": [
+        "goauthentik",
+        "authentik",
+        "인증 우회"
+      ],
+      "action": "영향받는 대상(goauthentik authentik (0 ~ 2026.5.9 미만, 2026.8.0 ~ 2026.8.7 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160086",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "goauthentik authentik",
+          "affected": "2026.5.9 미만",
+          "fixed": "2026.5.9 이상"
+        },
+        {
+          "product": "goauthentik authentik",
+          "affected": "2026.8.0 ~ 2026.8.7 미만",
+          "fixed": "2026.8.7 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 오픈소스 오픈ID 및 인증(SSO) 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160085",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "Portainer 인가 검증 누락 취약점",
+      "affected": "Portainer (2.18.4 ~ 2.45.5 미만, 3.0.0 ~ 3.2.0 미만)",
+      "summary": "Portainer의 컨테이너 재생성 핸들러에서 컨테이너 리소스 제어 검사를 누락하는 권한 결손 취약점이 존재합니다. Docker 환경에 접근할 수 있는 인증된 비관리자 사용자가 ID 또는 이름을 사용하여 제한된 컨테이너를 재생성할 수 있으며, 이를 통해 환경 변수 시크릿이 노출되고 소유자 리소스 제어가 해제될 수 있습니다.",
+      "tags": [
+        "Portainer",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(Portainer (2.18.4 ~ 2.45.5 미만, 3.0.0 ~ 3.2.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160085",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Portainer",
+          "affected": "2.18.4 ~ 2.45.5 미만",
+          "fixed": "2.45.5 이상"
+        },
+        {
+          "product": "Portainer",
+          "affected": "3.0.0 ~ 3.2.0 미만",
+          "fixed": "3.2.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 컨테이너 기반 환경 관리용 웹 UI 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160125",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "Inverz Solutions @inverz/shield 보안 취약점",
+      "affected": "Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만)",
+      "summary": "@inverz/shield의 CRLF 헤더 인젝션 탐지 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 shield.middleware()가 적용된 경로에 대량의 CRLF 쌍을 전송하여 2차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
+      "tags": [
+        "Inverz Solutions",
+        "@inverz/shield"
+      ],
+      "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160125",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Inverz Solutions @inverz/shield",
+          "affected": "0.2.0 ~ 0.4.1 미만",
+          "fixed": "0.4.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js 웹 애플리케이션 보안 미들웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160126",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "Inverz Solutions @inverz/shield 보안 취약점",
+      "affected": "Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만)",
+      "summary": "@inverz/shield의 libxmljs 훅 내 ENTITY 검사 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 \"<!ENTITY\"와 다수의 공백이 포함된 XML을 전송하여 3차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
+      "tags": [
+        "Inverz Solutions",
+        "@inverz/shield"
+      ],
+      "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160126",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Inverz Solutions @inverz/shield",
+          "affected": "0.2.0 ~ 0.4.1 미만",
+          "fixed": "0.4.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js 웹 애플리케이션 보안 미들웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160082",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "jackc pgx 보안 취약점",
+      "affected": "jackc pgx (5.0.0 ~ 5.14.0 미만)",
+      "summary": "jackc pgx의 configTLS() 함수에서 sslmode=verify-ca 설정이 루트 인증서 없이 사용될 때 발생하는 부적절한 인증서 호스트 검증 취약점이 존재합니다. 공인된 인증서를 보유한 네트워크 공격자가 PostgreSQL 서버를 사칭하여 클라이언트 비밀번호를 탈취하고 쿼리 트래픽을 읽거나 변조할 수 있습니다.",
+      "tags": [
+        "jackc",
+        "pgx"
+      ],
+      "action": "영향받는 대상(jackc pgx (5.0.0 ~ 5.14.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160082",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "jackc pgx",
+          "affected": "5.0.0 ~ 5.14.0 미만",
+          "fixed": "5.14.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Go 언어용 PostgreSQL 드라이버 및 툴킷",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-160024",
       "source": "NVD",
