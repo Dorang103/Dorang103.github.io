@@ -1,50 +1,7 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-27 23:35 KST",
+  "updated_at": "2026-12-28 00:54 KST",
   "advisories": [
-    {
-      "id": "CVE-2026-160573",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-27",
-      "title": "opensolon solon 신뢰할 수 없는 데이터 역직렬화 취약점",
-      "affected": "opensolon solon (0 ~ 3.10.4 미만) / opensolon solon-sessionstate-jedis (0 ~ 3.10.4 미만)",
-      "summary": "Solon 3.10.4 미만 버전의 solon-cache-jedis 및 solon-sessionstate-jedis에서 사용하는 javabin 직렬화기에 객체 입력 필터나 클래스 화이트리스트 없이 ObjectInputStreamEx.readObject()를 호출하는 신뢰할 수 없는 데이터 역직렬화 취약점이 존재합니다. Redis 인스턴스에 캐시나 세션 값을 작성할 수 있는 공격자는 역직렬화 시 가젯 체인을 통해 RCE를 달성하는 직렬화된 Java 객체를 저장할 수 있습니다.",
-      "tags": [
-        "opensolon",
-        "solon",
-        "신뢰할 수 없는 데이터 역직렬화"
-      ],
-      "action": "영향받는 대상(opensolon solon (0 ~ 3.10.4 미만) / opensolon solon-sessionstate-jedis (0 ~ 3.10.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160573",
-      "stacks": [
-        "java",
-        "db"
-      ],
-      "versions": [
-        {
-          "product": "opensolon solon",
-          "affected": "3.10.4 미만",
-          "fixed": "3.10.4 이상"
-        },
-        {
-          "product": "opensolon solon-sessionstate-jedis",
-          "affected": "3.10.4 미만",
-          "fixed": "3.10.4 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 자바 기반의 경량 애플리케이션 개발 프레임워크",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
     {
       "id": "CVE-2026-160152",
       "source": "NVD",
@@ -97,8 +54,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.5,
+      "epss_percentile": 44.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -134,8 +91,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.3,
+      "epss_percentile": 22.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -171,14 +128,57 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.3,
+      "epss_percentile": 29.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 블로그 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160573",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-27",
+      "title": "opensolon solon 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "opensolon solon (0 ~ 3.10.4 미만) / opensolon solon-sessionstate-jedis (0 ~ 3.10.4 미만)",
+      "summary": "Solon 3.10.4 미만 버전의 solon-cache-jedis 및 solon-sessionstate-jedis에서 사용하는 javabin 직렬화기에 객체 입력 필터나 클래스 화이트리스트 없이 ObjectInputStreamEx.readObject()를 호출하는 신뢰할 수 없는 데이터 역직렬화 취약점이 존재합니다. Redis 인스턴스에 캐시나 세션 값을 작성할 수 있는 공격자는 역직렬화 시 가젯 체인을 통해 RCE를 달성하는 직렬화된 Java 객체를 저장할 수 있습니다.",
+      "tags": [
+        "opensolon",
+        "solon",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(opensolon solon (0 ~ 3.10.4 미만) / opensolon solon-sessionstate-jedis (0 ~ 3.10.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160573",
+      "stacks": [
+        "java",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "opensolon solon",
+          "affected": "3.10.4 미만",
+          "fixed": "3.10.4 이상"
+        },
+        {
+          "product": "opensolon solon-sessionstate-jedis",
+          "affected": "3.10.4 미만",
+          "fixed": "3.10.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 자바 기반의 경량 애플리케이션 개발 프레임워크",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -351,14 +351,203 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 58.7,
+      "epss": 1.2,
+      "epss_percentile": 70.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "product_intro": "[S/W] 오픈소스 오픈ID 및 인증(SSO) 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160415",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "volumio OS 명령어 인젝션 취약점",
+      "affected": "Volumio (0 ~ 4.264 미만)",
+      "summary": "Volumio 4.264 미만 버전에는 Socket.IO의 callMethod 이벤트 핸들러를 통해 인증되지 않은 공격자가 플러그인 메서드를 호출할 수 있는 OS 명령 삽입 취약점이 존재합니다. 3000번 포트에 접근 가능한 공격자는 setTimezone() 또는 setHostname() 같은 메서드에 쉘 명령을 삽입하여 volumio 사용자 또는 root 권한으로 execSync를 통해 이를 실행할 수 있습니다.",
+      "tags": [
+        "volumio",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Volumio (0 ~ 4.264 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160415",
+      "stacks": [],
+      "versions": [
+        {
+          "product": "Volumio",
+          "affected": "4.264 미만",
+          "fixed": "4.264 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 5.5,
+      "epss_percentile": 93.2,
+      "reasons": [
+        "🔥 악용위험 상위 7%",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오디오 파일 재생 및 네트워크 스트리밍을 지원하는 오픈소스 미디어 플레이어 OS",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160203",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "The Indie Stone Project Zomboid 경로 탐색(Path Traversal) 취약점",
+      "affected": "The Indie Stone Project Zomboid (0 ~ 42.23 미만)",
+      "summary": "The Indie Stone Project Zomboid Build 42.23 미만 버전의 ServerSettings.saveSpawnPointsFile에서 경로 순회 취약점이 존재합니다. 악성 Lua 모드가 서버 설정 폴더 외부에 파일을 작성할 수 있으며, 공격자는 상위 경로(../)와 개행 문자가 삽입된 직업 이름을 이용해 Windows 시작 프로그램 폴더에 임의 파일을 작성하여 Lua 샌드박스 외부에서 RCE를 달성할 수 있습니다.",
+      "tags": [
+        "The Indie Stone",
+        "Project Zomboid",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(The Indie Stone Project Zomboid (0 ~ 42.23 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160203",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "The Indie Stone Project Zomboid",
+          "affected": "42.23 미만",
+          "fixed": "42.23 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 57.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[H/W·S/W] 좀비 서바이벌 게임 Project Zomboid",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160211",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "socketio engine.io 보안 취약점",
+      "affected": "socketio engine.io (0 ~ 3.6.3 미만, 4.0.0 ~ 6.6.13)",
+      "summary": "Engine.IO 3.6.3 미만 및 4.0.0~6.6.13 버전은 비동기 업그레이드 검증 중 에러 리스너가 없어 Server.handleUpgrade()에서 포착되지 않는 예외 취약점이 존재합니다. 원격의 인증되지 않은 공격자는 WebSocket 업그레이드 요청을 보내고 연결을 재설정하여 모든 클라이언트의 Node.js 프로세스를 다운시킬 수 있습니다.",
+      "tags": [
+        "socketio",
+        "engine.io"
+      ],
+      "action": "영향받는 대상(socketio engine.io (0 ~ 3.6.3 미만, 4.0.0 ~ 6.6.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160211",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "socketio engine.io",
+          "affected": "3.6.3 미만",
+          "fixed": "3.6.3 이상"
+        },
+        {
+          "product": "socketio engine.io",
+          "affected": "4.0.0 ~ 6.6.13",
+          "fixed": "6.6.13 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js용 실시간 양방향 통신 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160214",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "Inverz Solutions @inverz/shield 서비스 거부(DoS) 취약점",
+      "affected": "Inverz Solutions @inverz/shield (0.3.0 ~ 0.4.2 미만)",
+      "summary": "@inverz/shield 0.4.2 미만 버전의 0.3.0은 setNested() 함수 내 비효율적인 알고리즘 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자는 반복되는 배열 키가 포함된 페이로드를 보내어 Node.js 이벤트 루프를 차단하고 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "Inverz Solutions",
+        "@inverz/shield",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.3.0 ~ 0.4.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160214",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Inverz Solutions @inverz/shield",
+          "affected": "0.3.0 ~ 0.4.2 미만",
+          "fixed": "0.4.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 57.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js용 HTTP 요청 보호 미들웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160212",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-26",
+      "title": "mysql-net MySqlConnector 보안 취약점",
+      "affected": "mysql-net MySqlConnector (2.4.0 ~ 3.1.0 미만)",
+      "summary": "MySqlConnector 3.1.0 미만 버전의 2.4.0은 SslMode=VerifyCA 또는 VerifyFull 설정 시 인증 전 모든 TLS 인증서를 허용하는 부적절한 인증서 검증 취약점이 존재합니다. 네트워크상 공격자는 임의의 인증서를 제시하고 서버 응답을 중계하여 애플리케이션 계정으로 인증된 데이터베이스 세션을 탈취할 수 있습니다.",
+      "tags": [
+        "mysql-net",
+        "MySqlConnector"
+      ],
+      "action": "영향받는 대상(mysql-net MySqlConnector (2.4.0 ~ 3.1.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160212",
+      "stacks": [
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "mysql-net MySqlConnector",
+          "affected": "2.4.0 ~ 3.1.0 미만",
+          "fixed": "3.1.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.5,
+      "epss_percentile": 42.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] .NET용 오픈소스 MySQL 데이터베이스 커넥터",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -389,7 +578,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 39.6,
+      "epss_percentile": 39.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -426,7 +615,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 39.6,
+      "epss_percentile": 39.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -463,7 +652,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 34.8,
+      "epss_percentile": 40.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -514,43 +703,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-160203",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-26",
-      "title": "The Indie Stone Project Zomboid 경로 탐색(Path Traversal) 취약점",
-      "affected": "The Indie Stone Project Zomboid (0 ~ 42.23 미만)",
-      "summary": "The Indie Stone Project Zomboid Build 42.23 미만 버전의 ServerSettings.saveSpawnPointsFile에서 경로 순회 취약점이 존재합니다. 악성 Lua 모드가 서버 설정 폴더 외부에 파일을 작성할 수 있으며, 공격자는 상위 경로(../)와 개행 문자가 삽입된 직업 이름을 이용해 Windows 시작 프로그램 폴더에 임의 파일을 작성하여 Lua 샌드박스 외부에서 RCE를 달성할 수 있습니다.",
-      "tags": [
-        "The Indie Stone",
-        "Project Zomboid",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(The Indie Stone Project Zomboid (0 ~ 42.23 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160203",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "The Indie Stone Project Zomboid",
-          "affected": "42.23 미만",
-          "fixed": "42.23 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[H/W·S/W] 좀비 서바이벌 게임 Project Zomboid",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-160204",
       "source": "NVD",
       "severity": "High",
@@ -578,93 +730,13 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.2,
+      "epss_percentile": 6.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 음악 제작 및 관리 플랫폼 MuseHub",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160211",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-26",
-      "title": "socketio engine.io 보안 취약점",
-      "affected": "socketio engine.io (0 ~ 3.6.3 미만, 4.0.0 ~ 6.6.13)",
-      "summary": "Engine.IO 3.6.3 미만 및 4.0.0~6.6.13 버전은 비동기 업그레이드 검증 중 에러 리스너가 없어 Server.handleUpgrade()에서 포착되지 않는 예외 취약점이 존재합니다. 원격의 인증되지 않은 공격자는 WebSocket 업그레이드 요청을 보내고 연결을 재설정하여 모든 클라이언트의 Node.js 프로세스를 다운시킬 수 있습니다.",
-      "tags": [
-        "socketio",
-        "engine.io"
-      ],
-      "action": "영향받는 대상(socketio engine.io (0 ~ 3.6.3 미만, 4.0.0 ~ 6.6.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160211",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "socketio engine.io",
-          "affected": "3.6.3 미만",
-          "fixed": "3.6.3 이상"
-        },
-        {
-          "product": "socketio engine.io",
-          "affected": "4.0.0 ~ 6.6.13",
-          "fixed": "6.6.13 이후 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] Node.js용 실시간 양방향 통신 라이브러리",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160214",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-26",
-      "title": "Inverz Solutions @inverz/shield 서비스 거부(DoS) 취약점",
-      "affected": "Inverz Solutions @inverz/shield (0.3.0 ~ 0.4.2 미만)",
-      "summary": "@inverz/shield 0.4.2 미만 버전의 0.3.0은 setNested() 함수 내 비효율적인 알고리즘 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자는 반복되는 배열 키가 포함된 페이로드를 보내어 Node.js 이벤트 루프를 차단하고 서비스 거부(DoS)를 유발할 수 있습니다.",
-      "tags": [
-        "Inverz Solutions",
-        "@inverz/shield",
-        "서비스 거부"
-      ],
-      "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.3.0 ~ 0.4.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160214",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "Inverz Solutions @inverz/shield",
-          "affected": "0.3.0 ~ 0.4.2 미만",
-          "fixed": "0.4.2 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] Node.js용 HTTP 요청 보호 미들웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -702,43 +774,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] Node.js용 HTML/XML CSS 선택자 검색 라이브러리",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160212",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.4,
-      "kev": false,
-      "date": "2026-12-26",
-      "title": "mysql-net MySqlConnector 보안 취약점",
-      "affected": "mysql-net MySqlConnector (2.4.0 ~ 3.1.0 미만)",
-      "summary": "MySqlConnector 3.1.0 미만 버전의 2.4.0은 SslMode=VerifyCA 또는 VerifyFull 설정 시 인증 전 모든 TLS 인증서를 허용하는 부적절한 인증서 검증 취약점이 존재합니다. 네트워크상 공격자는 임의의 인증서를 제시하고 서버 응답을 중계하여 애플리케이션 계정으로 인증된 데이터베이스 세션을 탈취할 수 있습니다.",
-      "tags": [
-        "mysql-net",
-        "MySqlConnector"
-      ],
-      "action": "영향받는 대상(mysql-net MySqlConnector (2.4.0 ~ 3.1.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160212",
-      "stacks": [
-        "db"
-      ],
-      "versions": [
-        {
-          "product": "mysql-net MySqlConnector",
-          "affected": "2.4.0 ~ 3.1.0 미만",
-          "fixed": "3.1.0 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] .NET용 오픈소스 MySQL 데이터베이스 커넥터",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -881,8 +916,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 0.4,
-      "epss_percentile": 37.8,
+      "epss": 0.5,
+      "epss_percentile": 45.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1140,7 +1175,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 57.1,
+      "epss_percentile": 57.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3945,7 +3980,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 66.6,
+      "epss_percentile": 66.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -7526,7 +7561,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.6,
+      "epss_percentile": 58.7,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
@@ -9287,7 +9322,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 62.8,
+      "epss_percentile": 62.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9580,7 +9615,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 58.9,
+      "epss_percentile": 59.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -11983,8 +12018,8 @@
         "java"
       ],
       "pre_auth_remote": true,
-      "epss": 35.5,
-      "epss_percentile": 98.5,
+      "epss": 36.6,
+      "epss_percentile": 98.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
@@ -12965,7 +13000,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 68.3,
+      "epss_percentile": 68.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -13955,7 +13990,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.3,
-      "epss_percentile": 84.3,
+      "epss_percentile": 84.4,
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
@@ -14978,7 +15013,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 2.8,
-      "epss_percentile": 87.0,
+      "epss_percentile": 87.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15157,8 +15192,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 1.8,
-      "epss_percentile": 79.2,
+      "epss": 1.6,
+      "epss_percentile": 77.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16133,47 +16168,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-142659",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft PowerShell 7.6 보안 취약점",
-      "affected": "Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만)",
-      "summary": "Microsoft PowerShell의 TOCTOU 경쟁 조건 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "PowerShell 7.6"
-      ],
-      "action": "영향받는 대상(Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142659",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft PowerShell 7.6",
-          "affected": "7.6.0 ~ 7.6.11 미만",
-          "fixed": "7.6.11 이상"
-        },
-        {
-          "product": "Microsoft PowerShell 7.7",
-          "affected": "1.0.0 ~ 7.7.1 미만",
-          "fixed": "7.7.1 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 1.2,
-      "epss_percentile": 68.8,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 작업 자동화 및 구성 관리를 위한 마이크로소프트 스크립트 셸",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-127973",
       "source": "NVD",
       "severity": "High",
@@ -16368,7 +16362,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 65.0,
+      "epss_percentile": 65.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16754,6 +16748,47 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-142659",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft PowerShell 7.6 보안 취약점",
+      "affected": "Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만)",
+      "summary": "Microsoft PowerShell의 TOCTOU 경쟁 조건 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "PowerShell 7.6"
+      ],
+      "action": "영향받는 대상(Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142659",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft PowerShell 7.6",
+          "affected": "7.6.0 ~ 7.6.11 미만",
+          "fixed": "7.6.11 이상"
+        },
+        {
+          "product": "Microsoft PowerShell 7.7",
+          "affected": "1.0.0 ~ 7.7.1 미만",
+          "fixed": "7.7.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.9,
+      "epss_percentile": 60.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 작업 자동화 및 구성 관리를 위한 마이크로소프트 스크립트 셸",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-142716",
       "source": "NVD",
       "severity": "High",
@@ -16988,7 +17023,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 57.0,
+      "epss_percentile": 57.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17200,79 +17235,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-142733",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.2,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft SQL Server 2017 (GDR) 부적절한 입력값 검증 취약점",
-      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
-      "summary": "SQL Server의 부적절한 입력 검증 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft SQL Server 2017 (GDR)",
-        "부적절한 입력값 검증"
-      ],
-      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142733",
-      "stacks": [
-        "dotnet_win",
-        "db"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft SQL Server 2017 (GDR)",
-          "affected": "14.0.0 ~ 14.0.2160.6 미만",
-          "fixed": "14.0.2160.6 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
-          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
-          "fixed": "14.0.3580.5 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2019 (GDR)",
-          "affected": "15.0.0 ~ 15.0.2220.5 미만",
-          "fixed": "15.0.2220.5 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
-          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
-          "fixed": "15.0.4520.7 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2022 (GDR)",
-          "affected": "16.0.0 ~ 16.0.1230.4 미만",
-          "fixed": "16.0.1230.4 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
-          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
-          "fixed": "16.0.4335.5 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
-          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
-          "fixed": "17.0.5075.4 이상"
-        },
-        {
-          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
-          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
-          "fixed": "17.0.1165.4 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 57.4,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 대규모 데이터 저장이 가능한 마이크로소프트 관계형 데이터베이스",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-130250",
       "source": "NVD",
       "severity": "High",
@@ -17311,7 +17273,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 54.4,
+      "epss_percentile": 54.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17384,7 +17346,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 53.6,
+      "epss_percentile": 54.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17457,7 +17419,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 54.3,
+      "epss_percentile": 54.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17743,6 +17705,79 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트의 개인용 및 업무용 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-142733",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SQL Server 2017 (GDR) 부적절한 입력값 검증 취약점",
+      "affected": "Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종",
+      "summary": "SQL Server의 부적절한 입력 검증 취약점으로 인해 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SQL Server 2017 (GDR)",
+        "부적절한 입력값 검증"
+      ],
+      "action": "영향받는 대상(Microsoft SQL Server 2017 (GDR) (14.0.0 ~ 14.0.2160.6 미만) / Microsoft SQL Server 2017 for x64-based Systems (CU31) (14.0.3006.16 ~ 14.0.3580.5 미만) 외 6종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142733",
+      "stacks": [
+        "dotnet_win",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SQL Server 2017 (GDR)",
+          "affected": "14.0.0 ~ 14.0.2160.6 미만",
+          "fixed": "14.0.2160.6 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2017 for x64-based Systems (CU31)",
+          "affected": "14.0.3006.16 ~ 14.0.3580.5 미만",
+          "fixed": "14.0.3580.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 (GDR)",
+          "affected": "15.0.0 ~ 15.0.2220.5 미만",
+          "fixed": "15.0.2220.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2019 for x64-based Systems (CU32)",
+          "affected": "15.0.4003.23 ~ 15.0.4520.7 미만",
+          "fixed": "15.0.4520.7 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 (GDR)",
+          "affected": "16.0.0 ~ 16.0.1230.4 미만",
+          "fixed": "16.0.1230.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2022 for x64-based Systems (CU28)",
+          "affected": "16.0.4003.1 ~ 16.0.4335.5 미만",
+          "fixed": "16.0.4335.5 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (CU11)",
+          "affected": "17.0.4006.2 ~ 17.0.5075.4 미만",
+          "fixed": "17.0.5075.4 이상"
+        },
+        {
+          "product": "Microsoft SQL Server 2025 for x64-based Systems (GDR)",
+          "affected": "17.0.1050.2 ~ 17.0.1165.4 미만",
+          "fixed": "17.0.1165.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 56.4,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 대규모 데이터 저장이 가능한 마이크로소프트 관계형 데이터베이스",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -18635,47 +18670,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-141674",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft PowerShell 7.6 보안 취약점",
-      "affected": "Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만)",
-      "summary": "Microsoft PowerShell의 부적절한 격리 취약점으로 인해 인증된 공격자가 로컬에서 보안 기능을 우회할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "PowerShell 7.6"
-      ],
-      "action": "영향받는 대상(Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141674",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft PowerShell 7.6",
-          "affected": "7.6.0 ~ 7.6.11 미만",
-          "fixed": "7.6.11 이상"
-        },
-        {
-          "product": "Microsoft PowerShell 7.7",
-          "affected": "1.0.0 ~ 7.7.1 미만",
-          "fixed": "7.7.1 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.6,
-      "epss_percentile": 49.3,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 작업 자동화 및 구성 관리를 위한 마이크로소프트 스크립트 셸",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-129202",
       "source": "NVD",
       "severity": "High",
@@ -18776,7 +18770,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 50.9,
+      "epss_percentile": 51.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -18848,7 +18842,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 50.9,
+      "epss_percentile": 51.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19033,6 +19027,47 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-141674",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft PowerShell 7.6 보안 취약점",
+      "affected": "Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만)",
+      "summary": "Microsoft PowerShell의 부적절한 격리 취약점으로 인해 인증된 공격자가 로컬에서 보안 기능을 우회할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "PowerShell 7.6"
+      ],
+      "action": "영향받는 대상(Microsoft PowerShell 7.6 (7.6.0 ~ 7.6.11 미만) / Microsoft PowerShell 7.7 (1.0.0 ~ 7.7.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141674",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft PowerShell 7.6",
+          "affected": "7.6.0 ~ 7.6.11 미만",
+          "fixed": "7.6.11 이상"
+        },
+        {
+          "product": "Microsoft PowerShell 7.7",
+          "affected": "1.0.0 ~ 7.7.1 미만",
+          "fixed": "7.7.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.3,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 작업 자동화 및 구성 관리를 위한 마이크로소프트 스크립트 셸",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
