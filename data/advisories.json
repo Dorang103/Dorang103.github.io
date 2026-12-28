@@ -1,7 +1,194 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-28 10:34 KST",
+  "updated_at": "2026-12-28 11:31 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-160651",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "tg123 sshpiper 부적절한 인증 취약점",
+      "affected": "tg123 sshpiper (0 ~ 1.6.4 미만)",
+      "summary": "sshpiper 1.6.4 미만 버전의 쿠버네티스 및 YAML 플러그인에 인증 우회 취약점이 존재합니다. TestPassword() 함수가 설정된 htpasswd나 authorized_keys 없이도 true를 반환하여, 공격자가 임의의 비밀번호로 로그인하고 업스트림 호스트나 파드에 접근할 수 있습니다.",
+      "tags": [
+        "tg123",
+        "sshpiper",
+        "부적절한 인증"
+      ],
+      "action": "영향받는 대상(tg123 sshpiper (0 ~ 1.6.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "tg123 sshpiper",
+          "affected": "1.6.4 미만",
+          "fixed": "1.6.4 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] SSH 프록시 및 연결 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160672",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "polterguy magic 보안 취약점",
+      "affected": "polterguy magic (0 ~ 24.5.19 미만)",
+      "summary": "Magic 24.5.19 미만 버전에서 인증 정보가 유출되는 취약점이 존재합니다. 공격자는 관리자의 브라우저를 통해 인증 정보가 포함된 요청 URL을 탈취할 수 있습니다.",
+      "tags": [
+        "polterguy",
+        "magic"
+      ],
+      "action": "영향받는 대상(polterguy magic (0 ~ 24.5.19 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160672",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "polterguy magic",
+          "affected": "24.5.19 미만",
+          "fixed": "24.5.19 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 애플리케이션 개발 프레임워크",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160654",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "aaronsb obsidian-mcp-plugin 코드 인젝션 취약점",
+      "affected": "aaronsb obsidian-mcp-plugin (0 ~ 0.13.4 미만)",
+      "summary": "Semantic Notes Vault MCP(obsidian-mcp-plugin) 0.13.4 미만 버전의 ExpressionEvaluator.evaluate()에 코드 인젝션 취약점이 존재합니다. 공격자는 이를 통해 Node.js 권한으로 임의의 JavaScript를 실행할 수 있습니다.",
+      "tags": [
+        "aaronsb",
+        "obsidian-mcp-plugin",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(aaronsb obsidian-mcp-plugin (0 ~ 0.13.4 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160654",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "aaronsb obsidian-mcp-plugin",
+          "affected": "0.13.4 미만",
+          "fixed": "0.13.4 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 옵시디언용 Model Context Protocol 플러그인",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160660",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "etherpad 경로 탐색(Path Traversal) 취약점",
+      "affected": "etherpad (0 ~ 3.3.22 미만)",
+      "summary": "Windows 환경의 Etherpad 3.3.22 미만 버전의 sanitizeRoot()에 경로 순회 취약점이 존재합니다. 공격자는 settings.json을 포함한 임의의 파일을 원격에서 읽을 수 있습니다.",
+      "tags": [
+        "ether",
+        "etherpad",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(etherpad (0 ~ 3.3.22 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160660",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "etherpad",
+          "affected": "3.3.22 미만",
+          "fixed": "3.3.22 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 실시간 공동 문서 편집 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160662",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "runatlantis atlantis OS 명령어 인젝션 취약점",
+      "affected": "runatlantis atlantis (0.30.0 ~ 0.50.0 미만)",
+      "summary": "Atlantis 0.30.0 이상 0.50.0 미만 버전의 buildCommandString()에 OS 명령어 인젝션 취약점이 존재합니다. 공격자는 저장소 이름을 조작하여 Atlantis 프로세스 권한으로 임의 명령어를 실행할 수 있습니다.",
+      "tags": [
+        "runatlantis",
+        "atlantis",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(runatlantis atlantis (0.30.0 ~ 0.50.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160662",
+      "stacks": [
+        "dotnet_win",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "runatlantis atlantis",
+          "affected": "0.30.0 ~ 0.50.0 미만",
+          "fixed": "0.50.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 테라폼(Terraform) 풀 리퀘스트 자동화 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-160196",
       "source": "NVD",
