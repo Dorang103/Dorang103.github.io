@@ -1,7 +1,100 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 03:50 KST",
+  "updated_at": "2026-12-29 05:18 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-139968",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": true,
+      "date": "2026-12-28",
+      "title": "Six Apart Movable Type 코드 인젝션 취약점",
+      "affected": "Six Apart Movable Type",
+      "summary": "Six Apart Movable Type에 원격의 인증되지 않은 공격자가 임의의 Perl 코드를 실행할 수 있는 코드 인젝션 취약점이 존재합니다.",
+      "tags": [
+        "Six Apart",
+        "Movable Type",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Six Apart Movable Type) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-31",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 2.2,
+      "epss_percentile": 83.8,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 블로그 및 웹사이트 관리를 위한 콘텐츠 관리 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-152654",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-28",
+      "title": "SonicWall SMA1000 어플라이언스 대체 경로 또는 채널 사용 인증 우회 취약점",
+      "affected": "SonicWall SMA1000 Appliances",
+      "summary": "SonicWall SMA1000 어플라이언스 관리 콘솔 REST API에 대체 경로 또는 채널을 이용한 인증 우회 취약점이 존재합니다. 관리 인터페이스에 접근할 수 있는 원격의 인증되지 않은 공격자가 어플라이언스 설정을 읽고 보안 관련 설정을 변경할 수 있으며, SSH 접근이 가능한 경우 취약점 악용을 통해 내부 운영체제(OS)를 탈취할 수 있습니다.",
+      "tags": [
+        "SonicWall",
+        "SMA1000 Appliances",
+        "악용확인"
+      ],
+      "action": "1) 제조사(SonicWall SMA1000 Appliances) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-31",
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "versions": [],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": 2.0,
+      "epss_percentile": 81.9,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W] 원격 접속을 지원하는 SonicWall 보안 관리 어플라이언스",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-155261",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": true,
+      "date": "2026-12-28",
+      "title": "Rocket Software Rocket Terminal Emulator 중요 기능에 대한 인증 누락 취약점",
+      "affected": "Rocket Software Rocket Terminal Emulator",
+      "summary": "Rocket Software Rocket Terminal Emulator Web Edition(RTE Web)에 중요 기능 인증 누락 취약점이 존재합니다. 인증되지 않은 원격 공격자가 취약한 애플리케이션을 프록시로 악용하여, 접근이 불가능한 네트워크와 호스트를 포함해 애플리케이션이 도달할 수 있는 모든 주소로 WebSocket을 통한 TCP 연결을 수립할 수 있습니다.",
+      "tags": [
+        "Rocket Software",
+        "Rocket Terminal Emulator",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Rocket Software Rocket Terminal Emulator) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-31",
+      "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 49.3,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 메인프레임 및 시스템 접속을 지원하는 터미널 에뮬레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-160651",
       "source": "NVD",
@@ -7545,6 +7638,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "KISA-73336",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "SonicWall 제품 보안 업데이트 권고",
+      "affected": "SMA1000 (6210, 7210, 8200v) (12.4.3-03670 (platform-hotfix) 이하)",
+      "summary": "SonicWall社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SonicWall SMA1000에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-152654)",
+      "tags": [
+        "SonicWall",
+        "CVE-2026-152654",
+        "보안업데이트"
+      ],
+      "action": "• SMA1000 (6210, 7210, 8200v): 12.4.3-04052 (platform-hotfix) 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73336",
+      "versions": [
+        {
+          "product": "SMA1000 (6210, 7210, 8200v)",
+          "affected": "12.4.3-03670 (platform-hotfix) 이하",
+          "fixed": "12.4.3-04052 (platform-hotfix) 이상"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": 2.0,
+      "epss_percentile": 81.8,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
       "id": "CVE-2026-155111",
       "source": "CISA KEV",
       "severity": "Critical",
@@ -7922,43 +8053,6 @@
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 10%"
-      ],
-      "priority": "P1",
-      "translator": "kisa_original"
-    },
-    {
-      "id": "KISA-73336",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-18",
-      "title": "SonicWall 제품 보안 업데이트 권고",
-      "affected": "SMA1000 (6210, 7210, 8200v) (12.4.3-03670 (platform-hotfix) 이하)",
-      "summary": "SonicWall社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SonicWall SMA1000에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-152654)",
-      "tags": [
-        "SonicWall",
-        "CVE-2026-152654",
-        "보안업데이트"
-      ],
-      "action": "• SMA1000 (6210, 7210, 8200v): 12.4.3-04052 (platform-hotfix) 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73336",
-      "versions": [
-        {
-          "product": "SMA1000 (6210, 7210, 8200v)",
-          "affected": "12.4.3-03670 (platform-hotfix) 이하",
-          "fixed": "12.4.3-04052 (platform-hotfix) 이상"
-        }
-      ],
-      "stacks": [
-        "network_sec"
-      ],
-      "pre_auth_remote": false,
-      "epss": 2.0,
-      "epss_percentile": 81.8,
-      "reasons": [
-        "🇰🇷 KISA 보안권고",
-        "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "translator": "kisa_original"
