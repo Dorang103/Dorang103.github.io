@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 00:28 KST",
+  "updated_at": "2026-12-29 02:15 KST",
   "advisories": [
     {
       "id": "CVE-2026-160651",
@@ -76,6 +76,44 @@
       ],
       "priority": "P1",
       "product_intro": "[H/W] TRENDnet 무선 공유기",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160872",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "outdoorbits little-backup-box OS 명령어 인젝션 취약점",
+      "affected": "outdoorbits little-backup-box (0 ~ 1.0.0)",
+      "summary": "Little Backup Box 1.0.0 이하 버전의 scripts/cmd.php 내 exec_command() 함수에 OS 명령어 삽입 취약점이 존재합니다. 인증되지 않은 공격자는 PARAM2를 통해 명령어를 실행할 수 있습니다. 공격자는 sh -c 내부의 따옴표를 우회하는 $() 또는 백틱 대입을 삽입하여, www-data의 비밀번호 없는 sudo를 통해 root 권한으로 명령어를 실행할 수 있습니다.",
+      "tags": [
+        "outdoorbits",
+        "little-backup-box",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(outdoorbits little-backup-box (0 ~ 1.0.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160872",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "outdoorbits little-backup-box",
+          "affected": "1.0.0 이하",
+          "fixed": "1.0.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W·S/W] 사진 및 파일 백업을 위한 소형 휴대용 백업 장치",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -187,6 +225,80 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 옵시디언용 Model Context Protocol 플러그인",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160829",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "openwrt luci 크로스사이트 스크립팅(XSS) 취약점",
+      "affected": "openwrt luci (0 ~ 25.12.7)",
+      "summary": "LuCI luci-app-firewall 25.12.7 이하 버전의 rule_src_txt() 함수에 저장형 XSS 취약점이 존재합니다. 이 취약점은 이스케이프되지 않은 DHCP 호스트 이름을 HTML로 렌더링되는 data-tooltip 속성에 삽입합니다. 인접 네트워크의 공격자는 소스 MAC 규칙과 일치하는 장치에 악성 DHCP 클라이언트 호스트 이름을 설정하여, 관리자가 트래픽 규칙 또는 포트포워딩을 조회할 때 LuCI 세션에서 스크립트를 실행할 수 있습니다.",
+      "tags": [
+        "openwrt",
+        "luci",
+        "크로스사이트 스크립팅"
+      ],
+      "action": "영향받는 대상(openwrt luci (0 ~ 25.12.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160829",
+      "stacks": [
+        "network_sec"
+      ],
+      "versions": [
+        {
+          "product": "openwrt luci",
+          "affected": "25.12.7 이하",
+          "fixed": "25.12.7 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 공유기 운영체제 OpenWrt의 웹 관리 인터페이스",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160857",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "nunit-console 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "nunit-console (3.0.0 ~ 3.23.0)",
+      "summary": "NUnit Console 3.0.0부터 3.23.0까지의 버전에 TcpChannelUtils.CreateTcpChannel() 내 신뢰할 수 없는 데이터의 역직렬화 취약점이 존재합니다. 인증되지 않은 .NET Remoting 채널을 통해 로컬 사용자가 코드를 실행할 수 있습니다. 로컬 공격자는 테스트 실행 중 TypeFilterLevel.Full을 사용하여 TestAgency 또는 nunit-agent TCP 채널에 연결함으로써 테스트 사용자 권한으로 코드를 실행할 수 있습니다.",
+      "tags": [
+        "nunit",
+        "nunit-console",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(nunit-console (3.0.0 ~ 3.23.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160857",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "nunit-console",
+          "affected": "3.0.0 ~ 3.23.0",
+          "fixed": "3.23.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 닷넷(.NET) 환경을 위한 오픈소스 단위 테스트 실행 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
