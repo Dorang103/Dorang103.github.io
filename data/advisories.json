@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 02:15 KST",
+  "updated_at": "2026-12-29 03:50 KST",
   "advisories": [
     {
       "id": "CVE-2026-160651",
@@ -114,6 +114,44 @@
       ],
       "priority": "P1",
       "product_intro": "[H/W·S/W] 사진 및 파일 백업을 위한 소형 휴대용 백업 장치",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160960",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "hydropix TranslateBooksWithLLMs 경로 탐색(Path Traversal) 취약점",
+      "affected": "hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만)",
+      "summary": "TranslateBooksWithLLMs 1.8.2 미만 버전의 CheckpointManager.delete_checkpoint()에는 경로 순회 취약점이 존재하며, 이를 통해 원격 공격자가 translation_id URL 세그먼트를 조작하여 디렉터리를 삭제할 수 있습니다. 인증되지 않은 인덱스 페이지에 포함된 API 토큰을 사용하는 공격자는 '..'를 전송하여 작업 및 용어집 데이터베이스를 삭제하거나, 윈도우 경로를 사용하여 쓰기 가능한 디렉터리를 삭제할 수 있습니다.",
+      "tags": [
+        "hydropix",
+        "TranslateBooksWithLLMs",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "hydropix TranslateBooksWithLLMs",
+          "affected": "1.8.2 미만",
+          "fixed": "1.8.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] LLM 기반 도서 번역 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -262,6 +300,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 공유기 운영체제 OpenWrt의 웹 관리 인터페이스",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160946",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "msgpack-java 보안 취약점",
+      "affected": "msgpack-java (0 ~ 0.9.14 미만)",
+      "summary": "msgpack-java jackson-dataformat-msgpack 0.9.14 미만 버전의 MessagePackParser.nextToken()에는 StreamReadConstraints의 maxNestingDepth 검증을 누락하는 리소스 고갈 취약점이 존재합니다. 원격 공격자는 중첩된 배열이나 맵이 포함된 MessagePack 페이로드를 MessagePackMapper에 전달하여 힙 메모리 및 CPU를 고갈시키거나 무한 데이터 바인딩 재귀를 유발할 수 있습니다.",
+      "tags": [
+        "msgpack",
+        "msgpack-java"
+      ],
+      "action": "영향받는 대상(msgpack-java (0 ~ 0.9.14 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160946",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "msgpack-java",
+          "affected": "0.9.14 미만",
+          "fixed": "0.9.14 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Java용 MessagePack 데이터 직렬화 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -16263,6 +16338,53 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-137209",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows Server 2022 보안 취약점",
+      "affected": "Microsoft Windows Server 2022 (10.0.20348.0 ~ 10.0.20348.6016 미만) / Microsoft Windows Server 2025 (10.0.26100.0 ~ 10.0.26100.34029 미만) 외 1종",
+      "summary": "Windows Server for NFS의 버퍼 오버리드로 인해, 인증되지 않은 원격 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows Server 2022"
+      ],
+      "action": "영향받는 대상(Microsoft Windows Server 2022 (10.0.20348.0 ~ 10.0.20348.6016 미만) / Microsoft Windows Server 2025 (10.0.26100.0 ~ 10.0.26100.34029 미만) 외 1종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-137209",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows Server 2022",
+          "affected": "10.0.20348.0 ~ 10.0.20348.6016 미만",
+          "fixed": "10.0.20348.6016 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        },
+        {
+          "product": "Microsoft Windows Server 2025 (Server Core installation)",
+          "affected": "10.0.26100.0 ~ 10.0.26100.34029 미만",
+          "fixed": "10.0.26100.34029 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.7,
+      "epss_percentile": 78.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트 서버 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-133283",
       "source": "NVD",
       "severity": "High",
@@ -17480,7 +17602,7 @@
         },
         {
           "product": "Microsoft Visual Studio 2026 version 18.12",
-          "affected": "18.12.0 ~ 18.12.2 미만",
+          "affected": "18.0.0 ~ 18.12.2 미만",
           "fixed": "18.12.2 이상"
         }
       ],
