@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-28 20:47 KST",
+  "updated_at": "2026-12-28 22:46 KST",
   "advisories": [
     {
       "id": "CVE-2026-160651",
@@ -206,10 +206,7 @@
       ],
       "action": "영향받는 대상(runatlantis atlantis (0.30.0 ~ 0.50.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160662",
-      "stacks": [
-        "dotnet_win",
-        "web_app"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "runatlantis atlantis",
@@ -220,9 +217,7 @@
       "pre_auth_remote": false,
       "epss": null,
       "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 테라폼(Terraform) 풀 리퀘스트 자동화 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
