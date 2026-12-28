@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-28 22:46 KST",
+  "updated_at": "2026-12-29 00:28 KST",
   "advisories": [
     {
       "id": "CVE-2026-160651",
@@ -30,8 +30,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 1.3,
+      "epss_percentile": 72.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -79,6 +79,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-160660",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "etherpad 경로 탐색(Path Traversal) 취약점",
+      "affected": "etherpad (0 ~ 3.3.22 미만)",
+      "summary": "Windows 환경의 Etherpad 3.3.22 미만 버전의 sanitizeRoot()에 경로 순회 취약점이 존재합니다. 공격자는 settings.json을 포함한 임의의 파일을 원격에서 읽을 수 있습니다.",
+      "tags": [
+        "ether",
+        "etherpad",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(etherpad (0 ~ 3.3.22 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160660",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "etherpad",
+          "affected": "3.3.22 미만",
+          "fixed": "3.3.22 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.2,
+      "epss_percentile": 69.4,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 실시간 공동 문서 편집 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-160672",
       "source": "NVD",
       "severity": "High",
@@ -105,8 +143,8 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.8,
+      "epss_percentile": 59.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -142,51 +180,13 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.3,
+      "epss_percentile": 25.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 옵시디언용 Model Context Protocol 플러그인",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160660",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-28",
-      "title": "etherpad 경로 탐색(Path Traversal) 취약점",
-      "affected": "etherpad (0 ~ 3.3.22 미만)",
-      "summary": "Windows 환경의 Etherpad 3.3.22 미만 버전의 sanitizeRoot()에 경로 순회 취약점이 존재합니다. 공격자는 settings.json을 포함한 임의의 파일을 원격에서 읽을 수 있습니다.",
-      "tags": [
-        "ether",
-        "etherpad",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(etherpad (0 ~ 3.3.22 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160660",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "etherpad",
-          "affected": "3.3.22 미만",
-          "fixed": "3.3.22 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 실시간 공동 문서 편집 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -275,13 +275,50 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.8,
+      "epss_percentile": 58.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 서버 및 서비스 오케스트레이션을 위한 에이전트 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160168",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-27",
+      "title": "lfb nodejs-koa-blog 보안 취약점",
+      "affected": "lfb nodejs-koa-blog (da843d1e6a8fbb741f559884dc19d6b293d3fc64)",
+      "summary": "lfb nodejs-koa-blog da843d1e6a8fbb741f559884dc19d6b293d3fc64 버전 이하에서 취약점이 확인되었습니다. JWT 인증 컴포넌트에서 하드코딩된 암호화 키를 사용하여 원격에서 공격을 수행할 수 있으며, 익스플로잇이 공개되었습니다.",
+      "tags": [
+        "lfb",
+        "nodejs-koa-blog"
+      ],
+      "action": "영향받는 대상(lfb nodejs-koa-blog (da843d1e6a8fbb741f559884dc19d6b293d3fc64))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160168",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "lfb nodejs-koa-blog",
+          "affected": "da843d1e6a8fbb741f559884dc19d6b293d3fc64",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.5,
+      "epss_percentile": 44.5,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js와 Koa 기반의 블로그 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -526,43 +563,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-160168",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.3,
-      "kev": false,
-      "date": "2026-12-27",
-      "title": "lfb nodejs-koa-blog 보안 취약점",
-      "affected": "lfb nodejs-koa-blog (da843d1e6a8fbb741f559884dc19d6b293d3fc64)",
-      "summary": "lfb nodejs-koa-blog da843d1e6a8fbb741f559884dc19d6b293d3fc64 버전 이하에서 취약점이 확인되었습니다. JWT 인증 컴포넌트에서 하드코딩된 암호화 키를 사용하여 원격에서 공격을 수행할 수 있으며, 익스플로잇이 공개되었습니다.",
-      "tags": [
-        "lfb",
-        "nodejs-koa-blog"
-      ],
-      "action": "영향받는 대상(lfb nodejs-koa-blog (da843d1e6a8fbb741f559884dc19d6b293d3fc64))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160168",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "lfb nodejs-koa-blog",
-          "affected": "da843d1e6a8fbb741f559884dc19d6b293d3fc64",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] Node.js와 Koa 기반의 블로그 플랫폼",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-160131",
       "source": "NVD",
       "severity": "Critical",
@@ -786,7 +786,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 57.8,
+      "epss_percentile": 57.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -833,7 +833,7 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-160125",
+      "id": "CVE-2026-160126",
       "source": "NVD",
       "severity": "High",
       "cvss": 7.5,
@@ -841,13 +841,13 @@
       "date": "2026-12-26",
       "title": "Inverz Solutions @inverz/shield 보안 취약점",
       "affected": "Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만)",
-      "summary": "@inverz/shield의 CRLF 헤더 인젝션 탐지 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 shield.middleware()가 적용된 경로에 대량의 CRLF 쌍을 전송하여 2차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
+      "summary": "@inverz/shield의 libxmljs 훅 내 ENTITY 검사 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 \"<!ENTITY\"와 다수의 공백이 포함된 XML을 전송하여 3차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
       "tags": [
         "Inverz Solutions",
         "@inverz/shield"
       ],
       "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160125",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160126",
       "stacks": [
         "web_app"
       ],
@@ -870,7 +870,7 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-160126",
+      "id": "CVE-2026-160125",
       "source": "NVD",
       "severity": "High",
       "cvss": 7.5,
@@ -878,13 +878,13 @@
       "date": "2026-12-26",
       "title": "Inverz Solutions @inverz/shield 보안 취약점",
       "affected": "Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만)",
-      "summary": "@inverz/shield의 libxmljs 훅 내 ENTITY 검사 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 \"<!ENTITY\"와 다수의 공백이 포함된 XML을 전송하여 3차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
+      "summary": "@inverz/shield의 CRLF 헤더 인젝션 탐지 로직에서 비효율적인 정규표현식 복잡도 취약점이 존재합니다. 원격의 인증되지 않은 공격자가 shield.middleware()가 적용된 경로에 대량의 CRLF 쌍을 전송하여 2차 백트래킹을 유발하고 Node.js 이벤트 루프를 차단(DoS)할 수 있습니다.",
       "tags": [
         "Inverz Solutions",
         "@inverz/shield"
       ],
       "action": "영향받는 대상(Inverz Solutions @inverz/shield (0.2.0 ~ 0.4.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160126",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160125",
       "stacks": [
         "web_app"
       ],
@@ -1593,9 +1593,7 @@
       ],
       "action": "영향받는 대상(filegator (8.0.0-rc1 ~ 8.1.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159141",
-      "stacks": [
-        "db"
-      ],
+      "stacks": [],
       "versions": [
         {
           "product": "filegator",
@@ -1606,9 +1604,7 @@
       "pre_auth_remote": false,
       "epss": 0.4,
       "epss_percentile": 38.9,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
+      "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 웹 기반 파일 관리자",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -1736,7 +1732,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 32.7,
+      "epss_percentile": 32.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1980,11 +1976,40 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 1.6,
-      "epss_percentile": 77.6,
+      "epss": 3.0,
+      "epss_percentile": 88.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 대규모 영상·미디어 자산 관리 및 워크플로우 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-156442",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": true,
+      "date": "2026-12-23",
+      "title": "Quantum CatDV Server SQL 명령어 특수문자 중화 미흡(SQLi) 취약점",
+      "affected": "Quantum CatDV",
+      "summary": "Quantum CatDV Server에 SQL 명령에 사용되는 특수문자를 적절히 중화하지 못하는 취약점이 존재하여, 높은 권한을 가진 인증된 사용자가 네트워크를 통해 애플리케이션의 기밀성과 무결성에 영향을 미칠 수 있습니다.",
+      "tags": [
+        "Quantum",
+        "CatDV",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Quantum CatDV) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
+      "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 2.2,
+      "epss_percentile": 83.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
       ],
       "priority": "P1",
       "product_intro": "[S/W] 대규모 영상·미디어 자산 관리 및 워크플로우 솔루션",
@@ -2018,35 +2043,6 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 웹사이트 및 블로그 콘텐츠 관리 시스템(CMS)",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-156442",
-      "source": "CISA KEV",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": true,
-      "date": "2026-12-23",
-      "title": "Quantum CatDV Server SQL 명령어 특수문자 중화 미흡(SQLi) 취약점",
-      "affected": "Quantum CatDV",
-      "summary": "Quantum CatDV Server에 SQL 명령에 사용되는 특수문자를 적절히 중화하지 못하는 취약점이 존재하여, 높은 권한을 가진 인증된 사용자가 네트워크를 통해 애플리케이션의 기밀성과 무결성에 영향을 미칠 수 있습니다.",
-      "tags": [
-        "Quantum",
-        "CatDV",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Quantum CatDV) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-26",
-      "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": 1.1,
-      "epss_percentile": 68.5,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 대규모 영상·미디어 자산 관리 및 워크플로우 솔루션",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
@@ -6659,7 +6655,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 50.9,
+      "epss_percentile": 51.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -7500,7 +7496,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 1.6,
-      "epss_percentile": 77.7,
+      "epss_percentile": 77.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -7529,7 +7525,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.0,
+      "epss_percentile": 62.1,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -9330,6 +9326,44 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
+      "id": "CVE-2026-125457",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft 365 Copilot 민감 정보 노출 취약점",
+      "affected": "Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만)",
+      "summary": "M365 Copilot의 민감 정보 노출 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Copilot",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125457",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft 365 Copilot",
+          "affected": "1.0 ~ 2.20261110.59.0 미만",
+          "fixed": "2.20261110.59.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.2,
+      "epss_percentile": 70.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-136560",
       "source": "NVD",
       "severity": "High",
@@ -9398,6 +9432,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-141284",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM Langflow OSS 코드 인젝션 취약점",
+      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.4)",
+      "summary": "IBM Langflow OSS 1.0.0~1.13.4 버전은 부적절한 코드 생성 제어로 인해 인증된 원격 공격자가 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
+      "tags": [
+        "IBM",
+        "Langflow OSS",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141284",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM Langflow OSS",
+          "affected": "1.0.0 ~ 1.13.4",
+          "fixed": "1.13.4 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.0,
+      "epss_percentile": 65.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] AI 워크플로우 구성을 위한 오픈소스 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-109489",
       "source": "NVD",
       "severity": "High",
@@ -9425,43 +9496,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 클라우드 기반 사용자 신원 및 접근 권한 관리 솔루션",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-125457",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "Microsoft 365 Copilot 민감 정보 노출 취약점",
-      "affected": "Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만)",
-      "summary": "M365 Copilot의 민감 정보 노출 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft 365 Copilot",
-        "민감 정보 노출"
-      ],
-      "action": "영향받는 대상(Microsoft 365 Copilot (1.0 ~ 2.20261110.59.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125457",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft 365 Copilot",
-          "affected": "1.0 ~ 2.20261110.59.0 미만",
-          "fixed": "2.20261110.59.0 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 1.0,
-      "epss_percentile": 64.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
@@ -9536,43 +9570,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-141284",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "IBM Langflow OSS 코드 인젝션 취약점",
-      "affected": "IBM Langflow OSS (1.0.0 ~ 1.13.4)",
-      "summary": "IBM Langflow OSS 1.0.0~1.13.4 버전은 부적절한 코드 생성 제어로 인해 인증된 원격 공격자가 임의 코드를 실행할 수 있는 취약점이 존재합니다.",
-      "tags": [
-        "IBM",
-        "Langflow OSS",
-        "코드 인젝션"
-      ],
-      "action": "영향받는 대상(IBM Langflow OSS (1.0.0 ~ 1.13.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141284",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "IBM Langflow OSS",
-          "affected": "1.0.0 ~ 1.13.4",
-          "fixed": "1.13.4 이후 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.9,
-      "epss_percentile": 62.8,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] AI 워크플로우 구성을 위한 오픈소스 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -12091,7 +12088,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.3,
-      "epss_percentile": 71.8,
+      "epss_percentile": 71.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -12123,7 +12120,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 60.3,
+      "epss_percentile": 60.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
@@ -13198,7 +13195,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.1,
+      "epss_percentile": 66.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -14193,7 +14190,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "google"
     },
     {
@@ -14241,7 +14238,7 @@
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -14276,7 +14273,7 @@
       "reasons": [
         "🇰🇷 KISA 보안권고"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -14872,7 +14869,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.3,
-      "epss_percentile": 72.0,
+      "epss_percentile": 72.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15034,7 +15031,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 63.8,
+      "epss_percentile": 63.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15258,7 +15255,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 53.4,
+      "epss_percentile": 53.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
@@ -15801,7 +15798,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 60.7,
+      "epss_percentile": 60.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15995,7 +15992,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 60.1,
+      "epss_percentile": 60.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16442,7 +16439,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.2,
-      "epss_percentile": 69.7,
+      "epss_percentile": 69.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -16763,6 +16760,78 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 문서 작성, 표 계산 등을 제공하는 오피스 소프트웨어 모음",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-134153",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 보안 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows SSTP(Secure Socket Tunneling Protocol)의 0으로 나누기 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134153",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 64.3,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 및 서버 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -17835,7 +17904,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.7,
-      "epss_percentile": 53.2,
+      "epss_percentile": 53.3,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -17907,7 +17976,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.7,
-      "epss_percentile": 54.1,
+      "epss_percentile": 54.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -18943,7 +19012,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.1,
+      "epss_percentile": 48.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -18980,7 +19049,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.6,
+      "epss_percentile": 48.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19195,7 +19264,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 47.4,
+      "epss_percentile": 47.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -19521,7 +19590,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.5,
-      "epss_percentile": 45.4,
+      "epss_percentile": 45.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19593,7 +19662,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 38.7,
+      "epss_percentile": 38.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -21961,7 +22030,7 @@
       "epss_percentile": 92.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🔥 악용위험 상위 8%"
+        "🔥 악용위험 상위 7%"
       ],
       "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
@@ -22020,7 +22089,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 54.6,
+      "epss_percentile": 54.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
