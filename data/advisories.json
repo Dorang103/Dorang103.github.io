@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-30 04:19 KST",
+  "updated_at": "2026-12-30 05:52 KST",
   "advisories": [
     {
       "id": "CVE-2020-15175",
@@ -96,7 +96,7 @@
       "id": "CVE-2026-52728",
       "source": "CISA KEV",
       "severity": "High",
-      "cvss": 8.9,
+      "cvss": 7.2,
       "kev": true,
       "date": "2026-12-29",
       "title": "pluginsGLPI GenericObject 코드 생성 부적절 제어 취약점",
@@ -156,6 +156,44 @@
       ],
       "priority": "P1",
       "product_intro": "[S/W] 개인 일정 및 생활 관리용 웹 애플리케이션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162078",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "uvdesk core-framework 경로 탐색(Path Traversal) 취약점",
+      "affected": "uvdesk core-framework (0 ~ 1.1.7)",
+      "summary": "UVdesk core-framework 1.1.7 이하 버전의 TicketService::saveThreadEmailAttachments() 함수에 경로 순회(path traversal) 취약점이 존재합니다. 인증되지 않은 공격자가 검증되지 않은 Microsoft 365 첨부파일명을 이용해 파일을 임의로 작성할 수 있습니다. 공격자는 '..' 시퀀스가 포함된 첨부파일명을 가진 이메일을 헬프데스크 메일함으로 보내 웹 루트 경로에 PHP 파일을 생성하고 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "uvdesk",
+        "core-framework",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(uvdesk core-framework (0 ~ 1.1.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162078",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "uvdesk core-framework",
+          "affected": "1.1.7 이하",
+          "fixed": "1.1.7 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 오픈소스 고객 문의 관리(헬프데스크) 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -376,6 +414,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] Microsoft Graph 파일 시스템 연동을 위한 Python 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162079",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.6,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "uvdesk core-framework 인가 검증 누락 취약점",
+      "affected": "uvdesk core-framework (0 ~ 1.1.7)",
+      "summary": "UVdesk core-framework 1.1.7 이하 버전의 컨트롤러 작업(SwiftMailer, Theme 등)에서 ROLE_ADMIN 권한 검증이 누락되어, 인증된 일반 상담원이 관리자 수준의 설정을 변경할 수 있는 권한 부실 취약점이 존재합니다. 공격자는 SMTP 메일러 설정, 웹훅 URL, 세션 수명을 변경하거나 Microsoft 연동을 해제하여 아웃바운드 메일 및 티켓 데이터를 탈취·조작할 수 있습니다.",
+      "tags": [
+        "uvdesk",
+        "core-framework",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(uvdesk core-framework (0 ~ 1.1.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162079",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "uvdesk core-framework",
+          "affected": "1.1.7 이하",
+          "fixed": "1.1.7 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 고객 문의 관리(헬프데스크) 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
