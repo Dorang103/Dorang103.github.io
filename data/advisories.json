@@ -1,7 +1,42 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 15:24 KST",
+  "updated_at": "2026-12-29 16:48 KST",
   "advisories": [
+    {
+      "id": "KISA-73347",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Webmin 제품 보안 업데이트 권고",
+      "affected": "Webmin (2.680 이하)",
+      "summary": "Webmin 개발팀은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Webmin에서 발생하는 Improper Authentication 취약점(CVE-2026-156569)",
+      "tags": [
+        "Webmin",
+        "CVE-2026-156569",
+        "보안업데이트"
+      ],
+      "action": "• Webmin: 2.690 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73347",
+      "versions": [
+        {
+          "product": "Webmin",
+          "affected": "2.680 이하",
+          "fixed": "2.690 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 9.3,
+      "epss_percentile": 95.6,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 4%"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "KISA-73346",
       "source": "KISA 보호나라",
