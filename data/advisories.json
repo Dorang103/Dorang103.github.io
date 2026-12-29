@@ -1,7 +1,44 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 20:27 KST",
+  "updated_at": "2026-12-29 22:26 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-161571",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "intri-in manage-my-damn-life-nextjs 보안 취약점",
+      "affected": "intri-in manage-my-damn-life-nextjs (0.10.5 ~ 0.11.1 미만)",
+      "summary": "Manage My Damn Life 0.10.5 버전(0.11.1 미만)의 otpIsValid()에는 취약한 비밀번호 복구 취약점이 존재합니다. 이 취약점은 이메일로 발송된 코드 대신 저장된 제출 시도 횟수를 기준으로 재설정 코드를 검증합니다. 사용자 이름을 알고 있는 인증되지 않은 공격자는 /api/users/modifypassword에 임의 코드의 해시를 제출한 후 코드 자체를 제출하여 관리자를 포함한 모든 계정의 비밀번호를 재설정할 수 있습니다.",
+      "tags": [
+        "intri-in",
+        "manage-my-damn-life-nextjs"
+      ],
+      "action": "영향받는 대상(intri-in manage-my-damn-life-nextjs (0.10.5 ~ 0.11.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161571",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "intri-in manage-my-damn-life-nextjs",
+          "affected": "0.10.5 ~ 0.11.1 미만",
+          "fixed": "0.11.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 개인 일정 및 생활 관리용 웹 애플리케이션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "KISA-73347",
       "source": "KISA 보호나라",
@@ -79,6 +116,116 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-161556",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "multica-ai multica 보안 취약점",
+      "affected": "multica-ai multica (0 ~ 0.19.0)",
+      "summary": "Multica Desktop 0.19.0 이하 버전의 createRendererWebPreferences()에는 origin 검증 취약점이 존재하여 file:// 렌더러 창의 webSecurity가 비활성화됩니다. 이를 통해 인증된 워크스페이스 게스트가 로컬 파일을 읽을 수 있습니다. 공격자는 피해자가 이슈를 열 때 CodeBlockIframe 미리보기에서 실행되는 스크립트가 포함된 HTML 코드 블록 댓글을 작성하여 config.json에서 평문 개인 액세스 토큰을 탈취하고, 계정을 탈취하여 피해자의 에이전트를 실행할 수 있습니다.",
+      "tags": [
+        "multica-ai",
+        "multica"
+      ],
+      "action": "영향받는 대상(multica-ai multica (0 ~ 0.19.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161556",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "multica-ai multica",
+          "affected": "0.19.0 이하",
+          "fixed": "0.19.0 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 멀티카(Multica) AI 기반 협업 및 업무 자동화 데스크톱 앱",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161548",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.3,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "martian56 redcell 보안 취약점",
+      "affected": "martian56 redcell (0 ~ 0.23.0 미만)",
+      "summary": "REDCELL 0.23.0 미만 버전의 프로덕션 docker-compose.yml에는 기본 자격 증명 취약점이 존재합니다. POSTGRES_PASSWORD를 재정의하지 않으면 PostgreSQL 비밀번호가 redcell로 설정됩니다. 호스트 네트워크 도구 컨테이너의 코드는 데이터베이스에 로그인하여 관리자 password_hash를 교체하고, /를 /src에 마운트하는 코드 세션을 생성한 후, 호스트 Docker 소켓을 사용하여 root 권한의 특권 컨테이너를 실행할 수 있습니다.",
+      "tags": [
+        "martian56",
+        "redcell"
+      ],
+      "action": "영향받는 대상(martian56 redcell (0 ~ 0.23.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161548",
+      "stacks": [
+        "linux_infra",
+        "db"
+      ],
+      "versions": [
+        {
+          "product": "martian56 redcell",
+          "affected": "0.23.0 미만",
+          "fixed": "0.23.0 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 네트워크 모니터링 및 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161566",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "mqttjs MQTT.js 보안 취약점",
+      "affected": "mqttjs MQTT.js (5.6.0 ~ 5.18.0 미만)",
+      "summary": "MQTT.js 5.6.0 이상 5.18.0 미만 버전의 MQTT 5 CONNACK 처리 과정에는 부적절한 입력 검증 취약점이 존재합니다. 악의적인 브로커가 Server Keep Alive 속성을 반복하여 클라이언트를 강제 종료(Crash)할 수 있습니다. 브로커를 제어하거나 암호화되지 않은 mqtt 또는 ws 연결을 변조하는 공격자는 조작된 CONNACK을 전송하여 KeepaliveManager.setKeepalive()에서 처리되지 않은 예외를 발생시키고 Node.js 프로세스를 종료시킬 수 있습니다.",
+      "tags": [
+        "mqttjs",
+        "MQTT.js"
+      ],
+      "action": "영향받는 대상(mqttjs MQTT.js (5.6.0 ~ 5.18.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161566",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "mqttjs MQTT.js",
+          "affected": "5.6.0 ~ 5.18.0 미만",
+          "fixed": "5.18.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Node.js용 MQTT 클라이언트 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-139968",
