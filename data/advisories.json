@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-29 22:26 KST",
+  "updated_at": "2026-12-30 00:09 KST",
   "advisories": [
     {
       "id": "CVE-2026-161571",
@@ -247,10 +247,11 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 2.2,
-      "epss_percentile": 83.8,
+      "epss": 8.8,
+      "epss_percentile": 95.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 5%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
@@ -279,8 +280,8 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 2.0,
-      "epss_percentile": 81.9,
+      "epss": 2.7,
+      "epss_percentile": 86.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -310,14 +311,52 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 49.3,
+      "epss": 1.4,
+      "epss_percentile": 74.1,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "product_intro": "[S/W] 메인프레임 및 시스템 접속을 지원하는 터미널 에뮬레이터",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160960",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "hydropix TranslateBooksWithLLMs 경로 탐색(Path Traversal) 취약점",
+      "affected": "hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만)",
+      "summary": "TranslateBooksWithLLMs 1.8.2 미만 버전의 CheckpointManager.delete_checkpoint()에는 경로 순회 취약점이 존재하며, 이를 통해 원격 공격자가 translation_id URL 세그먼트를 조작하여 디렉터리를 삭제할 수 있습니다. 인증되지 않은 인덱스 페이지에 포함된 API 토큰을 사용하는 공격자는 '..'를 전송하여 작업 및 용어집 데이터베이스를 삭제하거나, 윈도우 경로를 사용하여 쓰기 가능한 디렉터리를 삭제할 수 있습니다.",
+      "tags": [
+        "hydropix",
+        "TranslateBooksWithLLMs",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "hydropix TranslateBooksWithLLMs",
+          "affected": "1.8.2 미만",
+          "fixed": "1.8.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 52.6,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] LLM 기반 도서 번역 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -356,44 +395,6 @@
       ],
       "priority": "P1",
       "product_intro": "[H/W] TRENDnet 무선 공유기",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160960",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.1,
-      "kev": false,
-      "date": "2026-12-28",
-      "title": "hydropix TranslateBooksWithLLMs 경로 탐색(Path Traversal) 취약점",
-      "affected": "hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만)",
-      "summary": "TranslateBooksWithLLMs 1.8.2 미만 버전의 CheckpointManager.delete_checkpoint()에는 경로 순회 취약점이 존재하며, 이를 통해 원격 공격자가 translation_id URL 세그먼트를 조작하여 디렉터리를 삭제할 수 있습니다. 인증되지 않은 인덱스 페이지에 포함된 API 토큰을 사용하는 공격자는 '..'를 전송하여 작업 및 용어집 데이터베이스를 삭제하거나, 윈도우 경로를 사용하여 쓰기 가능한 디렉터리를 삭제할 수 있습니다.",
-      "tags": [
-        "hydropix",
-        "TranslateBooksWithLLMs",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(hydropix TranslateBooksWithLLMs (0 ~ 1.8.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "hydropix TranslateBooksWithLLMs",
-          "affected": "1.8.2 미만",
-          "fixed": "1.8.2 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] LLM 기반 도서 번역 도구",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -505,6 +506,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-160790",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "MikoPBX 경로 탐색(Path Traversal) 취약점",
+      "affected": "MikoPBX (0 ~ 2026.11.1)",
+      "summary": "MikoPBX 2026.11.1 이하 버전의 /pbxcore/api/cdr/v2/playback 엔드포인트에는 인증 없는 경로 순회(Path Traversal) 취약점이 존재합니다. nginx 설정에서 view 파라미터를 검증한 후 string.gsub을 통해 문서 루트 경로를 제거하는 과정에서, 검증을 우회하는 경로 순회 문자열과 차단된 확장자가 재조합됩니다. 인증되지 않은 원격 공격자는 /etc/passwd 및 SIP 트렁크·내선 인증 정보가 저장된 mikopbx.db 설정 데이터베이스를 포함한 어플라이언스의 임의 파일을 읽을 수 있습니다. 이 취약점은 GHSA-29cw-5q24-xq86 및 GHSA-v6rc-m82g-g2hx의 보안 패치를 우회합니다.",
+      "tags": [
+        "MIKO",
+        "MikoPBX",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(MikoPBX (0 ~ 2026.11.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160790",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "MikoPBX",
+          "affected": "2026.11.1 이하",
+          "fixed": "2026.11.1 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 67.9,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IP 교환기 및 커뮤니케이션 관리 소프트웨어",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-160672",
       "source": "NVD",
       "severity": "High",
@@ -608,44 +647,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 공유기 운영체제 OpenWrt의 웹 관리 인터페이스",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-160790",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-28",
-      "title": "MikoPBX 경로 탐색(Path Traversal) 취약점",
-      "affected": "MikoPBX (0 ~ 2026.11.1)",
-      "summary": "MikoPBX 2026.11.1 이하 버전의 /pbxcore/api/cdr/v2/playback 엔드포인트에는 인증 없는 경로 순회(Path Traversal) 취약점이 존재합니다. nginx 설정에서 view 파라미터를 검증한 후 string.gsub을 통해 문서 루트 경로를 제거하는 과정에서, 검증을 우회하는 경로 순회 문자열과 차단된 확장자가 재조합됩니다. 인증되지 않은 원격 공격자는 /etc/passwd 및 SIP 트렁크·내선 인증 정보가 저장된 mikopbx.db 설정 데이터베이스를 포함한 어플라이언스의 임의 파일을 읽을 수 있습니다. 이 취약점은 GHSA-29cw-5q24-xq86 및 GHSA-v6rc-m82g-g2hx의 보안 패치를 우회합니다.",
-      "tags": [
-        "MIKO",
-        "MikoPBX",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(MikoPBX (0 ~ 2026.11.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160790",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "MikoPBX",
-          "affected": "2026.11.1 이하",
-          "fixed": "2026.11.1 이후 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] IP 교환기 및 커뮤니케이션 관리 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1281,7 +1282,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 58.1,
+      "epss_percentile": 58.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -1393,7 +1394,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 39.7,
+      "epss_percentile": 39.6,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -2612,7 +2613,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 58.1,
+      "epss_percentile": 58.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -2910,7 +2911,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.0,
+      "epss_percentile": 62.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2952,7 +2953,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 62.4,
+      "epss_percentile": 62.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3743,7 +3744,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 34.9,
+      "epss_percentile": 34.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -4646,7 +4647,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.5,
-      "epss_percentile": 76.4,
+      "epss_percentile": 76.5,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -5129,7 +5130,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 68.3,
+      "epss_percentile": 68.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -6381,7 +6382,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 54.9,
+      "epss_percentile": 55.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -7862,35 +7863,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-146868",
-      "source": "CISA KEV",
-      "severity": "Critical",
-      "cvss": 9.9,
-      "kev": true,
-      "date": "2026-12-18",
-      "title": "Mitel MiCollab 및 MiVoice 위험한 형식의 파일 무단 업로드 취약점",
-      "affected": "Mitel MiCollab and MiVoice",
-      "summary": "Mitel MiCollab 및 MiVoice Business Solution Virtual Instance(MiVB SVI)의 MiCollab 클라이언트 서비스 구성 요소에 위험한 형식의 파일 무단 업로드 취약점이 존재합니다. 업로드된 콘텐츠에 대한 검증 미흡으로 인증된 원격 공격자가 특수 제작된 파일을 업로드할 수 있으며, 웹 서버 권한으로 임의 코드가 실행되어 민감 정보 유출, 시스템 설정 및 데이터 변조, 서비스 중단 등의 피해가 발생할 수 있습니다.",
-      "tags": [
-        "Mitel",
-        "MiCollab and MiVoice",
-        "악용확인"
-      ],
-      "action": "1) 제조사(Mitel MiCollab and MiVoice) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
-      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-      "versions": [],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": 2.5,
-      "epss_percentile": 85.3,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 통합 커뮤니케이션 및 비즈니스 전화 솔루션",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "KISA-73336",
       "source": "KISA 보호나라",
       "severity": "Critical",
@@ -7918,8 +7890,8 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 2.0,
-      "epss_percentile": 81.8,
+      "epss": 2.7,
+      "epss_percentile": 86.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
@@ -7927,6 +7899,35 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-146868",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.9,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Mitel MiCollab 및 MiVoice 위험한 형식의 파일 무단 업로드 취약점",
+      "affected": "Mitel MiCollab and MiVoice",
+      "summary": "Mitel MiCollab 및 MiVoice Business Solution Virtual Instance(MiVB SVI)의 MiCollab 클라이언트 서비스 구성 요소에 위험한 형식의 파일 무단 업로드 취약점이 존재합니다. 업로드된 콘텐츠에 대한 검증 미흡으로 인증된 원격 공격자가 특수 제작된 파일을 업로드할 수 있으며, 웹 서버 권한으로 임의 코드가 실행되어 민감 정보 유출, 시스템 설정 및 데이터 변조, 서비스 중단 등의 피해가 발생할 수 있습니다.",
+      "tags": [
+        "Mitel",
+        "MiCollab and MiVoice",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Mitel MiCollab and MiVoice) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2026-12-21",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 2.5,
+      "epss_percentile": 85.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 통합 커뮤니케이션 및 비즈니스 전화 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-155111",
@@ -8302,7 +8303,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 3.7,
-      "epss_percentile": 90.4,
+      "epss_percentile": 90.5,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 10%"
@@ -8572,7 +8573,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.7,
-      "epss_percentile": 54.4,
+      "epss_percentile": 54.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -9345,8 +9346,8 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
-      "epss": 1.0,
-      "epss_percentile": 65.5,
+      "epss": 1.2,
+      "epss_percentile": 69.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9817,8 +9818,8 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
-      "epss": 1.8,
-      "epss_percentile": 79.3,
+      "epss": 1.7,
+      "epss_percentile": 78.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -9849,44 +9850,14 @@
       ],
       "versions": [],
       "pre_auth_remote": true,
-      "epss": 1.7,
-      "epss_percentile": 78.2,
+      "epss": 1.6,
+      "epss_percentile": 77.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 엔터프라이즈 AI 앱 개발 및 관리를 위한 클라우드 플랫폼",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-109489",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "Microsoft Entra 보안 취약점",
-      "affected": "Microsoft Entra (-)",
-      "summary": "Microsoft Entra ID가 보안 결정 시 신뢰할 수 없는 입력값에 의존하여, 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft Entra"
-      ],
-      "action": "영향받는 대상(Microsoft Entra (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109489",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [],
-      "pre_auth_remote": false,
-      "epss": 1.3,
-      "epss_percentile": 71.8,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 클라우드 기반 사용자 신원 및 접근 권한 관리 솔루션",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
@@ -9917,14 +9888,44 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 1.2,
-      "epss_percentile": 70.8,
+      "epss": 1.6,
+      "epss_percentile": 76.6,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-109489",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft Entra 보안 취약점",
+      "affected": "Microsoft Entra (-)",
+      "summary": "Microsoft Entra ID가 보안 결정 시 신뢰할 수 없는 입력값에 의존하여, 인증된 공격자가 네트워크를 통해 권한을 상승시킬 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Entra"
+      ],
+      "action": "영향받는 대상(Microsoft Entra (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109489",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": 1.4,
+      "epss_percentile": 74.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 클라우드 기반 사용자 신원 및 접근 권한 관리 솔루션",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
@@ -9994,6 +9995,38 @@
       "priority": "P2",
       "product_intro": "[S/W] AI 워크플로우 구축 및 관리용 오픈소스 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-124132",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Microsoft 365 Copilot 명령어 인젝션 취약점",
+      "affected": "Microsoft 365 Copilot (-)",
+      "summary": "M365 Copilot의 명령어 삽입(Command Injection) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365 Copilot",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Microsoft 365 Copilot (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124132",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 67.8,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
+      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-141284",
@@ -10143,38 +10176,6 @@
       "priority": "P2",
       "product_intro": "[S/W] 데이터베이스 보안 및 감사 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-124132",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "Microsoft 365 Copilot 명령어 인젝션 취약점",
-      "affected": "Microsoft 365 Copilot (-)",
-      "summary": "M365 Copilot의 명령어 삽입(Command Injection) 취약점으로 인해 인증되지 않은 공격자가 네트워크를 통해 정보를 유출할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft 365 Copilot",
-        "명령어 인젝션"
-      ],
-      "action": "영향받는 대상(Microsoft 365 Copilot (-))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124132",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [],
-      "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 61.8,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] MS 365 앱 연동 업무 보조 생성형 AI",
-      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-155165",
@@ -12593,7 +12594,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 1.4,
-      "epss_percentile": 74.8,
+      "epss_percentile": 74.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -12774,7 +12775,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 2.2,
-      "epss_percentile": 83.9,
+      "epss_percentile": 84.0,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -12865,7 +12866,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 28.9,
-      "epss_percentile": 98.2,
+      "epss_percentile": 98.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 2%",
@@ -12925,7 +12926,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 3.5,
-      "epss_percentile": 89.8,
+      "epss_percentile": 89.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -12954,7 +12955,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.1,
-      "epss_percentile": 82.4,
+      "epss_percentile": 82.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -13581,7 +13582,7 @@
         "🔥 악용위험 상위 1%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13614,7 +13615,7 @@
         "🔥 악용위험 상위 2%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13656,7 +13657,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13698,7 +13699,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13735,7 +13736,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -13772,7 +13773,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -14839,7 +14840,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 59.3,
+      "epss_percentile": 59.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -15434,8 +15435,8 @@
         "dotnet_win"
       ],
       "pre_auth_remote": true,
-      "epss": 99.9,
-      "epss_percentile": 100.0,
+      "epss": 98.6,
+      "epss_percentile": 99.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 1%",
@@ -16007,7 +16008,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 77.4,
+      "epss_percentile": 77.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16187,7 +16188,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 68.4,
+      "epss_percentile": 68.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -16406,7 +16407,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 61.4,
+      "epss_percentile": 61.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16479,7 +16480,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 61.4,
+      "epss_percentile": 61.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -16649,43 +16650,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-133372",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.2,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft SharePoint Server Subscrip 신뢰할 수 없는 데이터 역직렬화 취약점",
-      "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
-      "summary": "Microsoft Office SharePoint의 신뢰할 수 없는 데이터 역참조 취약점으로 인해 인증된 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft SharePoint Server Subscrip",
-        "신뢰할 수 없는 데이터 역직렬화"
-      ],
-      "action": "영향받는 대상(Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133372",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft SharePoint Server Subscription Edition",
-          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
-          "fixed": "16.0.20326.20440 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 1.9,
-      "epss_percentile": 80.9,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 기업용 문서 관리 및 협업 플랫폼",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-137209",
       "source": "NVD",
       "severity": "High",
@@ -16722,14 +16686,51 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 1.7,
-      "epss_percentile": 78.1,
+      "epss": 1.9,
+      "epss_percentile": 80.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트 서버 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-133372",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft SharePoint Server Subscrip 신뢰할 수 없는 데이터 역직렬화 취약점",
+      "affected": "Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만)",
+      "summary": "Microsoft Office SharePoint의 신뢰할 수 없는 데이터 역참조 취약점으로 인해 인증된 공격자가 네트워크를 통해 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft SharePoint Server Subscrip",
+        "신뢰할 수 없는 데이터 역직렬화"
+      ],
+      "action": "영향받는 대상(Microsoft SharePoint Server Subscription Edition (16.0.0 ~ 16.0.20326.20440 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133372",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft SharePoint Server Subscription Edition",
+          "affected": "16.0.0 ~ 16.0.20326.20440 미만",
+          "fixed": "16.0.20326.20440 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.9,
+      "epss_percentile": 80.9,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 기업용 문서 관리 및 협업 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -16838,8 +16839,8 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 1.5,
-      "epss_percentile": 75.2,
+      "epss": 1.6,
+      "epss_percentile": 76.6,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -17057,7 +17058,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.3,
-      "epss_percentile": 72.1,
+      "epss_percentile": 72.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17165,7 +17166,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.6,
+      "epss_percentile": 66.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -17173,6 +17174,78 @@
       "priority": "P2",
       "product_intro": "[OS] 마이크로소프트의 PC·서버용 운영체제",
       "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-134153",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Windows 10 Version 1607 보안 취약점",
+      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
+      "summary": "Windows SSTP(Secure Socket Tunneling Protocol)의 0으로 나누기 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Windows 10 Version 1607"
+      ],
+      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134153",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Windows 10 Version 1607",
+          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
+          "fixed": "10.0.14393.9782 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 1809",
+          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
+          "fixed": "10.0.17763.9623 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 21H2",
+          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
+          "fixed": "10.0.19044.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 10 Version 22H2",
+          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
+          "fixed": "10.0.19045.7940 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 24H2",
+          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
+          "fixed": "10.0.26100.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 25H2",
+          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
+          "fixed": "10.0.26200.10248 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 version 26H1",
+          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
+          "fixed": "10.0.28000.3779 이상"
+        },
+        {
+          "product": "Microsoft Windows 11 Version 26H2",
+          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
+          "fixed": "10.0.26300.10248 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 66.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 마이크로소프트의 PC 및 서버 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-145708",
@@ -17233,7 +17306,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 66.6,
+      "epss_percentile": 66.7,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -17350,6 +17423,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-139920",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-08",
+      "title": "Microsoft Teams SDK 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "Microsoft Teams SDK (1.0.0 ~ 1.7.5 미만)",
+      "summary": "Microsoft Teams SDK의 SSRF 취약점으로 인해 인증된 공격자가 네트워크를 통해 정보를 탈취할 수 있습니다.",
+      "tags": [
+        "Microsoft",
+        "Microsoft Teams SDK",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(Microsoft Teams SDK (1.0.0 ~ 1.7.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139920",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "Microsoft Teams SDK",
+          "affected": "1.0.0 ~ 1.7.5 미만",
+          "fixed": "1.7.5 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.0,
+      "epss_percentile": 64.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 마이크로소프트 팀즈 앱 개발 및 연동용 소프트웨어 도구",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-130190",
       "source": "NVD",
       "severity": "High",
@@ -17418,78 +17528,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-134153",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft Windows 10 Version 1607 보안 취약점",
-      "affected": "Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종",
-      "summary": "Windows SSTP(Secure Socket Tunneling Protocol)의 0으로 나누기 취약점으로, 인증되지 않은 공격자가 네트워크를 통해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Windows 10 Version 1607"
-      ],
-      "action": "영향받는 대상(Microsoft Windows 10 Version 1607 (10.0.14393.0 ~ 10.0.14393.9782 미만) / Microsoft Windows 10 Version 1809 (10.0.17763.0 ~ 10.0.17763.9623 미만) 외 13종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134153",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft Windows 10 Version 1607",
-          "affected": "10.0.14393.0 ~ 10.0.14393.9782 미만",
-          "fixed": "10.0.14393.9782 이상"
-        },
-        {
-          "product": "Microsoft Windows 10 Version 1809",
-          "affected": "10.0.17763.0 ~ 10.0.17763.9623 미만",
-          "fixed": "10.0.17763.9623 이상"
-        },
-        {
-          "product": "Microsoft Windows 10 Version 21H2",
-          "affected": "10.0.19044.0 ~ 10.0.19044.7940 미만",
-          "fixed": "10.0.19044.7940 이상"
-        },
-        {
-          "product": "Microsoft Windows 10 Version 22H2",
-          "affected": "10.0.19045.0 ~ 10.0.19045.7940 미만",
-          "fixed": "10.0.19045.7940 이상"
-        },
-        {
-          "product": "Microsoft Windows 11 Version 24H2",
-          "affected": "10.0.26100.0 ~ 10.0.26100.10248 미만",
-          "fixed": "10.0.26100.10248 이상"
-        },
-        {
-          "product": "Microsoft Windows 11 Version 25H2",
-          "affected": "10.0.26200.0 ~ 10.0.26200.10248 미만",
-          "fixed": "10.0.26200.10248 이상"
-        },
-        {
-          "product": "Microsoft Windows 11 version 26H1",
-          "affected": "10.0.28000.0 ~ 10.0.28000.3779 미만",
-          "fixed": "10.0.28000.3779 이상"
-        },
-        {
-          "product": "Microsoft Windows 11 Version 26H2",
-          "affected": "10.0.26300.0 ~ 10.0.26300.10248 미만",
-          "fixed": "10.0.26300.10248 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 1.0,
-      "epss_percentile": 64.3,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 마이크로소프트의 PC 및 서버 운영체제",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-134073",
       "source": "NVD",
       "severity": "High",
@@ -17554,7 +17592,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.0,
-      "epss_percentile": 63.9,
+      "epss_percentile": 64.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17626,7 +17664,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.0,
-      "epss_percentile": 63.9,
+      "epss_percentile": 64.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17786,7 +17824,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.9,
-      "epss_percentile": 60.8,
+      "epss_percentile": 60.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17857,7 +17895,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.9,
-      "epss_percentile": 61.0,
+      "epss_percentile": 61.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -17931,7 +17969,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 59.9,
+      "epss_percentile": 60.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -18036,43 +18074,6 @@
       "priority": "P2",
       "product_intro": "[S/W] 마이크로소프트의 소프트웨어 개발용 통합 개발 환경(IDE)",
       "translator": "gemini (gemini-3.8-flash)"
-    },
-    {
-      "id": "CVE-2026-139920",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.7,
-      "kev": false,
-      "date": "2026-12-08",
-      "title": "Microsoft Teams SDK 서버 측 요청 위조(SSRF) 취약점",
-      "affected": "Microsoft Teams SDK (1.0.0 ~ 1.7.5 미만)",
-      "summary": "Microsoft Teams SDK의 SSRF 취약점으로 인해 인증된 공격자가 네트워크를 통해 정보를 탈취할 수 있습니다.",
-      "tags": [
-        "Microsoft",
-        "Microsoft Teams SDK",
-        "서버 측 요청 위조"
-      ],
-      "action": "영향받는 대상(Microsoft Teams SDK (1.0.0 ~ 1.7.5 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139920",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "Microsoft Teams SDK",
-          "affected": "1.0.0 ~ 1.7.5 미만",
-          "fixed": "1.7.5 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 59.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 마이크로소프트 팀즈 앱 개발 및 연동용 소프트웨어 도구",
-      "translator": "gemini (gemini-flash-latest)"
     },
     {
       "id": "CVE-2026-130264",
@@ -19704,7 +19705,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.2,
+      "epss_percentile": 48.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19956,7 +19957,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 47.5,
+      "epss_percentile": 47.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -20354,7 +20355,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 38.8,
+      "epss_percentile": 38.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -20472,7 +20473,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 32.0,
+      "epss_percentile": 31.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -20972,7 +20973,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.5,
+      "epss_percentile": 27.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -21902,7 +21903,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 17.6,
+      "epss_percentile": 17.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22043,7 +22044,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22114,7 +22115,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22185,7 +22186,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22256,7 +22257,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22327,7 +22328,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22398,7 +22399,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22469,7 +22470,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 16.0,
+      "epss_percentile": 15.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -22845,7 +22846,7 @@
       "versions": [],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 65.7,
+      "epss_percentile": 65.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -22907,7 +22908,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.2,
-      "epss_percentile": 69.8,
+      "epss_percentile": 69.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
