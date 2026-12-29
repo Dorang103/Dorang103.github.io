@@ -1,7 +1,126 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-30 03:16 KST",
+  "updated_at": "2026-12-30 04:19 KST",
   "advisories": [
+    {
+      "id": "CVE-2020-15175",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": true,
+      "date": "2026-12-29",
+      "title": "Teclib GLPI 외부 비인가 파일 및 디렉터리 접근 취약점",
+      "affected": "GLPI Project / Teclib GLPI",
+      "summary": "Teclib GLPI의 pluginimage.send.php 엔드포인트에서 외부 파일/디렉터리 접근 취약점이 존재합니다. 인증되지 않은 원격 공격자가 조작된 매개변수를 전송하여 GLPI 파일 디렉터리를 보호하는 .htaccess 파일을 삭제할 수 있으며, 이를 통해 로그 및 사용자 세션 등 민감 파일이 노출되고 관리자 세션 정보가 탈취될 수 있습니다.",
+      "tags": [
+        "GLPI Project / Teclib",
+        "GLPI",
+        "악용확인"
+      ],
+      "action": "1) 제조사(GLPI Project / Teclib GLPI) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 69.9,
+      "epss_percentile": 99.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 1%",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] IT 자산 관리 및 헬프데스크(ITSM) 오픈소스 솔루션",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-161211",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-29",
+      "title": "Validator Nu.Validator 코드 생성 부적절 제어 취약점",
+      "affected": "Validator Nu.Validator",
+      "summary": "Validator Nu.Validator에 코드 생성 부적절 제어 취약점이 존재합니다. 인증되지 않은 원격 공격자가 대상 검사기 웹 서비스에 악성 스키마를 전달할 수 있으며, 이를 통해 해당 서비스를 실행 중인 사용자 권한으로 임의 명령을 실행(RCE)할 수 있습니다.",
+      "tags": [
+        "Validator",
+        "Nu.Validator",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Validator Nu.Validator) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://github.com/validator/validator/releases/tag/26.12.22",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 3.0,
+      "epss_percentile": 88.0,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 웹 표준 및 HTML 문서를 검증하는 오픈소스 유효성 검사기",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-149358",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": null,
+      "kev": true,
+      "date": "2026-12-29",
+      "title": "CAREL boss Supervisors 취약한 자격증명 사용 취약점",
+      "affected": "CAREL boss Supervisors",
+      "summary": "CAREL boss Supervisors에 취약한 자격증명 사용 취약점이 존재합니다. 웹 관리 인터페이스에 접근 가능한 원격 공격자가 내장 관리자 계정의 예측 가능한 자격증명을 악용할 수 있습니다. 공격 성공 시 관리자 권한을 획득하여 모니터링 데이터 노출은 물론 설정값, 일정, 알람 변경을 통해 냉동 및 HVAC 감시 제어를 방해할 수 있습니다.",
+      "tags": [
+        "CAREL",
+        "boss Supervisors",
+        "악용확인"
+      ],
+      "action": "1) 제조사(CAREL boss Supervisors) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W·S/W] 냉동 및 공조(HVAC) 시스템 모니터링·제어 장비",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-52728",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 8.9,
+      "kev": true,
+      "date": "2026-12-29",
+      "title": "pluginsGLPI GenericObject 코드 생성 부적절 제어 취약점",
+      "affected": "pluginsGLPI GenericObject",
+      "summary": "pluginsGLPI GenericObject의 객체 유형 이름 처리에서 코드 생성 부적절 제어 취약점이 발견되었습니다. GenericObject 객체 유형 수정 권한이 있는 인증된 사용자가 생성된 로캘 파일에 PHP 코드를 삽입하여 웹 서버 권한으로 임의 코드를 실행할 수 있습니다. 또한 별도의 인가 취약점과 연계하여 인증되지 않은 RCE 공격으로 이어질 수 있습니다.",
+      "tags": [
+        "pluginsGLPI",
+        "GenericObject",
+        "악용확인"
+      ],
+      "action": "1) 제조사(pluginsGLPI GenericObject) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-01",
+      "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 54.2,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] GLPI 자산 관리 시스템용 맞춤형 객체 추가 플러그인",
+      "translator": "gemini (gemini-flash-latest)"
+    },
     {
       "id": "CVE-2026-161571",
       "source": "NVD",
