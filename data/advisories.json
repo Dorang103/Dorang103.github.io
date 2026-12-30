@@ -1,7 +1,247 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 01:19 KST",
+  "updated_at": "2026-12-31 02:50 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-160619",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.2,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "PaperCut MF 신뢰할 수 없는 데이터의 역직렬화 취약점",
+      "affected": "PaperCut MF",
+      "summary": "PaperCut MF에 민감한 위치에 조작된 파일을 배치할 수 있는 공격자가 애플리케이션 서버 권한으로 임의 코드를 실행할 수 있는 신뢰할 수 없는 데이터 역직렬화 취약점이 존재합니다.",
+      "tags": [
+        "PaperCut",
+        "MF",
+        "악용확인"
+      ],
+      "action": "1) 제조사(PaperCut MF) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 1.5,
+      "epss_percentile": 75.5,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 인쇄 관리 및 제어 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-94182",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "PaperCut NG/MF 취약한 인증 취약점",
+      "affected": "PaperCut NG/MF",
+      "summary": "PaperCut NG/MF의 Release Station XML-RPC 기능에 취약한 인증 취약점이 존재하여, 인증되지 않은 원격 공격자가 유효한 인증 토큰을 획득하고 보호된 애플리케이션 기능에 접근할 수 있습니다.",
+      "tags": [
+        "PaperCut",
+        "PaperCut NG/MF",
+        "악용확인"
+      ],
+      "action": "1) 제조사(PaperCut NG/MF) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 57.1,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 인쇄 및 출력물 통합 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-107105",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.2,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "Trellix HX Console 대체 경로 또는 채널 사용 인증 우회 취약점",
+      "affected": "Trellix HX Console",
+      "summary": "Trellix HX Console에 대체 경로 및 채널을 이용한 인증 우회 취약점이 존재합니다. 네트워크 접근 권한이 있는 인증되지 않은 원격 공격자가 조작된 데이터를 전송하여 애플리케이션 권한 제어를 우회하고 보안 콘텐츠 업데이트 디렉터리에 임의의 파일을 업로드할 수 있습니다. 이 취약점은 CVE-2026-107101 및 CVE-2026-13403과 연계될 수 있습니다.",
+      "tags": [
+        "Trellix",
+        "Trellix HX Console",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Trellix HX Console) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://www.trellix.com/trust/information-security/security-advisory/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 엔드포인트 위협 탐지 및 대응(EDR)을 관리하는 통합 보안 콘솔",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-107101",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 9.2,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "Trellix HX Console 스푸핑에 의한 인증 우회 취약점",
+      "affected": "Trellix HX Console",
+      "summary": "Trellix HX Console에 부적절한 Host 헤더 검증으로 인한 스푸핑 기반 인증 우회 취약점이 존재합니다. 인증되지 않은 원격 공격자가 조작된 Host 헤더를 주입하여 인증을 우회하고 보호된 정보에 접근할 수 있습니다. 이 취약점은 CVE-2026-107105 및 CVE-2026-13403과 연계될 수 있습니다.",
+      "tags": [
+        "Trellix",
+        "Trellix HX Console",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Trellix HX Console) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 엔드포인트 위협 탐지 및 대응(EDR)을 관리하는 통합 보안 콘솔",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-13403",
+      "source": "CISA KEV",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "Trellix HX Console SSRF 취약점",
+      "affected": "Trellix HX Console",
+      "summary": "Trellix HX Console의 인증되지 않은 PDF 생성 엔드포인트에 SSRF 취약점이 존재합니다. 인증되지 않은 원격 공격자가 임의의 코드 쿼리 파라미터를 입력하여 서버 측 요청을 유발하고 임의의 명령어를 실행할 수 있습니다. 이 취약점은 CVE-2026-107101 및 CVE-2026-107105와 연계될 수 있습니다.",
+      "tags": [
+        "Trellix",
+        "Trellix HX Console",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Trellix HX Console) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 54.0,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 엔드포인트 위협 탐지 및 대응(EDR)을 관리하는 통합 보안 콘솔",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-149566",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.2,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "Broadcom VMware vCenter OS 명령어 삽입 취약점",
+      "affected": "Broadcom VMware vCenter",
+      "summary": "Broadcom VMware vCenter의 sendmail 워크플로우에 OS 명령어 삽입 취약점이 존재합니다. 관리자 권한과 네트워크 접근 권한을 가진 인증된 공격자가 vCenter에서 임의의 명령어를 실행할 수 있습니다.",
+      "tags": [
+        "Broadcom",
+        "VMware vCenter",
+        "악용확인"
+      ],
+      "action": "1) 제조사(Broadcom VMware vCenter) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-02",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "versions": [],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.3,
+      "epss_percentile": 71.4,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 가상화 인프라를 통합 관리하는 서버 가상화 관리 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160616",
+      "source": "CISA KEV",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "PaperCut NG/MF 접근 제어의 불충분한 세분성 취약점",
+      "affected": "PaperCut NG/MF",
+      "summary": "PaperCut NG/MF의 외부 API에 접근 제어의 불충분한 세분성 취약점이 존재하여, 권한이 없는 인증된 공격자가 제한된 설정 및 보안 구성을 수정할 수 있습니다.",
+      "tags": [
+        "PaperCut",
+        "PaperCut NG/MF",
+        "악용확인"
+      ],
+      "action": "1) 제조사(PaperCut NG/MF) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-13",
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 기업용 인쇄 및 출력물 통합 관리 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-160618",
+      "source": "CISA KEV",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "kev": true,
+      "date": "2026-12-30",
+      "title": "PaperCut MF 파일 이름 또는 경로 외부 제어 취약점",
+      "affected": "PaperCut NG/MF",
+      "summary": "PaperCut MF에 권한을 가진 공격자가 애플리케이션 서버 계정의 쓰기 가능 위치에 임의의 콘텐츠를 작성할 수 있는 파일 이름 또는 경로 외부 제어 취약점이 존재합니다.",
+      "tags": [
+        "PaperCut",
+        "NG/MF",
+        "악용확인"
+      ],
+      "action": "1) 제조사(PaperCut NG/MF) 공식 보안 권고에 따라 즉시 보안 패치를 적용하세요.\n2) 즉시 패치가 어렵다면 외부 인터넷 접근을 차단하고 제조사가 안내한 임시 완화 조치를 적용하세요.\n• CISA 권장 패치 기한: 2027-01-13",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "versions": [],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.6,
+      "epss_percentile": 50.8,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 인쇄 관리 및 제어 솔루션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
     {
       "id": "CVE-2026-162399",
       "source": "NVD",
@@ -33,6 +273,44 @@
       ],
       "priority": "P1",
       "product_intro": "[OS] 기업용 리눅스 운영체제",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-71999",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "Robustel M1200 OS 명령어 인젝션 취약점",
+      "affected": "Robustel M1200 (0 ~ 5.3.7 미만)",
+      "summary": "Robustel M1200 5.3.7 미만 버전의 /weblogin 엔드포인트에는 인증되지 않은 원격 공격자가 root 권한으로 임의 명령을 실행할 수 있는 OS 명령어 삽입 취약점이 포함되어 있습니다. 사용자 이름 검증 또는 인증 실패 시, weblogin.lua는 검증되지 않은 원본 사용자 이름 파라미터를 os.execute를 통해 실행되는 /usr/bin/black_box 명령어의 이중 따옴표 인수에 연결하며, 여기서 셸 명령어 치환이 활성 상태로 유지됩니다. 공격자는 $(...) 명령어 치환이 포함된 사용자 이름으로 로그인 요청을 전송하여 root nginx 프로세스에서 명령어를 실행할 수 있습니다.",
+      "tags": [
+        "Robustel",
+        "M1200",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(Robustel M1200 (0 ~ 5.3.7 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "Robustel M1200",
+          "affected": "5.3.7 미만",
+          "fixed": "5.3.7 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W] Robustel 산업용 라우터",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -289,6 +567,44 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-162586",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "pika-monitor pika OS 명령어 인젝션 취약점",
+      "affected": "pika-monitor pika (0 ~ 0.3.1 미만)",
+      "summary": "Pika 0.3.1 미만 버전의 GetInstallScript()에는 인증되지 않은 공격자가 이스케이프되지 않은 token 쿼리 파라미터를 통해 셸 명령어를 삽입할 수 있는 OS 명령어 삽입 취약점이 존재합니다. 공격자는 인용된 문자열을 닫는 토큰이 포함된 install.sh 링크를 조작할 수 있으며, 관리자가 문서화된 sudo install 명령어를 실행할 때 root 권한으로 명령어가 실행됩니다.",
+      "tags": [
+        "pika-monitor",
+        "pika",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(pika-monitor pika (0 ~ 0.3.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162586",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "pika-monitor pika",
+          "affected": "0.3.1 미만",
+          "fixed": "0.3.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 모니터링 및 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-162435",
       "source": "NVD",
       "severity": "High",
@@ -362,6 +678,90 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 이메일 주소 유효성 검증을 수행하는 JavaScript 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162563",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "XWiki Platform 경로 탐색(Path Traversal) 취약점",
+      "affected": "XWiki Platform (0 ~ 16.10.20 미만, 17.0.0-rc-1 ~ 17.10.16 미만)",
+      "summary": "XWiki Platform 16.10.20, 17.10.16, 18.4.10, 18.10.1 미만 버전의 ActionFilter에는 인증되지 않은 공격자가 검증되지 않은 action_ 파라미터 이름을 통해 WEB-INF 파일을 읽을 수 있는 경로 순회 취약점이 존재합니다. 공격자는 ../ 및 ? 시퀀스가 포함된 파라미터 이름을 전송하여 요청을 hibernate.cfg.xml 또는 xwiki.cfg로 전달함으로써 데이터베이스 자격 증명과 보안 비밀을 노출시킬 수 있습니다.",
+      "tags": [
+        "XWiki",
+        "XWiki Platform",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(XWiki Platform (0 ~ 16.10.20 미만, 17.0.0-rc-1 ~ 17.10.16 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162563",
+      "stacks": [
+        "java"
+      ],
+      "versions": [
+        {
+          "product": "XWiki Platform",
+          "affected": "16.10.20 미만",
+          "fixed": "16.10.20 이상"
+        },
+        {
+          "product": "XWiki Platform",
+          "affected": "17.0.0-rc-1 ~ 17.10.16 미만",
+          "fixed": "17.10.16 이상"
+        },
+        {
+          "product": "XWiki Platform",
+          "affected": "18.0.0-rc-1 ~ 18.4.10 미만",
+          "fixed": "18.4.10 이상"
+        },
+        {
+          "product": "XWiki Platform",
+          "affected": "18.5.0-rc-1 ~ 18.10.1 미만",
+          "fixed": "18.10.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 위키 기반 협업 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162346",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "Red Hat Enterprise Linux 10 보안 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "rsyslog의 속도 제한(rate-limiting) 경로에서 결함이 발견되었습니다. 속도 제한 결정 전에 메시지 구문 분석에 실패할 경우, rsyslog는 메모리를 해제하지 않고 메시지를 누락할 수 있습니다. 반복되는 구문 분석 불가 입력은 프로세스가 종료되거나 호스트가 메모리 부족 상태가 될 때까지 rsyslogd 메모리를 증가시킬 수 있습니다. 네트워크 노출은 일반적으로 속도 제한 및 RepeatedMsgReduction(또는 심각도 임계값 속도 제한)이 적용된 도달 가능한 입력(imudp/imtcp/imptcp/imrelp)을 필요로 합니다. 업스트림은 또한 8.2612.0 버전부터 기본 로컬 imuxsock 노출이 있음을 언급합니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162346",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 리눅스 엔터프라이즈 운영체제 및 시스템 로깅 소프트웨어",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -11716,6 +12116,78 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "KISA-73332",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": 9.2,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "Trellix 제품 보안 업데이트 권고",
+      "affected": "HX Primary (10.0.5) / HX Primary (10.0.4) / HX Primary (10.0.2) 외 7건",
+      "summary": "Trellix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Trellix HX Console에서 발생하는 SSRF 취약점(CVE-2026-13403)",
+      "tags": [
+        "Trellix",
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "보안업데이트"
+      ],
+      "action": "• HX Primary: 보안 콘텐츠 999.108/999.208 이상 버전으로 업데이트\n• HX Primary: 보안 콘텐츠 999.109/999.209 이상 버전으로 업데이트\n• HX-DMZ: 보안 콘텐츠 999.110/999.210 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73332",
+      "versions": [
+        {
+          "product": "HX Primary",
+          "affected": "10.0.5",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.4",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.2",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "10.0.1",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.3",
+          "fixed": "보안 콘텐츠 999.108/999.208 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.2",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.1",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        },
+        {
+          "product": "HX Primary",
+          "affected": "5.3.0",
+          "fixed": "보안 콘텐츠 999.109/999.209 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": true,
+      "epss": 0.8,
+      "epss_percentile": 58.7,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🌐 로그인 없이 원격 공격 가능"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
       "id": "CVE-2026-146859",
       "source": "CISA KEV",
       "severity": "High",
@@ -12063,76 +12535,6 @@
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 10%"
-      ],
-      "priority": "P1",
-      "translator": "kisa_original"
-    },
-    {
-      "id": "KISA-73332",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-18",
-      "title": "Trellix 제품 보안 업데이트 권고",
-      "affected": "HX Primary (10.0.5) / HX Primary (10.0.4) / HX Primary (10.0.2) 외 7건",
-      "summary": "Trellix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Trellix HX Console에서 발생하는 SSRF 취약점(CVE-2026-13403)",
-      "tags": [
-        "Trellix",
-        "CVE-2026-107101",
-        "CVE-2026-107105",
-        "보안업데이트"
-      ],
-      "action": "• HX Primary: 보안 콘텐츠 999.108/999.208 이상 버전으로 업데이트\n• HX Primary: 보안 콘텐츠 999.109/999.209 이상 버전으로 업데이트\n• HX-DMZ: 보안 콘텐츠 999.110/999.210 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73332",
-      "versions": [
-        {
-          "product": "HX Primary",
-          "affected": "10.0.5",
-          "fixed": "보안 콘텐츠 999.108/999.208 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "10.0.4",
-          "fixed": "보안 콘텐츠 999.108/999.208 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "10.0.2",
-          "fixed": "보안 콘텐츠 999.108/999.208 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "10.0.1",
-          "fixed": "보안 콘텐츠 999.108/999.208 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "5.3.3",
-          "fixed": "보안 콘텐츠 999.108/999.208 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "5.3.2",
-          "fixed": "보안 콘텐츠 999.109/999.209 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "5.3.1",
-          "fixed": "보안 콘텐츠 999.109/999.209 이상"
-        },
-        {
-          "product": "HX Primary",
-          "affected": "5.3.0",
-          "fixed": "보안 콘텐츠 999.109/999.209 이상"
-        }
-      ],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": 0.8,
-      "epss_percentile": 58.7,
-      "reasons": [
-        "🇰🇷 KISA 보안권고"
       ],
       "priority": "P1",
       "translator": "kisa_original"
