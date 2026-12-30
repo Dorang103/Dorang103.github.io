@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-30 23:32 KST",
+  "updated_at": "2026-12-31 00:22 KST",
   "advisories": [
     {
       "id": "CVE-2026-162399",
@@ -97,7 +97,7 @@
       "date": "2026-12-30",
       "title": "dromara Jpom 부적절한 인가 검증 취약점",
       "affected": "dromara Jpom (0 ~ 2.11.17 미만)",
-      "summary": "Jpom before 2.11.17 contains an incorrect authorization vulnerability that allows authenticated users with script EDIT permission to execute server scripts without EXECUTE permission. Attackers can save a script, obtain its trigger URL via POST /script/trigger-url, and invoke it to run commands as the server OS user, root in Docker.",
+      "summary": "Jpom 2.11.17 미만 버전에는 스크립트 편집 권한만 가진 인증된 사용자가 실행 권한 없이도 서버 스크립트를 실행할 수 있는 잘못된 인가 취약점이 존재합니다. 공격자는 스크립트를 저장하고 POST /script/trigger-url을 통해 트리거 URL을 획득한 뒤 이를 호출하여 서버 OS 사용자(도커 환경의 경우 root) 권한으로 명령을 실행할 수 있습니다.",
       "tags": [
         "dromara",
         "Jpom",
@@ -116,14 +116,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "Jpom before 2.11.17 contains an incorrect authorization vulnerability that allows authenticated users with script EDIT permission to execute server scripts without EXECUTE permission. Attackers can save a script, obtain its trigger URL via POST /script/trigger-url, and invoke it to run commands as the server OS user, root in Docker.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[S/W] 자바 기반의 오픈소스 서버 관리 및 배포 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-162435",
@@ -530,7 +530,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs from the data, not the frame size\n\nxdp_build_skb_from_zc() gives the skb head the frame size of the XSk\nbuffer, with the skb shared info at its end. Only multi-buffer pools\nreserve tailroom, so a device may fill a single-buffer XSk frame to its\nend.",
+      "summary": "리눅스 커널(Linux kernel)에서 xdp_build_skb_from_zc() 함수가 XSk 버퍼의 프레임 크기로 skb 헤드 크기를 설정하던 문제를 수정하여, 프레임 크기 대신 데이터 크기를 기준으로 제로카피(zero-copy) skb 크기를 계산하도록 개선했습니다.",
       "tags": [
         "Linux"
       ],
@@ -562,15 +562,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs from the data, not the frame size\n\nxdp_build_skb_from_zc() gives the skb head the frame size of the XSk\nbuffer, with the skb shared info at its end. Only multi-buffer pools\nreserve tailroom, so a device may fill a single-buffer XSk frame to its\nend.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157840",
@@ -581,7 +581,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 버퍼 오류 취약점",
       "affected": "Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 363329ee9936c04181a1b1442193365daf27397b 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f 미만) / Linux (2.6.12)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket.",
+      "summary": "리눅스 커널(Linux kernel)에서 IPv4를 전송하지 않는 IPv6 소켓에 대해 잘못 전달된 ICMP 에러를 무시하도록 수정하여, 원격 송신자가 조작한 패킷으로 인한 잠재적 소켓 오작동 취약점을 해결했습니다.",
       "tags": [
         "Linux",
         "메모리 버퍼 오류"
@@ -629,15 +629,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161571",
@@ -870,7 +870,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (e38c884df92119d96f652d51f82661dd2fc0b885 ~ ae87b6bf373b6b6104e24e9307c30aaee319a1b6 미만, e38c884df92119d96f652d51f82661dd2fc0b885 ~ 7cb86c0b112283708100a53a900e3955ab36a419 미만) / Linux (7.0)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved\n\nShadow gmaps map host frames directly and do not hold references to\nthem; they rely on vsie unshadow events from the parent gmap to stay\nconsistent. When a memslot is deleted or moved, dat_delete_slot()\nremoves the parent entries with the raw exchange helpers, which do not\nraise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.\n\nOnce userspace unmaps the memory of the old slot, the mmu notifier finds\nno memslot and does nothing, the host frames are freed, and existing\nshadow gmaps still map them.",
+      "summary": "리눅스 커널(Linux kernel) KVM s390 가상화 하위 시스템에서 메모리 슬롯이 삭제되거나 이동할 때 섀도우(shadow) gmap이 즉시 해제되지 않던 문제를 수정하여 호스트 프레임 해제 후 덤프 및 메모리 오작동을 방지합니다.",
       "tags": [
         "Linux"
       ],
@@ -897,14 +897,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved\n\nShadow gmaps map host frames directly and do not hold references to\nthem; they rely on vsie unshadow events from the parent gmap to stay\nconsistent. When a memslot is deleted or moved, dat_delete_slot()\nremoves the parent entries with the raw exchange helpers, which do not\nraise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.\n\nOnce userspace unmaps the memory of the old slot, the mmu notifier finds\nno memslot and does nothing, the host frames are freed, and existing\nshadow gmaps still map them.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157765",
@@ -915,7 +915,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (477e89cabb1428d5989430d57828347f5de2be9c ~ 65a84a70fb9909bcc82c399b9704790c0f549062 미만, 477e89cabb1428d5989430d57828347f5de2be9c ~ 838cc55b3c647bec9f604ab72e770d44db26bf18 미만) / Linux (6.12)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: nv: Update the shadow MMU's VMID for AT emulation\n\nThere is a missing kvm_arm_vmid_update() before the __load_stage2()\nin __kvm_at_s1e01_fast(). The bug affects nested virtualization on\narm64.\n\nIn KVM a \"stage 2\" refers to the VM's page table mappings. The\n__kvm_at_s1e01_fast() function emulates the AT instruction, which\ntranslates a virtual address the way the MMU would and returns the\nresult.\n\nEach stage 2 has a VMID, which the hardware uses to tag TLB and\nwalk-cache entries, so that one VM never uses another's entries.",
+      "summary": "리눅스 커널(Linux kernel) KVM arm64 가상화 하위 시스템에서 AT 명령어 에뮬레이션 수행 시 누락되었던 kvm_arm_vmid_update() 호출을 추가하여 중첩 가상화 환경에서의 VMID 동기화 문제를 해결했습니다.",
       "tags": [
         "Linux"
       ],
@@ -942,14 +942,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: nv: Update the shadow MMU's VMID for AT emulation\n\nThere is a missing kvm_arm_vmid_update() before the __load_stage2()\nin __kvm_at_s1e01_fast(). The bug affects nested virtualization on\narm64.\n\nIn KVM a \"stage 2\" refers to the VM's page table mappings. The\n__kvm_at_s1e01_fast() function emulates the AT instruction, which\ntranslates a virtual address the way the MMU would and returns the\nresult.\n\nEach stage 2 has a VMID, which the hardware uses to tag TLB and\nwalk-cache entries, so that one VM never uses another's entries.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157805",
@@ -960,7 +960,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 1157407290acf94ca7365c41bc93dc4f399f37fc 미만, 94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 74d3cb216ec961f9c2df0b5da3245beac34a99c7 미만) / Linux (5.9)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Bound the KLM count of the user MR\n\ncreate_user_mr() builds one indirect MKey that covers the whole vhost\nIOTLB. It fills each gap between two mappings with null KLMs, one per\nGiB, and never checks the total number of KLMs against the device\nlimit, MLX5_CAP_GEN(log_max_klm_list_size).\n\nWith a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)\nforwards each map the guest makes to the vhost-vDPA device. If the\nguest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs\nmore than 2^28 KLMs.",
+      "summary": "리눅스 커널(Linux kernel) vdpa/mlx5 드라이버에서 사용자 메모리 영역(MR) 생성 시 KLM(Key List Memory) 카운트의 상한선을 설정하도록 수정하여, 비정상적으로 큰 가상 주소 매핑으로 인한 자원 고갈 취약점을 방지합니다.",
       "tags": [
         "Linux"
       ],
@@ -992,14 +992,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Bound the KLM count of the user MR\n\ncreate_user_mr() builds one indirect MKey that covers the whole vhost\nIOTLB. It fills each gap between two mappings with null KLMs, one per\nGiB, and never checks the total number of KLMs against the device\nlimit, MLX5_CAP_GEN(log_max_klm_list_size).\n\nWith a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)\nforwards each map the guest makes to the vhost-vDPA device. If the\nguest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs\nmore than 2^28 KLMs.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157839",
@@ -1010,7 +1010,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 버퍼 오류 취약점",
       "affected": "Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix IPv4/IPv6 type confusion on receive\n\ntcp_v6_early_demux() attaches the found socket's cached input route\nwithout checking its family. A v4-mapped socket caches an IPv4 route\nand is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to\n::ffff:L whose IPv6 hash collides with that hash gets the rtable and is\npassed to ip_local_deliver().",
+      "summary": "Linux 커널 취약점 해결:\n\ntcp_v6_early_demux() 함수가 소켓 패밀리를 확인하지 않고 캐시된 입력 라우트를 연결하는 문제 수정. v4-mapped 소켓은 IPv4 라우트를 캐시하고 IPv4 튜플로 해시되므로, 해시가 충돌하는 IPv6 패킷이 잘못된 라우팅 테이블(rtable)을 참조하여 ip_local_deliver()로 전달되는 타입 혼동(type confusion) 취약점 해결",
       "tags": [
         "Linux",
         "메모리 버퍼 오류"
@@ -1038,14 +1038,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix IPv4/IPv6 type confusion on receive\n\ntcp_v6_early_demux() attaches the found socket's cached input route\nwithout checking its family. A v4-mapped socket caches an IPv4 route\nand is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to\n::ffff:L whose IPv6 hash collides with that hash gets the rtable and is\npassed to ip_local_deliver().",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-73684",
@@ -1093,7 +1093,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 110c482d2cae7a798ef83a9205c497282b0a0950 미만, 9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 888dd019ce958f2257393b3bbfd7080c828db621 미만) / Linux (7.1)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic\n\nIn dynamic profile, ntuple slots are X4 but an X2-sized rule is written\ninto them with the key type ignored. This was applied to both banks, so\nbank 1 (KW4-KW7, all wildcard) could match on its own and steer every\nRX packet to the rule's action, ignoring channel and VLAN.\n\nIgnore the key type only in bank 0 and keep the X4 key type in\nbank 1.",
+      "summary": "Linux 커널 취약점 해결:\n\nocteontx2-af (cn20k): 다이내믹 프로필에서 키 타입을 무시하고 X2 크기의 규칙이 작성되어 모든 트래픽과 매칭되는 문제 수정. 뱅크 0에서만 키 타입을 무시하고 뱅크 1에서는 X4 키 타입을 유지하도록 수정",
       "tags": [
         "Linux"
       ],
@@ -1120,14 +1120,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic\n\nIn dynamic profile, ntuple slots are X4 but an X2-sized rule is written\ninto them with the key type ignored. This was applied to both banks, so\nbank 1 (KW4-KW7, all wildcard) could match on its own and steer every\nRX packet to the rule's action, ignoring channel and VLAN.\n\nIgnore the key type only in bank 0 and keep the X4 key type in\nbank 1.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161597",
@@ -1138,7 +1138,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ 0f34948c1a05b75441e290069e8a16aabd42b944 미만, 08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ fe61b3e4b9e43f073c2f1b603bac115d538a02bc 미만) / Linux (3.10)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap values outside the uirqs array\n\ngrgpio_probe() takes the index of the underlying irq that serves a line\nfrom the irqmap property and stores it in lirq->index, which is used to\nindex priv->uirqs[].",
+      "summary": "Linux 커널 취약점 해결:\n\ngpio: grgpio: uirqs 배열 범위를 벗어나는 irqmap 값 거부\n\ngrgpio_probe() 함수가 irqmap 속성에서 라인을 처리하는 기본 IRQ의 인덱스를 가져와 priv->uirqs[] 배열의 인덱스로 사용하는 과정에서 발생하는 범위 초과 문제 수정",
       "tags": [
         "Linux"
       ],
@@ -1170,14 +1170,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap values outside the uirqs array\n\ngrgpio_probe() takes the index of the underlying irq that serves a line\nfrom the irqmap property and stores it in lirq->index, which is used to\nindex priv->uirqs[].",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161599",
@@ -1188,7 +1188,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 버퍼 오류 취약점",
       "affected": "Linux (8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3cb43dae4a2089954c4c2b560289c727a235c1fd 미만, 8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3ee1a52a7a2e7936b5b9900a3895019bf7cac793 미만) / Linux (4.11)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()\n\ndavinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but\nnever bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160\nGPIOs). A larger ti,ngpio value causes out-of-bounds reads past\noffset_array[] and out-of-bounds writes past chips->regs[] and\nchips->context[].\n\nReject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and\nsize offset_array with MAX_REGS_BANKS.",
+      "summary": "Linux 커널 취약점 해결:\n\ngpio: davinci: davinci_gpio_probe()에서 ngpio와 MAX_REGS_BANKS 검증\n\n지정된 ti,ngpio 값이 허용 범위를 초과할 때 발생하는 버퍼 오버플로우 및 메모리 손상 취약점 수정. MAX_REGS_BANKS * 32를 초과하는 ngpio 값을 거부하도록 검증 로직 추가",
       "tags": [
         "Linux",
         "메모리 버퍼 오류"
@@ -1221,14 +1221,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()\n\ndavinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but\nnever bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160\nGPIOs). A larger ti,ngpio value causes out-of-bounds reads past\noffset_array[] and out-of-bounds writes past chips->regs[] and\nchips->context[].\n\nReject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and\nsize offset_array with MAX_REGS_BANKS.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161612",
@@ -1239,7 +1239,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ d80c737e769f5b43144f4952ce6b8d36a567730b 미만, 07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ e8c9559249f386e836b9d061cc20c1a06887a4a7 미만) / Linux (6.13)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix transport teardown on util_probe() failure\n\nCommit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer\nnot initialized yet\") moved the creation of the KVP and VSS transports\nafter vmbus_open(). util_probe() still calls srv->util_deinit() when\nvmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and\nhv_vss_deinit() destroy hvt unconditionally.\n\nOn the first probe, or when hvutil_transport_init() has failed, hvt is\nNULL and hvutil_transport_destroy() dereferences it.",
+      "summary": "Linux 커널 취약점 해결:\n\nDrivers: hv: util: util_probe() 실패 시 전송 장치 해제(teardown) 오류 수정\n\nvmbus_open() 또는 util_init_transport() 실패 시 hvt가 NULL 상태에서 hvutil_transport_destroy()가 역참조를 수행하여 발생하는 오류 수정",
       "tags": [
         "Linux"
       ],
@@ -1286,14 +1286,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix transport teardown on util_probe() failure\n\nCommit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer\nnot initialized yet\") moved the creation of the KVP and VSS transports\nafter vmbus_open(). util_probe() still calls srv->util_deinit() when\nvmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and\nhv_vss_deinit() destroy hvt unconditionally.\n\nOn the first probe, or when hvutil_transport_init() has failed, hvt is\nNULL and hvutil_transport_destroy() dereferences it.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161637",
@@ -1304,7 +1304,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 버퍼 오류 취약점",
       "affected": "Linux (802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ eb2be1b930558aa1ae202bbce949002826fd9cfe 미만, 802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ f8a4fdf57cedb9cb3f47d94269ff27fea8e819e8 미만) / Linux (7.1)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix stack out-of-bounds access in gpiochip_add_hog()\n\nIn gpiochip_add_hog(), parsing a device tree with an excessively large\n\"#gpio-cells\" property causes a stack out-of-bounds write when populating\nthe GPIO specification.\n\nThe value read from #gpio-cells is used to copy the values into right\nplaces in struct fwnode_reference_args but that struct's args field is\nan array of size NR_FWNODE_REFERENCE_ARGS so a value larger than it will\nmake the loop write past the end of that array.\n\nIf #gpio-cells is 0, we can trigger a divide-by-zero later when\ncalculating the actual number of hogs.\n\nIf #gpio-ce...",
+      "summary": "Linux 커널 취약점 해결:\n\ngpiolib: gpiochip_add_hog()에서의 스택 영역 오바운드(out-of-bounds) 접근 오류 수정\n\n과도하게 큰 \"#gpio-cells\" 속성을 가진 디바이스 트리를 파싱할 때 GPIO 사양을 채우는 과정에서 발생하는 스택 영역 메모리 오작동 수정",
       "tags": [
         "Linux",
         "메모리 버퍼 오류"
@@ -1332,14 +1332,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix stack out-of-bounds access in gpiochip_add_hog()\n\nIn gpiochip_add_hog(), parsing a device tree with an excessively large\n\"#gpio-cells\" property causes a stack out-of-bounds write when populating\nthe GPIO specification.\n\nThe value read from #gpio-cells is used to copy the values into right\nplaces in struct fwnode_reference_args but that struct's args field is\nan array of size NR_FWNODE_REFERENCE_ARGS so a value larger than it will\nmake the loop write past the end of that array.\n\nIf #gpio-cells is 0, we can trigger a divide-by-zero later when\ncalculating the actual number of hogs.\n\nIf #gpio-ce...",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161548",
@@ -1387,7 +1387,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (475747a19316b08e856c666a20503e73d7ed67ed ~ 9cf8284d8d71bc26745b129e267e769f2a027d39 미만, 475747a19316b08e856c666a20503e73d7ed67ed ~ 2dd4cf5471db0b141b42f3955126ee1f0de75fb5 미만) / Linux (6.9)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvlan: Inherit rx_uses_md_dst in the MACsec offload ops\n\nFor an offloaded MACsec device on top of a VLAN, handle_not_macsec()\nreads rx_uses_md_dst from the VLAN's macsec_ops, which forward to the\nreal device but leave the flag unset. Frames the hardware did not\ndecrypt are then not skipped and reach the MACsec device through the\ndestination address, multicast and promiscuous fallback, although the\nreal device marks decrypted frames with a MACsec metadata dst.\n\nAdd a second set of VLAN ops with the flag set and use it when the real\ndevice's ops have it set.",
+      "summary": "리눅스 커널 취약점 해결:\n\nMACsec 오프로드 연산에서 VLAN의 rx_uses_md_dst 상속 오류 수정\n\nVLAN 상위의 오프로드된 MACsec 장치에서 handle_not_macsec() 함수가 실제 장치로 전달하되 플래그가 설정되지 않은 상태로 VLAN의 macsec_ops에서 rx_uses_md_dst를 읽어오는 문제를 해결했습니다. 하드웨어가 복호화하지 않은 프레임이 건너뛰어지지 않고 MACsec 메타데이터 dst로 표시됨에도 불구하고 목적지 주소, 멀티캐스트 및 무차별적(promiscuous) 폴백을 통해 MACsec 장치에 도달하는 문제를 방지하기 위해 플래그가 설정된 두 번째 VLAN 연산 세트를 추가하고 실제 장치의 연산에 플래그가 설정된 경우 이를 사용하도록 수정했습니다.",
       "tags": [
         "Linux"
       ],
@@ -1434,14 +1434,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvlan: Inherit rx_uses_md_dst in the MACsec offload ops\n\nFor an offloaded MACsec device on top of a VLAN, handle_not_macsec()\nreads rx_uses_md_dst from the VLAN's macsec_ops, which forward to the\nreal device but leave the flag unset. Frames the hardware did not\ndecrypt are then not skipped and reach the MACsec device through the\ndestination address, multicast and promiscuous fallback, although the\nreal device marks decrypted frames with a MACsec metadata dst.\n\nAdd a second set of VLAN ops with the flag set and use it when the real\ndevice's ops have it set.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-161656",
@@ -1452,7 +1452,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 버퍼 오류 취약점",
       "affected": "Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: make room for the tunnel header in skb_segment_list()\n\nskb_segment_list() pushes each frag_list member back to the outer MAC\nheader and copies the tunnel headers in front of it, but never checks\nthat the member has the headroom. A fraglist GRO packet forwarded into\na tunnel and segmented in software then hits skb_under_panic() on IPIP,\nand on VXLAN the copy writes before the member's head (KASAN:\nslab-out-of-bounds write in skb_segment_list()).\n\nCall skb_cow_head() on each member before pushing it.",
+      "summary": "리눅스 커널 취약점 해결:\n\nskb_segment_list()에서 터널 헤더를 위한 공간 확보\n\nskb_segment_list()가 각 frag_list 멤버를 외부 MAC 헤더로 다시 푸시하고 그 앞에 터널 헤더를 복사하지만 해당 멤버에 헤더 공간(headroom)이 있는지 확인하지 않던 문제를 수정했습니다. 터널로 전달되어 소프트웨어에서 분할된 fraglist GRO 패킷이 IPIP에서 skb_under_panic()을 발생시키고 VXLAN에서는 멤버 헤더 이전 영역에 쓰기 오류를 일으키는 문제를 방지하기 위해(KASAN: slab-out-of-bounds write in skb_segment_list()), 푸시하기 전에 각 멤버에 대해 skb_cow_head()를 호출하도록 수정했습니다.",
       "tags": [
         "Linux",
         "메모리 버퍼 오류"
@@ -1500,15 +1500,15 @@
         }
       ],
       "pre_auth_remote": true,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: make room for the tunnel header in skb_segment_list()\n\nskb_segment_list() pushes each frag_list member back to the outer MAC\nheader and copies the tunnel headers in front of it, but never checks\nthat the member has the headroom. A fraglist GRO packet forwarded into\na tunnel and segmented in software then hits skb_under_panic() on IPIP,\nand on VXLAN the copy writes before the member's head (KASAN:\nslab-out-of-bounds write in skb_segment_list()).\n\nCall skb_cow_head() on each member before pushing it.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157709",
@@ -1519,7 +1519,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ bba834a25d531ca039cc9bfdefb339fefcc25a31 미만, d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ 6ea19c53e5c8585a44caa84ab0c78de9c3333d9f 미만) / Linux (6.14)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vkms: widen the packed pixel offset to size_t\n\nblock_y * block_pitch can exceed INT_MAX and make the offset negative,\nwhich reads in front of the buffer. Use size_t for the block pitch and\nthe offset.",
+      "summary": "리눅스 커널 취약점 해결:\n\ndrm/vkms: 패킹된 픽셀 오프셋을 size_t로 확장\n\nblock_y * block_pitch가 INT_MAX를 초과하여 오프셋이 음수로 변환되고, 이로 인해 버퍼 앞부분을 읽어들이는 문제를 해결했습니다. 블록 피치와 오프셋 계산에 size_t를 사용하도록 수정했습니다.",
       "tags": [
         "Linux"
       ],
@@ -1551,14 +1551,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vkms: widen the packed pixel offset to size_t\n\nblock_y * block_pitch can exceed INT_MAX and make the offset negative,\nwhich reads in front of the buffer. Use size_t for the block pitch and\nthe offset.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157732",
@@ -1569,7 +1569,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (7298c7d60108c72400f4cdd028ae481265cd080a ~ 81bbbfa822ce333c6888603273ac0bf4be9d1025 미만, 7a5aa6c45072b54c8d97c5d54bbdf18aabf0ee6d ~ 3bbf289036b5960070e4d82d0a2685291df14e8a 미만) / Linux (7.3.6 ~ 7.3.11 미만)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix double ni_unlock() in ntfs_readdir()\n\nntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps\nto out if the call returns non-zero.",
+      "summary": "리눅스 커널 취약점 해결:\n\nfs/ntfs3: ntfs_readdir()의 이중 ni_unlock() 호출 오류 수정\n\nntfs_readdir()에서 각 ntfs_read_hdr() 호출 전에 ni_lock을 해제하고, 호출이 0이 아닌 값을 반환할 경우 out 레이블로 분기하도록 수정했습니다.",
       "tags": [
         "Linux"
       ],
@@ -1596,14 +1596,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix double ni_unlock() in ntfs_readdir()\n\nntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps\nto out if the call returns non-zero.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157738",
@@ -1614,7 +1614,7 @@
       "date": "2026-12-29",
       "title": "Linux 메모리 손상 취약점",
       "affected": "Linux (28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ e2bdef2901fd9a9baf67a318e98898a5e280a45d 미만, 28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ 4f25b223e0b087b8997cec87fcf9ec13719fde66 미만) / Linux (6.1)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().\n\n__inet_bhash2_update_saddr() is called when a socket bind()ed\nto a wildcard address connect()s to a destination.\n\nIt finds a new bhash2 bucket with inet_bind2_bucket_find() and\nsets inet_csk(sk)->icsk_bind2_hash to it.\n\nHowever, it uses inet_sk_bound_l3mdev(), and the effective\nl3mdev could change between bind() and connect(), as mentioned\nin the previous patch.\n\nThen, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong\none which does not correspond to inet_csk(sk)->icsk_bind_hash,\nleading to UAF and general...",
+      "summary": "리눅스 커널 취약점 해결:\n\ntcp: __inet_bhash2_update_saddr() 및 __inet_inherit_port()에서 icsk_bind_hash->l3mdev 사용\n\n__inet_bhash2_update_saddr()은 와일드카드 주소에 bind()된 소켓이 목적지에 connect()할 때 호출됩니다. 이 함수는 inet_bind2_bucket_find()로 새로운 bhash2 버킷을 찾아 inet_csk(sk)->icsk_bind2_hash에 설정합니다. 그러나 inet_sk_bound_l3mdev()를 사용하므로 이전 패치에서 언급된 바와 같이 bind()와 connect() 사이에 유효한 l3mdev가 변경될 수 있습니다. 이로 인해 inet_csk(sk)->icsk_bind2_hash가 inet_csk(sk)->icsk_bind_hash와 일치하지 않는 잘못된 값으로 덮어써져 UAF 및 일반적인 오류를 유발하는 문제를 해결했습니다.",
       "tags": [
         "Linux",
         "메모리 손상"
@@ -1647,14 +1647,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().\n\n__inet_bhash2_update_saddr() is called when a socket bind()ed\nto a wildcard address connect()s to a destination.\n\nIt finds a new bhash2 bucket with inet_bind2_bucket_find() and\nsets inet_csk(sk)->icsk_bind2_hash to it.\n\nHowever, it uses inet_sk_bound_l3mdev(), and the effective\nl3mdev could change between bind() and connect(), as mentioned\nin the previous patch.\n\nThen, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong\none which does not correspond to inet_csk(sk)->icsk_bind_hash,\nleading to UAF and general...",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157747",
@@ -1665,7 +1665,7 @@
       "date": "2026-12-29",
       "title": "Linux 보안 취약점",
       "affected": "Linux (b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ 1c029ac576e4e16b0f81a403f83849060e8af8f5 미만, b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ f26badbedc964e112890c8f323031b9f1548f1f1 미만) / Linux (5.3)",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: reset conntrack on broadcast delivery\n\nmacvlan_broadcast_one() forwards received broadcast and multicast\ntraffic to macvlan devices. Receive-side flooding passes a mode mask,\nso bridge-mode receive clones take the same non-local path as private,\nVEPA, and passthru clones. Only bridge-mode transmit flooding takes the\nlocal __dev_forward_skb() path, which scrubs the skb.\n\nThe source-MAC receive path can also hand the original skb to\nmacvlan_broadcast_one(). In every non-local case, an unconfirmed\nconntrack entry attached by tc act_ct can remain shared with another\ndelivery.",
+      "summary": "리눅스 커널 취약점 해결:\n\nmacvlan: 브로드캐스트 전송 시 conntrack 초기화\n\nmacvlan_broadcast_one()은 수신된 브로드캐스트 및 멀티캐스트 트래픽을 macvlan 장치로 전달합니다. 수신 측 플러딩은 모드 마스크를 전달하므로 브리지 모드 수신 클론은 프라이빗, VEPA, passthru 클론과 동일한 비로컬 경로를 거칩니다. 오직 브리지 모드 송신 플러딩만 skb를 정리하는 로컬 __dev_forward_skb() 경로를 거칩니다. 소스 MAC 수신 경로는 원본 skb를 macvlan_broadcast_one()에 전달할 수도 있습니다. 비로컬인 모든 경우에서 tc act_ct에 의해 연결된 확인되지 않은 conntrack 항목이 다른 전달 경로와 공유된 상태로 유지될 수 있는 문제를 수정했습니다.",
       "tags": [
         "Linux"
       ],
@@ -1697,14 +1697,14 @@
         }
       ],
       "pre_auth_remote": false,
-      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: reset conntrack on broadcast delivery\n\nmacvlan_broadcast_one() forwards received broadcast and multicast\ntraffic to macvlan devices. Receive-side flooding passes a mode mask,\nso bridge-mode receive clones take the same non-local path as private,\nVEPA, and passthru clones. Only bridge-mode transmit flooding takes the\nlocal __dev_forward_skb() path, which scrubs the skb.\n\nThe source-MAC receive path can also hand the original skb to\nmacvlan_broadcast_one(). In every non-local case, an unconfirmed\nconntrack entry attached by tc act_ct can remain shared with another\ndelivery.",
-      "translation_pending": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-157756",
