@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-30 22:32 KST",
+  "updated_at": "2026-12-30 23:32 KST",
   "advisories": [
     {
       "id": "CVE-2026-162399",
@@ -87,6 +87,43 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-162492",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "dromara Jpom 부적절한 인가 검증 취약점",
+      "affected": "dromara Jpom (0 ~ 2.11.17 미만)",
+      "summary": "Jpom before 2.11.17 contains an incorrect authorization vulnerability that allows authenticated users with script EDIT permission to execute server scripts without EXECUTE permission. Attackers can save a script, obtain its trigger URL via POST /script/trigger-url, and invoke it to run commands as the server OS user, root in Docker.",
+      "tags": [
+        "dromara",
+        "Jpom",
+        "부적절한 인가 검증"
+      ],
+      "action": "영향받는 대상(dromara Jpom (0 ~ 2.11.17 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162492",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "dromara Jpom",
+          "affected": "2.11.17 미만",
+          "fixed": "2.11.17 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "Jpom before 2.11.17 contains an incorrect authorization vulnerability that allows authenticated users with script EDIT permission to execute server scripts without EXECUTE permission. Attackers can save a script, obtain its trigger URL via POST /script/trigger-url, and invoke it to run commands as the server OS user, root in Docker.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-162435",
@@ -485,6 +522,124 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157741",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs from the data, not the frame size\n\nxdp_build_skb_from_zc() gives the skb head the frame size of the XSk\nbuffer, with the skb shared info at its end. Only multi-buffer pools\nreserve tailroom, so a device may fill a single-buffer XSk frame to its\nend.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만",
+          "fixed": "f5d2ceef921758c12d27c5d3ba11dc3fe323862b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만",
+          "fixed": "5648546e885b347f940cc779344ff1766ca69d28 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 23a1fa73d5addd61a8d2808e9ab77388ec0ac281 미만",
+          "fixed": "23a1fa73d5addd61a8d2808e9ab77388ec0ac281 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.14",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs from the data, not the frame size\n\nxdp_build_skb_from_zc() gives the skb head the frame size of the XSk\nbuffer, with the skb shared info at its end. Only multi-buffer pools\nreserve tailroom, so a device may fill a single-buffer XSk frame to its\nend.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "CVE-2026-157840",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 363329ee9936c04181a1b1442193365daf27397b 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f 미만) / Linux (2.6.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 363329ee9936c04181a1b1442193365daf27397b 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f 미만) / Linux (2.6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157840",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 363329ee9936c04181a1b1442193365daf27397b 미만",
+          "fixed": "363329ee9936c04181a1b1442193365daf27397b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f 미만",
+          "fixed": "ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 5cba3d0c7932668cd32212844f7141672c735b65 미만",
+          "fixed": "5cba3d0c7932668cd32212844f7141672c735b65 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 6c23601a4d48029c7193d2727be3395cdb704cd1 미만",
+          "fixed": "6c23601a4d48029c7193d2727be3395cdb704cd1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 3def4b95fc3d6f484147f215b5dc8fe3c136e59e 미만",
+          "fixed": "3def4b95fc3d6f484147f215b5dc8fe3c136e59e 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 10d1066aa67c856816581a4c474dc57db092078e 미만",
+          "fixed": "10d1066aa67c856816581a4c474dc57db092078e 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "2.6.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1"
+    },
+    {
       "id": "CVE-2026-161571",
       "source": "NVD",
       "severity": "Critical",
@@ -707,6 +862,192 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157755",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (e38c884df92119d96f652d51f82661dd2fc0b885 ~ ae87b6bf373b6b6104e24e9307c30aaee319a1b6 미만, e38c884df92119d96f652d51f82661dd2fc0b885 ~ 7cb86c0b112283708100a53a900e3955ab36a419 미만) / Linux (7.0)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved\n\nShadow gmaps map host frames directly and do not hold references to\nthem; they rely on vsie unshadow events from the parent gmap to stay\nconsistent. When a memslot is deleted or moved, dat_delete_slot()\nremoves the parent entries with the raw exchange helpers, which do not\nraise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.\n\nOnce userspace unmaps the memory of the old slot, the mmu notifier finds\nno memslot and does nothing, the host frames are freed, and existing\nshadow gmaps still map them.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (e38c884df92119d96f652d51f82661dd2fc0b885 ~ ae87b6bf373b6b6104e24e9307c30aaee319a1b6 미만, e38c884df92119d96f652d51f82661dd2fc0b885 ~ 7cb86c0b112283708100a53a900e3955ab36a419 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157755",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "e38c884df92119d96f652d51f82661dd2fc0b885 ~ ae87b6bf373b6b6104e24e9307c30aaee319a1b6 미만",
+          "fixed": "ae87b6bf373b6b6104e24e9307c30aaee319a1b6 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "e38c884df92119d96f652d51f82661dd2fc0b885 ~ 7cb86c0b112283708100a53a900e3955ab36a419 미만",
+          "fixed": "7cb86c0b112283708100a53a900e3955ab36a419 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved\n\nShadow gmaps map host frames directly and do not hold references to\nthem; they rely on vsie unshadow events from the parent gmap to stay\nconsistent. When a memslot is deleted or moved, dat_delete_slot()\nremoves the parent entries with the raw exchange helpers, which do not\nraise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.\n\nOnce userspace unmaps the memory of the old slot, the mmu notifier finds\nno memslot and does nothing, the host frames are freed, and existing\nshadow gmaps still map them.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157765",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (477e89cabb1428d5989430d57828347f5de2be9c ~ 65a84a70fb9909bcc82c399b9704790c0f549062 미만, 477e89cabb1428d5989430d57828347f5de2be9c ~ 838cc55b3c647bec9f604ab72e770d44db26bf18 미만) / Linux (6.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: nv: Update the shadow MMU's VMID for AT emulation\n\nThere is a missing kvm_arm_vmid_update() before the __load_stage2()\nin __kvm_at_s1e01_fast(). The bug affects nested virtualization on\narm64.\n\nIn KVM a \"stage 2\" refers to the VM's page table mappings. The\n__kvm_at_s1e01_fast() function emulates the AT instruction, which\ntranslates a virtual address the way the MMU would and returns the\nresult.\n\nEach stage 2 has a VMID, which the hardware uses to tag TLB and\nwalk-cache entries, so that one VM never uses another's entries.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (477e89cabb1428d5989430d57828347f5de2be9c ~ 65a84a70fb9909bcc82c399b9704790c0f549062 미만, 477e89cabb1428d5989430d57828347f5de2be9c ~ 838cc55b3c647bec9f604ab72e770d44db26bf18 미만) / Linux (6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157765",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "477e89cabb1428d5989430d57828347f5de2be9c ~ 65a84a70fb9909bcc82c399b9704790c0f549062 미만",
+          "fixed": "65a84a70fb9909bcc82c399b9704790c0f549062 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "477e89cabb1428d5989430d57828347f5de2be9c ~ 838cc55b3c647bec9f604ab72e770d44db26bf18 미만",
+          "fixed": "838cc55b3c647bec9f604ab72e770d44db26bf18 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: nv: Update the shadow MMU's VMID for AT emulation\n\nThere is a missing kvm_arm_vmid_update() before the __load_stage2()\nin __kvm_at_s1e01_fast(). The bug affects nested virtualization on\narm64.\n\nIn KVM a \"stage 2\" refers to the VM's page table mappings. The\n__kvm_at_s1e01_fast() function emulates the AT instruction, which\ntranslates a virtual address the way the MMU would and returns the\nresult.\n\nEach stage 2 has a VMID, which the hardware uses to tag TLB and\nwalk-cache entries, so that one VM never uses another's entries.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157805",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 1157407290acf94ca7365c41bc93dc4f399f37fc 미만, 94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 74d3cb216ec961f9c2df0b5da3245beac34a99c7 미만) / Linux (5.9)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Bound the KLM count of the user MR\n\ncreate_user_mr() builds one indirect MKey that covers the whole vhost\nIOTLB. It fills each gap between two mappings with null KLMs, one per\nGiB, and never checks the total number of KLMs against the device\nlimit, MLX5_CAP_GEN(log_max_klm_list_size).\n\nWith a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)\nforwards each map the guest makes to the vhost-vDPA device. If the\nguest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs\nmore than 2^28 KLMs.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 1157407290acf94ca7365c41bc93dc4f399f37fc 미만, 94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 74d3cb216ec961f9c2df0b5da3245beac34a99c7 미만) / Linux (5.9))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157805",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 1157407290acf94ca7365c41bc93dc4f399f37fc 미만",
+          "fixed": "1157407290acf94ca7365c41bc93dc4f399f37fc 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 74d3cb216ec961f9c2df0b5da3245beac34a99c7 미만",
+          "fixed": "74d3cb216ec961f9c2df0b5da3245beac34a99c7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "94abbccdf2916cb03f9626f2d36c6e9971490c12 ~ 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a 미만",
+          "fixed": "8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.9",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Bound the KLM count of the user MR\n\ncreate_user_mr() builds one indirect MKey that covers the whole vhost\nIOTLB. It fills each gap between two mappings with null KLMs, one per\nGiB, and never checks the total number of KLMs against the device\nlimit, MLX5_CAP_GEN(log_max_klm_list_size).\n\nWith a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)\nforwards each map the guest makes to the vhost-vDPA device. If the\nguest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs\nmore than 2^28 KLMs.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157839",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix IPv4/IPv6 type confusion on receive\n\ntcp_v6_early_demux() attaches the found socket's cached input route\nwithout checking its family. A v4-mapped socket caches an IPv4 route\nand is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to\n::ffff:L whose IPv6 hash collides with that hash gets the rtable and is\npassed to ip_local_deliver().",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157839",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만",
+          "fixed": "5773d539698531ffb6e9dbbe425c96c313700be9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만",
+          "fixed": "e84bb99b8176a962ac79f64540e25c23efbb72e5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix IPv4/IPv6 type confusion on receive\n\ntcp_v6_early_demux() attaches the found socket's cached input route\nwithout checking its family. A v4-mapped socket caches an IPv4 route\nand is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to\n::ffff:L whose IPv6 hash collides with that hash gets the rtable and is\npassed to ip_local_deliver().",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-73684",
       "source": "NVD",
       "severity": "High",
@@ -742,6 +1083,263 @@
       "priority": "P2",
       "product_intro": "[S/W] 기업용 Asterisk 기반 IP-PBX 통신 시스템",
       "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-157721",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.7,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 110c482d2cae7a798ef83a9205c497282b0a0950 미만, 9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 888dd019ce958f2257393b3bbfd7080c828db621 미만) / Linux (7.1)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic\n\nIn dynamic profile, ntuple slots are X4 but an X2-sized rule is written\ninto them with the key type ignored. This was applied to both banks, so\nbank 1 (KW4-KW7, all wildcard) could match on its own and steer every\nRX packet to the rule's action, ignoring channel and VLAN.\n\nIgnore the key type only in bank 0 and keep the X4 key type in\nbank 1.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 110c482d2cae7a798ef83a9205c497282b0a0950 미만, 9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 888dd019ce958f2257393b3bbfd7080c828db621 미만) / Linux (7.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157721",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 110c482d2cae7a798ef83a9205c497282b0a0950 미만",
+          "fixed": "110c482d2cae7a798ef83a9205c497282b0a0950 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "9000cada7aa9593df9b0c105f906fdfb43a5b341 ~ 888dd019ce958f2257393b3bbfd7080c828db621 미만",
+          "fixed": "888dd019ce958f2257393b3bbfd7080c828db621 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.1",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2-af: cn20k: fix X2 rule in X4 slot matching all traffic\n\nIn dynamic profile, ntuple slots are X4 but an X2-sized rule is written\ninto them with the key type ignored. This was applied to both banks, so\nbank 1 (KW4-KW7, all wildcard) could match on its own and steer every\nRX packet to the rule's action, ignoring channel and VLAN.\n\nIgnore the key type only in bank 0 and keep the X4 key type in\nbank 1.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161597",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ 0f34948c1a05b75441e290069e8a16aabd42b944 미만, 08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ fe61b3e4b9e43f073c2f1b603bac115d538a02bc 미만) / Linux (3.10)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap values outside the uirqs array\n\ngrgpio_probe() takes the index of the underlying irq that serves a line\nfrom the irqmap property and stores it in lirq->index, which is used to\nindex priv->uirqs[].",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ 0f34948c1a05b75441e290069e8a16aabd42b944 미만, 08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ fe61b3e4b9e43f073c2f1b603bac115d538a02bc 미만) / Linux (3.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161597",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ 0f34948c1a05b75441e290069e8a16aabd42b944 미만",
+          "fixed": "0f34948c1a05b75441e290069e8a16aabd42b944 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ fe61b3e4b9e43f073c2f1b603bac115d538a02bc 미만",
+          "fixed": "fe61b3e4b9e43f073c2f1b603bac115d538a02bc 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "08ffb2229fafc2c3a696b325a74bf4198d6b91d7 ~ d001dd2545e790e3c193cd96899c611b7ac3ed53 미만",
+          "fixed": "d001dd2545e790e3c193cd96899c611b7ac3ed53 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.10",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: grgpio: reject irqmap values outside the uirqs array\n\ngrgpio_probe() takes the index of the underlying irq that serves a line\nfrom the irqmap property and stores it in lirq->index, which is used to\nindex priv->uirqs[].",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161599",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3cb43dae4a2089954c4c2b560289c727a235c1fd 미만, 8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3ee1a52a7a2e7936b5b9900a3895019bf7cac793 미만) / Linux (4.11)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()\n\ndavinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but\nnever bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160\nGPIOs). A larger ti,ngpio value causes out-of-bounds reads past\noffset_array[] and out-of-bounds writes past chips->regs[] and\nchips->context[].\n\nReject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and\nsize offset_array with MAX_REGS_BANKS.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3cb43dae4a2089954c4c2b560289c727a235c1fd 미만, 8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3ee1a52a7a2e7936b5b9900a3895019bf7cac793 미만) / Linux (4.11))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161599",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3cb43dae4a2089954c4c2b560289c727a235c1fd 미만",
+          "fixed": "3cb43dae4a2089954c4c2b560289c727a235c1fd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 3ee1a52a7a2e7936b5b9900a3895019bf7cac793 미만",
+          "fixed": "3ee1a52a7a2e7936b5b9900a3895019bf7cac793 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "8f7cf8c65746d94d58fa94edc134a22a7e528de4 ~ 05a86b7a2153f94da495e48f5c57fa67c8a0039a 미만",
+          "fixed": "05a86b7a2153f94da495e48f5c57fa67c8a0039a 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.11",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()\n\ndavinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but\nnever bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160\nGPIOs). A larger ti,ngpio value causes out-of-bounds reads past\noffset_array[] and out-of-bounds writes past chips->regs[] and\nchips->context[].\n\nReject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and\nsize offset_array with MAX_REGS_BANKS.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161612",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ d80c737e769f5b43144f4952ce6b8d36a567730b 미만, 07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ e8c9559249f386e836b9d061cc20c1a06887a4a7 미만) / Linux (6.13)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix transport teardown on util_probe() failure\n\nCommit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer\nnot initialized yet\") moved the creation of the KVP and VSS transports\nafter vmbus_open(). util_probe() still calls srv->util_deinit() when\nvmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and\nhv_vss_deinit() destroy hvt unconditionally.\n\nOn the first probe, or when hvutil_transport_init() has failed, hvt is\nNULL and hvutil_transport_destroy() dereferences it.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ d80c737e769f5b43144f4952ce6b8d36a567730b 미만, 07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ e8c9559249f386e836b9d061cc20c1a06887a4a7 미만) / Linux (6.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161612",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ d80c737e769f5b43144f4952ce6b8d36a567730b 미만",
+          "fixed": "d80c737e769f5b43144f4952ce6b8d36a567730b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ e8c9559249f386e836b9d061cc20c1a06887a4a7 미만",
+          "fixed": "e8c9559249f386e836b9d061cc20c1a06887a4a7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "07a756a49f4b4290b49ea46e089cbe6f79ff8d26 ~ ee553219316d2012856d24e2bcf47c750030b64b 미만",
+          "fixed": "ee553219316d2012856d24e2bcf47c750030b64b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "f091a224a2c82f1e302b1768d73bb6332f687321",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "d81f4e73aff9b861671df60e5100ad25cc16fbf8",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "042253c57be901bfd19f15b68267442b70f510d5",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.13",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: util: Fix transport teardown on util_probe() failure\n\nCommit 07a756a49f4b (\"Drivers: hv: util: Avoid accessing a ringbuffer\nnot initialized yet\") moved the creation of the KVP and VSS transports\nafter vmbus_open(). util_probe() still calls srv->util_deinit() when\nvmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and\nhv_vss_deinit() destroy hvt unconditionally.\n\nOn the first probe, or when hvutil_transport_init() has failed, hvt is\nNULL and hvutil_transport_destroy() dereferences it.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161637",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ eb2be1b930558aa1ae202bbce949002826fd9cfe 미만, 802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ f8a4fdf57cedb9cb3f47d94269ff27fea8e819e8 미만) / Linux (7.1)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix stack out-of-bounds access in gpiochip_add_hog()\n\nIn gpiochip_add_hog(), parsing a device tree with an excessively large\n\"#gpio-cells\" property causes a stack out-of-bounds write when populating\nthe GPIO specification.\n\nThe value read from #gpio-cells is used to copy the values into right\nplaces in struct fwnode_reference_args but that struct's args field is\nan array of size NR_FWNODE_REFERENCE_ARGS so a value larger than it will\nmake the loop write past the end of that array.\n\nIf #gpio-cells is 0, we can trigger a divide-by-zero later when\ncalculating the actual number of hogs.\n\nIf #gpio-ce...",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ eb2be1b930558aa1ae202bbce949002826fd9cfe 미만, 802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ f8a4fdf57cedb9cb3f47d94269ff27fea8e819e8 미만) / Linux (7.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161637",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ eb2be1b930558aa1ae202bbce949002826fd9cfe 미만",
+          "fixed": "eb2be1b930558aa1ae202bbce949002826fd9cfe 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "802c51a83e9a0617d1e97ecd383471f4c6fd5437 ~ f8a4fdf57cedb9cb3f47d94269ff27fea8e819e8 미만",
+          "fixed": "f8a4fdf57cedb9cb3f47d94269ff27fea8e819e8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.1",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix stack out-of-bounds access in gpiochip_add_hog()\n\nIn gpiochip_add_hog(), parsing a device tree with an excessively large\n\"#gpio-cells\" property causes a stack out-of-bounds write when populating\nthe GPIO specification.\n\nThe value read from #gpio-cells is used to copy the values into right\nplaces in struct fwnode_reference_args but that struct's args field is\nan array of size NR_FWNODE_REFERENCE_ARGS so a value larger than it will\nmake the loop write past the end of that array.\n\nIf #gpio-cells is 0, we can trigger a divide-by-zero later when\ncalculating the actual number of hogs.\n\nIf #gpio-ce...",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-161548",
@@ -781,6 +1379,1152 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157713",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (475747a19316b08e856c666a20503e73d7ed67ed ~ 9cf8284d8d71bc26745b129e267e769f2a027d39 미만, 475747a19316b08e856c666a20503e73d7ed67ed ~ 2dd4cf5471db0b141b42f3955126ee1f0de75fb5 미만) / Linux (6.9)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvlan: Inherit rx_uses_md_dst in the MACsec offload ops\n\nFor an offloaded MACsec device on top of a VLAN, handle_not_macsec()\nreads rx_uses_md_dst from the VLAN's macsec_ops, which forward to the\nreal device but leave the flag unset. Frames the hardware did not\ndecrypt are then not skipped and reach the MACsec device through the\ndestination address, multicast and promiscuous fallback, although the\nreal device marks decrypted frames with a MACsec metadata dst.\n\nAdd a second set of VLAN ops with the flag set and use it when the real\ndevice's ops have it set.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (475747a19316b08e856c666a20503e73d7ed67ed ~ 9cf8284d8d71bc26745b129e267e769f2a027d39 미만, 475747a19316b08e856c666a20503e73d7ed67ed ~ 2dd4cf5471db0b141b42f3955126ee1f0de75fb5 미만) / Linux (6.9))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157713",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "475747a19316b08e856c666a20503e73d7ed67ed ~ 9cf8284d8d71bc26745b129e267e769f2a027d39 미만",
+          "fixed": "9cf8284d8d71bc26745b129e267e769f2a027d39 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "475747a19316b08e856c666a20503e73d7ed67ed ~ 2dd4cf5471db0b141b42f3955126ee1f0de75fb5 미만",
+          "fixed": "2dd4cf5471db0b141b42f3955126ee1f0de75fb5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "475747a19316b08e856c666a20503e73d7ed67ed ~ 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84 미만",
+          "fixed": "11c49aab69561fecbf7640c5e0bd6c5d74f5fa84 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6536f12fe2ddaa134b9ffa47b115256bd1302a6e",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee5dde3aa2fd887a240146a000075a72eeedea04",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "95eca999bc5b8d18e21f551bf721ff12c3115c0e",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.9",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvlan: Inherit rx_uses_md_dst in the MACsec offload ops\n\nFor an offloaded MACsec device on top of a VLAN, handle_not_macsec()\nreads rx_uses_md_dst from the VLAN's macsec_ops, which forward to the\nreal device but leave the flag unset. Frames the hardware did not\ndecrypt are then not skipped and reach the MACsec device through the\ndestination address, multicast and promiscuous fallback, although the\nreal device marks decrypted frames with a MACsec metadata dst.\n\nAdd a second set of VLAN ops with the flag set and use it when the real\ndevice's ops have it set.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161656",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: make room for the tunnel header in skb_segment_list()\n\nskb_segment_list() pushes each frag_list member back to the outer MAC\nheader and copies the tunnel headers in front of it, but never checks\nthat the member has the headroom. A fraglist GRO packet forwarded into\na tunnel and segmented in software then hits skb_under_panic() on IPIP,\nand on VXLAN the copy writes before the member's head (KASAN:\nslab-out-of-bounds write in skb_segment_list()).\n\nCall skb_cow_head() on each member before pushing it.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161656",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만",
+          "fixed": "254c612d821ee6ebec57ef32cdf6a6fb3ad83096 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만",
+          "fixed": "9cd2d82243c0660cc206578db3cda1ddeac03950 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ d1a756d91cec4beb22bbb2e92dcee123bfd95a94 미만",
+          "fixed": "d1a756d91cec4beb22bbb2e92dcee123bfd95a94 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ c421351b29b3127b4f9e8abd9d968664e9b9b5e7 미만",
+          "fixed": "c421351b29b3127b4f9e8abd9d968664e9b9b5e7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ ae21e36707b7db16ed9fbbae6a625de11c217d6c 미만",
+          "fixed": "ae21e36707b7db16ed9fbbae6a625de11c217d6c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ abccf171fa8e97954e74934bde811d76a5410cbd 미만",
+          "fixed": "abccf171fa8e97954e74934bde811d76a5410cbd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: make room for the tunnel header in skb_segment_list()\n\nskb_segment_list() pushes each frag_list member back to the outer MAC\nheader and copies the tunnel headers in front of it, but never checks\nthat the member has the headroom. A fraglist GRO packet forwarded into\na tunnel and segmented in software then hits skb_under_panic() on IPIP,\nand on VXLAN the copy writes before the member's head (KASAN:\nslab-out-of-bounds write in skb_segment_list()).\n\nCall skb_cow_head() on each member before pushing it.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157709",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ bba834a25d531ca039cc9bfdefb339fefcc25a31 미만, d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ 6ea19c53e5c8585a44caa84ab0c78de9c3333d9f 미만) / Linux (6.14)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vkms: widen the packed pixel offset to size_t\n\nblock_y * block_pitch can exceed INT_MAX and make the offset negative,\nwhich reads in front of the buffer. Use size_t for the block pitch and\nthe offset.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ bba834a25d531ca039cc9bfdefb339fefcc25a31 미만, d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ 6ea19c53e5c8585a44caa84ab0c78de9c3333d9f 미만) / Linux (6.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157709",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ bba834a25d531ca039cc9bfdefb339fefcc25a31 미만",
+          "fixed": "bba834a25d531ca039cc9bfdefb339fefcc25a31 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ 6ea19c53e5c8585a44caa84ab0c78de9c3333d9f 미만",
+          "fixed": "6ea19c53e5c8585a44caa84ab0c78de9c3333d9f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d6dc39e495678d54a8125e1ae08b3ca35c306426 ~ d5e920f93daaafb80aa52a2b915e7c722705de71 미만",
+          "fixed": "d5e920f93daaafb80aa52a2b915e7c722705de71 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.14",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vkms: widen the packed pixel offset to size_t\n\nblock_y * block_pitch can exceed INT_MAX and make the offset negative,\nwhich reads in front of the buffer. Use size_t for the block pitch and\nthe offset.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157732",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (7298c7d60108c72400f4cdd028ae481265cd080a ~ 81bbbfa822ce333c6888603273ac0bf4be9d1025 미만, 7a5aa6c45072b54c8d97c5d54bbdf18aabf0ee6d ~ 3bbf289036b5960070e4d82d0a2685291df14e8a 미만) / Linux (7.3.6 ~ 7.3.11 미만)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix double ni_unlock() in ntfs_readdir()\n\nntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps\nto out if the call returns non-zero.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (7298c7d60108c72400f4cdd028ae481265cd080a ~ 81bbbfa822ce333c6888603273ac0bf4be9d1025 미만, 7a5aa6c45072b54c8d97c5d54bbdf18aabf0ee6d ~ 3bbf289036b5960070e4d82d0a2685291df14e8a 미만) / Linux (7.3.6 ~ 7.3.11 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157732",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "7298c7d60108c72400f4cdd028ae481265cd080a ~ 81bbbfa822ce333c6888603273ac0bf4be9d1025 미만",
+          "fixed": "81bbbfa822ce333c6888603273ac0bf4be9d1025 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7a5aa6c45072b54c8d97c5d54bbdf18aabf0ee6d ~ 3bbf289036b5960070e4d82d0a2685291df14e8a 미만",
+          "fixed": "3bbf289036b5960070e4d82d0a2685291df14e8a 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.3.6 ~ 7.3.11 미만",
+          "fixed": "7.3.11 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix double ni_unlock() in ntfs_readdir()\n\nntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps\nto out if the call returns non-zero.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157738",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 손상 취약점",
+      "affected": "Linux (28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ e2bdef2901fd9a9baf67a318e98898a5e280a45d 미만, 28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ 4f25b223e0b087b8997cec87fcf9ec13719fde66 미만) / Linux (6.1)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().\n\n__inet_bhash2_update_saddr() is called when a socket bind()ed\nto a wildcard address connect()s to a destination.\n\nIt finds a new bhash2 bucket with inet_bind2_bucket_find() and\nsets inet_csk(sk)->icsk_bind2_hash to it.\n\nHowever, it uses inet_sk_bound_l3mdev(), and the effective\nl3mdev could change between bind() and connect(), as mentioned\nin the previous patch.\n\nThen, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong\none which does not correspond to inet_csk(sk)->icsk_bind_hash,\nleading to UAF and general...",
+      "tags": [
+        "Linux",
+        "메모리 손상"
+      ],
+      "action": "영향받는 대상(Linux (28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ e2bdef2901fd9a9baf67a318e98898a5e280a45d 미만, 28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ 4f25b223e0b087b8997cec87fcf9ec13719fde66 미만) / Linux (6.1))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157738",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ e2bdef2901fd9a9baf67a318e98898a5e280a45d 미만",
+          "fixed": "e2bdef2901fd9a9baf67a318e98898a5e280a45d 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ 4f25b223e0b087b8997cec87fcf9ec13719fde66 미만",
+          "fixed": "4f25b223e0b087b8997cec87fcf9ec13719fde66 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "28044fc1d4953b07acec0da4d2fc4784c57ea6fb ~ c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b 미만",
+          "fixed": "c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.1",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().\n\n__inet_bhash2_update_saddr() is called when a socket bind()ed\nto a wildcard address connect()s to a destination.\n\nIt finds a new bhash2 bucket with inet_bind2_bucket_find() and\nsets inet_csk(sk)->icsk_bind2_hash to it.\n\nHowever, it uses inet_sk_bound_l3mdev(), and the effective\nl3mdev could change between bind() and connect(), as mentioned\nin the previous patch.\n\nThen, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong\none which does not correspond to inet_csk(sk)->icsk_bind_hash,\nleading to UAF and general...",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157747",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ 1c029ac576e4e16b0f81a403f83849060e8af8f5 미만, b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ f26badbedc964e112890c8f323031b9f1548f1f1 미만) / Linux (5.3)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: reset conntrack on broadcast delivery\n\nmacvlan_broadcast_one() forwards received broadcast and multicast\ntraffic to macvlan devices. Receive-side flooding passes a mode mask,\nso bridge-mode receive clones take the same non-local path as private,\nVEPA, and passthru clones. Only bridge-mode transmit flooding takes the\nlocal __dev_forward_skb() path, which scrubs the skb.\n\nThe source-MAC receive path can also hand the original skb to\nmacvlan_broadcast_one(). In every non-local case, an unconfirmed\nconntrack entry attached by tc act_ct can remain shared with another\ndelivery.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ 1c029ac576e4e16b0f81a403f83849060e8af8f5 미만, b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ f26badbedc964e112890c8f323031b9f1548f1f1 미만) / Linux (5.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157747",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ 1c029ac576e4e16b0f81a403f83849060e8af8f5 미만",
+          "fixed": "1c029ac576e4e16b0f81a403f83849060e8af8f5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ f26badbedc964e112890c8f323031b9f1548f1f1 미만",
+          "fixed": "f26badbedc964e112890c8f323031b9f1548f1f1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "b57dc7c13ea90e09ae15f821d2583fa0231b4935 ~ 035e8551018552be3eb2fd78c886a0f09d24363e 미만",
+          "fixed": "035e8551018552be3eb2fd78c886a0f09d24363e 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.3",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: reset conntrack on broadcast delivery\n\nmacvlan_broadcast_one() forwards received broadcast and multicast\ntraffic to macvlan devices. Receive-side flooding passes a mode mask,\nso bridge-mode receive clones take the same non-local path as private,\nVEPA, and passthru clones. Only bridge-mode transmit flooding takes the\nlocal __dev_forward_skb() path, which scrubs the skb.\n\nThe source-MAC receive path can also hand the original skb to\nmacvlan_broadcast_one(). In every non-local case, an unconfirmed\nconntrack entry attached by tc act_ct can remain shared with another\ndelivery.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157756",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: Properly adjust page size before calling _gmap_link()\n\nChecking the size of the folio alone is not enough to determine the\nmaximum allowed page size for a mapping. Multiple vmas with different\npermissions could be sharing a single large folio.\n\nFix by checking the actual size of the userspace mapping if the folio\nwas large enough, and adjust the size accordingly before attempting to\nuse large pmds or puds.\n\nThis reflects the behaviour on other architectures.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157756",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만",
+          "fixed": "f983aecda8b3e19a6511df70185eb50e5aea27c8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만",
+          "fixed": "2259446123d1760de050061536385de9cf71975c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: s390: Properly adjust page size before calling _gmap_link()\n\nChecking the size of the folio alone is not enough to determine the\nmaximum allowed page size for a mapping. Multiple vmas with different\npermissions could be sharing a single large folio.\n\nFix by checking the actual size of the userspace mapping if the folio\nwas large enough, and adjust the size accordingly before attempting to\nuse large pmds or puds.\n\nThis reflects the behaviour on other architectures.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157770",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ 8a64cec971d1359a7edf5d59149e4b69f2cc128b 미만, 6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ de87c9bc0069e86340bc5b867dd82a367d347af8 미만) / Linux (5.10)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Fix THP block mapping when the PMD level is folded\n\nWhen a THP backs guest memory, transparent_hugepage_adjust() rounds the\nfaulting gfn and pfn down to the THP's first page, and KVM maps the\nwhole THP with a PMD_SIZE block. However, the rounding uses a mask of\nPTRS_PER_PMD - 1, and PTRS_PER_PMD is 1 when the PMD level is folded\n(64K pages with a 42-bit VA, or 16K pages with a 36-bit VA). KVM then\nmaps PMD_SIZE worth of pages starting at the faulting page, and the\nguest gets the host memory that follows the THP.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ 8a64cec971d1359a7edf5d59149e4b69f2cc128b 미만, 6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ de87c9bc0069e86340bc5b867dd82a367d347af8 미만) / Linux (5.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157770",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ 8a64cec971d1359a7edf5d59149e4b69f2cc128b 미만",
+          "fixed": "8a64cec971d1359a7edf5d59149e4b69f2cc128b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ de87c9bc0069e86340bc5b867dd82a367d347af8 미만",
+          "fixed": "de87c9bc0069e86340bc5b867dd82a367d347af8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6f745f1bb5bf2914be2344b0dd7781d0528b3e42 ~ fb92b5981ae3c0c2ecea37c234c73d821cfff005 미만",
+          "fixed": "fb92b5981ae3c0c2ecea37c234c73d821cfff005 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.10",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Fix THP block mapping when the PMD level is folded\n\nWhen a THP backs guest memory, transparent_hugepage_adjust() rounds the\nfaulting gfn and pfn down to the THP's first page, and KVM maps the\nwhole THP with a PMD_SIZE block. However, the rounding uses a mask of\nPTRS_PER_PMD - 1, and PTRS_PER_PMD is 1 when the PMD level is folded\n(64K pages with a 42-bit VA, or 16K pages with a 36-bit VA). KVM then\nmaps PMD_SIZE worth of pages starting at the faulting page, and the\nguest gets the host memory that follows the THP.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157771",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ 60ec8474d32a0f3564e529d79011f18e9665a821 미만, e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ aa9e187249b7fa39f4585254d12018f042d09ca0 미만) / Linux (6.5)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()\n\nkvm_arch_flush_shadow_all() is called from the MMU notifier ->release()\ncallback, which can run concurrently from __mmu_notifier_release() and\nmmu_notifier_unregister() when the last mm and KVM fd references are\ndropped at the same time.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ 60ec8474d32a0f3564e529d79011f18e9665a821 미만, e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ aa9e187249b7fa39f4585254d12018f042d09ca0 미만) / Linux (6.5))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157771",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ 60ec8474d32a0f3564e529d79011f18e9665a821 미만",
+          "fixed": "60ec8474d32a0f3564e529d79011f18e9665a821 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ aa9e187249b7fa39f4585254d12018f042d09ca0 미만",
+          "fixed": "aa9e187249b7fa39f4585254d12018f042d09ca0 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "e7bf7a490c68b0b64bc05aa0a4f09f6044037db1 ~ 69d2d6dede2d6e424c58d74031a2680994374b73 미만",
+          "fixed": "69d2d6dede2d6e424c58d74031a2680994374b73 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.5",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()\n\nkvm_arch_flush_shadow_all() is called from the MMU notifier ->release()\ncallback, which can run concurrently from __mmu_notifier_release() and\nmmu_notifier_unregister() when the last mm and KVM fd references are\ndropped at the same time.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157778",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (18a695030bf91604c168ad352b764f506accf219 ~ 25db339afb048e42cd850656a3e4eb2e922b79d2 미만, 18a695030bf91604c168ad352b764f506accf219 ~ d6f336b47c118a2b4d6f2bd36cafc6f9cd84e0da 미만) / Linux (7.0)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: fix eviction of a secondary context used after execve()\n\nA program can create a secondary KFD context with\nAMDKFD_IOC_CREATE_PROCESS on a /dev/kfd file opened without O_CLOEXEC,\ncall execve(), and keep using the context from the new program. If the\nnew program acquires the context's VM and runs a queue, evicting that\ncontext's buffers does not stop the queue. TTM moves the buffer while\nthe queue keeps writing through the old page table entries: the writes\nland in VRAM that has already been freed, and the program's data is\nlost.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (18a695030bf91604c168ad352b764f506accf219 ~ 25db339afb048e42cd850656a3e4eb2e922b79d2 미만, 18a695030bf91604c168ad352b764f506accf219 ~ d6f336b47c118a2b4d6f2bd36cafc6f9cd84e0da 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157778",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "18a695030bf91604c168ad352b764f506accf219 ~ 25db339afb048e42cd850656a3e4eb2e922b79d2 미만",
+          "fixed": "25db339afb048e42cd850656a3e4eb2e922b79d2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "18a695030bf91604c168ad352b764f506accf219 ~ d6f336b47c118a2b4d6f2bd36cafc6f9cd84e0da 미만",
+          "fixed": "d6f336b47c118a2b4d6f2bd36cafc6f9cd84e0da 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: fix eviction of a secondary context used after execve()\n\nA program can create a secondary KFD context with\nAMDKFD_IOC_CREATE_PROCESS on a /dev/kfd file opened without O_CLOEXEC,\ncall execve(), and keep using the context from the new program. If the\nnew program acquires the context's VM and runs a queue, evicting that\ncontext's buffers does not stop the queue. TTM moves the buffer while\nthe queue keeps writing through the old page table entries: the writes\nland in VRAM that has already been freed, and the program's data is\nlost.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157783",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (5bf0257136a223d0e887441799527b320fc8313f ~ 3ede2ef33c8f86f6e57d776f5e94167cff46cae4 미만, 5bf0257136a223d0e887441799527b320fc8313f ~ 337cfdbbec1139cc032977975b3b45e8bdc73437 미만) / Linux (6.7)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read\n\nWith BAR2 mapped write-combining, both BAR2 data writes and the\nbar->flushBAR2 read in r535_bar_flush() target WC memory. Callers such\nas nv50_instobj_release() only issue wmb() before nvkm_bar_flush(),\nwhich orders stores against stores and does not prevent the WC flush\nread from issuing ahead of prior WC writes.\n\nIssue mb() before the flush read in r535_bar_flush() so prior BAR2\nwrites drain before the read is issued.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (5bf0257136a223d0e887441799527b320fc8313f ~ 3ede2ef33c8f86f6e57d776f5e94167cff46cae4 미만, 5bf0257136a223d0e887441799527b320fc8313f ~ 337cfdbbec1139cc032977975b3b45e8bdc73437 미만) / Linux (6.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157783",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "5bf0257136a223d0e887441799527b320fc8313f ~ 3ede2ef33c8f86f6e57d776f5e94167cff46cae4 미만",
+          "fixed": "3ede2ef33c8f86f6e57d776f5e94167cff46cae4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5bf0257136a223d0e887441799527b320fc8313f ~ 337cfdbbec1139cc032977975b3b45e8bdc73437 미만",
+          "fixed": "337cfdbbec1139cc032977975b3b45e8bdc73437 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5bf0257136a223d0e887441799527b320fc8313f ~ 41f000256e9545e9a06aa412cc62e796953ce694 미만",
+          "fixed": "41f000256e9545e9a06aa412cc62e796953ce694 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.7",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read\n\nWith BAR2 mapped write-combining, both BAR2 data writes and the\nbar->flushBAR2 read in r535_bar_flush() target WC memory. Callers such\nas nv50_instobj_release() only issue wmb() before nvkm_bar_flush(),\nwhich orders stores against stores and does not prevent the WC flush\nread from issuing ahead of prior WC writes.\n\nIssue mb() before the flush read in r535_bar_flush() so prior BAR2\nwrites drain before the read is issued.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157807",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 손상 취약점",
+      "affected": "Linux (62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 48886be181a6ff2bb94bf4d70b248c19f0b2b839 미만, 62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 395a155e861d091e47bc263a8f007c84a857e1cd 미만) / Linux (3.7)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ni2c: mxs: terminate and unmap DMA before releasing bounce buffer\n\nFix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and\nmxs_i2c_dma_irq_callback():\n\n1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before\n the timeout path unmapped sg_io or stopped the DMA channel, causing a\n use-after-free during DMA teardown/unmap.\n2. mxs_i2c_dma_irq_callback() called complete() before\n mxs_i2c_dma_finish(), racing dma_unmap_sg() against\n i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the\n callback raced with wait_for_completion_timeout().\n3.",
+      "tags": [
+        "Linux",
+        "메모리 손상"
+      ],
+      "action": "영향받는 대상(Linux (62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 48886be181a6ff2bb94bf4d70b248c19f0b2b839 미만, 62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 395a155e861d091e47bc263a8f007c84a857e1cd 미만) / Linux (3.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157807",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 48886be181a6ff2bb94bf4d70b248c19f0b2b839 미만",
+          "fixed": "48886be181a6ff2bb94bf4d70b248c19f0b2b839 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 395a155e861d091e47bc263a8f007c84a857e1cd 미만",
+          "fixed": "395a155e861d091e47bc263a8f007c84a857e1cd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "62885f59a26195d9f6a3f8c795225dfbab62a110 ~ 64d3fa5a315eb1cf3cfb6d8a6f2980e1dd82a927 미만",
+          "fixed": "64d3fa5a315eb1cf3cfb6d8a6f2980e1dd82a927 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.7",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ni2c: mxs: terminate and unmap DMA before releasing bounce buffer\n\nFix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and\nmxs_i2c_dma_irq_callback():\n\n1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before\n the timeout path unmapped sg_io or stopped the DMA channel, causing a\n use-after-free during DMA teardown/unmap.\n2. mxs_i2c_dma_irq_callback() called complete() before\n mxs_i2c_dma_finish(), racing dma_unmap_sg() against\n i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the\n callback raced with wait_for_completion_timeout().\n3.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157808",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ eb4dd63ecf64d1a4f1b27cd5fb61dbe50d303a42 미만, ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ 53b71191e6f70afb56d568fba0d9e1484b9efbf4 미만) / Linux (4.2)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ni2c: mediatek: reset hardware before unmapping and freeing DMA buffers\n\nIn mtk_i2c_do_transfer(), dma_unmap_single() and\ni2c_put_dma_safe_msg_buf() are called before checking for transfer\ntimeouts or ACK errors and before mtk_i2c_init_hw() resets the I2C and\nAPDMA engines.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ eb4dd63ecf64d1a4f1b27cd5fb61dbe50d303a42 미만, ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ 53b71191e6f70afb56d568fba0d9e1484b9efbf4 미만) / Linux (4.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157808",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ eb4dd63ecf64d1a4f1b27cd5fb61dbe50d303a42 미만",
+          "fixed": "eb4dd63ecf64d1a4f1b27cd5fb61dbe50d303a42 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ 53b71191e6f70afb56d568fba0d9e1484b9efbf4 미만",
+          "fixed": "53b71191e6f70afb56d568fba0d9e1484b9efbf4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ce38815d39eac9c73d37dd4b0039c87f15dcbe18 ~ a73c61c59bf9aa18dcc43b637fdad7f4b4b813e0 미만",
+          "fixed": "a73c61c59bf9aa18dcc43b637fdad7f4b4b813e0 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.2",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ni2c: mediatek: reset hardware before unmapping and freeing DMA buffers\n\nIn mtk_i2c_do_transfer(), dma_unmap_single() and\ni2c_put_dma_safe_msg_buf() are called before checking for transfer\ntimeouts or ACK errors and before mtk_i2c_init_hw() resets the I2C and\nAPDMA engines.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157813",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 7b49953381a3e52fba1a4be2acfe3bde874b53d9 미만, 5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 4dd2217d62c44a0b4e1e30aca24a6ba9b6e316b2 미만) / Linux (6.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirewire: ohci: Cancel isochronous work before freeing context\n\nClosing a FireWire device file without a prior stop ioctl calls\nohci_free_iso_context(), which stops the hardware context and frees the\nDMA descriptors and header buffer without cancelling base->work. A\npending or running isochronous work item can then dereference freed DMA\ndescriptors, a NULL header pointer, or the freed client context.\n\nCall disable_work_sync(&base->work) after ohci_stop_iso() and before\nreleasing context resources in ohci_free_iso_context().",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 7b49953381a3e52fba1a4be2acfe3bde874b53d9 미만, 5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 4dd2217d62c44a0b4e1e30aca24a6ba9b6e316b2 미만) / Linux (6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157813",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 7b49953381a3e52fba1a4be2acfe3bde874b53d9 미만",
+          "fixed": "7b49953381a3e52fba1a4be2acfe3bde874b53d9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 4dd2217d62c44a0b4e1e30aca24a6ba9b6e316b2 미만",
+          "fixed": "4dd2217d62c44a0b4e1e30aca24a6ba9b6e316b2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5390813c34d799bde1ddf7b726f9b8f78bad67f0 ~ 8d1019d3c3b8f81d620a64e2f7d0e7a24ceb6b42 미만",
+          "fixed": "8d1019d3c3b8f81d620a64e2f7d0e7a24ceb6b42 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirewire: ohci: Cancel isochronous work before freeing context\n\nClosing a FireWire device file without a prior stop ioctl calls\nohci_free_iso_context(), which stops the hardware context and frees the\nDMA descriptors and header buffer without cancelling base->work. A\npending or running isochronous work item can then dereference freed DMA\ndescriptors, a NULL header pointer, or the freed client context.\n\nCall disable_work_sync(&base->work) after ohci_stop_iso() and before\nreleasing context resources in ohci_free_iso_context().",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157818",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 민감 정보 노출 취약점",
+      "affected": "Linux (c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ ba01203a31687c09a387bbb03f39d782a28084e5 미만, c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ fedda84fc83adb5c446f0b9054f5f9fb3ac4155c 미만) / Linux (5.10)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtiofs: fix DAX range leak on unmount\n\ngeneric_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),\nso at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()\nfor every remaining inode. The DAX ranges owned by those inodes stay on\nfc->vdax->busy_ranges instead of being returned to the free pool, and\nfuse_vdax_conn_free() only frees free_ranges before kfree()ing the\nconnection, so the busy fuse_dax_mapping objects are leaked.",
+      "tags": [
+        "Linux",
+        "민감 정보 노출"
+      ],
+      "action": "영향받는 대상(Linux (c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ ba01203a31687c09a387bbb03f39d782a28084e5 미만, c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ fedda84fc83adb5c446f0b9054f5f9fb3ac4155c 미만) / Linux (5.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157818",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ ba01203a31687c09a387bbb03f39d782a28084e5 미만",
+          "fixed": "ba01203a31687c09a387bbb03f39d782a28084e5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ fedda84fc83adb5c446f0b9054f5f9fb3ac4155c 미만",
+          "fixed": "fedda84fc83adb5c446f0b9054f5f9fb3ac4155c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c2d0ad00d948de73c78f05d2b3e5bdfa605035cc ~ af26326fe13156b7352d6fb31300322703f7d276 미만",
+          "fixed": "af26326fe13156b7352d6fb31300322703f7d276 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.10",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtiofs: fix DAX range leak on unmount\n\ngeneric_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),\nso at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()\nfor every remaining inode. The DAX ranges owned by those inodes stay on\nfc->vdax->busy_ranges instead of being returned to the free pool, and\nfuse_vdax_conn_free() only frees free_ranges before kfree()ing the\nconnection, so the busy fuse_dax_mapping objects are leaked.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157835",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ cfb0601de981cee3e81490fd2c3b667736cac74a 미만, 79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 10a1362cccd26087971bb1985694500350649174 미만) / Linux (3.18)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: drop the conntrack entry of source-mode clones to fix a double free\n\nmacvlan_forward_source_one() hands a clone of each frame from a listed\nsource address to a source-mode macvlan device, while the original goes\non up the lower device. The clone keeps the original's conntrack entry.\nThat entry is still unconfirmed if tc act_ct attached it at the lower\ndevice's ingress, or if the lower device is a bridge and conntrack ran\non the bridge for a frame to the host.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ cfb0601de981cee3e81490fd2c3b667736cac74a 미만, 79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 10a1362cccd26087971bb1985694500350649174 미만) / Linux (3.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157835",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ cfb0601de981cee3e81490fd2c3b667736cac74a 미만",
+          "fixed": "cfb0601de981cee3e81490fd2c3b667736cac74a 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 10a1362cccd26087971bb1985694500350649174 미만",
+          "fixed": "10a1362cccd26087971bb1985694500350649174 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 5e04001aa556072c69eac5a3233bae16d3c3f076 미만",
+          "fixed": "5e04001aa556072c69eac5a3233bae16d3c3f076 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 53749853861845d2991041b0d473abcddbfa58a2 미만",
+          "fixed": "53749853861845d2991041b0d473abcddbfa58a2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 97ea131abfa7a36df9ea64ae344fe06f3aceb3a6 미만",
+          "fixed": "97ea131abfa7a36df9ea64ae344fe06f3aceb3a6 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "79cf79abce71eb7dbc40e2f3121048ca5405cb47 ~ 3b06e1686f150fe7dd68d44db88cb9fae805eb89 미만",
+          "fixed": "3b06e1686f150fe7dd68d44db88cb9fae805eb89 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.18",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: drop the conntrack entry of source-mode clones to fix a double free\n\nmacvlan_forward_source_one() hands a clone of each frame from a listed\nsource address to a source-mode macvlan device, while the original goes\non up the lower device. The clone keeps the original's conntrack entry.\nThat entry is still unconfirmed if tc act_ct attached it at the lower\ndevice's ingress, or if the lower device is a bridge and conntrack ran\non the bridge for a frame to the host.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157836",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ f9b537291e8843acc553d1937b925f1b40a582d8 미만, c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 0a07d297205d3d63f8f48e131de92d3533d800d8 미만) / Linux (4.6)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacsec: drop the conntrack entry of delivered clones to fix a double free\n\nWhen validation is not strict, macsec delivers a clone of a frame that\nhas no SecTAG, or a SecTAG with an unknown SCI, to each macsec device on\nthe lower device, while the original goes on up the lower device. With\noffload, multicast frames are cloned to the macsec device the same way.\nThe clone keeps the original's conntrack entry. That entry is still\nunconfirmed if tc act_ct attached it at the lower device's ingress, or\nif the lower device is a bridge and conntrack ran on the bridge for a\nframe to the host.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ f9b537291e8843acc553d1937b925f1b40a582d8 미만, c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 0a07d297205d3d63f8f48e131de92d3533d800d8 미만) / Linux (4.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157836",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ f9b537291e8843acc553d1937b925f1b40a582d8 미만",
+          "fixed": "f9b537291e8843acc553d1937b925f1b40a582d8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 0a07d297205d3d63f8f48e131de92d3533d800d8 미만",
+          "fixed": "0a07d297205d3d63f8f48e131de92d3533d800d8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 3cead86353ccd97b98447d4dc44946ea32bbc989 미만",
+          "fixed": "3cead86353ccd97b98447d4dc44946ea32bbc989 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ e0632743eacb8fb7560b9e43447d0ce905947db7 미만",
+          "fixed": "e0632743eacb8fb7560b9e43447d0ce905947db7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 59cf735636001ce94afc8c2f72fab02a2749c213 미만",
+          "fixed": "59cf735636001ce94afc8c2f72fab02a2749c213 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c09440f7dcb304002dfced8c0fea289eb25f2da0 ~ 81da8512a8c6206fcf4b7e19a1ed22c38b0c25c6 미만",
+          "fixed": "81da8512a8c6206fcf4b7e19a1ed22c38b0c25c6 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacsec: drop the conntrack entry of delivered clones to fix a double free\n\nWhen validation is not strict, macsec delivers a clone of a frame that\nhas no SecTAG, or a SecTAG with an unknown SCI, to each macsec device on\nthe lower device, while the original goes on up the lower device. With\noffload, multicast frames are cloned to the macsec device the same way.\nThe clone keeps the original's conntrack entry. That entry is still\nunconfirmed if tc act_ct attached it at the lower device's ingress, or\nif the lower device is a bridge and conntrack ran on the bridge for a\nframe to the host.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157841",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 손상 취약점",
+      "affected": "Linux (d24406c85d123df773bc4df88ad5da2233896919 ~ 94305598d5a2d74c4a159b12a9959bac937a8996 미만, d24406c85d123df773bc4df88ad5da2233896919 ~ 388645c1178be5d30223bc4e9f29a96772959b84 미만) / Linux (4.13)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipmr: Fix use-after-free when resolving queued packets\n\nUDP early demux attaches the socket's cached dst to the skb without\ntaking a reference. Such a dst is only valid in the current RCU\nread-side critical section.\n\nWhen a multicast packet does not match an MFC entry, ip_mr_input()\nqueues it (or a clone of it) on the unresolved queue of the (S, G) until\nuser space installs a matching entry or the unresolved entry expires.",
+      "tags": [
+        "Linux",
+        "메모리 손상"
+      ],
+      "action": "영향받는 대상(Linux (d24406c85d123df773bc4df88ad5da2233896919 ~ 94305598d5a2d74c4a159b12a9959bac937a8996 미만, d24406c85d123df773bc4df88ad5da2233896919 ~ 388645c1178be5d30223bc4e9f29a96772959b84 미만) / Linux (4.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157841",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 94305598d5a2d74c4a159b12a9959bac937a8996 미만",
+          "fixed": "94305598d5a2d74c4a159b12a9959bac937a8996 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 388645c1178be5d30223bc4e9f29a96772959b84 미만",
+          "fixed": "388645c1178be5d30223bc4e9f29a96772959b84 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 2d40bbd6b96c1fe441056a15c4aa617a6fcc4938 미만",
+          "fixed": "2d40bbd6b96c1fe441056a15c4aa617a6fcc4938 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 4f7771815c8a884c250548f153d4866a6dc57159 미만",
+          "fixed": "4f7771815c8a884c250548f153d4866a6dc57159 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 96953cbba8322e994efa477c645fcd2ab6838083 미만",
+          "fixed": "96953cbba8322e994efa477c645fcd2ab6838083 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "d24406c85d123df773bc4df88ad5da2233896919 ~ 091fd658d7b2db6de0536e994f9ad76f1dc40731 미만",
+          "fixed": "091fd658d7b2db6de0536e994f9ad76f1dc40731 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.13",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nipmr: Fix use-after-free when resolving queued packets\n\nUDP early demux attaches the socket's cached dst to the skb without\ntaking a reference. Such a dst is only valid in the current RCU\nread-side critical section.\n\nWhen a multicast packet does not match an MFC entry, ip_mr_input()\nqueues it (or a clone of it) on the unresolved queue of the (S, G) until\nuser space installs a matching entry or the unresolved entry expires.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161618",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (800d8c63b2e989c2e349632d1648119bf5862f01 ~ 2911798fa8b891107c2213003a2fcbf271b663b8 미만, 800d8c63b2e989c2e349632d1648119bf5862f01 ~ 8ef55237b4188b89af39a60fb1e124211b25db38 미만) / Linux (4.8)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: limit folio refcount when rearranging skb frags\n\nVarious networking features take additional references to frag pages\nthat are still referenced elsewhere when rearranging skb frags, for\nexample software GSO segmentation, TCP receive coalescing of clones, SACK\nshifting and MTU probing.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (800d8c63b2e989c2e349632d1648119bf5862f01 ~ 2911798fa8b891107c2213003a2fcbf271b663b8 미만, 800d8c63b2e989c2e349632d1648119bf5862f01 ~ 8ef55237b4188b89af39a60fb1e124211b25db38 미만) / Linux (4.8))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161618",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "800d8c63b2e989c2e349632d1648119bf5862f01 ~ 2911798fa8b891107c2213003a2fcbf271b663b8 미만",
+          "fixed": "2911798fa8b891107c2213003a2fcbf271b663b8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "800d8c63b2e989c2e349632d1648119bf5862f01 ~ 8ef55237b4188b89af39a60fb1e124211b25db38 미만",
+          "fixed": "8ef55237b4188b89af39a60fb1e124211b25db38 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "800d8c63b2e989c2e349632d1648119bf5862f01 ~ c4c0e59c6b75b620af0bbfd09417c4b314cf658f 미만",
+          "fixed": "c4c0e59c6b75b620af0bbfd09417c4b314cf658f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.8",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: limit folio refcount when rearranging skb frags\n\nVarious networking features take additional references to frag pages\nthat are still referenced elsewhere when rearranging skb frags, for\nexample software GSO segmentation, TCP receive coalescing of clones, SACK\nshifting and MTU probing.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161667",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (b094e8e3988e02e8cef7a756c8d2cea9c12509ab ~ bd88b7e73d2cfcc3e092c395cc879a14c85ba684 미만, 4676741a3464b300b486e70585c3c9b692be1632 ~ 42950bfb484bc13203b4bf2a46fc0ff6a838a19c 미만) / Linux (6.15)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemstick: rtsx_usb_ms: disable poll_card work on removal\n\nrtsx_usb_ms_drv_remove() sets host->eject and cancels poll_card, but a\nconcurrent rtsx_usb_ms_set_param() that already read eject as false\ncan queue the work after the cancel. Its callers, memstick_check() and\nms_block error recovery, are stopped only by the later\nmemstick_remove_host(). The delayed work can therefore run after\nmemstick_free_host() frees the host.\n\nUse disable_delayed_work_sync() to drain the work and reject later\nqueueing. Probe initializes fresh work on rebind.\n\nFound by a static analysis tool under development.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (b094e8e3988e02e8cef7a756c8d2cea9c12509ab ~ bd88b7e73d2cfcc3e092c395cc879a14c85ba684 미만, 4676741a3464b300b486e70585c3c9b692be1632 ~ 42950bfb484bc13203b4bf2a46fc0ff6a838a19c 미만) / Linux (6.15))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161667",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "b094e8e3988e02e8cef7a756c8d2cea9c12509ab ~ bd88b7e73d2cfcc3e092c395cc879a14c85ba684 미만",
+          "fixed": "bd88b7e73d2cfcc3e092c395cc879a14c85ba684 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4676741a3464b300b486e70585c3c9b692be1632 ~ 42950bfb484bc13203b4bf2a46fc0ff6a838a19c 미만",
+          "fixed": "42950bfb484bc13203b4bf2a46fc0ff6a838a19c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4676741a3464b300b486e70585c3c9b692be1632 ~ 480fda1671aedc2e9ad14f167ab2030b564fae41 미만",
+          "fixed": "480fda1671aedc2e9ad14f167ab2030b564fae41 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4676741a3464b300b486e70585c3c9b692be1632 ~ b3aebfc62ab0efef6c57034ab635dec8b7b30663 미만",
+          "fixed": "b3aebfc62ab0efef6c57034ab635dec8b7b30663 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "914c5e5bfceb9878f3056eaf4d1c88f2cbe0a185",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "9dfaf4d723c62bda8d9d1340e2e78acf0c190439",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.15",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemstick: rtsx_usb_ms: disable poll_card work on removal\n\nrtsx_usb_ms_drv_remove() sets host->eject and cancels poll_card, but a\nconcurrent rtsx_usb_ms_set_param() that already read eject as false\ncan queue the work after the cancel. Its callers, memstick_check() and\nms_block error recovery, are stopped only by the later\nmemstick_remove_host(). The delayed work can therefore run after\nmemstick_free_host() frees the host.\n\nUse disable_delayed_work_sync() to drain the work and reject later\nqueueing. Probe initializes fresh work on rebind.\n\nFound by a static analysis tool under development.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161722",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (14243b387137a4afbe1df5d9dc15182d6657bb79 ~ ee5d04c23c3cbcbcd809d181ddbc29ab7cbaea69 미만, 14243b387137a4afbe1df5d9dc15182d6657bb79 ~ f2e5533823166160c12c1e3456e29cc21ab7b814 미만) / Linux (5.17)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel\n\nWhen setting a Xen event channel from a kthread, get a reference to the\nVM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead\nor dying. The VM's irqfds are deactivated only when the VM itself is dying,\ni.e. the worker can trigger event channel writes if the VM's process exits\nbefore the VM itself is destroyed.\n\nNote, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows\nan mm if and only if it's already running in a workqueue.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (14243b387137a4afbe1df5d9dc15182d6657bb79 ~ ee5d04c23c3cbcbcd809d181ddbc29ab7cbaea69 미만, 14243b387137a4afbe1df5d9dc15182d6657bb79 ~ f2e5533823166160c12c1e3456e29cc21ab7b814 미만) / Linux (5.17))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161722",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ ee5d04c23c3cbcbcd809d181ddbc29ab7cbaea69 미만",
+          "fixed": "ee5d04c23c3cbcbcd809d181ddbc29ab7cbaea69 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ f2e5533823166160c12c1e3456e29cc21ab7b814 미만",
+          "fixed": "f2e5533823166160c12c1e3456e29cc21ab7b814 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ a967ba308633df3d8f45649eecc3b1cae3d3ad58 미만",
+          "fixed": "a967ba308633df3d8f45649eecc3b1cae3d3ad58 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ d9dc2af9dc457a89b732ccae0ab4d4847f901ef1 미만",
+          "fixed": "d9dc2af9dc457a89b732ccae0ab4d4847f901ef1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ f9cd34f7b26476f8a9f50e39c65733fc07c337e4 미만",
+          "fixed": "f9cd34f7b26476f8a9f50e39c65733fc07c337e4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "14243b387137a4afbe1df5d9dc15182d6657bb79 ~ d6d94b952ac457d3c34aad172cacf00ef01eef8c 미만",
+          "fixed": "d6d94b952ac457d3c34aad172cacf00ef01eef8c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.17",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel\n\nWhen setting a Xen event channel from a kthread, get a reference to the\nVM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead\nor dying. The VM's irqfds are deactivated only when the VM itself is dying,\ni.e. the worker can trigger event channel writes if the VM's process exits\nbefore the VM itself is destroyed.\n\nNote, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows\nan mm if and only if it's already running in a workqueue.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-162157",
       "source": "NVD",
       "severity": "High",
@@ -815,6 +2559,72 @@
       "priority": "P2",
       "product_intro": "[S/W] 머신러닝 모델 서빙 프레임워크 BentoML",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161680",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.7,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (89da76fde68de1205756707133508e930be4f389 ~ 1d336bc36029972626ed5d5ab8692a1fe15527c0 미만, 89da76fde68de1205756707133508e930be4f389 ~ cb13536597a989dcad3f535658b088f2b700ed9b 미만) / Linux (4.7)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vmwgfx: avoid underflow when stripping short GuestInfo replies\n\nvmw_host_get_guestinfo subtracts the two-byte reply prefix using\nmax(reply_len - 2, (size_t)0). Since reply_len is unsigned, a one-byte\nreply wraps to SIZE_MAX instead of being clamped to zero.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (89da76fde68de1205756707133508e930be4f389 ~ 1d336bc36029972626ed5d5ab8692a1fe15527c0 미만, 89da76fde68de1205756707133508e930be4f389 ~ cb13536597a989dcad3f535658b088f2b700ed9b 미만) / Linux (4.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161680",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ 1d336bc36029972626ed5d5ab8692a1fe15527c0 미만",
+          "fixed": "1d336bc36029972626ed5d5ab8692a1fe15527c0 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ cb13536597a989dcad3f535658b088f2b700ed9b 미만",
+          "fixed": "cb13536597a989dcad3f535658b088f2b700ed9b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ ba3d226fb00dbd7b129939fbad322910f3e03a28 미만",
+          "fixed": "ba3d226fb00dbd7b129939fbad322910f3e03a28 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ 3948ef2f5be3a4c46fd1c893396ca7e805604579 미만",
+          "fixed": "3948ef2f5be3a4c46fd1c893396ca7e805604579 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ bfa73ced1176650d11f29feab037bb7ab0fc8580 미만",
+          "fixed": "bfa73ced1176650d11f29feab037bb7ab0fc8580 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "89da76fde68de1205756707133508e930be4f389 ~ 05ee42f3dd5484415fac587d0efb8fe846b74c2c 미만",
+          "fixed": "05ee42f3dd5484415fac587d0efb8fe846b74c2c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.7",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vmwgfx: avoid underflow when stripping short GuestInfo replies\n\nvmw_host_get_guestinfo subtracts the two-byte reply prefix using\nmax(reply_len - 2, (size_t)0). Since reply_len is unsigned, a one-byte\nreply wraps to SIZE_MAX instead of being clamped to zero.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-161938",
@@ -888,6 +2698,376 @@
       "priority": "P2",
       "product_intro": "[S/W] 오픈소스 고객 문의 관리(헬프데스크) 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157796",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: stop resending data to a peer that fell back\n\nrecv() on an established MPTCP connection can silently return data that\nit has returned before, again and again, if the receiver falls back to\nTCP and the sender does not.\n\nWhile no DATA_ACK arrives, the MPTCP retransmit timer makes\nmptcp_sendmsg_frag() queue old data on the subflow again: either\nfragments from __mptcp_retrans(), or a zero window probe. That is only\ncorrect while the receiver reads the DSS mapping of these bytes and\ndrops them as duplicates: a receiver that has fallen back to TCP\ndelivers them as new data.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157796",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만",
+          "fixed": "6bd85d63472f17a8fcdc14e299ea14785678dedf 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만",
+          "fixed": "a660f07b9cfef0a689523559b7bfdeab2c203326 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 95c616c962fb8c342eff12a4be56ae7ec4eb61c1 미만",
+          "fixed": "95c616c962fb8c342eff12a4be56ae7ec4eb61c1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "2b1281f9fd01f78a06477b343d3244d4e6ba092e",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "71cc449287c40331322ca64ba8e5bf2d96469fc0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "a448ced30802a924fd8b1df39671fb5a50a7aaf1",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: stop resending data to a peer that fell back\n\nrecv() on an established MPTCP connection can silently return data that\nit has returned before, again and again, if the receiver falls back to\nTCP and the sender does not.\n\nWhile no DATA_ACK arrives, the MPTCP retransmit timer makes\nmptcp_sendmsg_frag() queue old data on the subflow again: either\nfragments from __mptcp_retrans(), or a zero window probe. That is only\ncorrect while the receiver reads the DSS mapping of these bytes and\ndrops them as duplicates: a receiver that has fallen back to TCP\ndelivers them as new data.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157798",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: start close timeout on initial sf shutdown\n\nWhen the initial subflow is closed while it is not in TCP_CLOSE, e.g.\nafter a FIN without DATA_FIN from the peer, it is only shut down, and\nstays in the connection list. The check for an MPTCP socket without\nsubflows then missed it: it only looks for an initial subflow in\nTCP_CLOSE, and when this subflow reaches this state later on,\nmptcp_close_ssk() ignores it, as it has already been processed.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157798",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만",
+          "fixed": "113f895e073d2c37366738d53e73bb5025c23550 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만",
+          "fixed": "2c52d4f792381d0f1bbb53368fe105f3ae090f7b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 151f7e22e3cd463c742542225d224192adc1060b 미만",
+          "fixed": "151f7e22e3cd463c742542225d224192adc1060b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 9b38bceef06ffab3806ee81ddab446f1c4c4be58 미만",
+          "fixed": "9b38bceef06ffab3806ee81ddab446f1c4c4be58 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 미만",
+          "fixed": "7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "09b6fdf7a12e535dc39207b45b42b9bc9b578c75",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: start close timeout on initial sf shutdown\n\nWhen the initial subflow is closed while it is not in TCP_CLOSE, e.g.\nafter a FIN without DATA_FIN from the peer, it is only shut down, and\nstays in the connection list. The check for an MPTCP socket without\nsubflows then missed it: it only looks for an initial subflow in\nTCP_CLOSE, and when this subflow reaches this state later on,\nmptcp_close_ssk() ignores it, as it has already been processed.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157799",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: drop non-MP_JOIN cookie ACKs on PM listeners\n\nWith SYN cookies enabled, a port-based MPTCP signal endpoint can stop\naccepting new subflows until it is deleted.\n\nNobody calls accept() on the listener that the in-kernel path manager\nopens for such an endpoint, so it must create only MP_JOIN subflows,\nwhich never enter the accept queue. The listener is marked pm_listener,\nand since commit 3d041393ea8c (\"mptcp: prevent MPC handshake on\nport-based signal endpoints\") subflow_check_req() refuses a SYN with no\nMP_JOIN option on it.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157799",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만",
+          "fixed": "5ece30a24072ae2204713f6fd1ca2216ebb2674c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만",
+          "fixed": "a7f48817c68ca11ce50b7688c9662770377cf79d 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 7655122a008a496b160de6d422919bfc0dfe5295 미만",
+          "fixed": "7655122a008a496b160de6d422919bfc0dfe5295 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: drop non-MP_JOIN cookie ACKs on PM listeners\n\nWith SYN cookies enabled, a port-based MPTCP signal endpoint can stop\naccepting new subflows until it is deleted.\n\nNobody calls accept() on the listener that the in-kernel path manager\nopens for such an endpoint, so it must create only MP_JOIN subflows,\nwhich never enter the accept queue. The listener is marked pm_listener,\nand since commit 3d041393ea8c (\"mptcp: prevent MPC handshake on\nport-based signal endpoints\") subflow_check_req() refuses a SYN with no\nMP_JOIN option on it.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157800",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: close a subflow reset for a bad mapping\n\nAn MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset\nits only subflow because of data with no valid mapping, and recv() and\nsend() then block with no error.\n\nIf data arrives with no valid mapping and a fallback to TCP is not\npossible, subflow_check_data_avail() resets the subflow: it moves the\nTCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP\nworker then has to close the subflow in __mptcp_close_subflow(), and\nclosing the last subflow starts a timer that moves the MPTCP socket to\nTCP_CLOSE.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157800",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만",
+          "fixed": "6f9ea58caa9fb303b8260e33ff7258b6eae083f7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만",
+          "fixed": "e987c70ed948a108c6411b525c33cd5c495563b7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 2a56b80cdb65b852de3d5d458e5a72a2508eb532 미만",
+          "fixed": "2a56b80cdb65b852de3d5d458e5a72a2508eb532 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 0cbe949a80ecbed4f5eba64f53190c8549be3ebd 미만",
+          "fixed": "0cbe949a80ecbed4f5eba64f53190c8549be3ebd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 미만",
+          "fixed": "a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 41cded202ca5568228236a121af8b3a2e3899565 미만",
+          "fixed": "41cded202ca5568228236a121af8b3a2e3899565 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: close a subflow reset for a bad mapping\n\nAn MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset\nits only subflow because of data with no valid mapping, and recv() and\nsend() then block with no error.\n\nIf data arrives with no valid mapping and a fallback to TCP is not\npossible, subflow_check_data_avail() resets the subflow: it moves the\nTCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP\nworker then has to close the subflow in __mptcp_close_subflow(), and\nclosing the last subflow starts a timer that moves the MPTCP socket to\nTCP_CLOSE.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161640",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: unlock reconnect_mutex before putting session on terminate\n\nIn smb2_reconnect_server(), when server->terminate is set, the early\nexit path calls cifs_put_tcp_session(server, true) while still holding\npserver->reconnect_mutex and unlocks pserver->reconnect_mutex\nafterwards.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161640",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만",
+          "fixed": "54973b3919016e2ac6b6b6bbc165a48313208c1b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만",
+          "fixed": "b13b1f4d31a406173b4e3170a9b20ef74d59acb3 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ f0c815d61ec7e98f172bb6c65db173303463d7ff 미만",
+          "fixed": "f0c815d61ec7e98f172bb6c65db173303463d7ff 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 4153980182a72b8f721e23048d64a023d4cafe7f 미만",
+          "fixed": "4153980182a72b8f721e23048d64a023d4cafe7f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ a53c47825cd398f275a3f52ffd162596ee58d64b 미만",
+          "fixed": "a53c47825cd398f275a3f52ffd162596ee58d64b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 61c581ea62ee3dcf348b5ba30448b993cf1c1c74 미만",
+          "fixed": "61c581ea62ee3dcf348b5ba30448b993cf1c1c74 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.7",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: unlock reconnect_mutex before putting session on terminate\n\nIn smb2_reconnect_server(), when server->terminate is set, the early\nexit path calls cifs_put_tcp_session(server, true) while still holding\npserver->reconnect_mutex and unlocks pserver->reconnect_mutex\nafterwards.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161688",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't fail writeback preparation if the task is dying\n\ncifs_prepare_write() may need to reopen an invalidated handle and to wait\nfor credits, both from the context of the task doing writeback. A dying\ntask gets the reopen refused at send time and the killable credit wait\ninterrupted, so the subrequest is failed and, as with refused sends, its\nfolios end writeback clean and the data is lost.\n\nFor writeback in a dying task, skip both and prepare a credit-less\nsubrequest capped at SMB2_MAX_BUFFER_SIZE, as already done when the\nserver is low on credits.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161688",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만",
+          "fixed": "84d7e86a84129f5a79a149ba4aa6f0e011fdf806 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만",
+          "fixed": "4036fd9b83808d1be9b35520c517db58d32d63ef 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 2504375fac5771807ffee85023e1efe3649155e2 미만",
+          "fixed": "2504375fac5771807ffee85023e1efe3649155e2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 29ead886deaa1344a43ab68b1ea305ea2c86c378 미만",
+          "fixed": "29ead886deaa1344a43ab68b1ea305ea2c86c378 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.10",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't fail writeback preparation if the task is dying\n\ncifs_prepare_write() may need to reopen an invalidated handle and to wait\nfor credits, both from the context of the task doing writeback. A dying\ntask gets the reopen refused at send time and the killable credit wait\ninterrupted, so the subrequest is failed and, as with refused sends, its\nfolios end writeback clean and the data is lost.\n\nFor writeback in a dying task, skip both and prepare a credit-less\nsubrequest capped at SMB2_MAX_BUFFER_SIZE, as already done when the\nserver is low on credits.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-162147",
@@ -974,6 +3154,171 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157792",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (aa9f800ded78d530bb07104a4745e95af723abf6 ~ c31ede725812170b001e369dae0ed7b4b06c45ed 미만, aa9f800ded78d530bb07104a4745e95af723abf6 ~ b9eb51b6bcd31a29299b197598f13c6f23fafbc9 미만) / Linux (4.13)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: actions: Fix potential stale domains on probe failure\n\nIf initializing a later domain or registering the provider fails, probe\ncleanup frees domains already linked into the generic power-domain list.\nA later domain-list traversal can then access freed memory.\n\nCheck domain initialization errors and remove successfully initialized\ndomains before returning a probe error.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (aa9f800ded78d530bb07104a4745e95af723abf6 ~ c31ede725812170b001e369dae0ed7b4b06c45ed 미만, aa9f800ded78d530bb07104a4745e95af723abf6 ~ b9eb51b6bcd31a29299b197598f13c6f23fafbc9 미만) / Linux (4.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157792",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "aa9f800ded78d530bb07104a4745e95af723abf6 ~ c31ede725812170b001e369dae0ed7b4b06c45ed 미만",
+          "fixed": "c31ede725812170b001e369dae0ed7b4b06c45ed 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "aa9f800ded78d530bb07104a4745e95af723abf6 ~ b9eb51b6bcd31a29299b197598f13c6f23fafbc9 미만",
+          "fixed": "b9eb51b6bcd31a29299b197598f13c6f23fafbc9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "aa9f800ded78d530bb07104a4745e95af723abf6 ~ 321505360ca3e7628b7489b678a885e85bfa6282 미만",
+          "fixed": "321505360ca3e7628b7489b678a885e85bfa6282 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.13",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: actions: Fix potential stale domains on probe failure\n\nIf initializing a later domain or registering the provider fails, probe\ncleanup frees domains already linked into the generic power-domain list.\nA later domain-list traversal can then access freed memory.\n\nCheck domain initialization errors and remove successfully initialized\ndomains before returning a probe error.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157794",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ 9446f0ecf06b2771efe8ca08986c6cb2d1fb68b5 미만, 08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ ba65e2060dee7334be5e493e83b7172f8ae8430b 미만) / Linux (6.3)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: starfive: Fix potential stale domains on probe failure\n\nIf initializing a later domain or registering the provider fails, probe\ncleanup frees domains already linked into the generic power-domain list.\nA later domain-list traversal can then access freed memory.\n\nCheck domain initialization errors and remove successfully initialized\ndomains before returning a probe error.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ 9446f0ecf06b2771efe8ca08986c6cb2d1fb68b5 미만, 08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ ba65e2060dee7334be5e493e83b7172f8ae8430b 미만) / Linux (6.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157794",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ 9446f0ecf06b2771efe8ca08986c6cb2d1fb68b5 미만",
+          "fixed": "9446f0ecf06b2771efe8ca08986c6cb2d1fb68b5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ ba65e2060dee7334be5e493e83b7172f8ae8430b 미만",
+          "fixed": "ba65e2060dee7334be5e493e83b7172f8ae8430b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "08b9a94e8654d402bfd1f5496b077503d69aa2cf ~ 2af50f4fd55aeba8ae12239ae905a403521ebc2f 미만",
+          "fixed": "2af50f4fd55aeba8ae12239ae905a403521ebc2f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.3",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: starfive: Fix potential stale domains on probe failure\n\nIf initializing a later domain or registering the provider fails, probe\ncleanup frees domains already linked into the generic power-domain list.\nA later domain-list traversal can then access freed memory.\n\nCheck domain initialization errors and remove successfully initialized\ndomains before returning a probe error.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161628",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (a500e1837c4266ddb05b39b3e1cc71f49a43ffa5 ~ 25a19cbc6c831aad706d0a0ab4a4f0dcee760e31 미만, f0cf9c7b7c281956cc0dec163132cd96f76e1d60 ~ 0b94425d95594f271317460eb7378529e87ace43 미만) / Linux (7.0)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: keep the chip reference when deferred setup fails\n\ngpiochip_setup_devs() runs once gpiolib has been initialized and\nfinishes the registration of the chips that were added before that.\nWhen the registration of such a chip fails, the function drops the\nreference taken in gpiochip_add_data_with_key() with\ngpio_device_put(), and only then logs the error through &gdev->dev.\n\nFor these chips that reference is the last one, so gpiodev_release()\nfrees gdev: the dev_err() dereferences freed memory, and the chip is\nstill linked in gpio_devices, so the next lookup walks into the freed\nobject as well.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (a500e1837c4266ddb05b39b3e1cc71f49a43ffa5 ~ 25a19cbc6c831aad706d0a0ab4a4f0dcee760e31 미만, f0cf9c7b7c281956cc0dec163132cd96f76e1d60 ~ 0b94425d95594f271317460eb7378529e87ace43 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161628",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "a500e1837c4266ddb05b39b3e1cc71f49a43ffa5 ~ 25a19cbc6c831aad706d0a0ab4a4f0dcee760e31 미만",
+          "fixed": "25a19cbc6c831aad706d0a0ab4a4f0dcee760e31 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "f0cf9c7b7c281956cc0dec163132cd96f76e1d60 ~ 0b94425d95594f271317460eb7378529e87ace43 미만",
+          "fixed": "0b94425d95594f271317460eb7378529e87ace43 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "16fdabe143fce2cbf89139677728e17e21b46c28 ~ 6e7540a1e3f26d7d4cf6b9c1a352c229327d373b 미만",
+          "fixed": "6e7540a1e3f26d7d4cf6b9c1a352c229327d373b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "16fdabe143fce2cbf89139677728e17e21b46c28 ~ 7e899fe007d2ffc753e6aa5bc8f2ae0a802b9e07 미만",
+          "fixed": "7e899fe007d2ffc753e6aa5bc8f2ae0a802b9e07 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "fb4584d2b324c522404c733c65840a1a6519ada8",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.12.95 ~ 6.12.121 미만",
+          "fixed": "6.12.121 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: keep the chip reference when deferred setup fails\n\ngpiochip_setup_devs() runs once gpiolib has been initialized and\nfinishes the registration of the chips that were added before that.\nWhen the registration of such a chip fails, the function drops the\nreference taken in gpiochip_add_data_with_key() with\ngpio_device_put(), and only then logs the error through &gdev->dev.\n\nFor these chips that reference is the last one, so gpiodev_release()\nfrees gdev: the dev_err() dereferences freed memory, and the chip is\nstill linked in gpio_devices, so the next lookup walks into the freed\nobject as well.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
       "id": "CVE-2026-73685",
       "source": "NVD",
       "severity": "High",
@@ -1009,6 +3354,568 @@
       "priority": "P2",
       "product_intro": "[S/W] 기업용 Asterisk 기반 IP-PBX 통신 시스템",
       "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-157698",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: disable br_netfilter in user namespaces\n\nbr_netfilter has way too many bugs, schedule for removal and disable\nthe feature in user namespaces.\n\nIn particular, we get more and more gadgets to have bridge ports escape\nrcu_read_lock() protection, then underlying device gets reconfigured\n(macvlan or something else), then reinject into network stack causes\ncrash because net_device is assumed to still have bridge rx data\nassociated with it.\n\nbr_netfilter is an ancient kludge that emulates ip stack from within the\nbridge and then calls into ipv4/ipv6 netfilter hooks to have bridged\nframes processed vi...",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157698",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만",
+          "fixed": "0364c3ee1fbae0b38bc2d73bb712c5dd65707445 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만",
+          "fixed": "586a0d51983c31c2899158433379bd0624fb20d2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 18e03721933c3193d7ac450976ca0e5e560b224f 미만",
+          "fixed": "18e03721933c3193d7ac450976ca0e5e560b224f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.18.71 미만",
+          "fixed": "6.18.71 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.3.11 미만",
+          "fixed": "7.3.11 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: disable br_netfilter in user namespaces\n\nbr_netfilter has way too many bugs, schedule for removal and disable\nthe feature in user namespaces.\n\nIn particular, we get more and more gadgets to have bridge ports escape\nrcu_read_lock() protection, then underlying device gets reconfigured\n(macvlan or something else), then reinject into network stack causes\ncrash because net_device is assumed to still have bridge rx data\nassociated with it.\n\nbr_netfilter is an ancient kludge that emulates ip stack from within the\nbridge and then calls into ipv4/ipv6 netfilter hooks to have bridged\nframes processed vi...",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157714",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 69e2e5cfe92fe380bee2d07c902cbfeec6c89ba5 미만, 92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 3f143bc94d04c46b694a635d4cb40c8044f90154 미만) / Linux (5.2)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/sched: protect indev name lookup with RCU\n\nFlower filter changes can run without RTNL. tcf_change_indev() calls\n__dev_get_by_name(), which walks the netdevice name hash without RCU.\nConcurrent alternate-name removal can free a hash node while the lookup\nstill follows it. An unprivileged user can trigger this from a user and\nnetwork namespace and crash the kernel with a general protection fault.\n\nFlower chain template notifications can also run without RTNL. Their\ndump path calls fl_dump_key(), which uses __dev_get_by_index() and then\ncopies the device name without RCU protection.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 69e2e5cfe92fe380bee2d07c902cbfeec6c89ba5 미만, 92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 3f143bc94d04c46b694a635d4cb40c8044f90154 미만) / Linux (5.2))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157714",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 69e2e5cfe92fe380bee2d07c902cbfeec6c89ba5 미만",
+          "fixed": "69e2e5cfe92fe380bee2d07c902cbfeec6c89ba5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 3f143bc94d04c46b694a635d4cb40c8044f90154 미만",
+          "fixed": "3f143bc94d04c46b694a635d4cb40c8044f90154 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "92149190067dc1ba656ce63a328c4b88b34e3f09 ~ 8781069abd894082f13ec5e17aafd776347b52f2 미만",
+          "fixed": "8781069abd894082f13ec5e17aafd776347b52f2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.2",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/sched: protect indev name lookup with RCU\n\nFlower filter changes can run without RTNL. tcf_change_indev() calls\n__dev_get_by_name(), which walks the netdevice name hash without RCU.\nConcurrent alternate-name removal can free a hash node while the lookup\nstill follows it. An unprivileged user can trigger this from a user and\nnetwork namespace and crash the kernel with a general protection fault.\n\nFlower chain template notifications can also run without RTNL. Their\ndump path calls fl_dump_key(), which uses __dev_get_by_index() and then\ncopies the device name without RCU protection.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157774",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (a749e247f745f609fd1106f1400ea063fe9b18ba ~ 273bda90ec5709cab951111762692e73cb657756 미만, a749e247f745f609fd1106f1400ea063fe9b18ba ~ f4f432c3f5237c1e413764b4dca6d8d0c68e9bc1 미만) / Linux (4.13)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86: Don't fall back to hrtimer when switching from hrtimer to hv timer\n\nWhen switching KVM's local APIC timer from hrtimer *back* to the hypervisor\ntimer, never fall back to an hrtimer as the hrtimer is already running with\nthe desired/correct expiry. KVM explicitly switches to the hv timer only\nwhen scheduling in a vCPU that was blocking and was using the hv timer\nprior to its task being scheduled out.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (a749e247f745f609fd1106f1400ea063fe9b18ba ~ 273bda90ec5709cab951111762692e73cb657756 미만, a749e247f745f609fd1106f1400ea063fe9b18ba ~ f4f432c3f5237c1e413764b4dca6d8d0c68e9bc1 미만) / Linux (4.13))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157774",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "a749e247f745f609fd1106f1400ea063fe9b18ba ~ 273bda90ec5709cab951111762692e73cb657756 미만",
+          "fixed": "273bda90ec5709cab951111762692e73cb657756 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "a749e247f745f609fd1106f1400ea063fe9b18ba ~ f4f432c3f5237c1e413764b4dca6d8d0c68e9bc1 미만",
+          "fixed": "f4f432c3f5237c1e413764b4dca6d8d0c68e9bc1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "a749e247f745f609fd1106f1400ea063fe9b18ba ~ b627ad50646383ca9305ca7b2e97bff6580ca448 미만",
+          "fixed": "b627ad50646383ca9305ca7b2e97bff6580ca448 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.13",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86: Don't fall back to hrtimer when switching from hrtimer to hv timer\n\nWhen switching KVM's local APIC timer from hrtimer *back* to the hypervisor\ntimer, never fall back to an hrtimer as the hrtimer is already running with\nthe desired/correct expiry. KVM explicitly switches to the hv timer only\nwhen scheduling in a vCPU that was blocking and was using the hv timer\nprior to its task being scheduled out.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157803",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (c384c2401eed99a2e1f84191e573f15b898babe6 ~ f45a785968040a7cba8ecebb399d322513a26347 미만, c384c2401eed99a2e1f84191e573f15b898babe6 ~ 4f30bf0df7510924123ecc8e3d73a06e6c03bf04 미만) / Linux (6.4)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Don't flush the workqueue under reslock\n\nThe control VQ work (mlx5_cvq_kick_handler()) runs on mvdev->wq and\ntakes reslock. Device reset and the error path of .set_status take\nreslock and then call unregister_link_notifier() which flushes the same\nworkqueue.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (c384c2401eed99a2e1f84191e573f15b898babe6 ~ f45a785968040a7cba8ecebb399d322513a26347 미만, c384c2401eed99a2e1f84191e573f15b898babe6 ~ 4f30bf0df7510924123ecc8e3d73a06e6c03bf04 미만) / Linux (6.4))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157803",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "c384c2401eed99a2e1f84191e573f15b898babe6 ~ f45a785968040a7cba8ecebb399d322513a26347 미만",
+          "fixed": "f45a785968040a7cba8ecebb399d322513a26347 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c384c2401eed99a2e1f84191e573f15b898babe6 ~ 4f30bf0df7510924123ecc8e3d73a06e6c03bf04 미만",
+          "fixed": "4f30bf0df7510924123ecc8e3d73a06e6c03bf04 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "c384c2401eed99a2e1f84191e573f15b898babe6 ~ 13fabb4426578993ab4b1947c30f62549a249894 미만",
+          "fixed": "13fabb4426578993ab4b1947c30f62549a249894 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "acd13a268ee8c8c332fb99888d9660baf5206228",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.3.2 ~ 6.4 미만",
+          "fixed": "6.4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.4",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Don't flush the workqueue under reslock\n\nThe control VQ work (mlx5_cvq_kick_handler()) runs on mvdev->wq and\ntakes reslock. Device reset and the error path of .set_status take\nreslock and then call unregister_link_notifier() which flushes the same\nworkqueue.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157728",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 2f0f0311a2c79a6cfac17c0327aab4085409fb1b 미만, 8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 494d76beec0432af833a05975539fd14a34fd87c 미만) / Linux (4.12)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing: Fix double free of event probe data on registration failure\n\nevent_enable_func() hands a newly allocated event_probe_data to\nregister_ftrace_function_probe(), and event_enable_init() takes a\nreference on it for each function it maps. If the update of the probe's\nfilter hash then fails, register_ftrace_function_probe() calls the free\ncallback for those functions.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 2f0f0311a2c79a6cfac17c0327aab4085409fb1b 미만, 8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 494d76beec0432af833a05975539fd14a34fd87c 미만) / Linux (4.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157728",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 2f0f0311a2c79a6cfac17c0327aab4085409fb1b 미만",
+          "fixed": "2f0f0311a2c79a6cfac17c0327aab4085409fb1b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ 494d76beec0432af833a05975539fd14a34fd87c 미만",
+          "fixed": "494d76beec0432af833a05975539fd14a34fd87c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "8d70725e452cac9796e9025ccd79c45ffcc4d109 ~ db29e94eb11396e6981f442777241dc66f65bfe2 미만",
+          "fixed": "db29e94eb11396e6981f442777241dc66f65bfe2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing: Fix double free of event probe data on registration failure\n\nevent_enable_func() hands a newly allocated event_probe_data to\nregister_ftrace_function_probe(), and event_enable_init() takes a\nreference on it for each function it maps. If the update of the probe's\nfilter hash then fails, register_ftrace_function_probe() calls the free\ncallback for those functions.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157734",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 96206d3a6a40ba39ba7cd570983b29bb09985375 미만, 4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 2204ee09145af1f787c4182b1fc88cdc8693e007 미만) / Linux (6.9)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nkernfs: RCU free a new node that was already in the idr\n\nkernfs_find_and_get_node_by_id() can read a node after the error path of\n__kernfs_new_node() has freed it.\n\nCommit 4207b556e62f (\"kernfs: RCU protect kernfs_nodes and avoid\nkernfs_idr_lock in kernfs_find_and_get_node_by_id()\") moved the lookup\nfrom kernfs_idr_lock to RCU and made kernfs_put() wait for a grace\nperiod. The error path still frees the node right after idr_remove().\n\nFix by freeing the node with kernfs_free_rcu() there as well.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 96206d3a6a40ba39ba7cd570983b29bb09985375 미만, 4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 2204ee09145af1f787c4182b1fc88cdc8693e007 미만) / Linux (6.9))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157734",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 96206d3a6a40ba39ba7cd570983b29bb09985375 미만",
+          "fixed": "96206d3a6a40ba39ba7cd570983b29bb09985375 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4207b556e62f0a8915afc5da4c5d5ad915a253a5 ~ 2204ee09145af1f787c4182b1fc88cdc8693e007 미만",
+          "fixed": "2204ee09145af1f787c4182b1fc88cdc8693e007 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4b1f991bad566de14ae79bca952d201189cada52",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "10b12027f8b4c51a66bde317035ccbc174741387",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.6.27 ~ 6.7 미만",
+          "fixed": "6.7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.8.6 ~ 6.9 미만",
+          "fixed": "6.9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.9",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nkernfs: RCU free a new node that was already in the idr\n\nkernfs_find_and_get_node_by_id() can read a node after the error path of\n__kernfs_new_node() has freed it.\n\nCommit 4207b556e62f (\"kernfs: RCU protect kernfs_nodes and avoid\nkernfs_idr_lock in kernfs_find_and_get_node_by_id()\") moved the lookup\nfrom kernfs_idr_lock to RCU and made kernfs_put() wait for a grace\nperiod. The error path still frees the node right after idr_remove().\n\nFix by freeing the node with kernfs_free_rcu() there as well.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157776",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ ba6b7659072a3c503b7d742bfaf0c4f4ac314d48 미만, 18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ bfc8c16aa2dd52cc42e20060dae15134d00e6673 미만) / Linux (5.16)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nARM: 9527/1: nwfpe: use task_pt_regs() to find user registers\n\nNWFPE locates the trapping process's saved registers relative to\ncurrent_thread_info(), assuming thread_info sits at the bottom of the\nkernel stack. Since ARM moved thread_info into task_struct, that\nexpression points past the end of the task_struct instead.\n\nThis breaks FPA instruction emulation, as the user registers are\nnever read or written and causes out-of-bounds reads and writes of\nkernel memory beyond the task_struct.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ ba6b7659072a3c503b7d742bfaf0c4f4ac314d48 미만, 18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ bfc8c16aa2dd52cc42e20060dae15134d00e6673 미만) / Linux (5.16))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157776",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ ba6b7659072a3c503b7d742bfaf0c4f4ac314d48 미만",
+          "fixed": "ba6b7659072a3c503b7d742bfaf0c4f4ac314d48 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ bfc8c16aa2dd52cc42e20060dae15134d00e6673 미만",
+          "fixed": "bfc8c16aa2dd52cc42e20060dae15134d00e6673 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "18ed1c01a7dd3d7c780b06a49124da237a4c1790 ~ d2000735150e3eddc510075dec7b4e84d764fc76 미만",
+          "fixed": "d2000735150e3eddc510075dec7b4e84d764fc76 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.16",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nARM: 9527/1: nwfpe: use task_pt_regs() to find user registers\n\nNWFPE locates the trapping process's saved registers relative to\ncurrent_thread_info(), assuming thread_info sits at the bottom of the\nkernel stack. Since ARM moved thread_info into task_struct, that\nexpression points past the end of the task_struct instead.\n\nThis breaks FPA instruction emulation, as the user registers are\nnever read or written and causes out-of-bounds reads and writes of\nkernel memory beyond the task_struct.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157821",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 손상 취약점",
+      "affected": "Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: fastrpc: fix init ordering race in rpmsg probe\n\nfastrpc_device_register() calls misc_register() which makes the device\nnode visible to userspace. However, kref_init(), spin_lock_init(),\nINIT_LIST_HEAD(), dev_set_drvdata() and of_platform_populate()\nwere all called after the switch/misc_register block, leaving a window\nwhere userspace can open the device and call fastrpc_device_open() on\na partially initialised channel context.\n\nOn a concurrent open(), fastrpc_channel_ctx_get() calls kref_get() on\na kzalloc-zeroed, never kref_init()'d refcount of 0, triggering:\n\n refcount_t: addition on 0; use-after...",
+      "tags": [
+        "Linux",
+        "메모리 손상"
+      ],
+      "action": "영향받는 대상(Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157821",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만",
+          "fixed": "74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만",
+          "fixed": "3679721130657e2efd060b459e939cb070c375d3 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4f0183d2a15a49fc1bf52876c959251718962d7b",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "75d593f4bf302e0fed6c3a9569fe2f24476835bc",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.10.267 ~ 5.11 미만",
+          "fixed": "5.11 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.15.218 ~ 5.16 미만",
+          "fixed": "5.16 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.18",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: fastrpc: fix init ordering race in rpmsg probe\n\nfastrpc_device_register() calls misc_register() which makes the device\nnode visible to userspace. However, kref_init(), spin_lock_init(),\nINIT_LIST_HEAD(), dev_set_drvdata() and of_platform_populate()\nwere all called after the switch/misc_register block, leaving a window\nwhere userspace can open the device and call fastrpc_device_open() on\na partially initialised channel context.\n\nOn a concurrent open(), fastrpc_channel_ctx_get() calls kref_get() on\na kzalloc-zeroed, never kref_init()'d refcount of 0, triggering:\n\n refcount_t: addition on 0; use-after...",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-157834",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ ac883d22d05b86c9b127f6e661d2a1e75211de3e 미만, 6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ d5aa8f3aebac58ecf7df470f164bfd09bf0e147d 미만) / Linux (4.9)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the huge_zero_folio load\n\nWith CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests\nMMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads\nhuge_zero_folio, ordered only by a control dependency.\n\nA reader can see the flag set by another thread of the same mm and still\nload a stale huge_zero_folio value.\n\nIf that value is NULL, the fault falls back to a normal page.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ ac883d22d05b86c9b127f6e661d2a1e75211de3e 미만, 6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ d5aa8f3aebac58ecf7df470f164bfd09bf0e147d 미만) / Linux (4.9))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157834",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ ac883d22d05b86c9b127f6e661d2a1e75211de3e 미만",
+          "fixed": "ac883d22d05b86c9b127f6e661d2a1e75211de3e 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ d5aa8f3aebac58ecf7df470f164bfd09bf0e147d 미만",
+          "fixed": "d5aa8f3aebac58ecf7df470f164bfd09bf0e147d 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6fcb52a56ff60d240f06296b12827e7f20d45f63 ~ 09462829c7cb71d458fe3214fbf169e15c031adf 미만",
+          "fixed": "09462829c7cb71d458fe3214fbf169e15c031adf 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4.9",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the huge_zero_folio load\n\nWith CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests\nMMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads\nhuge_zero_folio, ordered only by a control dependency.\n\nA reader can see the flag set by another thread of the same mm and still\nload a stale huge_zero_folio value.\n\nIf that value is NULL, the fault falls back to a normal page.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "CVE-2026-161715",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (857b46027d6f91150797295752581b7155b9d0e1 ~ acc05f6ed3e842197643c621c3be81ba2ffb3681 미만, 857b46027d6f91150797295752581b7155b9d0e1 ~ 0beab76bbb3b1c1b6640662da0bdc8f1ab3e2546 미만) / Linux (5.3)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: conntrack: prevent helper extension relocation\n\nnf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob\nwhen the current allocation is too small. struct nf_conn_help embeds the\nhlist head for the master's expectations. The first expectation's\nlnode.pprev therefore points into that extension blob.\n\nAn nftables CT expectation object can link an expectation before a later\nNAT expression adds extensions to the same unconfirmed conntrack.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (857b46027d6f91150797295752581b7155b9d0e1 ~ acc05f6ed3e842197643c621c3be81ba2ffb3681 미만, 857b46027d6f91150797295752581b7155b9d0e1 ~ 0beab76bbb3b1c1b6640662da0bdc8f1ab3e2546 미만) / Linux (5.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161715",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ acc05f6ed3e842197643c621c3be81ba2ffb3681 미만",
+          "fixed": "acc05f6ed3e842197643c621c3be81ba2ffb3681 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ 0beab76bbb3b1c1b6640662da0bdc8f1ab3e2546 미만",
+          "fixed": "0beab76bbb3b1c1b6640662da0bdc8f1ab3e2546 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ 041f42b4fad1e0c98f136e7ecae31cc89aad7647 미만",
+          "fixed": "041f42b4fad1e0c98f136e7ecae31cc89aad7647 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ 873849c36ef54dbfab80bc38eb0b3f1f04f4febd 미만",
+          "fixed": "873849c36ef54dbfab80bc38eb0b3f1f04f4febd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ 9810c71fff024d0d9582c166c60f8d4d3fb2967e 미만",
+          "fixed": "9810c71fff024d0d9582c166c60f8d4d3fb2967e 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "857b46027d6f91150797295752581b7155b9d0e1 ~ 9efdefb098e568d077a0a6223b1de27aab44dcd1 미만",
+          "fixed": "9efdefb098e568d077a0a6223b1de27aab44dcd1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.3",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: conntrack: prevent helper extension relocation\n\nnf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob\nwhen the current allocation is too small. struct nf_conn_help embeds the\nhlist head for the master's expectations. The first expectation's\nlnode.pprev therefore points into that extension blob.\n\nAn nftables CT expectation object can link an expectation before a later\nNAT expression adds extensions to the same unconfirmed conntrack.",
+      "translation_pending": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-139968",
@@ -4381,6 +7288,71 @@
       "priority": "P2",
       "product_intro": "[H/W·S/W] IBM 가상화 관리 하이퍼바이저 시스템",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157694",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14)",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: recheck PUDs under the page table lock\n\nOnce get_old_pud() is fixed to accept PUD leaves, unmap_mapping_range() can\nclear a leaf between the lookup and the move. Holding mmap_lock in write\nmode does not prevent this.\n\nIf the zap happens before move_page_tables() tests the entry, an empty\nPUD can reach move_normal_pud(), where pud_populate() turns it into a\npresent page table entry. If it happens after the test, move_huge_pud()\ncan instead try to move an empty entry, triggering CONFIG_DEBUG_VM\nwarnings on powerpc.\n\nRecheck the source under the page table lock in both helpers.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157694",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만",
+          "fixed": "387365bf13a36808663084569646091f117db8f9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만",
+          "fixed": "50add6de77d25b48cd72631ea05b4388af21e68b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ e8c2484e270cfbc3cc1213e2b35fa96d54660946 미만",
+          "fixed": "e8c2484e270cfbc3cc1213e2b35fa96d54660946 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 33549ad48bfe291bf762da996da1db4d783a0210 미만",
+          "fixed": "33549ad48bfe291bf762da996da1db4d783a0210 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ cb28df75be1701710ee5f5eab923c1c6c95d3b4b 미만",
+          "fixed": "cb28df75be1701710ee5f5eab923c1c6c95d3b4b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 43617ca336fbf67634ce38fa34e9afa8bc75d8de 미만",
+          "fixed": "43617ca336fbf67634ce38fa34e9afa8bc75d8de 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.14",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "en_summary": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: recheck PUDs under the page table lock\n\nOnce get_old_pud() is fixed to accept PUD leaves, unmap_mapping_range() can\nclear a leaf between the lookup and the move. Holding mmap_lock in write\nmode does not prevent this.\n\nIf the zap happens before move_page_tables() tests the entry, an empty\nPUD can reach move_normal_pud(), where pud_populate() turns it into a\npresent page table entry. If it happens after the test, move_huge_pud()\ncan instead try to move an empty entry, triggering CONFIG_DEBUG_VM\nwarnings on powerpc.\n\nRecheck the source under the page table lock in both helpers.",
+      "translation_pending": true,
+      "epss": 0.4,
+      "epss_percentile": 32.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2"
     },
     {
       "id": "CVE-2026-158952",
