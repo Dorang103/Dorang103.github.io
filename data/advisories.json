@@ -1,7 +1,60 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-30 13:33 KST",
+  "updated_at": "2026-12-30 14:31 KST",
   "advisories": [
+    {
+      "id": "KISA-73351",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "PgBouncer 제품 보안 업데이트 권고",
+      "affected": "PgBouncer (1.26.2 미만) / PgBouncer (1.6.0 이상 1.26.2 미만) / PgBouncer (1.25.0 이상 1.26.2 미만) 외 1건",
+      "summary": "PostgreSQL 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. PgBouncer에서 발생하는 Use After Free 취약점(CVE-2026-145683)",
+      "tags": [
+        "PgBouncer",
+        "CVE-2026-145678",
+        "CVE-2026-145679",
+        "보안업데이트"
+      ],
+      "action": "• PgBouncer: 1.26.2 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73351",
+      "versions": [
+        {
+          "product": "PgBouncer",
+          "affected": "1.26.2 미만",
+          "fixed": "1.26.2 이상"
+        },
+        {
+          "product": "PgBouncer",
+          "affected": "1.6.0 이상 1.26.2 미만",
+          "fixed": "1.26.2 이상"
+        },
+        {
+          "product": "PgBouncer",
+          "affected": "1.25.0 이상 1.26.2 미만",
+          "fixed": "1.26.2 이상"
+        },
+        {
+          "product": "PgBouncer",
+          "affected": "1.21.0 이상 1.26.2 미만",
+          "fixed": "1.26.2 이상"
+        }
+      ],
+      "stacks": [
+        "db"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.9,
+      "epss_percentile": 62.3,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "CVE-2020-15175",
       "source": "CISA KEV",
