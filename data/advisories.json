@@ -1,7 +1,81 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 18:31 KST",
+  "updated_at": "2026-12-31 19:28 KST",
   "advisories": [
+    {
+      "id": "KISA-73356",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Linux 제품 보안 업데이트 권고",
+      "affected": "Linux (3.10.23 이상 3.11 미만) / Linux (3.12.4 이상 3.13 미만) / Linux Kernel (3.13 이상 6.6.166 미만) 외 8건",
+      "summary": "Linux 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Linux에서 발생하는 취약점(CVE-2026-157642)",
+      "tags": [
+        "Linux",
+        "CVE-2026-157642",
+        "CVE-2026-157840",
+        "보안업데이트"
+      ],
+      "action": "• Linux: 미제공 버전으로 업데이트\n• Linux Kernel: 6.6.166 이상 버전으로 업데이트\n• Linux Kernel: 6.12.123 이상 버전으로 업데이트\n• Linux Kernel: 6.18.69 이상 버전으로 업데이트\n• Linux Kernel: 7.3.10 이상 또는 7.4 이상 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73356",
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "3.10.23 이상 3.11 미만",
+          "fixed": "미제공"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.12.4 이상 3.13 미만",
+          "fixed": "미제공"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "3.13 이상 6.6.166 미만",
+          "fixed": "6.6.166 이상"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "6.7 이상 6.12.123 미만",
+          "fixed": "6.12.123 이상"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "6.13 이상 6.18.69 미만",
+          "fixed": "6.18.69 이상"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "6.19 이상 7.3.10 미만",
+          "fixed": "7.3.10 이상 또는 7.4 이상"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "2.6.12 이상 6.1.197 미만",
+          "fixed": "6.1.197 이상"
+        },
+        {
+          "product": "Linux Kernel",
+          "affected": "6.2 이상 6.6.167 미만",
+          "fixed": "6.6.167 이상"
+        }
+      ],
+      "stacks": [
+        "linux_infra"
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 61.1,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "KISA-73352",
       "source": "KISA 보호나라",
