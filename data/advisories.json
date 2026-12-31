@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 20:58 KST",
+  "updated_at": "2026-12-31 22:55 KST",
   "advisories": [
     {
       "id": "KISA-73356",
@@ -294,6 +294,73 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
+      "id": "CVE-2026-146619",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Red Hat Ansible Automation Platform 코드 인젝션 취약점",
+      "affected": "Red Hat Ansible Automation Platform 2",
+      "summary": "Red Hat Ansible Automation Platform의 Automation Hub에서 취약점이 발견되었습니다. 컬렉션을 임포트할 때 문서 생성 단계에서 플러그인 파일을 Python 모듈로 로드하여, 콘텐츠 검토나 승인을 거치기 전에 모듈 수준 코드가 Hub 임포트 워커 내에서 실행됩니다. 이로 인해 컬렉션을 제출할 수 있는 낮은 권한의 인증된 사용자가 Hub 워커에서 임의 코드를 실행할 수 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Ansible Automation Platform",
+        "코드 인젝션"
+      ],
+      "action": "영향받는 대상(Red Hat Ansible Automation Platform 2)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146619",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IT 인프라 자동화 및 오케스트레이션 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-163475",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Dokploy 인가 검증 우회 취약점",
+      "affected": "dokploy (0 ~ 0.31.1 미만)",
+      "summary": "Dokploy 0.31.1 미만 버전에서 권한 우회 취약점이 발견되었습니다. 인증된 조직 소유자나 관리자가 타 조직의 gitProviderId를 전달하여 다른 조직의 Git 공급자를 탈취할 수 있습니다. 공격자는 github.update, gitlab.update, bitbucket.update, gitea.update tRPC 변형을 호출해 공급자를 자신의 조직으로 이전한 뒤, 복호화된 클라이언트 시크릿, GitHub App 개인 키, 웹훅 시크릿을 탈취할 수 있습니다.",
+      "tags": [
+        "Dokploy",
+        "인가 검증 우회"
+      ],
+      "action": "영향받는 대상(dokploy (0 ~ 0.31.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163475",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "dokploy",
+          "affected": "0.31.1 미만",
+          "fixed": "0.31.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 오픈소스 기반 애플리케이션 배포 및 관리 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
       "id": "CVE-2026-154266",
       "source": "NVD",
       "severity": "High",
@@ -366,6 +433,43 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-163044",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Red Hat Enterprise Linux 10 보안 취약점",
+      "affected": "Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종",
+      "summary": "glib-networking에서 취약점이 발견되었습니다. macOS OpenSSL TLS 백엔드가 OpenSSL 트러스트 스토어를 생성할 때 사용자 또는 관리자 도메인의 kSecTrustSettingsResultDeny 설정을 유지하지 않아, 명시적으로 신뢰하지 않도록 지정된 시스템 키체인 루트 CA가 TLS 트러스트 앵커로 임포트될 수 있습니다. 이로 인해 공격자가 해당 CA 기반 인증서 체인을 제시할 경우, 백엔드를 사용하는 애플리케이션이 거부되어야 할 연결을 수락할 위험이 있습니다.",
+      "tags": [
+        "Red Hat",
+        "Red Hat Enterprise Linux 10"
+      ],
+      "action": "영향받는 대상(Red Hat Enterprise Linux 10 / Red Hat Enterprise Linux 6 외 3종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163044",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "",
+          "affected": "2.78.0 ~ * 미만",
+          "fixed": "* 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 레드햇의 기업용 고성능 리눅스 운영체제",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
