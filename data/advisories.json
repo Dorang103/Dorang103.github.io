@@ -1,7 +1,187 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 16:45 KST",
+  "updated_at": "2026-12-31 18:31 KST",
   "advisories": [
+    {
+      "id": "KISA-73352",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Apache Perl 제품 보안 업데이트 권고",
+      "affected": "Apache Perl (1.99_11 이상 2.0.14 이하)",
+      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Apache Perl에서 발생하는 Heap-based buffer overflow 취약점(CVE-2026-151086)",
+      "tags": [
+        "Apache",
+        "CVE-2026-151086",
+        "보안업데이트"
+      ],
+      "action": "• Apache Perl: 2.0.15 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73352",
+      "versions": [
+        {
+          "product": "Apache Perl",
+          "affected": "1.99_11 이상 2.0.14 이하",
+          "fixed": "2.0.15 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 60.0,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73353",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "UniFi OS 제품 보안 업데이트 권고",
+      "affected": "Cloud Keys (6.1.13 미만) / Network Video Recorders (6.1.13 미만) / Enterprise Network Video Recorders (6.1.13 미만) 외 10건",
+      "summary": "Ubiquiti Inc社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. UniFi OS에서 발생하는 External Control of File Name or Path 취약점(CVE-2026-162355)",
+      "tags": [
+        "UniFi",
+        "CVE-2026-162355",
+        "CVE-2026-162356",
+        "보안업데이트"
+      ],
+      "action": "• Cloud Keys: 6.1.13 이상 버전으로 업데이트\n• Network Video Recorders: 6.1.13 이상 버전으로 업데이트\n• Enterprise Network Video Recorders: 6.1.13 이상 버전으로 업데이트\n• Network Attached Storage: 6.1.13 이상 버전으로 업데이트\n• Enterprise Network Attached Storage: 6.1.13 이상 버전으로 업데이트",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73353",
+      "versions": [
+        {
+          "product": "Cloud Keys",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Network Video Recorders",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Enterprise Network Video Recorders",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Network Attached Storage",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Enterprise Network Attached Storage",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Dream Machines",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Dream Routers",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        },
+        {
+          "product": "Dream Wall",
+          "affected": "6.1.13 미만",
+          "fixed": "6.1.13 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.7,
+      "epss_percentile": 53.3,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73355",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Glibc 제품 보안 업데이트 권고",
+      "affected": "glibc (2.2 이상 2.44 이하)",
+      "summary": "The GNU C Library社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Glibc에서 발생하는 Privilege context switching error 취약점(CVE-2026-136270)",
+      "tags": [
+        "Glibc",
+        "CVE-2026-136270",
+        "보안업데이트"
+      ],
+      "action": "• glibc: 2.45 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73355",
+      "versions": [
+        {
+          "product": "glibc",
+          "affected": "2.2 이상 2.44 이하",
+          "fixed": "2.45 이상"
+        }
+      ],
+      "stacks": [
+        "linux_infra"
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 17.0,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73354",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Langfuse 제품 보안 업데이트 권고",
+      "affected": "Langfuse (3.140.0 이상 3.227.2 이하) / Langfuse (4.0.0 이상 4.105.0 이하)",
+      "summary": "ClickHouse社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Langfuse에서 발생하는 prototype pollution 취약점(CVE-2026-160460)",
+      "tags": [
+        "Langfuse",
+        "CVE-2026-160460",
+        "보안업데이트"
+      ],
+      "action": "• Langfuse: 3.227.3 이상 버전으로 업데이트\n• Langfuse: 4.106.0 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73354",
+      "versions": [
+        {
+          "product": "Langfuse",
+          "affected": "3.140.0 이상 3.227.2 이하",
+          "fixed": "3.227.3 이상"
+        },
+        {
+          "product": "Langfuse",
+          "affected": "4.0.0 이상 4.105.0 이하",
+          "fixed": "4.106.0 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
     {
       "id": "CVE-2026-162826",
       "source": "NVD",
@@ -3466,61 +3646,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-157698",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.1,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux",
-      "summary": "Linux 커널 취약점 해결:\n\nnetfilter: 사용자 네임스페이스에서 br_netfilter 비활성화\n\nbr_netfilter에는 너무 많은 버그가 있어 제거를 위해 스케줄링하고 사용자 네임스페이스에서 해당 기능을 비활성화합니다.\n\n특히, 브리지 포트가 rcu_read_lock() 보호를 우회한 다음 기본 장치가 재구성되고(macvlan 또는 기타), 네트워크 스택으로 재주입될 때 net_device가 여전히 브리지 rx 데이터와 연결되어 있다고 가정하여 크래시를 유발하는 가젯이 점점 더 많이 발견됩니다.\n\nbr_netfilter는 브리지 내에서 IP 스택을 에뮬레이트한 다음 ipv4/ipv6 netfilter 훅을 호출하여 브리지된 프레임을 처리하는 오래된 클러치입니다...",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157698",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만",
-          "fixed": "0364c3ee1fbae0b38bc2d73bb712c5dd65707445 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만",
-          "fixed": "586a0d51983c31c2899158433379bd0624fb20d2 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 18e03721933c3193d7ac450976ca0e5e560b224f 미만",
-          "fixed": "18e03721933c3193d7ac450976ca0e5e560b224f 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.18.71 미만",
-          "fixed": "6.18.71 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "7.3.11 미만",
-          "fixed": "7.3.11 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 24.5,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-157714",
       "source": "NVD",
       "severity": "High",
@@ -3628,6 +3753,61 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157698",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux",
+      "summary": "Linux 커널 취약점 해결:\n\nnetfilter: 사용자 네임스페이스에서 br_netfilter 비활성화\n\nbr_netfilter에는 너무 많은 버그가 있어 제거를 위해 스케줄링하고 사용자 네임스페이스에서 해당 기능을 비활성화합니다.\n\n특히, 브리지 포트가 rcu_read_lock() 보호를 우회한 다음 기본 장치가 재구성되고(macvlan 또는 기타), 네트워크 스택으로 재주입될 때 net_device가 여전히 브리지 rx 데이터와 연결되어 있다고 가정하여 크래시를 유발하는 가젯이 점점 더 많이 발견됩니다.\n\nbr_netfilter는 브리지 내에서 IP 스택을 에뮬레이트한 다음 ipv4/ipv6 netfilter 훅을 호출하여 브리지된 프레임을 처리하는 오래된 클러치입니다...",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만, 1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만) / Linux)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157698",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 0364c3ee1fbae0b38bc2d73bb712c5dd65707445 미만",
+          "fixed": "0364c3ee1fbae0b38bc2d73bb712c5dd65707445 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 586a0d51983c31c2899158433379bd0624fb20d2 미만",
+          "fixed": "586a0d51983c31c2899158433379bd0624fb20d2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 ~ 18e03721933c3193d7ac450976ca0e5e560b224f 미만",
+          "fixed": "18e03721933c3193d7ac450976ca0e5e560b224f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.18.71 미만",
+          "fixed": "6.18.71 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.3.11 미만",
+          "fixed": "7.3.11 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 24.5,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
