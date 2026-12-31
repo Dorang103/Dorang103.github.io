@@ -1,7 +1,81 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 08:41 KST",
+  "updated_at": "2026-12-31 10:34 KST",
   "advisories": [
+    {
+      "id": "CVE-2026-162826",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.3,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "BaaRai ARTEX 원격 코드 실행(RCE) 취약점",
+      "affected": "BaaRai ARTEX (0.7.2 ~ 0.7.3 미만)",
+      "summary": "BaaRai ARTEX 0.7.2에서 sandboxCheckBrowserInput이 공유 브라우저 MCP 도구의 URL 인자만 검사하고 filename 인자를 무시하여 발생하는 RCE 취약점이 존재합니다. 악성 웹페이지가 에이전트를 조작해 browser_network_request로 패널에 악성 바이트를 기록하고 PKCS#11 모듈을 배치하면, Chromium이 이를 로드하여 실행자 권한으로 코드를 실행할 수 있습니다.",
+      "tags": [
+        "BaaRai",
+        "ARTEX",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(BaaRai ARTEX (0.7.2 ~ 0.7.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "BaaRai ARTEX",
+          "affected": "0.7.2 ~ 0.7.3 미만",
+          "fixed": "0.7.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-162838",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "BaaRai ARTEX 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "BaaRai ARTEX (0.7.1 ~ 0.7.3 미만)",
+      "summary": "BaaRai ARTEX 0.7.1 이상 0.7.3 미만 버전의 공유 브라우저 보호 기능에서 아웃바운드(egress) 정책 우회 취약점이 발견되었습니다. 프롬프트 주입 공격을 받은 에이전트가 차단되지 않은 browser_evaluate 도구를 악용해 내부 서비스에 접근할 수 있으며, String.fromCharCode로 동적 URL을 생성해 탐지를 우회하고 루프백, 사설 IP(RFC1918), IMDS 주소로 접근한 뒤 browser_snapshot으로 응답을 탈취할 수 있습니다.",
+      "tags": [
+        "BaaRai",
+        "ARTEX",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(BaaRai ARTEX (0.7.1 ~ 0.7.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162838",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "BaaRai ARTEX",
+          "affected": "0.7.1 ~ 0.7.3 미만",
+          "fixed": "0.7.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
     {
       "id": "CVE-2026-160619",
       "source": "CISA KEV",
