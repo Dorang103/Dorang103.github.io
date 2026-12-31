@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 14:26 KST",
+  "updated_at": "2026-12-31 15:22 KST",
   "advisories": [
     {
       "id": "CVE-2026-162826",
@@ -37,6 +37,44 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-154266",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "rsyslog Red Hat 서비스 거부(DoS) 취약점",
+      "affected": "rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종",
+      "summary": "rsyslog의 imdtls 입력 모듈에서 취약점이 발견되었습니다. DTLS 피어가 세션을 닫아도 imdtls가 타임아웃까지 세션 할당을 유지할 수 있습니다. 이때 해당 세션으로 데이터그램이 추가 전달되면 타임아웃까지 입력 스레드가 무한 루프(CPU 100% 점유)에 빠질 수 있으며, 종료된 세션이 세션 수 제한에 계속 포함되어 신규 클라이언트의 접속을 차단합니다. imdtls 리스너에 접근 가능한 인증되지 않은 원격 공격자(tls.AuthMode=anon 환경 포함)는 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "rsyslog",
+        "Red Hat",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154266",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "rsyslog",
+          "affected": "8.2402.0 ~ 8.2612.30 미만",
+          "fixed": "8.2612.30 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 리눅스/유닉스 환경의 고성능 로그 수집 및 관리 데몬",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
