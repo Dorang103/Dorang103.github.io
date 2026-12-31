@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-31 22:55 KST",
+  "updated_at": "2027-01-01 00:35 KST",
   "advisories": [
     {
       "id": "KISA-73356",
@@ -66,12 +66,51 @@
         "linux_infra"
       ],
       "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 61.1,
+      "epss": 2.2,
+      "epss_percentile": 83.3,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
+      "id": "KISA-73354",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "Langfuse 제품 보안 업데이트 권고",
+      "affected": "Langfuse (3.140.0 이상 3.227.2 이하) / Langfuse (4.0.0 이상 4.105.0 이하)",
+      "summary": "ClickHouse社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Langfuse에서 발생하는 prototype pollution 취약점(CVE-2026-160460)",
+      "tags": [
+        "Langfuse",
+        "CVE-2026-160460",
+        "보안업데이트"
+      ],
+      "action": "• Langfuse: 3.227.3 이상 버전으로 업데이트\n• Langfuse: 4.106.0 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73354",
+      "versions": [
+        {
+          "product": "Langfuse",
+          "affected": "3.140.0 이상 3.227.2 이하",
+          "fixed": "3.227.3 이상"
+        },
+        {
+          "product": "Langfuse",
+          "affected": "4.0.0 이상 4.105.0 이하",
+          "fixed": "4.106.0 이상"
+        }
+      ],
+      "stacks": [],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 57.6,
+      "reasons": [
+        "🇰🇷 KISA 보안권고"
       ],
       "priority": "P1",
       "translator": "kisa_original"
@@ -218,45 +257,6 @@
       "translator": "kisa_original"
     },
     {
-      "id": "KISA-73354",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-31",
-      "title": "Langfuse 제품 보안 업데이트 권고",
-      "affected": "Langfuse (3.140.0 이상 3.227.2 이하) / Langfuse (4.0.0 이상 4.105.0 이하)",
-      "summary": "ClickHouse社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Langfuse에서 발생하는 prototype pollution 취약점(CVE-2026-160460)",
-      "tags": [
-        "Langfuse",
-        "CVE-2026-160460",
-        "보안업데이트"
-      ],
-      "action": "• Langfuse: 3.227.3 이상 버전으로 업데이트\n• Langfuse: 4.106.0 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73354",
-      "versions": [
-        {
-          "product": "Langfuse",
-          "affected": "3.140.0 이상 3.227.2 이하",
-          "fixed": "3.227.3 이상"
-        },
-        {
-          "product": "Langfuse",
-          "affected": "4.0.0 이상 4.105.0 이하",
-          "fixed": "4.106.0 이상"
-        }
-      ],
-      "stacks": [],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🇰🇷 KISA 보안권고"
-      ],
-      "priority": "P1",
-      "translator": "kisa_original"
-    },
-    {
       "id": "CVE-2026-162826",
       "source": "NVD",
       "severity": "Critical",
@@ -284,13 +284,126 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 1.1,
+      "epss_percentile": 66.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-162641",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.3,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "lrnselfreliance WROLPi 명령어 인젝션 취약점",
+      "affected": "lrnselfreliance WROLPi (0.40.0-beta)",
+      "summary": "lrnselfreliance WROLPi 최대 0.40.0-beta 버전에서 보안 취약점이 발견되었습니다. 이 문제는 Archive Microservice 컴포넌트의 docker/archive/main.py 파일 내 run_single_file/take_screenshot/extract_readability 함수에 영향을 미칩니다. url 인자 조작을 통해 OS 커맨드 인젝션이 발생할 수 있으며, 원격 공격이 가능합니다. 현재 익스플로잇 코드가 공개되어 악용될 위험이 있으나, 벤더 측은 사전 연락에도 아무런 응답을 하지 않았습니다.",
+      "tags": [
+        "lrnselfreliance",
+        "WROLPi",
+        "명령어 인젝션"
+      ],
+      "action": "영향받는 대상(lrnselfreliance WROLPi (0.40.0-beta))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162641",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "lrnselfreliance WROLPi",
+          "affected": "0.40.0-beta",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.7,
+      "epss_percentile": 78.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 재난 대비 오프라인 라즈베리파이 정보 허브 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-162838",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "BaaRai ARTEX 서버 측 요청 위조(SSRF) 취약점",
+      "affected": "BaaRai ARTEX (0.7.1 ~ 0.7.3 미만)",
+      "summary": "BaaRai ARTEX 0.7.1 이상 0.7.3 미만 버전의 공유 브라우저 보호 기능에서 아웃바운드(egress) 정책 우회 취약점이 발견되었습니다. 프롬프트 주입 공격을 받은 에이전트가 차단되지 않은 browser_evaluate 도구를 악용해 내부 서비스에 접근할 수 있으며, String.fromCharCode로 동적 URL을 생성해 탐지를 우회하고 루프백, 사설 IP(RFC1918), IMDS 주소로 접근한 뒤 browser_snapshot으로 응답을 탈취할 수 있습니다.",
+      "tags": [
+        "BaaRai",
+        "ARTEX",
+        "서버 측 요청 위조"
+      ],
+      "action": "영향받는 대상(BaaRai ARTEX (0.7.1 ~ 0.7.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162838",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "BaaRai ARTEX",
+          "affected": "0.7.1 ~ 0.7.3 미만",
+          "fixed": "0.7.3 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.8,
+      "epss_percentile": 58.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
+      "translator": "gemini (gemini-flash-latest)"
+    },
+    {
+      "id": "CVE-2026-154266",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-31",
+      "title": "rsyslog Red Hat 서비스 거부(DoS) 취약점",
+      "affected": "rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종",
+      "summary": "rsyslog의 imdtls 입력 모듈에서 취약점이 발견되었습니다. DTLS 피어가 세션을 닫아도 imdtls가 타임아웃까지 세션 할당을 유지할 수 있습니다. 이때 해당 세션으로 데이터그램이 추가 전달되면 타임아웃까지 입력 스레드가 무한 루프(CPU 100% 점유)에 빠질 수 있으며, 종료된 세션이 세션 수 제한에 계속 포함되어 신규 클라이언트의 접속을 차단합니다. imdtls 리스너에 접근 가능한 인증되지 않은 원격 공격자(tls.AuthMode=anon 환경 포함)는 서비스 거부(DoS)를 유발할 수 있습니다.",
+      "tags": [
+        "rsyslog",
+        "Red Hat",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154266",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "rsyslog",
+          "affected": "8.2402.0 ~ 8.2612.30 미만",
+          "fixed": "8.2612.30 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 53.7,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 리눅스/유닉스 환경의 고성능 로그 수집 및 관리 데몬",
       "translator": "gemini (gemini-flash-latest)"
     },
     {
@@ -361,81 +474,6 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
-      "id": "CVE-2026-154266",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-31",
-      "title": "rsyslog Red Hat 서비스 거부(DoS) 취약점",
-      "affected": "rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종",
-      "summary": "rsyslog의 imdtls 입력 모듈에서 취약점이 발견되었습니다. DTLS 피어가 세션을 닫아도 imdtls가 타임아웃까지 세션 할당을 유지할 수 있습니다. 이때 해당 세션으로 데이터그램이 추가 전달되면 타임아웃까지 입력 스레드가 무한 루프(CPU 100% 점유)에 빠질 수 있으며, 종료된 세션이 세션 수 제한에 계속 포함되어 신규 클라이언트의 접속을 차단합니다. imdtls 리스너에 접근 가능한 인증되지 않은 원격 공격자(tls.AuthMode=anon 환경 포함)는 서비스 거부(DoS)를 유발할 수 있습니다.",
-      "tags": [
-        "rsyslog",
-        "Red Hat",
-        "서비스 거부"
-      ],
-      "action": "영향받는 대상(rsyslog (8.2402.0 ~ 8.2612.30 미만) / Red Hat Enterprise Linux 10 외 4종)을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154266",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "rsyslog",
-          "affected": "8.2402.0 ~ 8.2612.30 미만",
-          "fixed": "8.2612.30 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 리눅스/유닉스 환경의 고성능 로그 수집 및 관리 데몬",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-162838",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.4,
-      "kev": false,
-      "date": "2026-12-31",
-      "title": "BaaRai ARTEX 서버 측 요청 위조(SSRF) 취약점",
-      "affected": "BaaRai ARTEX (0.7.1 ~ 0.7.3 미만)",
-      "summary": "BaaRai ARTEX 0.7.1 이상 0.7.3 미만 버전의 공유 브라우저 보호 기능에서 아웃바운드(egress) 정책 우회 취약점이 발견되었습니다. 프롬프트 주입 공격을 받은 에이전트가 차단되지 않은 browser_evaluate 도구를 악용해 내부 서비스에 접근할 수 있으며, String.fromCharCode로 동적 URL을 생성해 탐지를 우회하고 루프백, 사설 IP(RFC1918), IMDS 주소로 접근한 뒤 browser_snapshot으로 응답을 탈취할 수 있습니다.",
-      "tags": [
-        "BaaRai",
-        "ARTEX",
-        "서버 측 요청 위조"
-      ],
-      "action": "영향받는 대상(BaaRai ARTEX (0.7.1 ~ 0.7.3 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162838",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "BaaRai ARTEX",
-          "affected": "0.7.1 ~ 0.7.3 미만",
-          "fixed": "0.7.3 이상"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 웹 브라우징 작업을 자동화하는 AI 에이전트 플랫폼",
-      "translator": "gemini (gemini-flash-latest)"
-    },
-    {
       "id": "CVE-2026-163044",
       "source": "NVD",
       "severity": "High",
@@ -473,29 +511,43 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
-      "id": "CVE-2026-162641",
+      "id": "CVE-2026-162764",
       "source": "NVD",
       "severity": "High",
       "cvss": 7.3,
       "kev": false,
       "date": "2026-12-31",
-      "title": "lrnselfreliance WROLPi 명령어 인젝션 취약점",
-      "affected": "lrnselfreliance WROLPi (0.40.0-beta)",
-      "summary": "lrnselfreliance WROLPi 최대 0.40.0-beta 버전에서 보안 취약점이 발견되었습니다. 이 문제는 Archive Microservice 컴포넌트의 docker/archive/main.py 파일 내 run_single_file/take_screenshot/extract_readability 함수에 영향을 미칩니다. url 인자 조작을 통해 OS 커맨드 인젝션이 발생할 수 있으며, 원격 공격이 가능합니다. 현재 익스플로잇 코드가 공개되어 악용될 위험이 있으나, 벤더 측은 사전 연락에도 아무런 응답을 하지 않았습니다.",
+      "title": "Dataelement Bisheng 보안 취약점",
+      "affected": "Dataelement Bisheng (2.6.0, 2.6.0-fix)",
+      "summary": "Dataelement Bisheng 2.6.0, 2.6.0-fix, 2.6.0-fix2, 2.6.0-fix3 버전의 SSO Sync Gateway Callbacks 컴포넌트 내 docker/bisheng/config/config.yaml 파일에서 하드코딩된 크리덴셜 취약점이 발견되었습니다. gateway_hmac_secret 인자 조작을 통해 원격 공격이 가능하며, 공격 코드가 공개되어 악용될 수 있습니다. 3.0.0 버전으로 업그레이드하여 해결할 수 있습니다.",
       "tags": [
-        "lrnselfreliance",
-        "WROLPi",
-        "명령어 인젝션"
+        "Dataelement",
+        "Bisheng"
       ],
-      "action": "영향받는 대상(lrnselfreliance WROLPi (0.40.0-beta))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162641",
+      "action": "영향받는 대상(Dataelement Bisheng (2.6.0, 2.6.0-fix))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162764",
       "stacks": [
         "linux_infra"
       ],
       "versions": [
         {
-          "product": "lrnselfreliance WROLPi",
-          "affected": "0.40.0-beta",
+          "product": "Dataelement Bisheng",
+          "affected": "2.6.0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Dataelement Bisheng",
+          "affected": "2.6.0-fix",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Dataelement Bisheng",
+          "affected": "2.6.0-fix2",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Dataelement Bisheng",
+          "affected": "2.6.0-fix3",
           "fixed": "제조사 패치 버전"
         }
       ],
@@ -507,8 +559,8 @@
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "product_intro": "[S/W] 재난 대비 오프라인 라즈베리파이 정보 허브 플랫폼",
-      "translator": "gemini (gemini-flash-latest)"
+      "product_intro": "[S/W] 기업용 AI 및 LLM 애플리케이션 개발 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-160619",
@@ -530,10 +582,11 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 1.5,
-      "epss_percentile": 75.5,
+      "epss": 3.9,
+      "epss_percentile": 90.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
+        "🔥 악용위험 상위 9%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
@@ -541,15 +594,15 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-107101",
+      "id": "CVE-2026-13403",
       "source": "CISA KEV",
       "severity": "Critical",
-      "cvss": 10.0,
+      "cvss": 9.8,
       "kev": true,
       "date": "2026-12-30",
-      "title": "Trellix HX Console 스푸핑에 의한 인증 우회 취약점",
+      "title": "Trellix HX Console SSRF 취약점",
       "affected": "Trellix HX Console",
-      "summary": "Trellix HX Console에 부적절한 Host 헤더 검증으로 인한 스푸핑 기반 인증 우회 취약점이 존재합니다. 인증되지 않은 원격 공격자가 조작된 Host 헤더를 주입하여 인증을 우회하고 보호된 정보에 접근할 수 있습니다. 이 취약점은 CVE-2026-107105 및 CVE-2026-13403과 연계될 수 있습니다.",
+      "summary": "Trellix HX Console의 인증되지 않은 PDF 생성 엔드포인트에 SSRF 취약점이 존재합니다. 인증되지 않은 원격 공격자가 임의의 코드 쿼리 파라미터를 입력하여 서버 측 요청을 유발하고 임의의 명령어를 실행할 수 있습니다. 이 취약점은 CVE-2026-107101 및 CVE-2026-107105와 연계될 수 있습니다.",
       "tags": [
         "Trellix",
         "Trellix HX Console",
@@ -560,8 +613,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 58.7,
+      "epss": 1.7,
+      "epss_percentile": 78.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -590,8 +643,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 57.1,
+      "epss": 1.7,
+      "epss_percentile": 78.6,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -620,8 +673,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 58.4,
+      "epss": 1.4,
+      "epss_percentile": 74.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -631,15 +684,15 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-13403",
+      "id": "CVE-2026-107101",
       "source": "CISA KEV",
       "severity": "Critical",
-      "cvss": 9.8,
+      "cvss": 10.0,
       "kev": true,
       "date": "2026-12-30",
-      "title": "Trellix HX Console SSRF 취약점",
+      "title": "Trellix HX Console 스푸핑에 의한 인증 우회 취약점",
       "affected": "Trellix HX Console",
-      "summary": "Trellix HX Console의 인증되지 않은 PDF 생성 엔드포인트에 SSRF 취약점이 존재합니다. 인증되지 않은 원격 공격자가 임의의 코드 쿼리 파라미터를 입력하여 서버 측 요청을 유발하고 임의의 명령어를 실행할 수 있습니다. 이 취약점은 CVE-2026-107101 및 CVE-2026-107105와 연계될 수 있습니다.",
+      "summary": "Trellix HX Console에 부적절한 Host 헤더 검증으로 인한 스푸핑 기반 인증 우회 취약점이 존재합니다. 인증되지 않은 원격 공격자가 조작된 Host 헤더를 주입하여 인증을 우회하고 보호된 정보에 접근할 수 있습니다. 이 취약점은 CVE-2026-107105 및 CVE-2026-13403과 연계될 수 있습니다.",
       "tags": [
         "Trellix",
         "Trellix HX Console",
@@ -650,8 +703,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.7,
-      "epss_percentile": 54.0,
+      "epss": 1.3,
+      "epss_percentile": 73.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -682,8 +735,8 @@
         "network_sec"
       ],
       "pre_auth_remote": false,
-      "epss": 1.3,
-      "epss_percentile": 71.4,
+      "epss": 2.2,
+      "epss_percentile": 83.7,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🏢 기업 핵심 스택"
@@ -712,8 +765,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 0.5,
-      "epss_percentile": 46.7,
+      "epss": 1.0,
+      "epss_percentile": 64.3,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -741,8 +794,8 @@
       "versions": [],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 0.6,
-      "epss_percentile": 50.8,
+      "epss": 1.0,
+      "epss_percentile": 65.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -873,6 +926,119 @@
       ],
       "priority": "P1",
       "translator": "kisa_original"
+    },
+    {
+      "id": "CVE-2026-162586",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "pika-monitor pika OS 명령어 인젝션 취약점",
+      "affected": "pika-monitor pika (0 ~ 0.3.1 미만)",
+      "summary": "Pika 0.3.1 미만 버전의 GetInstallScript()에는 인증되지 않은 공격자가 이스케이프되지 않은 token 쿼리 파라미터를 통해 셸 명령어를 삽입할 수 있는 OS 명령어 삽입 취약점이 존재합니다. 공격자는 인용된 문자열을 닫는 토큰이 포함된 install.sh 링크를 조작할 수 있으며, 관리자가 문서화된 sudo install 명령어를 실행할 때 root 권한으로 명령어가 실행됩니다.",
+      "tags": [
+        "pika-monitor",
+        "pika",
+        "OS 명령어 인젝션"
+      ],
+      "action": "영향받는 대상(pika-monitor pika (0 ~ 0.3.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162586",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "pika-monitor pika",
+          "affected": "0.3.1 미만",
+          "fixed": "0.3.1 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.8,
+      "epss_percentile": 79.4,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 모니터링 및 관리 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162431",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "smbwain checkeasy 서비스 거부(DoS) 취약점",
+      "affected": "smbwain checkeasy (1.0.1 ~ 1.2.2 미만)",
+      "summary": "Checkeasy 1.0.1부터 1.2.2 미만 버전의 src/index.ts 내 email() 검증 기능에는 모호한 백슬래시 매칭으로 인한 정규표현식 서비스 거부(ReDoS) 취약점이 존재합니다. 원격 공격자는 약 70자의 조작된 주소 리터럴을 전송하여 지수 백트래킹을 유발하고, 요청당 수 초 동안 Node.js 이벤트 루프를 차단할 수 있습니다.",
+      "tags": [
+        "smbwain",
+        "checkeasy",
+        "서비스 거부"
+      ],
+      "action": "영향받는 대상(smbwain checkeasy (1.0.1 ~ 1.2.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162431",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "smbwain checkeasy",
+          "affected": "1.0.1 ~ 1.2.2 미만",
+          "fixed": "1.2.2 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 63.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 이메일 주소 유효성 검증을 수행하는 JavaScript 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-82030",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.4,
+      "kev": false,
+      "date": "2026-12-30",
+      "title": "invoiceninja 인증 우회 취약점",
+      "affected": "invoiceninja (0 ~ 5.14.3)",
+      "summary": "Invoice Ninja 5.14.3 이하 버전의 OAuth 로그인 엔드포인트(POST /api/v1/oauth_login)에는 2단계 인증 우회 취약점이 존재합니다. 비밀번호 로그인은 API 토큰을 반환하기 전에 verifyTwoFactor()를 호출하지만, 구글·마이크로소프트·애플 소셜 로그인 경로인 existingOauthUser(), handleGoogleOauth(), loginOrCreateFromSocialite() 함수는 2단계 인증 활성화 여부를 확인하지 않고 사용자를 로그인 처리하며 API 토큰을 반환합니다. 피해자의 연동된 소셜 계정에 대한 유효한 로그인 토큰을 탈취한 공격자는 일회용 비밀번호 없이 로그인하여 피해자의 Invoice Ninja 계정에 대한 모든 권한을 획득할 수 있습니다.",
+      "tags": [
+        "invoiceninja",
+        "인증 우회"
+      ],
+      "action": "영향받는 대상(invoiceninja (0 ~ 5.14.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82030",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "invoiceninja",
+          "affected": "5.14.3 이하",
+          "fixed": "5.14.3 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.6,
+      "epss_percentile": 49.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 인보이스 및 결제 관리를 위한 오픈소스 웹 플랫폼",
+      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "CVE-2026-162084",
@@ -1038,44 +1204,6 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
-      "id": "CVE-2026-162586",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-30",
-      "title": "pika-monitor pika OS 명령어 인젝션 취약점",
-      "affected": "pika-monitor pika (0 ~ 0.3.1 미만)",
-      "summary": "Pika 0.3.1 미만 버전의 GetInstallScript()에는 인증되지 않은 공격자가 이스케이프되지 않은 token 쿼리 파라미터를 통해 셸 명령어를 삽입할 수 있는 OS 명령어 삽입 취약점이 존재합니다. 공격자는 인용된 문자열을 닫는 토큰이 포함된 install.sh 링크를 조작할 수 있으며, 관리자가 문서화된 sudo install 명령어를 실행할 때 root 권한으로 명령어가 실행됩니다.",
-      "tags": [
-        "pika-monitor",
-        "pika",
-        "OS 명령어 인젝션"
-      ],
-      "action": "영향받는 대상(pika-monitor pika (0 ~ 0.3.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162586",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "pika-monitor pika",
-          "affected": "0.3.1 미만",
-          "fixed": "0.3.1 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 모니터링 및 관리 도구",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-162492",
       "source": "NVD",
       "severity": "High",
@@ -1144,44 +1272,6 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] API 게이트웨이 및 웹 트래픽 관리 솔루션",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-162431",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-30",
-      "title": "smbwain checkeasy 서비스 거부(DoS) 취약점",
-      "affected": "smbwain checkeasy (1.0.1 ~ 1.2.2 미만)",
-      "summary": "Checkeasy 1.0.1부터 1.2.2 미만 버전의 src/index.ts 내 email() 검증 기능에는 모호한 백슬래시 매칭으로 인한 정규표현식 서비스 거부(ReDoS) 취약점이 존재합니다. 원격 공격자는 약 70자의 조작된 주소 리터럴을 전송하여 지수 백트래킹을 유발하고, 요청당 수 초 동안 Node.js 이벤트 루프를 차단할 수 있습니다.",
-      "tags": [
-        "smbwain",
-        "checkeasy",
-        "서비스 거부"
-      ],
-      "action": "영향받는 대상(smbwain checkeasy (1.0.1 ~ 1.2.2 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162431",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "smbwain checkeasy",
-          "affected": "1.0.1 ~ 1.2.2 미만",
-          "fixed": "1.2.2 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 이메일 주소 유효성 검증을 수행하는 JavaScript 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1266,43 +1356,6 @@
       ],
       "priority": "P2",
       "product_intro": "[OS] 리눅스 엔터프라이즈 운영체제 및 시스템 로깅 소프트웨어",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-82030",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.4,
-      "kev": false,
-      "date": "2026-12-30",
-      "title": "invoiceninja 인증 우회 취약점",
-      "affected": "invoiceninja (0 ~ 5.14.3)",
-      "summary": "Invoice Ninja 5.14.3 이하 버전의 OAuth 로그인 엔드포인트(POST /api/v1/oauth_login)에는 2단계 인증 우회 취약점이 존재합니다. 비밀번호 로그인은 API 토큰을 반환하기 전에 verifyTwoFactor()를 호출하지만, 구글·마이크로소프트·애플 소셜 로그인 경로인 existingOauthUser(), handleGoogleOauth(), loginOrCreateFromSocialite() 함수는 2단계 인증 활성화 여부를 확인하지 않고 사용자를 로그인 처리하며 API 토큰을 반환합니다. 피해자의 연동된 소셜 계정에 대한 유효한 로그인 토큰을 탈취한 공격자는 일회용 비밀번호 없이 로그인하여 피해자의 Invoice Ninja 계정에 대한 모든 권한을 획득할 수 있습니다.",
-      "tags": [
-        "invoiceninja",
-        "인증 우회"
-      ],
-      "action": "영향받는 대상(invoiceninja (0 ~ 5.14.3))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82030",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "invoiceninja",
-          "affected": "5.14.3 이하",
-          "fixed": "5.14.3 이후 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 인보이스 및 결제 관리를 위한 오픈소스 웹 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1426,82 +1479,6 @@
       "translator": "gemini (gemini-flash-latest)"
     },
     {
-      "id": "CVE-2026-162078",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "uvdesk core-framework 경로 탐색(Path Traversal) 취약점",
-      "affected": "uvdesk core-framework (0 ~ 1.1.7)",
-      "summary": "UVdesk core-framework 1.1.7 이하 버전의 TicketService::saveThreadEmailAttachments() 함수에 경로 순회(path traversal) 취약점이 존재합니다. 인증되지 않은 공격자가 검증되지 않은 Microsoft 365 첨부파일명을 이용해 파일을 임의로 작성할 수 있습니다. 공격자는 '..' 시퀀스가 포함된 첨부파일명을 가진 이메일을 헬프데스크 메일함으로 보내 웹 루트 경로에 PHP 파일을 생성하고 RCE를 수행할 수 있습니다.",
-      "tags": [
-        "uvdesk",
-        "core-framework",
-        "경로 탐색"
-      ],
-      "action": "영향받는 대상(uvdesk core-framework (0 ~ 1.1.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162078",
-      "stacks": [
-        "dotnet_win"
-      ],
-      "versions": [
-        {
-          "product": "uvdesk core-framework",
-          "affected": "1.1.7 이하",
-          "fixed": "1.1.7 이후 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 1.3,
-      "epss_percentile": 72.3,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 오픈소스 고객 문의 관리(헬프데스크) 시스템",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-161531",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 10.0,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "TRENDnet TEW-673GRU 인가 검증 누락 취약점",
-      "affected": "TRENDnet TEW-673GRU (1.00B40)",
-      "summary": "TRENDnet TEW-673GRU 1.00B40 버전의 httpd HNAP 핸들러에서 인증 누락 취약점이 발견되었습니다. 원격에서 공격이 가능하며 익스플로잇이 공개되었습니다. 제조사는 해당 제품이 2012년에 단종되어 수정 패치가 불가하다고 밝혔으며, 지원이 중단된 제품에만 영향을 미칩니다.",
-      "tags": [
-        "TRENDnet",
-        "TEW-673GRU",
-        "인가 검증 누락"
-      ],
-      "action": "영향받는 대상(TRENDnet TEW-673GRU (1.00B40))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161531",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "TRENDnet TEW-673GRU",
-          "affected": "1.00B40",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 61.4,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[H/W] TRENDnet 무선 공유기 TEW-673GRU",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-157840",
       "source": "NVD",
       "severity": "Critical",
@@ -1558,14 +1535,141 @@
         }
       ],
       "pre_auth_remote": true,
-      "epss": 0.9,
-      "epss_percentile": 61.1,
+      "epss": 2.2,
+      "epss_percentile": 83.3,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P1",
       "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-162078",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "uvdesk core-framework 경로 탐색(Path Traversal) 취약점",
+      "affected": "uvdesk core-framework (0 ~ 1.1.7)",
+      "summary": "UVdesk core-framework 1.1.7 이하 버전의 TicketService::saveThreadEmailAttachments() 함수에 경로 순회(path traversal) 취약점이 존재합니다. 인증되지 않은 공격자가 검증되지 않은 Microsoft 365 첨부파일명을 이용해 파일을 임의로 작성할 수 있습니다. 공격자는 '..' 시퀀스가 포함된 첨부파일명을 가진 이메일을 헬프데스크 메일함으로 보내 웹 루트 경로에 PHP 파일을 생성하고 RCE를 수행할 수 있습니다.",
+      "tags": [
+        "uvdesk",
+        "core-framework",
+        "경로 탐색"
+      ],
+      "action": "영향받는 대상(uvdesk core-framework (0 ~ 1.1.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162078",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "uvdesk core-framework",
+          "affected": "1.1.7 이하",
+          "fixed": "1.1.7 이후 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.3,
+      "epss_percentile": 72.3,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[S/W] 오픈소스 고객 문의 관리(헬프데스크) 시스템",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157741",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14)",
+      "summary": "리눅스 커널(Linux kernel)에서 xdp_build_skb_from_zc() 함수가 XSk 버퍼의 프레임 크기로 skb 헤드 크기를 설정하던 문제를 수정하여, 프레임 크기 대신 데이터 크기를 기준으로 제로카피(zero-copy) skb 크기를 계산하도록 개선했습니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만",
+          "fixed": "f5d2ceef921758c12d27c5d3ba11dc3fe323862b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만",
+          "fixed": "5648546e885b347f940cc779344ff1766ca69d28 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 23a1fa73d5addd61a8d2808e9ab77388ec0ac281 미만",
+          "fixed": "23a1fa73d5addd61a8d2808e9ab77388ec0ac281 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.14",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 65.3,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161531",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "TRENDnet TEW-673GRU 인가 검증 누락 취약점",
+      "affected": "TRENDnet TEW-673GRU (1.00B40)",
+      "summary": "TRENDnet TEW-673GRU 1.00B40 버전의 httpd HNAP 핸들러에서 인증 누락 취약점이 발견되었습니다. 원격에서 공격이 가능하며 익스플로잇이 공개되었습니다. 제조사는 해당 제품이 2012년에 단종되어 수정 패치가 불가하다고 밝혔으며, 지원이 중단된 제품에만 영향을 미칩니다.",
+      "tags": [
+        "TRENDnet",
+        "TEW-673GRU",
+        "인가 검증 누락"
+      ],
+      "action": "영향받는 대상(TRENDnet TEW-673GRU (1.00B40))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161531",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "TRENDnet TEW-673GRU",
+          "affected": "1.00B40",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 61.4,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P1",
+      "product_intro": "[H/W] TRENDnet 무선 공유기 TEW-673GRU",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1641,57 +1745,6 @@
       "priority": "P1",
       "product_intro": "[S/W] 안전한 코드 격리 실행을 위한 Python 샌드박스 도구",
       "translator": "gemini (gemini-flash-latest)"
-    },
-    {
-      "id": "CVE-2026-157741",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14)",
-      "summary": "리눅스 커널(Linux kernel)에서 xdp_build_skb_from_zc() 함수가 XSk 버퍼의 프레임 크기로 skb 헤드 크기를 설정하던 문제를 수정하여, 프레임 크기 대신 데이터 크기를 기준으로 제로카피(zero-copy) skb 크기를 계산하도록 개선했습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만, 560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만) / Linux (6.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ f5d2ceef921758c12d27c5d3ba11dc3fe323862b 미만",
-          "fixed": "f5d2ceef921758c12d27c5d3ba11dc3fe323862b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 5648546e885b347f940cc779344ff1766ca69d28 미만",
-          "fixed": "5648546e885b347f940cc779344ff1766ca69d28 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "560d958c6c68fa62ddb4bd6f890c363598d184b0 ~ 23a1fa73d5addd61a8d2808e9ab77388ec0ac281 미만",
-          "fixed": "23a1fa73d5addd61a8d2808e9ab77388ec0ac281 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.14",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.2,
-      "epss_percentile": 6.5,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
       "id": "KISA-73347",
@@ -1804,6 +1857,322 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-157800",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12)",
+      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 잘못된 매핑으로 인해 재설정된 서브플로우 닫기\n\n유효한 매핑이 없는 데이터로 인해 MPTCP가 유일한 서브플로우를 리셋한 후에도 MPTCP 소켓이 ESTABLISHED 상태로 유지되어 recv() 및 send()가 오류 없이 차단될 수 있는 문제가 있습니다.\n\n유효한 매핑이 없는 데이터가 도착하고 TCP로의 폴백이 불가능한 경우, 서브플로우를 리셋하여 TCP 소켓을 TCP_CLOSE로 이동하고 RST를 전송하도록 수정했습니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157800",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만",
+          "fixed": "6f9ea58caa9fb303b8260e33ff7258b6eae083f7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만",
+          "fixed": "e987c70ed948a108c6411b525c33cd5c495563b7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 2a56b80cdb65b852de3d5d458e5a72a2508eb532 미만",
+          "fixed": "2a56b80cdb65b852de3d5d458e5a72a2508eb532 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 0cbe949a80ecbed4f5eba64f53190c8549be3ebd 미만",
+          "fixed": "0cbe949a80ecbed4f5eba64f53190c8549be3ebd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 미만",
+          "fixed": "a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 41cded202ca5568228236a121af8b3a2e3899565 미만",
+          "fixed": "41cded202ca5568228236a121af8b3a2e3899565 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.1,
+      "epss_percentile": 66.9,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161656",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.1,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6)",
+      "summary": "리눅스 커널 취약점 해결:\n\nskb_segment_list()에서 터널 헤더를 위한 공간 확보\n\nskb_segment_list()가 각 frag_list 멤버를 외부 MAC 헤더로 다시 푸시하고 그 앞에 터널 헤더를 복사하지만 해당 멤버에 헤더 공간(headroom)이 있는지 확인하지 않던 문제를 수정했습니다. 터널로 전달되어 소프트웨어에서 분할된 fraglist GRO 패킷이 IPIP에서 skb_under_panic()을 발생시키고 VXLAN에서는 멤버 헤더 이전 영역에 쓰기 오류를 일으키는 문제를 방지하기 위해(KASAN: slab-out-of-bounds write in skb_segment_list()), 푸시하기 전에 각 멤버에 대해 skb_cow_head()를 호출하도록 수정했습니다.",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161656",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만",
+          "fixed": "254c612d821ee6ebec57ef32cdf6a6fb3ad83096 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만",
+          "fixed": "9cd2d82243c0660cc206578db3cda1ddeac03950 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ d1a756d91cec4beb22bbb2e92dcee123bfd95a94 미만",
+          "fixed": "d1a756d91cec4beb22bbb2e92dcee123bfd95a94 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ c421351b29b3127b4f9e8abd9d968664e9b9b5e7 미만",
+          "fixed": "c421351b29b3127b4f9e8abd9d968664e9b9b5e7 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ ae21e36707b7db16ed9fbbae6a625de11c217d6c 미만",
+          "fixed": "ae21e36707b7db16ed9fbbae6a625de11c217d6c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ abccf171fa8e97954e74934bde811d76a5410cbd 미만",
+          "fixed": "abccf171fa8e97954e74934bde811d76a5410cbd 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 1.0,
+      "epss_percentile": 63.6,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157796",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12)",
+      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 폴백(fallback)된 피어에 대한 데이터 재전송 중지\n\n수신측이 TCP로 폴백하고 송신측은 그렇지 않은 경우, 확립된 MPTCP 연결에서 recv()가 이전에 반환했던 데이터를 반복해서 조용히 반환할 수 있는 문제가 있습니다.\n\nDATA_ACK가 도착하지 않는 동안 MPTCP 재전송 타이머로 인해 mptcp_sendmsg_frag()가 서브플로우에 기존 데이터를 다시 대기열에 넣게 되며, TCP로 폴백한 수신자는 이를 새로운 데이터로 전달하게 됩니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157796",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만",
+          "fixed": "6bd85d63472f17a8fcdc14e299ea14785678dedf 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만",
+          "fixed": "a660f07b9cfef0a689523559b7bfdeab2c203326 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 95c616c962fb8c342eff12a4be56ae7ec4eb61c1 미만",
+          "fixed": "95c616c962fb8c342eff12a4be56ae7ec4eb61c1 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "2b1281f9fd01f78a06477b343d3244d4e6ba092e",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "71cc449287c40331322ca64ba8e5bf2d96469fc0",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "a448ced30802a924fd8b1df39671fb5a50a7aaf1",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 62.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157798",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6)",
+      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 초기 sf 종료 시 닫기 타임아웃 시작\n\n초기 서브플로우가 TCP_CLOSE 상태가 아닐 때(예: 피어로부터 DATA_FIN이 없는 FIN 수신 후) 닫힐 경우, 연결 목록에 유지되며 서브플로우가 없는 MPTCP 소켓 검사에서 누락되는 문제가 있었습니다. 이후 서브플로우가 이 상태에 도달해도 이미 처리되었기 때문에 mptcp_close_ssk()가 이를 무시하는 현상을 수정했습니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157798",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만",
+          "fixed": "113f895e073d2c37366738d53e73bb5025c23550 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만",
+          "fixed": "2c52d4f792381d0f1bbb53368fe105f3ae090f7b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 151f7e22e3cd463c742542225d224192adc1060b 미만",
+          "fixed": "151f7e22e3cd463c742542225d224192adc1060b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 9b38bceef06ffab3806ee81ddab446f1c4c4be58 미만",
+          "fixed": "9b38bceef06ffab3806ee81ddab446f1c4c4be58 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 미만",
+          "fixed": "7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "09b6fdf7a12e535dc39207b45b42b9bc9b578c75",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 63.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157799",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12)",
+      "summary": "Linux 커널 취약점 해결:\n\nmptcp: PM 리스너에서 비 MP_JOIN 쿠키 ACK 드롭\n\nSYN 쿠키가 활성화된 상태에서 포트 기반 MPTCP 신호 엔드포인트가 삭제될 때까지 새로운 서브플로우 수락을 중지할 수 있는 문제가 있습니다.\n\n커널 내 경로 관리자가 이러한 엔드포인트를 위해 여는 리스너에 대해 아무도 accept()를 호출하지 않으므로, 수락 대기열에 들어가지 않는 MP_JOIN 서브플로우만 생성해야 합니다. 리스너에 pm_listener를 표시하고 서브플로우 요청 검사에서 MP_JOIN 옵션이 없는 SYN을 거부하도록 수정했습니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157799",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만",
+          "fixed": "5ece30a24072ae2204713f6fd1ca2216ebb2674c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만",
+          "fixed": "a7f48817c68ca11ce50b7688c9662770377cf79d 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 7655122a008a496b160de6d422919bfc0dfe5295 미만",
+          "fixed": "7655122a008a496b160de6d422919bfc0dfe5295 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.12",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 62.1,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-162147",
       "source": "NVD",
       "severity": "High",
@@ -1851,39 +2220,68 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-161938",
+      "id": "CVE-2026-161640",
       "source": "NVD",
       "severity": "High",
-      "cvss": 7.6,
+      "cvss": 7.5,
       "kev": false,
       "date": "2026-12-29",
-      "title": "acsone msgraphfs 보안 취약점",
-      "affected": "acsone msgraphfs (0 ~ 0.5.1 미만)",
-      "summary": "msgraphfs 0.5.1 미만 버전은 _path_to_url(), _touch() 및 업로드 세션 코드에서 퍼센트 인코딩 없이 항목 이름을 Microsoft Graph URL에 삽입하는 부적절한 인코딩 취약점이 존재합니다. 처리된 폴더에서 항목을 생성할 수 있는 사용자는 '#', '?' 또는 퍼센트 코드가 포함된 이름을 사용하여 읽기, 쓰기, 제거, 복사 또는 이동 작업을 다른 항목으로 리디렉션함으로써 파일이나 폴더 트리를 삭제하거나 덮어쓸 수 있습니다.",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7)",
+      "summary": "Linux 커널 취약점:\n\nsmb2_reconnect_server() 함수에서 세션 종료 처리 전 reconnect_mutex 잠금을 해제하지 않아 발생하던 잠금 오류가 수정되었습니다.",
       "tags": [
-        "acsone",
-        "msgraphfs"
+        "Linux"
       ],
-      "action": "영향받는 대상(acsone msgraphfs (0 ~ 0.5.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161938",
+      "action": "영향받는 대상(Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161640",
       "stacks": [
-        "dotnet_win"
+        "linux_infra"
       ],
       "versions": [
         {
-          "product": "acsone msgraphfs",
-          "affected": "0.5.1 미만",
-          "fixed": "0.5.1 이상"
+          "product": "Linux",
+          "affected": "e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만",
+          "fixed": "54973b3919016e2ac6b6b6bbc165a48313208c1b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만",
+          "fixed": "b13b1f4d31a406173b4e3170a9b20ef74d59acb3 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ f0c815d61ec7e98f172bb6c65db173303463d7ff 미만",
+          "fixed": "f0c815d61ec7e98f172bb6c65db173303463d7ff 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 4153980182a72b8f721e23048d64a023d4cafe7f 미만",
+          "fixed": "4153980182a72b8f721e23048d64a023d4cafe7f 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ a53c47825cd398f275a3f52ffd162596ee58d64b 미만",
+          "fixed": "a53c47825cd398f275a3f52ffd162596ee58d64b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 61c581ea62ee3dcf348b5ba30448b993cf1c1c74 미만",
+          "fixed": "61c581ea62ee3dcf348b5ba30448b993cf1c1c74 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.7",
+          "fixed": "제조사 패치 버전"
         }
       ],
       "pre_auth_remote": false,
-      "epss": 0.5,
-      "epss_percentile": 46.6,
+      "epss": 0.8,
+      "epss_percentile": 57.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
-      "product_intro": "[S/W] Microsoft Graph 파일 시스템 연동을 위한 Python 라이브러리",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1942,13 +2340,151 @@
         }
       ],
       "pre_auth_remote": false,
-      "epss": 0.4,
-      "epss_percentile": 31.7,
+      "epss": 0.7,
+      "epss_percentile": 54.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161688",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10)",
+      "summary": "Linux 커널 취약점:\n\n종료 중인 작업(task)에서 SMB 쓰기 백(writeback) 준비 시 크레딧 대기 오류로 인해 데이터가 유실되던 문제가 수정되었습니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161688",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만",
+          "fixed": "84d7e86a84129f5a79a149ba4aa6f0e011fdf806 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만",
+          "fixed": "4036fd9b83808d1be9b35520c517db58d32d63ef 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 2504375fac5771807ffee85023e1efe3649155e2 미만",
+          "fixed": "2504375fac5771807ffee85023e1efe3649155e2 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 29ead886deaa1344a43ab68b1ea305ea2c86c378 미만",
+          "fixed": "29ead886deaa1344a43ab68b1ea305ea2c86c378 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "6.10",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.7,
+      "epss_percentile": 56.0,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-161938",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.6,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "acsone msgraphfs 보안 취약점",
+      "affected": "acsone msgraphfs (0 ~ 0.5.1 미만)",
+      "summary": "msgraphfs 0.5.1 미만 버전은 _path_to_url(), _touch() 및 업로드 세션 코드에서 퍼센트 인코딩 없이 항목 이름을 Microsoft Graph URL에 삽입하는 부적절한 인코딩 취약점이 존재합니다. 처리된 폴더에서 항목을 생성할 수 있는 사용자는 '#', '?' 또는 퍼센트 코드가 포함된 이름을 사용하여 읽기, 쓰기, 제거, 복사 또는 이동 작업을 다른 항목으로 리디렉션함으로써 파일이나 폴더 트리를 삭제하거나 덮어쓸 수 있습니다.",
+      "tags": [
+        "acsone",
+        "msgraphfs"
+      ],
+      "action": "영향받는 대상(acsone msgraphfs (0 ~ 0.5.1 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161938",
+      "stacks": [
+        "dotnet_win"
+      ],
+      "versions": [
+        {
+          "product": "acsone msgraphfs",
+          "affected": "0.5.1 미만",
+          "fixed": "0.5.1 이상"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.5,
+      "epss_percentile": 46.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] Microsoft Graph 파일 시스템 연동을 위한 Python 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157839",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 8.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 버퍼 오류 취약점",
+      "affected": "Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6)",
+      "summary": "Linux 커널 취약점 해결:\n\ntcp_v6_early_demux() 함수가 소켓 패밀리를 확인하지 않고 캐시된 입력 라우트를 연결하는 문제 수정. v4-mapped 소켓은 IPv4 라우트를 캐시하고 IPv4 튜플로 해시되므로, 해시가 충돌하는 IPv6 패킷이 잘못된 라우팅 테이블(rtable)을 참조하여 ip_local_deliver()로 전달되는 타입 혼동(type confusion) 취약점 해결",
+      "tags": [
+        "Linux",
+        "메모리 버퍼 오류"
+      ],
+      "action": "영향받는 대상(Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157839",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만",
+          "fixed": "5773d539698531ffb6e9dbbe425c96c313700be9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만",
+          "fixed": "e84bb99b8176a962ac79f64540e25c23efbb72e5 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "3.6",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.4,
+      "epss_percentile": 39.2,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -1993,58 +2529,12 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 21.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157839",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.8,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 메모리 버퍼 오류 취약점",
-      "affected": "Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6)",
-      "summary": "Linux 커널 취약점 해결:\n\ntcp_v6_early_demux() 함수가 소켓 패밀리를 확인하지 않고 캐시된 입력 라우트를 연결하는 문제 수정. v4-mapped 소켓은 IPv4 라우트를 캐시하고 IPv4 튜플로 해시되므로, 해시가 충돌하는 IPv6 패킷이 잘못된 라우팅 테이블(rtable)을 참조하여 ip_local_deliver()로 전달되는 타입 혼동(type confusion) 취약점 해결",
-      "tags": [
-        "Linux",
-        "메모리 버퍼 오류"
-      ],
-      "action": "영향받는 대상(Linux (41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만, 41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만) / Linux (3.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157839",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ 5773d539698531ffb6e9dbbe425c96c313700be9 미만",
-          "fixed": "5773d539698531ffb6e9dbbe425c96c313700be9 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "41063e9dd11956f2d285e12e4342e1d232ba0ea2 ~ e84bb99b8176a962ac79f64540e25c23efbb72e5 미만",
-          "fixed": "e84bb99b8176a962ac79f64540e25c23efbb72e5 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3.6",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 18.4,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -2084,7 +2574,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 19.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2134,7 +2624,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.9,
+      "epss_percentile": 23.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2185,7 +2675,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.9,
+      "epss_percentile": 23.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2250,7 +2740,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.9,
+      "epss_percentile": 23.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2296,79 +2786,12 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 20.4,
+      "epss_percentile": 22.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[OS] 오픈소스 운영체제 Linux 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-161656",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 8.1,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 메모리 버퍼 오류 취약점",
-      "affected": "Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6)",
-      "summary": "리눅스 커널 취약점 해결:\n\nskb_segment_list()에서 터널 헤더를 위한 공간 확보\n\nskb_segment_list()가 각 frag_list 멤버를 외부 MAC 헤더로 다시 푸시하고 그 앞에 터널 헤더를 복사하지만 해당 멤버에 헤더 공간(headroom)이 있는지 확인하지 않던 문제를 수정했습니다. 터널로 전달되어 소프트웨어에서 분할된 fraglist GRO 패킷이 IPIP에서 skb_under_panic()을 발생시키고 VXLAN에서는 멤버 헤더 이전 영역에 쓰기 오류를 일으키는 문제를 방지하기 위해(KASAN: slab-out-of-bounds write in skb_segment_list()), 푸시하기 전에 각 멤버에 대해 skb_cow_head()를 호출하도록 수정했습니다.",
-      "tags": [
-        "Linux",
-        "메모리 버퍼 오류"
-      ],
-      "action": "영향받는 대상(Linux (3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만, 3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만) / Linux (5.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161656",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 254c612d821ee6ebec57ef32cdf6a6fb3ad83096 미만",
-          "fixed": "254c612d821ee6ebec57ef32cdf6a6fb3ad83096 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ 9cd2d82243c0660cc206578db3cda1ddeac03950 미만",
-          "fixed": "9cd2d82243c0660cc206578db3cda1ddeac03950 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ d1a756d91cec4beb22bbb2e92dcee123bfd95a94 미만",
-          "fixed": "d1a756d91cec4beb22bbb2e92dcee123bfd95a94 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ c421351b29b3127b4f9e8abd9d968664e9b9b5e7 미만",
-          "fixed": "c421351b29b3127b4f9e8abd9d968664e9b9b5e7 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ ae21e36707b7db16ed9fbbae6a625de11c217d6c 미만",
-          "fixed": "ae21e36707b7db16ed9fbbae6a625de11c217d6c 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3a1296a38d0cf62bffb9a03c585cbd5dbf15d596 ~ abccf171fa8e97954e74934bde811d76a5410cbd 미만",
-          "fixed": "abccf171fa8e97954e74934bde811d76a5410cbd 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.6",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 24.3,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -2413,7 +2836,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
+      "epss_percentile": 24.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2458,7 +2881,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2509,7 +2932,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
+      "epss_percentile": 23.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2554,7 +2977,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2604,7 +3027,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
+      "epss_percentile": 24.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2655,7 +3078,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 20.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2705,7 +3128,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 21.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2755,7 +3178,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 21.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2806,7 +3229,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 21.7,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2871,7 +3294,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -2936,7 +3359,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3002,7 +3425,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 21.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3052,7 +3475,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.9,
+      "epss_percentile": 19.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3117,7 +3540,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 23.2,
+      "epss_percentile": 22.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3182,7 +3605,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.3,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3280,378 +3703,8 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.3,
+      "epss_percentile": 25.8,
       "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157796",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12)",
-      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 폴백(fallback)된 피어에 대한 데이터 재전송 중지\n\n수신측이 TCP로 폴백하고 송신측은 그렇지 않은 경우, 확립된 MPTCP 연결에서 recv()가 이전에 반환했던 데이터를 반복해서 조용히 반환할 수 있는 문제가 있습니다.\n\nDATA_ACK가 도착하지 않는 동안 MPTCP 재전송 타이머로 인해 mptcp_sendmsg_frag()가 서브플로우에 기존 데이터를 다시 대기열에 넣게 되며, TCP로 폴백한 수신자는 이를 새로운 데이터로 전달하게 됩니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만, 119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만) / Linux (6.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157796",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 6bd85d63472f17a8fcdc14e299ea14785678dedf 미만",
-          "fixed": "6bd85d63472f17a8fcdc14e299ea14785678dedf 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ a660f07b9cfef0a689523559b7bfdeab2c203326 미만",
-          "fixed": "a660f07b9cfef0a689523559b7bfdeab2c203326 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "119d51e225febc8152476340a880f5415a01e99e ~ 95c616c962fb8c342eff12a4be56ae7ec4eb61c1 미만",
-          "fixed": "95c616c962fb8c342eff12a4be56ae7ec4eb61c1 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "2b1281f9fd01f78a06477b343d3244d4e6ba092e",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "71cc449287c40331322ca64ba8e5bf2d96469fc0",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "a448ced30802a924fd8b1df39671fb5a50a7aaf1",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.12",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 22.8,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157798",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6)",
-      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 초기 sf 종료 시 닫기 타임아웃 시작\n\n초기 서브플로우가 TCP_CLOSE 상태가 아닐 때(예: 피어로부터 DATA_FIN이 없는 FIN 수신 후) 닫힐 경우, 연결 목록에 유지되며 서브플로우가 없는 MPTCP 소켓 검사에서 누락되는 문제가 있었습니다. 이후 서브플로우가 이 상태에 도달해도 이미 처리되었기 때문에 mptcp_close_ssk()가 이를 무시하는 현상을 수정했습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만, 27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만) / Linux (6.6))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157798",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 113f895e073d2c37366738d53e73bb5025c23550 미만",
-          "fixed": "113f895e073d2c37366738d53e73bb5025c23550 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 2c52d4f792381d0f1bbb53368fe105f3ae090f7b 미만",
-          "fixed": "2c52d4f792381d0f1bbb53368fe105f3ae090f7b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 151f7e22e3cd463c742542225d224192adc1060b 미만",
-          "fixed": "151f7e22e3cd463c742542225d224192adc1060b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 9b38bceef06ffab3806ee81ddab446f1c4c4be58 미만",
-          "fixed": "9b38bceef06ffab3806ee81ddab446f1c4c4be58 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "27e5ccc2d5a50ed61bb73153edb1066104b108b3 ~ 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 미만",
-          "fixed": "7ec9d7df2f8c3a027e4f2733007f796b31eec7ee 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "09b6fdf7a12e535dc39207b45b42b9bc9b578c75",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.6",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 22.8,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157799",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12)",
-      "summary": "Linux 커널 취약점 해결:\n\nmptcp: PM 리스너에서 비 MP_JOIN 쿠키 ACK 드롭\n\nSYN 쿠키가 활성화된 상태에서 포트 기반 MPTCP 신호 엔드포인트가 삭제될 때까지 새로운 서브플로우 수락을 중지할 수 있는 문제가 있습니다.\n\n커널 내 경로 관리자가 이러한 엔드포인트를 위해 여는 리스너에 대해 아무도 accept()를 호출하지 않으므로, 수락 대기열에 들어가지 않는 MP_JOIN 서브플로우만 생성해야 합니다. 리스너에 pm_listener를 표시하고 서브플로우 요청 검사에서 MP_JOIN 옵션이 없는 SYN을 거부하도록 수정했습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만, 1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157799",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 5ece30a24072ae2204713f6fd1ca2216ebb2674c 미만",
-          "fixed": "5ece30a24072ae2204713f6fd1ca2216ebb2674c 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ a7f48817c68ca11ce50b7688c9662770377cf79d 미만",
-          "fixed": "a7f48817c68ca11ce50b7688c9662770377cf79d 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "1729cf186d8a5d70cf7a54e07c4763635079f015 ~ 7655122a008a496b160de6d422919bfc0dfe5295 미만",
-          "fixed": "7655122a008a496b160de6d422919bfc0dfe5295 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.12",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 22.8,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157800",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12)",
-      "summary": "Linux 커널 취약점 해결:\n\nmptcp: 잘못된 매핑으로 인해 재설정된 서브플로우 닫기\n\n유효한 매핑이 없는 데이터로 인해 MPTCP가 유일한 서브플로우를 리셋한 후에도 MPTCP 소켓이 ESTABLISHED 상태로 유지되어 recv() 및 send()가 오류 없이 차단될 수 있는 문제가 있습니다.\n\n유효한 매핑이 없는 데이터가 도착하고 TCP로의 폴백이 불가능한 경우, 서브플로우를 리셋하여 TCP 소켓을 TCP_CLOSE로 이동하고 RST를 전송하도록 수정했습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만, 40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만) / Linux (5.12))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157800",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 6f9ea58caa9fb303b8260e33ff7258b6eae083f7 미만",
-          "fixed": "6f9ea58caa9fb303b8260e33ff7258b6eae083f7 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ e987c70ed948a108c6411b525c33cd5c495563b7 미만",
-          "fixed": "e987c70ed948a108c6411b525c33cd5c495563b7 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 2a56b80cdb65b852de3d5d458e5a72a2508eb532 미만",
-          "fixed": "2a56b80cdb65b852de3d5d458e5a72a2508eb532 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 0cbe949a80ecbed4f5eba64f53190c8549be3ebd 미만",
-          "fixed": "0cbe949a80ecbed4f5eba64f53190c8549be3ebd 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 미만",
-          "fixed": "a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "40947e13997a1cba4e875893ca6e5d5e61a0689d ~ 41cded202ca5568228236a121af8b3a2e3899565 미만",
-          "fixed": "41cded202ca5568228236a121af8b3a2e3899565 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.12",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 24.5,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-161640",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7)",
-      "summary": "Linux 커널 취약점:\n\nsmb2_reconnect_server() 함수에서 세션 종료 처리 전 reconnect_mutex 잠금을 해제하지 않아 발생하던 잠금 오류가 수정되었습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만, 3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만) / Linux (6.7))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161640",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "e341b7975bd72d3ebda92b8d747d0aad15ce8717 ~ 54973b3919016e2ac6b6b6bbc165a48313208c1b 미만",
-          "fixed": "54973b3919016e2ac6b6b6bbc165a48313208c1b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3e1615361b6fa6e6e0bfae0efb3a8c2255ac101f ~ b13b1f4d31a406173b4e3170a9b20ef74d59acb3 미만",
-          "fixed": "b13b1f4d31a406173b4e3170a9b20ef74d59acb3 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ f0c815d61ec7e98f172bb6c65db173303463d7ff 미만",
-          "fixed": "f0c815d61ec7e98f172bb6c65db173303463d7ff 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 4153980182a72b8f721e23048d64a023d4cafe7f 미만",
-          "fixed": "4153980182a72b8f721e23048d64a023d4cafe7f 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ a53c47825cd398f275a3f52ffd162596ee58d64b 미만",
-          "fixed": "a53c47825cd398f275a3f52ffd162596ee58d64b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "ee1d21794e55ab76505745d24101331552182002 ~ 61c581ea62ee3dcf348b5ba30448b993cf1c1c74 미만",
-          "fixed": "61c581ea62ee3dcf348b5ba30448b993cf1c1c74 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.7",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 24.3,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-161688",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10)",
-      "summary": "Linux 커널 취약점:\n\n종료 중인 작업(task)에서 SMB 쓰기 백(writeback) 준비 시 크레딧 대기 오류로 인해 데이터가 유실되던 문제가 수정되었습니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만, 3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만) / Linux (6.10))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161688",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 84d7e86a84129f5a79a149ba4aa6f0e011fdf806 미만",
-          "fixed": "84d7e86a84129f5a79a149ba4aa6f0e011fdf806 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 4036fd9b83808d1be9b35520c517db58d32d63ef 미만",
-          "fixed": "4036fd9b83808d1be9b35520c517db58d32d63ef 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 2504375fac5771807ffee85023e1efe3649155e2 미만",
-          "fixed": "2504375fac5771807ffee85023e1efe3649155e2 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "3ee1a1fc39819906f04d6c62c180e760cd3a689d ~ 29ead886deaa1344a43ab68b1ea305ea2c86c378 미만",
-          "fixed": "29ead886deaa1344a43ab68b1ea305ea2c86c378 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "6.10",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.3,
-      "epss_percentile": 23.2,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
@@ -3700,7 +3753,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 23.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3750,7 +3803,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 23.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3815,7 +3868,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 23.2,
+      "epss_percentile": 24.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3865,7 +3918,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
+      "epss_percentile": 22.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -3925,7 +3978,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 24.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4030,7 +4083,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
+      "epss_percentile": 22.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4095,7 +4148,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 18.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4146,73 +4199,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.5,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 오픈소스 운영체제 커널",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-157821",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.0,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 메모리 손상 취약점",
-      "affected": "Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18)",
-      "summary": "Linux 커널 취약점 해결:\n\nmisc: fastrpc: rpmsg 프로브의 초기화 순서 경쟁 조건 수정\n\nfastrpc_device_register()가 misc_register()를 호출하여 디바이스 노드를 사용자 공간에 노출합니다. 그러나 kref_init(), spin_lock_init(), INIT_LIST_HEAD(), dev_set_drvdata(), of_platform_populate()가 모두 switch/misc_register 블록 이후에 호출되어, 사용자 공간이 디바이스를 열고 부분적으로 초기화된 채널 컨텍스트에서 fastrpc_device_open()을 호출할 수 있는 취약한 구간이 발생합니다.\n\n동시 오픈(concurrent open()) 시, fastrpc_channel_ctx_get()은 kzalloc으로 0으로 초기화되었고 kref_init()이 호출된 적 없는 참조 횟수 0에 대해 kref_get()을 호출하여 다음 오류를 유발합니다:\n\n refcount_t: addition on 0; use-after...",
-      "tags": [
-        "Linux",
-        "메모리 손상"
-      ],
-      "action": "영향받는 대상(Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157821",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만",
-          "fixed": "74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만",
-          "fixed": "3679721130657e2efd060b459e939cb070c375d3 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "4f0183d2a15a49fc1bf52876c959251718962d7b",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "75d593f4bf302e0fed6c3a9569fe2f24476835bc",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.10.267 ~ 5.11 미만",
-          "fixed": "5.11 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.15.218 ~ 5.16 미만",
-          "fixed": "5.16 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.18",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.3,
-      "epss_percentile": 20.4,
+      "epss_percentile": 22.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4262,7 +4249,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.8,
+      "epss_percentile": 19.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4327,7 +4314,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 24.3,
+      "epss_percentile": 20.0,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4372,7 +4359,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 5.2,
+      "epss_percentile": 5.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4417,7 +4404,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 5.2,
+      "epss_percentile": 5.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4476,51 +4463,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-157756",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-29",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0)",
-      "summary": "Linux 커널 취약점 해결:\n\nKVM: s390: _gmap_link() 호출 전 페이지 크기 적절히 조정\n\n폴리오의 크기만 확인하는 것은 매핑에 허용된 최대 페이지 크기를 결정하기에 충분하지 않습니다. 권한이 다른 여러 vma가 단일 대형 폴리오를 공유할 수 있습니다.\n\n폴리오가 충분히 큰 경우 사용자 공간 매핑의 실제 크기를 확인하고, 대형 pmd나 pud를 사용하기 전에 그에 따라 크기를 조정하여 해결합니다.\n\n이는 다른 아키텍처에서의 동작을 반영합니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157756",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만",
-          "fixed": "f983aecda8b3e19a6511df70185eb50e5aea27c8 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만",
-          "fixed": "2259446123d1760de050061536385de9cf71975c 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "7.0",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.2,
-      "epss_percentile": 5.2,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-157770",
       "source": "NVD",
       "severity": "High",
@@ -4562,7 +4504,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 6.5,
+      "epss_percentile": 5.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -4662,12 +4604,123 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.2,
-      "epss_percentile": 6.5,
+      "epss_percentile": 7.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
       "priority": "P2",
       "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157821",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.0,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 메모리 손상 취약점",
+      "affected": "Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18)",
+      "summary": "Linux 커널 취약점 해결:\n\nmisc: fastrpc: rpmsg 프로브의 초기화 순서 경쟁 조건 수정\n\nfastrpc_device_register()가 misc_register()를 호출하여 디바이스 노드를 사용자 공간에 노출합니다. 그러나 kref_init(), spin_lock_init(), INIT_LIST_HEAD(), dev_set_drvdata(), of_platform_populate()가 모두 switch/misc_register 블록 이후에 호출되어, 사용자 공간이 디바이스를 열고 부분적으로 초기화된 채널 컨텍스트에서 fastrpc_device_open()을 호출할 수 있는 취약한 구간이 발생합니다.\n\n동시 오픈(concurrent open()) 시, fastrpc_channel_ctx_get()은 kzalloc으로 0으로 초기화되었고 kref_init()이 호출된 적 없는 참조 횟수 0에 대해 kref_get()을 호출하여 다음 오류를 유발합니다:\n\n refcount_t: addition on 0; use-after...",
+      "tags": [
+        "Linux",
+        "메모리 손상"
+      ],
+      "action": "영향받는 대상(Linux (965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만, 965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만) / Linux (5.18))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157821",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 미만",
+          "fixed": "74eb0b0d46bcd60ebc63de28c8603dc8a82b7d29 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "965602eabb57d086466ad749e81941e3dd66b595 ~ 3679721130657e2efd060b459e939cb070c375d3 미만",
+          "fixed": "3679721130657e2efd060b459e939cb070c375d3 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "4f0183d2a15a49fc1bf52876c959251718962d7b",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "75d593f4bf302e0fed6c3a9569fe2f24476835bc",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.10.267 ~ 5.11 미만",
+          "fixed": "5.11 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.15.218 ~ 5.16 미만",
+          "fixed": "5.16 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.18",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.2,
+      "epss_percentile": 15.7,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 오픈소스 운영체제 커널",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157756",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-29",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0)",
+      "summary": "Linux 커널 취약점 해결:\n\nKVM: s390: _gmap_link() 호출 전 페이지 크기 적절히 조정\n\n폴리오의 크기만 확인하는 것은 매핑에 허용된 최대 페이지 크기를 결정하기에 충분하지 않습니다. 권한이 다른 여러 vma가 단일 대형 폴리오를 공유할 수 있습니다.\n\n폴리오가 충분히 큰 경우 사용자 공간 매핑의 실제 크기를 확인하고, 대형 pmd나 pud를 사용하기 전에 그에 따라 크기를 조정하여 해결합니다.\n\n이는 다른 아키텍처에서의 동작을 반영합니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만, a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만) / Linux (7.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157756",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ f983aecda8b3e19a6511df70185eb50e5aea27c8 미만",
+          "fixed": "f983aecda8b3e19a6511df70185eb50e5aea27c8 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "a2c17f9270cc3f1c55c35e8b1d151f41d75b40f5 ~ 2259446123d1760de050061536385de9cf71975c 미만",
+          "fixed": "2259446123d1760de050061536385de9cf71975c 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "7.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.1,
+      "epss_percentile": 3.8,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -4908,12 +4961,12 @@
         "network_sec"
       ],
       "pre_auth_remote": true,
-      "epss": 2.7,
-      "epss_percentile": 86.9,
+      "epss": 7.4,
+      "epss_percentile": 94.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
+        "🔥 악용위험 상위 5%",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "product_intro": "[H/W] 원격 접속을 지원하는 SonicWall 보안 관리 어플라이언스",
@@ -5172,6 +5225,43 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-161315",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.5,
+      "kev": false,
+      "date": "2026-12-28",
+      "title": "digitalbazaar forge 보안 취약점",
+      "affected": "digitalbazaar forge (>= 0.9.1, < 1.4.5)",
+      "summary": "Forge(node-forge)는 자바스크립트로 구현된 네이티브 TLS 라이브러리입니다. 0.9.1 버전부터 1.4.5 버전 미만까지, TLS 1.1 AES-CBC를 사용하는 forge.tls 클라이언트가 프래그먼트 길이를 확인하지 않고 암호화된 레코드의 첫 16바이트를 명시적 IV로 읽어들이는 취약점이 있습니다. 악성 서버나 경로상 공격자가 MAC 검증 전에 0~15바이트 프래그먼트가 포함된 레코드를 전송하여 connection.process()에서 예외 처리되지 않은 invalid-IV-length 오류를 발생시키고 잠재적으로 Node.js 프로세스를 종료시킬 수 있습니다. forge.tls 서버 및 TLS 1.0 연결은 영향을 받지 않으며, 이 문제는 1.4.5 버전에서 해결되었습니다.",
+      "tags": [
+        "digitalbazaar",
+        "forge"
+      ],
+      "action": "영향받는 대상(digitalbazaar forge (>= 0.9.1, < 1.4.5))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://github.com/digitalbazaar/forge/commit/1ae944440ba1e58814078fea270915971cf94f84",
+      "stacks": [
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "digitalbazaar forge",
+          "affected": ">= 0.9.1, < 1.4.5",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": 0.9,
+      "epss_percentile": 62.2,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 자바스크립트 기반 TLS 프로토콜 구현 라이브러리",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-160672",
       "source": "NVD",
       "severity": "High",
@@ -5201,43 +5291,6 @@
       "reasons": [],
       "priority": "P2",
       "product_intro": "[S/W] 웹 애플리케이션 개발 프레임워크",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-161315",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.5,
-      "kev": false,
-      "date": "2026-12-28",
-      "title": "digitalbazaar forge 보안 취약점",
-      "affected": "digitalbazaar forge (>= 0.9.1, < 1.4.5)",
-      "summary": "Forge(node-forge)는 자바스크립트로 구현된 네이티브 TLS 라이브러리입니다. 0.9.1 버전부터 1.4.5 버전 미만까지, TLS 1.1 AES-CBC를 사용하는 forge.tls 클라이언트가 프래그먼트 길이를 확인하지 않고 암호화된 레코드의 첫 16바이트를 명시적 IV로 읽어들이는 취약점이 있습니다. 악성 서버나 경로상 공격자가 MAC 검증 전에 0~15바이트 프래그먼트가 포함된 레코드를 전송하여 connection.process()에서 예외 처리되지 않은 invalid-IV-length 오류를 발생시키고 잠재적으로 Node.js 프로세스를 종료시킬 수 있습니다. forge.tls 서버 및 TLS 1.0 연결은 영향을 받지 않으며, 이 문제는 1.4.5 버전에서 해결되었습니다.",
-      "tags": [
-        "digitalbazaar",
-        "forge"
-      ],
-      "action": "영향받는 대상(digitalbazaar forge (>= 0.9.1, < 1.4.5))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://github.com/digitalbazaar/forge/commit/1ae944440ba1e58814078fea270915971cf94f84",
-      "stacks": [
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "digitalbazaar forge",
-          "affected": ">= 0.9.1, < 1.4.5",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": 0.6,
-      "epss_percentile": 47.6,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[S/W] 자바스크립트 기반 TLS 프로토콜 구현 라이브러리",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -6507,7 +6560,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 3.3,
-      "epss_percentile": 89.3,
+      "epss_percentile": 89.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
@@ -7206,7 +7259,7 @@
       "stacks": [],
       "pre_auth_remote": false,
       "epss": 2.2,
-      "epss_percentile": 83.4,
+      "epss_percentile": 83.5,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)"
       ],
@@ -7691,7 +7744,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 56.8,
+      "epss_percentile": 56.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -8265,71 +8318,6 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
-      "id": "CVE-2026-157694",
-      "source": "NVD",
-      "severity": "High",
-      "cvss": 7.8,
-      "kev": false,
-      "date": "2026-12-23",
-      "title": "Linux 보안 취약점",
-      "affected": "Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14)",
-      "summary": "Linux 커널 취약점 해결:\n\nmm/mremap: 페이지 테이블 락 하에서 PUD 재확인\n\nget_old_pud()가 PUD 리프를 수용하도록 수정된 후, unmap_mapping_range()는 조회와 이동 사이에 리프를 지울 수 있습니다. mmap_lock을 쓰기 모드로 유지해도 이를 방지할 수 없습니다.\n\nzap이 move_page_tables()가 엔트리를 테스트하기 전에 발생하면, 빈 PUD가 move_normal_pud()에 도달하여 pud_populate()가 이를 존재하는 페이지 테이블 엔트리로 변환합니다. 테스트 후에 발생하면 move_huge_pud()가 빈 엔트리를 이동하려고 시도하여 powerpc에서 CONFIG_DEBUG_VM 경고를 유발할 수 있습니다.\n\n두 헬퍼 모두에서 페이지 테이블 락 하의 소스를 재확인합니다.",
-      "tags": [
-        "Linux"
-      ],
-      "action": "영향받는 대상(Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157694",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만",
-          "fixed": "387365bf13a36808663084569646091f117db8f9 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만",
-          "fixed": "50add6de77d25b48cd72631ea05b4388af21e68b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ e8c2484e270cfbc3cc1213e2b35fa96d54660946 미만",
-          "fixed": "e8c2484e270cfbc3cc1213e2b35fa96d54660946 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 33549ad48bfe291bf762da996da1db4d783a0210 미만",
-          "fixed": "33549ad48bfe291bf762da996da1db4d783a0210 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ cb28df75be1701710ee5f5eab923c1c6c95d3b4b 미만",
-          "fixed": "cb28df75be1701710ee5f5eab923c1c6c95d3b4b 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 43617ca336fbf67634ce38fa34e9afa8bc75d8de 미만",
-          "fixed": "43617ca336fbf67634ce38fa34e9afa8bc75d8de 이상"
-        },
-        {
-          "product": "Linux",
-          "affected": "5.14",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": false,
-      "epss": 0.4,
-      "epss_percentile": 32.5,
-      "reasons": [
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P2",
-      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
       "id": "CVE-2026-158952",
       "source": "NVD",
       "severity": "High",
@@ -8358,7 +8346,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 37.5,
+      "epss_percentile": 37.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -8474,7 +8462,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.4,
-      "epss_percentile": 34.9,
+      "epss_percentile": 34.8,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -8512,6 +8500,71 @@
       ],
       "priority": "P2",
       "product_intro": "[S/W] 레드햇 컨테이너 애플리케이션 진단 및 모니터링 도구",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-157694",
+      "source": "NVD",
+      "severity": "High",
+      "cvss": 7.8,
+      "kev": false,
+      "date": "2026-12-23",
+      "title": "Linux 보안 취약점",
+      "affected": "Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14)",
+      "summary": "Linux 커널 취약점 해결:\n\nmm/mremap: 페이지 테이블 락 하에서 PUD 재확인\n\nget_old_pud()가 PUD 리프를 수용하도록 수정된 후, unmap_mapping_range()는 조회와 이동 사이에 리프를 지울 수 있습니다. mmap_lock을 쓰기 모드로 유지해도 이를 방지할 수 없습니다.\n\nzap이 move_page_tables()가 엔트리를 테스트하기 전에 발생하면, 빈 PUD가 move_normal_pud()에 도달하여 pud_populate()가 이를 존재하는 페이지 테이블 엔트리로 변환합니다. 테스트 후에 발생하면 move_huge_pud()가 빈 엔트리를 이동하려고 시도하여 powerpc에서 CONFIG_DEBUG_VM 경고를 유발할 수 있습니다.\n\n두 헬퍼 모두에서 페이지 테이블 락 하의 소스를 재확인합니다.",
+      "tags": [
+        "Linux"
+      ],
+      "action": "영향받는 대상(Linux (0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만, 0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만) / Linux (5.14))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157694",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 387365bf13a36808663084569646091f117db8f9 미만",
+          "fixed": "387365bf13a36808663084569646091f117db8f9 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 50add6de77d25b48cd72631ea05b4388af21e68b 미만",
+          "fixed": "50add6de77d25b48cd72631ea05b4388af21e68b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ e8c2484e270cfbc3cc1213e2b35fa96d54660946 미만",
+          "fixed": "e8c2484e270cfbc3cc1213e2b35fa96d54660946 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 33549ad48bfe291bf762da996da1db4d783a0210 미만",
+          "fixed": "33549ad48bfe291bf762da996da1db4d783a0210 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ cb28df75be1701710ee5f5eab923c1c6c95d3b4b 미만",
+          "fixed": "cb28df75be1701710ee5f5eab923c1c6c95d3b4b 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "0881ace292b662d280f47308e93a2894ee7f98fb ~ 43617ca336fbf67634ce38fa34e9afa8bc75d8de 미만",
+          "fixed": "43617ca336fbf67634ce38fa34e9afa8bc75d8de 이상"
+        },
+        {
+          "product": "Linux",
+          "affected": "5.14",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": false,
+      "epss": 0.3,
+      "epss_percentile": 25.6,
+      "reasons": [
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[OS] 리눅스 오픈소스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
@@ -9022,7 +9075,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 3.3,
-      "epss_percentile": 89.3,
+      "epss_percentile": 89.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -9522,7 +9575,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 66.7,
+      "epss_percentile": 66.8,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -9969,7 +10022,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.3,
-      "epss_percentile": 29.3,
+      "epss_percentile": 29.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -11820,7 +11873,7 @@
       "versions": [],
       "pre_auth_remote": true,
       "epss": 0.7,
-      "epss_percentile": 53.2,
+      "epss_percentile": 53.1,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -12500,7 +12553,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.0,
+      "epss_percentile": 20.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -12562,6 +12615,44 @@
       "translator": "kisa_original"
     },
     {
+      "id": "KISA-73336",
+      "source": "KISA 보호나라",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "kev": true,
+      "date": "2026-12-18",
+      "title": "SonicWall 제품 보안 업데이트 권고",
+      "affected": "SMA1000 (6210, 7210, 8200v) (12.4.3-03670 (platform-hotfix) 이하)",
+      "summary": "SonicWall社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SonicWall SMA1000에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-152654)",
+      "tags": [
+        "SonicWall",
+        "CVE-2026-152654",
+        "보안업데이트"
+      ],
+      "action": "• SMA1000 (6210, 7210, 8200v): 12.4.3-04052 (platform-hotfix) 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73336",
+      "versions": [
+        {
+          "product": "SMA1000 (6210, 7210, 8200v)",
+          "affected": "12.4.3-03670 (platform-hotfix) 이하",
+          "fixed": "12.4.3-04052 (platform-hotfix) 이상"
+        }
+      ],
+      "stacks": [
+        "network_sec"
+      ],
+      "pre_auth_remote": true,
+      "epss": 7.4,
+      "epss_percentile": 94.8,
+      "reasons": [
+        "⚡ 실제 해킹 악용(KEV)",
+        "🇰🇷 KISA 보안권고",
+        "🔥 악용위험 상위 5%"
+      ],
+      "priority": "P1",
+      "translator": "kisa_original"
+    },
+    {
       "id": "CVE-2026-146888",
       "source": "CISA KEV",
       "severity": "Critical",
@@ -12591,44 +12682,6 @@
       "priority": "P1",
       "product_intro": "[S/W] 기업용 통합 커뮤니케이션 및 협업 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "KISA-73336",
-      "source": "KISA 보호나라",
-      "severity": "Critical",
-      "cvss": 9.8,
-      "kev": true,
-      "date": "2026-12-18",
-      "title": "SonicWall 제품 보안 업데이트 권고",
-      "affected": "SMA1000 (6210, 7210, 8200v) (12.4.3-03670 (platform-hotfix) 이하)",
-      "summary": "SonicWall社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. SonicWall SMA1000에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-152654)",
-      "tags": [
-        "SonicWall",
-        "CVE-2026-152654",
-        "보안업데이트"
-      ],
-      "action": "• SMA1000 (6210, 7210, 8200v): 12.4.3-04052 (platform-hotfix) 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73336",
-      "versions": [
-        {
-          "product": "SMA1000 (6210, 7210, 8200v)",
-          "affected": "12.4.3-03670 (platform-hotfix) 이하",
-          "fixed": "12.4.3-04052 (platform-hotfix) 이상"
-        }
-      ],
-      "stacks": [
-        "network_sec"
-      ],
-      "pre_auth_remote": true,
-      "epss": 2.7,
-      "epss_percentile": 86.9,
-      "reasons": [
-        "⚡ 실제 해킹 악용(KEV)",
-        "🇰🇷 KISA 보안권고",
-        "🌐 로그인 없이 원격 공격 가능"
-      ],
-      "priority": "P1",
-      "translator": "kisa_original"
     },
     {
       "id": "CVE-2026-146868",
@@ -12680,7 +12733,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 1.7,
-      "epss_percentile": 79.1,
+      "epss_percentile": 79.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -12751,8 +12804,8 @@
       ],
       "stacks": [],
       "pre_auth_remote": true,
-      "epss": 0.8,
-      "epss_percentile": 58.7,
+      "epss": 1.4,
+      "epss_percentile": 74.2,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
@@ -13104,11 +13157,11 @@
       ],
       "stacks": [],
       "pre_auth_remote": false,
-      "epss": 3.7,
-      "epss_percentile": 90.5,
+      "epss": 4.0,
+      "epss_percentile": 91.1,
       "reasons": [
         "🇰🇷 KISA 보안권고",
-        "🔥 악용위험 상위 10%"
+        "🔥 악용위험 상위 9%"
       ],
       "priority": "P1",
       "translator": "kisa_original"
@@ -13849,7 +13902,7 @@
         "🔥 악용위험 상위 5%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[H/W·S/W] 스팸 및 악성 메일을 차단하는 이메일 보안 장비",
       "translator": "gemini (gemini-flash-latest)"
     },
@@ -13882,7 +13935,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 기업용 통합 인증 및 액세스 관리 솔루션",
       "translator": "gemini (gemini-flash-lite-latest)"
     },
@@ -13957,7 +14010,7 @@
         "🇰🇷 KISA 보안권고",
         "🔥 악용위험 상위 3%"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "translator": "kisa_original"
     },
     {
@@ -13987,7 +14040,7 @@
         "🔥 악용위험 상위 2%",
         "🌐 로그인 없이 원격 공격 가능"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 웹사이트 구축 및 관리를 위한 오픈소스 CMS",
       "translator": "gemini (gemini-flash-latest)"
     },
@@ -14020,7 +14073,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 기업 업무 및 결재 처리를 지원하는 그룹웨어 솔루션",
       "translator": "gemini (gemini-flash-latest)"
     },
@@ -14052,7 +14105,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 데이터 거버넌스 및 규정 준수 관리 통합 솔루션",
       "translator": "gemini (gemini-flash-latest)"
     },
@@ -14084,7 +14137,7 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 비즈니스 앱용 클라우드 데이터 스토리지 및 관리 플랫폼",
       "translator": "gemini (gemini-flash-latest)"
     },
@@ -14116,164 +14169,9 @@
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "product_intro": "[S/W] 레드햇의 하이브리드 클라우드 연결 및 리눅스 운영체제",
       "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-155113",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.4,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "AnthonyGress lab-dash 원격 코드 실행(RCE) 취약점",
-      "affected": "AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만)",
-      "summary": "2.0.0 버전 미만의 AnthonyGress lab-dash는 여러 백엔드 소스 파일에 하드코딩된 JWT 서명 비밀키를 포함하고 있어, SECRET 환경 변수가 설정되지 않은 경우 인증되지 않은 공격자가 유효한 관리자 JWT를 위조할 수 있습니다. 공격자는 공개된 하드코딩 비밀키로 관리자 권한의 JWT를 서명하고 /api/config 엔드포인트에 접근해 저장된 서비스 자격 증명을 탈취하거나, /api/system/update-container를 호출하여 서버 측 docker exec() 실행을 유발할 수 있으며, 이를 통해 완전한 관리자 권한 획득, 자격 증명 탈취, Docker 배포 환경에서의 RCE가 발생합니다.",
-      "tags": [
-        "AnthonyGress",
-        "lab-dash",
-        "원격 코드 실행"
-      ],
-      "action": "영향받는 대상(AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155113",
-      "stacks": [
-        "linux_infra"
-      ],
-      "versions": [
-        {
-          "product": "AnthonyGress lab-dash",
-          "affected": "1.0.9 ~ 2.0.0 미만",
-          "fixed": "2.0.0 이상"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] 실험실 대시보드 관리용 웹 애플리케이션",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "CVE-2026-137661",
-      "source": "NVD",
-      "severity": "Critical",
-      "cvss": 9.1,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "IBM WebSphere Application Server 중요 기능 인증 누락 취약점",
-      "affected": "IBM WebSphere Application Server (8.5, 9.0)",
-      "summary": "IBM WebSphere Application Server 8.5 및 9.0 버전을 사용하는 원격 공격자는 인증 누락으로 인한 임의 파일 삭제로 인해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
-      "tags": [
-        "IBM",
-        "WebSphere Application Server",
-        "중요 기능 인증 누락"
-      ],
-      "action": "영향받는 대상(IBM WebSphere Application Server (8.5, 9.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137661",
-      "stacks": [
-        "java",
-        "web_app"
-      ],
-      "versions": [
-        {
-          "product": "IBM WebSphere Application Server",
-          "affected": "8.5",
-          "fixed": "제조사 패치 버전"
-        },
-        {
-          "product": "IBM WebSphere Application Server",
-          "affected": "9.0",
-          "fixed": "제조사 패치 버전"
-        }
-      ],
-      "pre_auth_remote": true,
-      "epss": null,
-      "epss_percentile": null,
-      "reasons": [
-        "🌐 로그인 없이 원격 공격 가능",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "product_intro": "[S/W] IBM의 웹 애플리케이션 서버",
-      "translator": "gemini (gemini-flash-lite-latest)"
-    },
-    {
-      "id": "KISA-73330",
-      "source": "KISA 보호나라",
-      "severity": "High",
-      "cvss": null,
-      "kev": false,
-      "date": "2026-12-17",
-      "title": "Apache 제품 보안 업데이트 권고",
-      "affected": "Apache Tomcat (11.0.28 이상 11.0.30 미만) / Apache Tomcat (10.1.62) / Apache Tomcat (9.0.124) 외 22건",
-      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 ~. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Apache Tomcat에서 발생하는 Key Exchange without Entity Authentication 취약점(CVE-2026-133325)",
-      "tags": [
-        "Apache",
-        "CVE-2026-118580",
-        "CVE-2026-132614",
-        "보안업데이트"
-      ],
-      "action": "• Apache Tomcat: 11.0.30 이상 버전으로 업데이트\n• Apache Tomcat: 10.1.63 이상 버전으로 업데이트\n• Apache Tomcat: 9.0.125 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행 ~",
-      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73330",
-      "versions": [
-        {
-          "product": "Apache Tomcat",
-          "affected": "11.0.28 이상 11.0.30 미만",
-          "fixed": "11.0.30 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "10.1.62",
-          "fixed": "10.1.63 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "9.0.124",
-          "fixed": "9.0.125 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "11.0.0-M23 이상 11.0.30 미만",
-          "fixed": "11.0.30 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "10.1.27 이상 10.1.63 미만",
-          "fixed": "10.1.63 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "9.0.92 이상 9.0.125 미만",
-          "fixed": "9.0.125 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "11.0.0-M1 이상 11.0.30 미만",
-          "fixed": "11.0.30 이상"
-        },
-        {
-          "product": "Apache Tomcat",
-          "affected": "10.1.0-M1 이상 10.1.63 미만",
-          "fixed": "10.1.63 이상"
-        }
-      ],
-      "stacks": [
-        "java"
-      ],
-      "pre_auth_remote": false,
-      "epss": 1.0,
-      "epss_percentile": 63.3,
-      "reasons": [
-        "🇰🇷 KISA 보안권고",
-        "🏢 기업 핵심 스택"
-      ],
-      "priority": "P1",
-      "translator": "kisa_original"
     },
     {
       "id": "CVE-2026-137380",
@@ -14418,6 +14316,88 @@
       "translator": "gemini (gemini-flash-lite-latest)"
     },
     {
+      "id": "CVE-2026-155113",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.4,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "AnthonyGress lab-dash 원격 코드 실행(RCE) 취약점",
+      "affected": "AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만)",
+      "summary": "2.0.0 버전 미만의 AnthonyGress lab-dash는 여러 백엔드 소스 파일에 하드코딩된 JWT 서명 비밀키를 포함하고 있어, SECRET 환경 변수가 설정되지 않은 경우 인증되지 않은 공격자가 유효한 관리자 JWT를 위조할 수 있습니다. 공격자는 공개된 하드코딩 비밀키로 관리자 권한의 JWT를 서명하고 /api/config 엔드포인트에 접근해 저장된 서비스 자격 증명을 탈취하거나, /api/system/update-container를 호출하여 서버 측 docker exec() 실행을 유발할 수 있으며, 이를 통해 완전한 관리자 권한 획득, 자격 증명 탈취, Docker 배포 환경에서의 RCE가 발생합니다.",
+      "tags": [
+        "AnthonyGress",
+        "lab-dash",
+        "원격 코드 실행"
+      ],
+      "action": "영향받는 대상(AnthonyGress lab-dash (1.0.9 ~ 2.0.0 미만))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155113",
+      "stacks": [
+        "linux_infra"
+      ],
+      "versions": [
+        {
+          "product": "AnthonyGress lab-dash",
+          "affected": "1.0.9 ~ 2.0.0 미만",
+          "fixed": "2.0.0 이상"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] 실험실 대시보드 관리용 웹 애플리케이션",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "CVE-2026-137661",
+      "source": "NVD",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "IBM WebSphere Application Server 중요 기능 인증 누락 취약점",
+      "affected": "IBM WebSphere Application Server (8.5, 9.0)",
+      "summary": "IBM WebSphere Application Server 8.5 및 9.0 버전을 사용하는 원격 공격자는 인증 누락으로 인한 임의 파일 삭제로 인해 서비스 거부(DoS) 공격을 유발할 수 있습니다.",
+      "tags": [
+        "IBM",
+        "WebSphere Application Server",
+        "중요 기능 인증 누락"
+      ],
+      "action": "영향받는 대상(IBM WebSphere Application Server (8.5, 9.0))을 사용 중인 경우 제조사 보안 권고 및 패치 내역을 확인하여 최신 버전으로 업데이트하세요.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137661",
+      "stacks": [
+        "java",
+        "web_app"
+      ],
+      "versions": [
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "8.5",
+          "fixed": "제조사 패치 버전"
+        },
+        {
+          "product": "IBM WebSphere Application Server",
+          "affected": "9.0",
+          "fixed": "제조사 패치 버전"
+        }
+      ],
+      "pre_auth_remote": true,
+      "epss": null,
+      "epss_percentile": null,
+      "reasons": [
+        "🌐 로그인 없이 원격 공격 가능",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "product_intro": "[S/W] IBM의 웹 애플리케이션 서버",
+      "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
       "id": "CVE-2026-154998",
       "source": "NVD",
       "severity": "Critical",
@@ -14551,7 +14531,7 @@
       "versions": [],
       "pre_auth_remote": true,
       "epss": 1.7,
-      "epss_percentile": 78.9,
+      "epss_percentile": 79.0,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -14751,7 +14731,7 @@
       "versions": [],
       "pre_auth_remote": true,
       "epss": 1.1,
-      "epss_percentile": 67.8,
+      "epss_percentile": 67.9,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -14789,7 +14769,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.0,
-      "epss_percentile": 65.8,
+      "epss_percentile": 65.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -14870,6 +14850,79 @@
       "priority": "P2",
       "product_intro": "[S/W] IBM의 콘텐츠 관리 및 분석 플랫폼",
       "translator": "gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "KISA-73330",
+      "source": "KISA 보호나라",
+      "severity": "High",
+      "cvss": null,
+      "kev": false,
+      "date": "2026-12-17",
+      "title": "Apache 제품 보안 업데이트 권고",
+      "affected": "Apache Tomcat (11.0.28 이상 11.0.30 미만) / Apache Tomcat (10.1.62) / Apache Tomcat (9.0.124) 외 22건",
+      "summary": "Apache 재단은 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 ~. 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고. Apache Tomcat에서 발생하는 Key Exchange without Entity Authentication 취약점(CVE-2026-133325)",
+      "tags": [
+        "Apache",
+        "CVE-2026-118580",
+        "CVE-2026-132614",
+        "보안업데이트"
+      ],
+      "action": "• Apache Tomcat: 11.0.30 이상 버전으로 업데이트\n• Apache Tomcat: 10.1.63 이상 버전으로 업데이트\n• Apache Tomcat: 9.0.125 이상 버전으로 업데이트\n※ 하단의 참고 사이트를 확인하여 업데이트 수행 ~",
+      "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73330",
+      "versions": [
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.28 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.62",
+          "fixed": "10.1.63 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "9.0.124",
+          "fixed": "9.0.125 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.0-M23 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.27 이상 10.1.63 미만",
+          "fixed": "10.1.63 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "9.0.92 이상 9.0.125 미만",
+          "fixed": "9.0.125 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "11.0.0-M1 이상 11.0.30 미만",
+          "fixed": "11.0.30 이상"
+        },
+        {
+          "product": "Apache Tomcat",
+          "affected": "10.1.0-M1 이상 10.1.63 미만",
+          "fixed": "10.1.63 이상"
+        }
+      ],
+      "stacks": [
+        "java"
+      ],
+      "pre_auth_remote": false,
+      "epss": 1.0,
+      "epss_percentile": 63.3,
+      "reasons": [
+        "🇰🇷 KISA 보안권고",
+        "🏢 기업 핵심 스택"
+      ],
+      "priority": "P2",
+      "translator": "kisa_original"
     },
     {
       "id": "CVE-2026-82831",
@@ -15162,7 +15215,7 @@
       "versions": [],
       "pre_auth_remote": false,
       "epss": 0.8,
-      "epss_percentile": 59.0,
+      "epss_percentile": 59.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -17267,7 +17320,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 77.3,
+      "epss_percentile": 77.4,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능",
@@ -17297,7 +17350,7 @@
       "stacks": [],
       "pre_auth_remote": true,
       "epss": 1.6,
-      "epss_percentile": 77.7,
+      "epss_percentile": 77.8,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🌐 로그인 없이 원격 공격 가능"
@@ -18547,7 +18600,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.1,
-      "epss_percentile": 68.4,
+      "epss_percentile": 68.5,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19251,7 +19304,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 21.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19287,7 +19340,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 22.0,
+      "epss_percentile": 21.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -19501,7 +19554,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 2.9,
-      "epss_percentile": 87.9,
+      "epss_percentile": 88.0,
       "reasons": [
         "🇰🇷 KISA 보안권고",
         "🏢 기업 핵심 스택"
@@ -20026,7 +20079,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 5.1,
-      "epss_percentile": 92.8,
+      "epss_percentile": 92.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🇰🇷 KISA 보안권고",
@@ -20262,7 +20315,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 5.1,
-      "epss_percentile": 92.8,
+      "epss_percentile": 92.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 7%",
@@ -20463,7 +20516,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 5.1,
-      "epss_percentile": 92.8,
+      "epss_percentile": 92.9,
       "reasons": [
         "⚡ 실제 해킹 악용(KEV)",
         "🔥 악용위험 상위 7%",
@@ -22101,7 +22154,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 1.0,
-      "epss_percentile": 65.1,
+      "epss_percentile": 65.2,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -22866,7 +22919,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.8,
-      "epss_percentile": 58.4,
+      "epss_percentile": 58.5,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -24437,7 +24490,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.2,
+      "epss_percentile": 48.1,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -24474,7 +24527,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.6,
-      "epss_percentile": 48.7,
+      "epss_percentile": 48.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -24689,7 +24742,7 @@
       ],
       "pre_auth_remote": true,
       "epss": 0.6,
-      "epss_percentile": 47.5,
+      "epss_percentile": 47.4,
       "reasons": [
         "🌐 로그인 없이 원격 공격 가능",
         "🏢 기업 핵심 스택"
@@ -25158,7 +25211,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 36.4,
+      "epss_percentile": 36.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25205,7 +25258,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.4,
-      "epss_percentile": 32.0,
+      "epss_percentile": 31.9,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25275,7 +25328,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 25.7,
+      "epss_percentile": 25.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25347,7 +25400,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.7,
+      "epss_percentile": 21.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25418,7 +25471,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.7,
+      "epss_percentile": 21.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25489,7 +25542,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.7,
+      "epss_percentile": 21.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25561,7 +25614,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.7,
+      "epss_percentile": 21.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25633,7 +25686,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 21.7,
+      "epss_percentile": 21.6,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -25705,7 +25758,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 27.5,
+      "epss_percentile": 27.4,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -26203,7 +26256,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 0.3,
-      "epss_percentile": 17.3,
+      "epss_percentile": 17.2,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
@@ -27424,7 +27477,7 @@
       ],
       "pre_auth_remote": false,
       "epss": 1.5,
-      "epss_percentile": 75.2,
+      "epss_percentile": 75.3,
       "reasons": [
         "🏢 기업 핵심 스택"
       ],
