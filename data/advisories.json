@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2027-01-01 20:25 KST",
+  "updated_at": "2027-01-01 21:57 KST",
   "advisories": [
     {
       "id": "CVE-2026-163743",
@@ -1644,7 +1644,7 @@
       "id": "CVE-2026-149358",
       "source": "CISA KEV",
       "severity": "Critical",
-      "cvss": null,
+      "cvss": 9.3,
       "kev": true,
       "date": "2026-12-29",
       "title": "CAREL boss Supervisors 취약한 자격증명 사용 취약점",
@@ -1659,11 +1659,12 @@
       "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
       "versions": [],
       "stacks": [],
-      "pre_auth_remote": false,
+      "pre_auth_remote": true,
       "epss": null,
       "epss_percentile": null,
       "reasons": [
-        "⚡ 실제 해킹 악용(KEV)"
+        "⚡ 실제 해킹 악용(KEV)",
+        "🌐 로그인 없이 원격 공격 가능"
       ],
       "priority": "P1",
       "product_intro": "[H/W·S/W] 냉동 및 공조(HVAC) 시스템 모니터링·제어 장비",
